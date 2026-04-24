@@ -17,5 +17,8 @@
     "unplugin-auto-import": "^21.0.0",
     "vitepress-plugin-group-icons": "^1.7.1"
   },
+  "overrides": {
+    "markdown-it-attrs": "4.2.0"
+  },
   "type": "module"
 }

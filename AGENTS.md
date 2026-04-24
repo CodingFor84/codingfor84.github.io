@@ -28,6 +28,7 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 
 ## Agent guidance
 
+- If anything is unclear, or there multiple ways to interpret something, ask for clarification before proceeding. If possible, use the `askQuestions` tool to do this.
 - Focus on editing Markdown content and VitePress configuration, not on building a separate application.
 - Preserve the existing site structure and navigation conventions in `content/.vitepress/config.ts`.
 - When adding new pages, keep them under the appropriate section directory and update sidebar/navigation items if needed.
