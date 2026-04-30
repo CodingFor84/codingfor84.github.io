@@ -18,6 +18,6 @@ RAM used:            | None
 ### Example
 
 ```asm
-B_CALL       CkPosInt     ; check OP1 = positive integer
-JR           Z,PosInt     ; jump if positive integer
+    B_CALL CkPosInt  ; check OP1 = positive integer
+    JR Z,PosInt      ; jump if positive integer
 ```

@@ -15,14 +15,13 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | OP1, OP2, OP4
 
-See [`RclX`](RclX) to recall contents of X.
+See [RclX](RclX) to recall contents of X.
 
 ### Example
 
 ```asm
-;
-; This sets X to 2:
-B_CALL    OP1Set2
-B_CALL    StoX          ; INIT X = 2
-RET
+                 ; This sets X to 2:
+    B_CALL OP1Set2
+    B_CALL StoX  ; INIT X = 2
+    RET
 ```

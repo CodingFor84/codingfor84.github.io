@@ -17,5 +17,5 @@ Registers destroyed: | Flag register
 ### Example
 
 ```asm
-B_CALL        RunIndicOff
+    B_CALL RunIndicOff
 ```

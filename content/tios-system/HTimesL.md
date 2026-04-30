@@ -14,5 +14,8 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | B, DE
 
-Restriction: H cannot be 0; If H is 0, performs 256 * L.
+```asm
+Restriction:    H cannot be 0  ; If H is 0, performs 256 * L.
+```
+
 Cannot overflow if H > 0.

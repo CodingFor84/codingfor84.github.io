@@ -13,16 +13,16 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | String copied to RAM, starting at OP3
 Registers destroyed: | All
-RAM used:            | OP3 – OP3 + (length of string)
+RAM used:            | OP3 - OP3 + (length of string)
 
 ### Example
 
 Find the number of characters in the `Sin(` token string.
 
 ```asm
-LD          A,tSin          ; Sin( token
-LD          (OP1),A
-LD          HL,OP1          ; pointer to token
-;
-B_CALL      Get_Tok_Strng   ;
+    LD A,tSin  ; Sin( token
+    LD (OP1),A
+    LD HL,OP1  ; pointer to token
+
+    B_CALL Get_Tok_Strng
 ```

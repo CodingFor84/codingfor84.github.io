@@ -17,5 +17,5 @@ Registers destroyed: | A, B
 ### Example
 
 ```asm
-B_JUMP     ErrNonReal
+    B_JUMP ErrNonReal
 ```

@@ -1,0 +1,24 @@
+
+ Equ_or_NewEqu
+  Category:      Utility
+  Description:   Sees if A = EquObj or NewEquObj type.
+  Inputs:
+      Registers: A = type, can have flags set
+      Flags:     None
+      Others:    None
+  Outputs:
+      Registers: A = type with flags reset
+      Flags:     Z set if A = EquObj or NewEquObj type
+      Others:    None
+  Registers destroyed:      None
+
+  Remarks:
+  Example:        ; see if ACC is EquObj or NewEquObj
+                  Equ_or_NewEqu::
+                              AND             1Fh
+                              CP              EquObj
+                              RET             Z
+                              CP              NewEquObj
+                              RET
+
+ 

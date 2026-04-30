@@ -1,0 +1,22 @@
+
+ CIntgr
+ Category:      Math
+ Description:   Executes the Intgr function on a complex number.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1/OP2 = complex number
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1/OP2 = complex result
+ Registers destroyed:      All
+
+
+ RAM used:      OP1, OP2
+ Remarks:       Return the next integer less than or equal to, for both the real and imaginary
+                parts of the complex number.
+                See Intgr.
+ Example:        B_CALL       CIntgr
+
+  

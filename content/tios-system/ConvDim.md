@@ -19,5 +19,5 @@ Error if negative, non-integer, or greater than 99.
 ### Example
 
 ```asm
-B_CALL                ConvDim
+    B_CALL ConvDim
 ```

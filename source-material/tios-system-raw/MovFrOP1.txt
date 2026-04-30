@@ -1,0 +1,21 @@
+
+ MovFrOP1
+  Category:      Utility
+  Description:   Copies OP1 (nine bytes) to another RAM location.
+  Inputs:
+      Registers: DE = pointer to destination of move
+      Flags:     None
+      Others:    None
+  Outputs:
+      Registers: None
+      Flags:     None
+      Others:    HL = OP1 + 9
+                 DE = DE + 9
+                 OP1 copied to (DE)
+  Registers destroyed:      All but ACC
+
+
+  Remarks:
+  Example:
+
+ 

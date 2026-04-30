@@ -21,14 +21,14 @@ Both OP1 and the float copied to OP2 are preserved.
 Copy the first element of real list L1 to OP2 and compare it to a floating- point number in OP1.
 
 ```asm
-LD          HL,L1name
-RST         rMov9ToOP1    ; OP1 = L1 name
-B_CALL      FindSym       ; look up, DE = pointer to data
-EX          DE,HL         ; HL = pointer to data
-INC         HL
-INC         HL            ; HL = pointer to 1st element
-;
-B_CALL      Mov9OP2Cp     ; copy element to OP2 and
-; compare to OP1
-RET
+    LD HL,L1name
+    RST rMov9ToOP1    ; OP1 = L1 name
+    B_CALL FindSym    ; look up, DE = pointer to data
+    EX DE,HL          ; HL = pointer to data
+    INC HL
+    INC HL            ; HL = pointer to 1st element
+
+    B_CALL Mov9OP2Cp  ; copy element to OP2 and
+                      ; compare to OP1
+    RET
 ```

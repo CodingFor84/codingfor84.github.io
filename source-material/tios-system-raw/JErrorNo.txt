@@ -1,0 +1,8 @@
+
+JErrorNo
+Category:    Error
+Description: Same as JError except the error code is stored in the byte (errNo).
+
+Remarks:     See JError.
+
+

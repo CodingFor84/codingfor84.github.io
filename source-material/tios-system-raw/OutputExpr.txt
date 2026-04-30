@@ -1,0 +1,42 @@
+
+ OutputExpr
+ Category:      Display
+ Description:   Converts a numeric value, string or equation, into a string and displays it
+                using the large 5x7 font. This routine should be used with the split screen
+                setting to set to FullScreen.
+ Inputs:
+     Registers: H = column number to display at: e.g., 0...15
+                L = row number to display at: e.g., 0...7
+     Flags:     textInverse, (IY + textFlags) = 1 to display in reverse video
+                appTextSave, (IY + appFlags) = 1 to write character to textShadow also
+     Others:    OP1/OP2 = what to display:
+                            Floating-point number in OP1
+                            Complex number in OP1/OP2
+                            A variable name in OP1 of type: complex, list (real/complex), matrix,
+                            string, equation.
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    System errors can be generated, See the Error Handlers section in Chapter
+                2.
+                String output to display.
+ Registers destroyed:      All
+
+ Remarks:       Previous cursor setting is restored to curRow and curCol. Output will wrap to
+                next line if complete string does not fit on a single line. Output will stop at
+                bottom of screen.
+ Example:       Output the contents of matrix variable [A] at cursor location row 2, column 3.
+                               LD             HL,matAname
+                               RST            rMov9ToOP1      ; OP1 = matrix [A] name
+                 ;
+                               AppOnErr       Catch_Error     ; install error handler
+                 ;
+                               LD             HL,3*256+2      ; row 2 column 3
+                               B_CALL         OutputExpr
+                 ;
+                               AppOffErr
+                 ;
+                 Catch_Error:
+                               RET
+
+

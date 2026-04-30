@@ -1,0 +1,18 @@
+
+GrBufClr
+Category:    Graphing and Drawing
+Description: Clears out the graph backup buffer plotSScreen.
+Inputs:
+    Registers: None
+    Flags:   None
+    Others:  None
+Outputs:
+    Registers: None
+    Flags:   None
+    Others:  All 768 bytes of plotSScreen set to 0.
+Registers destroyed:    All
+
+Remarks:
+Example:
+
+

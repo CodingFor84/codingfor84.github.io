@@ -1,0 +1,21 @@
+
+AbsO1PAbsO2
+Category:      Math
+Description:   Calculates the sum of the absolute values of the floating point in OP1 plus the
+               floating point in OP2.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = floating point
+               OP2 = floating point
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = floating point with value (Abs(OP1) + Abs(OP2))
+Registers destroyed:      A, BC, DE, HL
+
+
+Remarks:       None
+Example:
+
+

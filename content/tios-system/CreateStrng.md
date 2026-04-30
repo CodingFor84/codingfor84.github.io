@@ -14,21 +14,19 @@ Outputs:             ||
     --- Others:      | OP4 = variable's name
 Registers destroyed: | OP1 and OP2
 
-Memory error if not enough free RAM. No checks are made for duplicate or
-valid names. No initialization of the string contents is done, assume random.
-See section on Creating Variables.
+Memory error if not enough free RAM. No checks are made for duplicate or valid names. No initialization of the string contents is done, assume random. See section on Creating Variables.
 
 ### Example
 
 Create string Str1 100 bytes in length.
 
 ```asm
-LD             HL,Str1name
-RST            rMov9ToOP1         ; OP1 = name
-;
-LD             HL,100             ; size of string
-B_CALL         CreateStrng        ; if returns then variable
-; created
+    LD HL,Str1name
+    RST rMov9ToOP1      ; OP1 = name
 
-Str1name:  DB             StrngObj,tVarStrng,tStr1,0,0
+    LD HL,100           ; size of string
+    B_CALL CreateStrng  ; if returns then variable
+                        ; created
+
+Str1name:    DB StrngObj,tVarStrng,tStr1,0,0
 ```

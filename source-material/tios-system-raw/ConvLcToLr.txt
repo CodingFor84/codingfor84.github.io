@@ -1,0 +1,21 @@
+
+ConvLcToLr
+Category:      List
+Description:   Converts an existing complex list variable to a real list variable.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = name of complex list variable to convert
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    Error if the list was undefined.
+               OP1 = name of list with type set to ListObj. The imaginary part of each
+                           element is deleted and the data storage area is compressed. All symbol
+                           table pointers are updated.
+Registers destroyed:      All
+
+Remarks:       Do not use this routine if the input list is already a real list.
+Example:
+
+

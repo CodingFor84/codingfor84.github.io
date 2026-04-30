@@ -18,5 +18,5 @@ RAM used:            | OP1, OP2
 ### Example
 
 ```asm
-B_CALL        FPSub
+    B_CALL FPSub
 ```

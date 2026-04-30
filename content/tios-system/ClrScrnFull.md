@@ -17,5 +17,5 @@ Registers destroyed: | All
 ### Example
 
 ```asm
-B_CALL        ClrScrnFull
+    B_CALL ClrScrnFull
 ```

@@ -14,37 +14,34 @@ Outputs:             ||
     --- Others:      | Circle is drawn either to the display, the buffer, or both. <br> Inputs are removed from the Floating Point Stack.
 Registers destroyed: | All
 
-If a zoom square is not done before using this routine the output circle will
-most likely not look circular but skewed in either the X or Y axis direction.
-See [`CircCmd`](CircCmd). See Floating Point Stack section.
+If a zoom square is not done before using this routine the output circle will most likely not look circular but skewed in either the X or Y axis direction. See [CircCmd](CircCmd). See Floating Point Stack section.
 
 ### Example
 
 Execute a zoom standard and then draw a circle at (0,0) with radius 3.
 
 ```asm
-B_CALL                ZooDefault    ; standard window
-B_CALL                PDspGrph      ; get current graph to the
-; display
-;
-B_CALL                OP1Set0       ; OP1 = 0
-RST                   rPushRealO1
-RST                   rPushRealO1   ; (0,0) pushed onto FPS
-;
-B_CALL                OP1Set3       ; radius is 3
-RST                   rPushRealO1   ; 3 pushed onto FPS
-;
-AppOnErr              circerr       ; set up error handler
-;
-B_CALL                DrawCirc2     ;
-;
-AppOffErr                           ; remove no error
+    B_CALL ZooDefault  ; standard window
+    B_CALL PDspGrph    ; get current graph to the
+                       ; display
 
-RET
+    B_CALL OP1Set0     ; OP1 = 0
+    RST rPushRealO1
+    RST rPushRealO1    ; (0,0) pushed onto FPS
 
-;
-;          come here if error
-;
+    B_CALL OP1Set3     ; radius is 3
+    RST rPushRealO1    ; 3 pushed onto FPS
+
+    AppOnErr circerr   ; set up error handler
+
+    B_CALL DrawCirc2
+
+    AppOffErr          ; remove no error
+
+    RET
+
+
+                       ; come here if error
+
 Circerr:
-;
 ```

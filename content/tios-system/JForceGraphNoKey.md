@@ -14,22 +14,21 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | All
 
-Only use a B_JUMP with this entry point.
-This can be use by an application anytime -- the return stack does not need
-to be at any certain level. This routine will set the stack level back to a safe
-level.
-ASM PROGRAMS SHOULD NOT USE THIS ROUTINE TO EXIT BACK TO
-THE SYSTEM.
+Only use a B_JUMP with this entry point. This can be use by an application anytime -- the return stack does not need to be at any certain level. This routine will set the stack level back to a safe level. ASM PROGRAMS SHOULD NOT USE THIS ROUTINE TO EXIT BACK TO THE SYSTEM.
 
 ### Example
 
-Set the monitor vectors to the Application loader and exit the application and give control to the graph context.
+```asm
+    Set the monitor vectors to the Application loader and exit the application and
+```
+
+give control to the graph context.
 
 ```asm
 Exit_App:
-B_CALL       ReloadAppEntryVecs    ; load the monitor vectors
-; to App loader
-;
-LD           A,kTrace
-B_JUMP       JForceGraphNoKey      ; exit the app
+    B_CALL ReloadAppEntryVecs  ; load the monitor vectors
+                               ; to App loader
+
+    LD A,kTrace
+    B_JUMP JForceGraphNoKey    ; exit the app
 ```

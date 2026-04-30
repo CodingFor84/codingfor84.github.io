@@ -1,0 +1,21 @@
+
+InvSub
+Category:      Math
+Description:   Negates OP1 and add to OP2.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = floating point
+               OP2 = floating point
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = floating point with value (-OP1) + OP2
+Registers destroyed:      A, BC, DE, HL
+
+
+RAM used:      OP1, OP2
+Remarks:       None
+Example:
+
+

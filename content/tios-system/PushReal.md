@@ -14,5 +14,4 @@ Outputs:             ||
     --- Others:      | FPST = nine-bytes at HL pushed onto the stack
 Registers destroyed: | All
 
-The previous FPST is now entry FPS1. See [`PushRealO1`](PushRealO1), [`PushOP1`](PushOP1). See the
-Floating Point Stack section.
+The previous FPST is now entry FPS1. See [PushRealO1](PushRealO1), [PushOP1](PushOP1). See the Floating Point Stack section.

@@ -1,0 +1,38 @@
+
+UnLineCmd
+Category:      Graphing and Drawing
+Description:   Displays the current graph screen and erases a line defined by two points.
+               These points are graph coordinates with respect to the current range settings.
+               They do not have to be points on the screen. If they are not on the screen, the
+               line will still be drawn if it passes through the screen with the current range
+               settings.
+               Same as the TI-83 Plus instruction Line( with the last argument = 0 for unline.
+Inputs:
+    Registers: None
+    Flags:     graphDraw, (IY + graphFlags) = 1 if current graph is dirty and needs to be
+                                            redrawn
+                                           = 0 if graph buffer is up to date and is copied to
+                                            the screen
+               bufferOnly, (IY + plotFlag3) = 1 if draw to the backup buffer plotSScreen, not
+                                          to the display
+    Others:    Points (X1,Y1) (X2,Y2), all are floating-point numbers
+                            FPST = Y2 COORDINATE
+                            FPS1 = X2 COORDINATE
+                            FPS2 = Y1 COORDINATE
+                            FPS3 = X1 COORDINATE
+               See the Floating Point Stack section.
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    Current graph and line are drawn to the screen and the graph backup buffer,
+               plotSScreen.
+               Inputs are removed from the Floating Point Stack.
+Registers destroyed:      All
+
+RAM used:      OP1 � OP6
+Remarks:       Errors can be generated during the draw -- see the Error Handlers section.
+               See UCLineS to draw lines without graphing. See the Floating Point Stack
+               section.
+Example:       See LineCmd.
+
+

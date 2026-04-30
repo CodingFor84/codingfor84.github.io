@@ -1,0 +1,23 @@
+
+ AbsO1O2Cp
+ Category:      Math
+ Description:   Compares Abs(OP1) to Abs(OP2).
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = floating point
+                OP2 = floating point
+ Outputs:
+     Registers: None
+     Flags:     Z = 1: Abs(OP1) = Abs(OP2)
+                Z = 0, CA = 1: Abs(OP1) < Abs(OP2)
+                Z = 0, CA = 0: Abs(OP1) >= Abs(OP2)
+     Others:    OP1 = Abs(OP1)
+                OP2 = Abs(OP2)
+ Registers destroyed:      A, BC, DE, HL
+
+
+ Remarks:       None
+ Example:
+
+  

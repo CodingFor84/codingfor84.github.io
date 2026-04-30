@@ -14,17 +14,16 @@ Outputs:             ||
     --- Others:      | curRow, curCol Updated
 Registers destroyed: | None
 
-This routine calls [`PutMap`](PutMap) to do the character display.
-This may cause a screen scroll if on the bottom line.
+This routine calls [PutMap](PutMap) to do the character display. This may cause a screen scroll if on the bottom line.
 
 ### Example
 
 ```asm
-LD        HL,0801h          ; curRow = 1, curCol = 8
-LD        (curRow),HL
-LD        A,"H"
-B_CALL    PutC
-LD        A,"I"
-B_CALL    PutC
-;(PutS might be more useful for multiple characters)
+    LD HL,0801h  ; curRow = 1, curCol = 8
+    LD (curRow),HL
+    LD A,"H"
+    B_CALL PutC
+    LD A,"I"
+    B_CALL PutC
+                 ; (PutS might be more useful for multiple characters)
 ```

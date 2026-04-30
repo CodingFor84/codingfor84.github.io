@@ -1,3 +1,6 @@
 node_modules
 .temp
 cache
+
+# temporarily ignore the built site output, as it can be large and is not source content
+content/.vitepress/dist/

@@ -14,26 +14,15 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | None, except for option 3 (test) then all.
 
-The test option always tests the buffer not the display. This means that in
-order to use the test option the pixel tested must have been written to the
-graph buffer.
-If the buffer is specified then the contents of the buffer are used to draw/copy,
-not what is in the screen.
-G-T and HORIZ split screen modes will affect how this routine maps the
-coordinates specified. To avoid this turn off the split screen modes. See
-[`ForceFullScreen`](ForceFullScreen).
-If G-T mode is set then this routine will turn on pixels if the display byte
-containing the center column of pixels is accessed. This is done to keep the
-center line in G-T drawn.
+The test option always tests the buffer not the display. This means that in order to use the test option the pixel tested must have been written to the graph buffer. If the buffer is specified then the contents of the buffer are used to draw/copy, not what is in the screen. G-T and HORIZ split screen modes will affect how this routine maps the coordinates specified. To avoid this turn off the split screen modes. See [ForceFullScreen](ForceFullScreen). If G-T mode is set then this routine will turn on pixels if the display byte containing the center column of pixels is accessed. This is done to keep the center line in G-T drawn.
 
 ### Example
 
 Turn on the point specified by pixel coordinates at (5,10).
 
 ```asm
-LD            BC,5*256+10
-LD            D,1            ; point on cmd
-;
-B_CALL        IPoint         ; turn on the point
-;
+    LD BC,5*256+10
+    LD D,1         ; point on cmd
+
+    B_CALL IPoint  ; turn on the point
 ```

@@ -21,14 +21,13 @@ See Floating Point Stack documentation.
 Copy from OP2 to FPS10.
 
 ```asm
-LD                  HL,(FPS)   ; copy to FPS
-LD                  DE,(OP2)   ; start of 9 bytes to copy to
-; FPS10
-;
-LD                  C,(10+1)*9 ; C = offset back to FPS10,
-; 11*9 bytes
+    LD HL,(FPS)        ; copy to FPS
+    LD DE,(OP2)        ; start of 9 bytes to copy to
+                       ; FPS10
 
-;
-B_CALL              CpyToStack ; copy to FPS10
-;
+    LD C,(10+1)*9      ; C = offset back to FPS10,
+                       ; 11*9 bytes
+
+
+    B_CALL CpyToStack  ; copy to FPS10
 ```

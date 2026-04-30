@@ -1,0 +1,23 @@
+
+ CpOP4OP3
+ Category:      Math
+ Description:   Compares floating-point values in OP4 and OP3.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP4 = floating-point value
+                OP3 = floating-point value
+ Outputs:
+     Registers: None
+     Flags:     Z = 1: OP4 = OP3
+                Z = 0, CA = 1: OP4 < OP3
+                Z = 0, CA = 0: OP4 >= OP3
+     Others:    None
+ Registers destroyed:      A, BC, DE, HL
+
+
+ RAM used:      OP1, OP2
+ Remarks:       OP4 and OP3 are preserved.
+ Example:
+
+  

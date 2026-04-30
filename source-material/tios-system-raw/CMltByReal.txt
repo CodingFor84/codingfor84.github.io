@@ -1,0 +1,22 @@
+
+CMltByReal
+Category:      Math
+Description:   Multiplies a complex number by a real number.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1/OP2 = complex number
+               OP3 = floating point real number
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1/OP2 = complex result, OP1/OP2  OP3
+               OP3 = intact
+Registers destroyed:      All
+
+
+RAM used:      OP1 � OP4
+Remarks:
+Example:        B_CALL     CMltByReal
+
+

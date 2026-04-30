@@ -19,10 +19,9 @@ Registers destroyed: | All
 Display the string for the Sin( token at the current cursor location:
 
 ```asm
-LD           D,0
-LD           E,tSin           ; DE = token
-;
-B_CALL       PutTokString     ; get its string and display
-; it.
-;
+    LD D,0
+    LD E,tSin            ; DE = token
+
+    B_CALL PutTokString  ; get its string and display
+                         ; it.
 ```

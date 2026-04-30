@@ -13,10 +13,10 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | OP1/OP2 = complex result (first argument) + (second Argument)
 Registers destroyed: | All
-RAM used:            | OP1 – OP2
+RAM used:            | OP1 - OP2
 
 First argument is removed from the FPS (Floating Point Stack).
 
 ### Example
 
-See [`CSub`](CSub).
+See [CSub](CSub).

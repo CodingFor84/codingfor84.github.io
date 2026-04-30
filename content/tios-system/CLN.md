@@ -13,10 +13,10 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | OP1/OP2 = complex result
 Registers destroyed: | All
-RAM used:            | OP1 – OP6
+RAM used:            | OP1 - OP6
 
 ### Example
 
 ```asm
-B_CALL     CLN
+    B_CALL CLN
 ```

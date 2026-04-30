@@ -13,4 +13,4 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | OP1 = 10^(OP1)
 Registers destroyed: | All
-RAM used:            | OP1 – OP4
+RAM used:            | OP1 - OP4

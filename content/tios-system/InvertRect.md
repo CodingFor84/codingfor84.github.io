@@ -14,22 +14,17 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | None
 
-Rectangle is defined by pixel coordinates, where row = 0, column = 0 is the
-upper left corner of screen and row = 63, column = 95 is the lower right corner
-of screen.
-Area includes row and column of both coordinates.
-Inputs must satisfy conditions: D  H, E  L.
-Modifies saveSScreen RAM area.
+Rectangle is defined by pixel coordinates, where row = 0, column = 0 is the upper left corner of screen and row = 63, column = 95 is the lower right corner of screen. Area includes row and column of both coordinates. Inputs must satisfy conditions: D  H, E  L. Modifies saveSScreen RAM area.
 
 ### Example
 
 ```asm
-B_CALL        ClrLCDFull     ; Clear the screen
-LD            HL,0           ; HL = upper left corner
-LD            DE,3F5Fh       ; DE = lower right corner
-B_CALL        InvertRect     ; Blacken entire screen
-LD            HL,2030h       ; HL = middle of screen
-LD            DE,3F5Fh       ; DE = lower right corner
-B_CALL        InvertRect     ; Whiten lower right quadrant
-B_CALL        GetKey         ; Get key press
+    B_CALL ClrLCDFull  ; Clear the screen
+    LD HL,0            ; HL = upper left corner
+    LD DE,3F5Fh        ; DE = lower right corner
+    B_CALL InvertRect  ; Blacken entire screen
+    LD HL,2030h        ; HL = middle of screen
+    LD DE,3F5Fh        ; DE = lower right corner
+    B_CALL InvertRect  ; Whiten lower right quadrant
+    B_CALL GetKey      ; Get key press
 ```

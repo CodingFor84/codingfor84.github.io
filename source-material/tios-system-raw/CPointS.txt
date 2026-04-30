@@ -1,0 +1,52 @@
+
+CPointS
+Category:     Graphing and Drawing
+Description:  Turns on, turns off or inverts a point in the display specified by graph
+              coordinates. The point is plotted according to the current window settings:
+              Xmin, Xmax, Ymin, Ymax.
+              This routine should only be used to draw points in reference to the window
+              settings.
+              IPoint can be used to draw points by defining points with pixel coordinates,
+              which causes a faster draw.
+Inputs:
+    Registers: ACC = what to do
+              0: turn point off
+              1: turn point on
+              2: invert point
+    Flags:    G-T and HORIZ split screen modes will affect how this routine maps the
+              coordinates specified. To avoid this, turn off the split screen modes.
+              See ForceFullScreen.
+              grfSplit, (IY + sGrFlags)       = 1 if horizontal split mode set
+              vertSplit, (IY + sGrFlags)      = 1 if graph-table split mode set
+              grfSplitOverride, (IY + sGrFlags) = 1 to ignore split modes
+              plotLoc, (IY + plotFlags)       = 1 to draw to the display only
+                                              = 0 to draw to display and plotSScreen
+                                                 buffer
+              bufferOnly, (IY + plotFlag3)    = 1 to draw to plotSScreen buffer only
+    Others:   FPS1 -- X Coordinate of point
+              FPST -- Y Coordinate of point
+Outputs:
+    Registers: None
+    Flags:    None
+    Others:   None
+
+Registers destroyed:  All
+Remarks:      This routine does not copy the graph buffer to the screen or invoke a regraph if
+              needed. Use PDspGrph to make sure the graph in the screen is valid.
+                                              
+Example:      Draw a point in the graph window at coordinates (1.5,3)
+                ;
+                               LD           HL,Point_1               ; point to (1.5,3)
+                                                                     ; in ROM
+                               B_CALL       Mov9OP1OP2               ; OP1 = 1.5 OP2 = 3
+                               B_CALL       PushMCplxO1              ; push OP1 and then
+                                                                     ; OP2 onto the FPS
+                ;
+                               LD           A,1                      ; turn on
+                               B_CALL       CPointS                  ; draw the point
+                               RET
+                Point_1:
+                               DB           0,80H,15H,0,0,0,0,0,0    ; 1.5
+                               DB           0,80H,30H,0,0,0,0,0,0    ; 3
+
+

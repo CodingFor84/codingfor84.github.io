@@ -17,5 +17,5 @@ Registers destroyed: | All but ACC
 ### Example
 
 ```asm
-B_CALL     Mov9ToOP2
+    B_CALL Mov9ToOP2
 ```

@@ -5,7 +5,7 @@ Given a pixel location, computes the offset to add to the start address of the g
 --|--
 Category:            | Graphing and Drawing
 Inputs:              ||
-    --- Registers:   | Pixel's row and column coordinate, (0,0) = lower left pixel of the display. <br> B -- Column coordinate value, (0 – 95) <br> C -- Row coordinate value, (0 – 63)
+    --- Registers:   | Pixel's row and column coordinate, (0,0) = lower left pixel of the display. <br> B -- Column coordinate value, (0 - 95) <br> C -- Row coordinate value, (0 - 63)
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
@@ -19,14 +19,14 @@ Registers destroyed: | All but DE
 Test if pixel (23,14) is set in the graph buffer plotSScreen.
 
 ```asm
-LD             BC,23*256+14      ; BC = 23,14
-B_CALL         IOffset
-;
-LD             DE,plotSScreen    ; start of graph buffer
-ADD            HL,DE             ; add offset to byte with
-; pixel
-AND            (HL)              ; and pixels bit with byte
-; in buffer
-JR             Z,Pixel_is_Off    ; jump if pixel is not set
-; in buffer
+    LD BC,23*256+14    ; BC = 23,14
+    B_CALL IOffset
+
+    LD DE,plotSScreen  ; start of graph buffer
+    ADD HL,DE          ; add offset to byte with
+                       ; pixel
+    AND (HL)           ; and pixels bit with byte
+                       ; in buffer
+    JR Z,Pixel_is_Off  ; jump if pixel is not set
+                       ; in buffer
 ```

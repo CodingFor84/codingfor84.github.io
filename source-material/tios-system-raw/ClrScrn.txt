@@ -1,0 +1,24 @@
+
+ ClrScrn
+ Category:      Display
+ Description:   Clears the display. If textShadow is in use clears it also.
+ Inputs:
+     Registers: None
+     Flags:     appTextSave,(IY + appFlags) = 1 if the textShadow is to be cleared also
+                G-T and HORIZ split screen modes will affect how this routine maps the
+                coordinates specified. To avoid this turn off the split screen modes.
+                See ForceFullScreen.
+                grfSplit, (IY + sGrFlags) = 1 if horizontal split mode set
+                vertSplit, (IY + sGrFlags) = 1 if graph-table split mode set
+                grfSplitOverride, (IY + sGrFlags) = 1 to ignore split modes
+     Others:    None
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    Display and possibly textShadow cleared.
+ Registers destroyed:      All
+
+ Remarks:
+ Example:        B_CALL     ClrScrn
+
+

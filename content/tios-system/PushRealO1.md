@@ -13,5 +13,4 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | FPST = nine-bytes at OP1 pushed onto the stack
 
-The previous FPST is now entry FPS1. See [`PushReal`](PushReal), [`PushOP1`](PushOP1). See the
-Floating Point Stack section.
+The previous FPST is now entry FPS1. See [PushReal](PushReal), [PushOP1](PushOP1). See the Floating Point Stack section.

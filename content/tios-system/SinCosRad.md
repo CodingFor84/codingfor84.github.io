@@ -18,5 +18,5 @@ RAM used:            | OP1, OP2, OP3, OP4, OP5
 ### Example
 
 ```asm
-B_CALL         SinCosRad
+    B_CALL SinCosRad
 ```

@@ -15,10 +15,7 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | OP2, OP3 <br> upDownPtr -- two byte pointer
 
-ProgObj, ProtProgObj and TempProgObj are grouped together.
-ListObj and CListObj are grouped together.
-NewEquObj and EquObj are grouped together.
-See [`FindAlphaDn`](FindAlphaDn), [`SrchVLstUp`](SrchVLstUp), [`SrchVLstDn`](SrchVLstDn).
+ProgObj, ProtProgObj and TempProgObj are grouped together. ListObj and CListObj are grouped together. NewEquObj and EquObj are grouped together. See [FindAlphaDn](FindAlphaDn), [SrchVLstUp](SrchVLstUp), [SrchVLstDn](SrchVLstDn).
 
 ### Example
 
@@ -26,22 +23,22 @@ Find all of the lists that are currently created, search alphabetically in ascen
 
 ```asm
 FindLists:
-B_CALL   ZeroOP1
-LD       A,ListObj
-LD       (OP1),A       ; looking for a list
-LD       A,tVarLst     ; list designator token
-LD       (OP1+1),A     ;
-LD       A,0FFh        ; set name to FFh, so that the
-; first list alphabetically is
-; found
-LD       (OP1+1),A
+    B_CALL ZeroOP1
+    LD A,ListObj
+    LD (OP1),A          ; looking for a list
+    LD A,tVarLst        ; list designator token
+    LD (OP1+1),A
+    LD A,0FFh           ; set name to FFh, so that the
+                        ; first list alphabetically is
+                        ; found
+    LD (OP1+1),A
 FindLoop:
-B_CALL   FindAlphaUp   ; see if find another list name
-RET      C             ; return if no more list names
-; not found yet
-;
-;  OP1 = next list name
-;
-JR       FindLoop      ; find next using one just found
-; as input
+    B_CALL FindAlphaUp  ; see if find another list name
+    RET C               ; return if no more list names
+                        ; not found yet
+
+                        ; OP1 = next list name
+
+    JR FindLoop         ; find next using one just found
+                        ; as input
 ```

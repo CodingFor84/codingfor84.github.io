@@ -13,11 +13,10 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | None
 
-The error system will take over and report the error to the screen. Any
-application that was executing at that time will be aborted.
+The error system will take over and report the error to the screen. Any application that was executing at that time will be aborted.
 
 ### Example
 
 ```asm
-B_JUMP      ErrNon_Real
+    B_JUMP ErrNon_Real
 ```

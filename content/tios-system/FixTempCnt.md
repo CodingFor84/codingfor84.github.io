@@ -15,5 +15,4 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | pTempCnt
 
-See the Temporary Variables section in Chapter 2. Also, see the [`CleanAll`](CleanAll)
-routine.
+See the Temporary Variables section in Chapter 2. Also, see the [CleanAll](CleanAll) routine.

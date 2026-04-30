@@ -22,7 +22,7 @@ Split screen modes are ignored, the entire display is copied.
 Copy the current display to the graph backup buffer, plotSScreen.
 
 ```asm
-LD           HL,plotSScreen
-B_CALL       SaveDisp
-RET
+    LD HL,plotSScreen
+    B_CALL SaveDisp
+    RET
 ```

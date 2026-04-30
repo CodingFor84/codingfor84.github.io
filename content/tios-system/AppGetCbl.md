@@ -17,12 +17,12 @@ Registers destroyed: | All
 ### Example
 
 ```asm
-LD           HL,L1name
-RST          rMov9ToOP1                      ; OP1 = L1 variable
-; name
-B_CALL       AppGetCbl                       ; attempt to get
-; data
-BIT          comFailed,(IY+getSendFlg)       ; did it work?
-JP           NZ,GetFailed                    ; jump if no
-L1name:     DB           ListObj,tVarLst,tL1,0,0
+    LD HL,L1name
+    RST rMov9ToOP1                 ; OP1 = L1 variable
+                                   ; name
+    B_CALL AppGetCbl               ; attempt to get
+                                   ; data
+    BIT comFailed,(IY+getSendFlg)  ; did it work?
+    JP NZ,GetFailed                ; jump if no
+L1name:    DB ListObj,tVarLst,tL1,0,0
 ```

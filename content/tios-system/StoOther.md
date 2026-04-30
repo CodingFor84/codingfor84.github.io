@@ -14,24 +14,23 @@ Outputs:             ||
     --- Others:      | Error if the data is not the correct type to be stored to the variable -- for <br> example, store list data to a matrix. <br> Error if the variable storing to is archived. <br> Error if not enough memory. <br> If no errors: <br> If the variable storing to was not created on input, this routine will create it. <br> Data stored to the variable. <br> OP1/OP2 = data that was stored. <br> The data is removed from the FPS.
 Registers destroyed: | All
 
-See the [`StoSysTok`](StoSysTok) routine. See Chapter 2 for Error Handlers and Floating
-Point Stack.
+See the [StoSysTok](StoSysTok) routine. See Chapter 2 for Error Handlers and Floating Point Stack.
 
 ### Example
 
 Store list L1 to list L3.
 
 ```asm
-LD                HL,L1name
-B_CALL            Mov9ToOP1       ; OP1 = L1 name
-B_CALL            PushRealO1      ; FPST = L1 name
-;
-LD                A,tL3           ; token for L3
-LD                (OP1+2),A       ; change OP1 to L3 name
-;
-B_CALL            StoOther        ; store L1 -> L3
-RET
-;
+    LD HL,L1name
+    B_CALL Mov9ToOP1   ; OP1 = L1 name
+    B_CALL PushRealO1  ; FPST = L1 name
+
+    LD A,tL3           ; token for L3
+    LD (OP1+2),A       ; change OP1 to L3 name
+
+    B_CALL StoOther    ; store L1 -> L3
+    RET
+
 L1name:
-DB                ListObj,tVarLst,tL1,0
+    DB ListObj,tVarLst,tL1,0
 ```

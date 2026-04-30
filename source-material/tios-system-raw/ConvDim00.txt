@@ -1,0 +1,26 @@
+
+ ConvDim00
+  Category:      Utility
+  Description:   Converts floating-point number in OP1 to a two-byte value and compares
+                 that value with an input two-byte value.
+  Inputs:
+                             Registers:
+                 HL = two-byte test value
+                             Flags:
+                 None
+                             Others:
+                 OP1 = floating-point value, must be a positive integer < 10,000
+  Outputs:
+      Registers: If no error on the input:
+                 A = LSB hex value of OP1
+                 DE = entire hex value of OP1
+      Flags:     None
+      Others:    None
+  Registers destroyed:      All
+
+  Remarks:
+  Example:       Test OP1 = positive integer < or = 400:
+                                    LD      HL,400d          ; test value
+                                    B_CALL  ConvDim00
+
+ 

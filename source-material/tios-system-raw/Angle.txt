@@ -1,0 +1,20 @@
+
+Angle
+Category:      Math
+Description:   Calculates a polar complex angle from a rectangular complex.
+Input:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = real representing complex X
+               OP2 = real representing complex Y
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = real representing complex angle
+Registers destroyed:      All
+
+
+Remarks:       OP1 is not modified.
+Example:
+
+

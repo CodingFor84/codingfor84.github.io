@@ -14,5 +14,4 @@ Outputs:             ||
     --- Others:      | OP1 = var format of next variable if found
 Registers destroyed: | All registers
 
-This calls [`FindAlphaUp`](FindAlphaUp)/[`FindAlphaDn`](FindAlphaDn) to find variables within each variable
-type.
+This calls [FindAlphaUp](FindAlphaUp)/[FindAlphaDn](FindAlphaDn) to find variables within each variable type.

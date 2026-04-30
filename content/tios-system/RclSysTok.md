@@ -16,6 +16,6 @@ Outputs:             ||
 ### Example
 
 ```asm
-LD           A,XMINt
-B_CALL       RclSysTok       ; OP1 = contents of Xmin
+    LD A,XMINt
+    B_CALL RclSysTok  ; OP1 = contents of Xmin
 ```

@@ -19,27 +19,26 @@ Registers destroyed: | All
 Display an image three-pixels high by 17 pixels wide at position (0,0) to the display only.
 
 ```asm
-;
-LD           HL,ImageData              ; pointer to bitmap
-LD           DE,OP1
-LD           BC,11
-LDIR                                   ; copy image data to
-; RAM
-;
-LD           HL,OP1                    ; pointer to image
-LD           DE,0                      ; position of upper
-; left corner
-;
-SET          plotLoc,(IY+plotFlags)
-;
-B_CALL       DisplayImage
+    LD HL,ImageData  ; pointer to bitmap
+    LD DE,OP1
+    LD BC,11
+    LDIR             ; copy image data to
+                     ; RAM
+
+    LD HL,OP1        ; pointer to image
+    LD DE,0          ; position of upper
+                     ; left corner
+
+    SET plotLoc,(IY+plotFlags)
+
+    B_CALL DisplayImage
 
 ImageData:
-DB           3,17                      ; height, width
-;
-DB           80h,3eh,10h               ; row 1, only bit 7
-; of the last byte
-; is used
-DB           11h,35h,0h                ; row 2
-DB           0ffh,01h,10h              ; row 3
+    DB 3,17          ; height, width
+
+    DB 80h,3eh,10h   ; row 1, only bit 7
+                     ; of the last byte
+                     ; is used
+    DB 11h,35h,0h    ; row 2
+    DB 0ffh,01h,10h  ; row 3
 ```

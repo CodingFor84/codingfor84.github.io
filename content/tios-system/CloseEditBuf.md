@@ -14,4 +14,4 @@ Outputs:             ||
     --- Others:      | Adjusts free RAM pointers
 Registers destroyed: | All
 
-See [`CloseEditBufNoR`](CloseEditBufNoR) for example.
+See [CloseEditBufNoR](CloseEditBufNoR) for example.

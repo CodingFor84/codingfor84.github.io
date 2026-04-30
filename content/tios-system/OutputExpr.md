@@ -14,25 +14,23 @@ Outputs:             ||
     --- Others:      | System errors can be generated, See the Error Handlers section in Chapter <br> 2. <br> String output to display.
 Registers destroyed: | All
 
-Previous cursor setting is restored to curRow and curCol. Output will wrap to
-next line if complete string does not fit on a single line. Output will stop at
-bottom of screen.
+Previous cursor setting is restored to curRow and curCol. Output will wrap to next line if complete string does not fit on a single line. Output will stop at bottom of screen.
 
 ### Example
 
 Output the contents of matrix variable [A] at cursor location row 2, column 3.
 
 ```asm
-LD             HL,matAname
-RST            rMov9ToOP1      ; OP1 = matrix [A] name
-;
-AppOnErr       Catch_Error     ; install error handler
-;
-LD             HL,3*256+2      ; row 2 column 3
-B_CALL         OutputExpr
-;
-AppOffErr
-;
+    LD HL,matAname
+    RST rMov9ToOP1        ; OP1 = matrix [A] name
+
+    AppOnErr Catch_Error  ; install error handler
+
+    LD HL,3*256+2         ; row 2 column 3
+    B_CALL OutputExpr
+
+    AppOffErr
+
 Catch_Error:
-RET
+    RET
 ```

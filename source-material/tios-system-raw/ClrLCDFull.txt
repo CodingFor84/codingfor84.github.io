@@ -1,0 +1,18 @@
+
+ ClrLCDFull
+ Category:      Display
+ Description:   Clears the display ignoring any split screen settings.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    None
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    Entire display is cleared.
+ Registers destroyed:      All
+
+ Remarks:
+ Example:        B_CALL     ClrLCDFull
+
+

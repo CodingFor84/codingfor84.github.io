@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP      ErrDimMismatch
+    B_JUMP ErrDimMismatch
 ```

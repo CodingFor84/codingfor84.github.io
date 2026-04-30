@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_CALL     RunIndicOn
+    B_CALL RunIndicOn
 ```

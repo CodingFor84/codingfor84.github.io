@@ -13,4 +13,4 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | System error if N does not exist. <br> OP1 = contents of N if RealObj <br> OP1/OP2 = contents of N if CplxObj
 Registers destroyed: | All
-RAM used:            | OP1 – OP2
+RAM used:            | OP1 - OP2

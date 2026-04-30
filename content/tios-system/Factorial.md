@@ -13,4 +13,4 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | OP1 = factorial of input, floating-point number. Else, error if input is out of <br> range.
 Registers destroyed: | All
-RAM used:            | OP1 – OP3
+RAM used:            | OP1 - OP3

@@ -1,0 +1,20 @@
+
+Cube
+Category:      Math
+Description:   Computes the cube of a floating-point number.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = floating-point number
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = OP1^3
+Registers destroyed:      A, BC, DE, HL
+
+
+RAM used:      OP1 � OP3
+Remarks:
+Example:        B_CALL      Cube
+
+

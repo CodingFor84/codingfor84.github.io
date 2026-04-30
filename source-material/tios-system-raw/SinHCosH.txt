@@ -1,0 +1,21 @@
+
+ SinHCosH
+ Category:      Math
+ Description:   Computes the hyperbolic sine and cosine of a floating point.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = floating point
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = hyperbolic sine (floating point)
+                OP2 = hyperbolic cosine (floating point)
+ Registers destroyed:      All
+
+
+ RAM used:      OP1, OP2, OP3, OP4, OP5
+ Remarks:
+ Example:        B_CALL         SinHCosH
+
+  

@@ -5,9 +5,9 @@ Rounds a floating-point number to a specified number of decimal places. This wil
 --|--
 Category:            | Math
 Inputs:              ||
-    --- Registers:   | D = number of decimal places to round to, 0 – 9
+    --- Registers:   | D = number of decimal places to round to, 0 - 9
     --- Flags:       | None
-    --- Others:      | OP1 = floating-point number to round <br> (fmtDigits) = current fix value <br> 0ffh = floating, no rounding will be done <br> Otherwise, the value is the number of decimal digits to round to, 0 – 9
+    --- Others:      | OP1 = floating-point number to round <br> (fmtDigits) = current fix value <br> 0ffh = floating, no rounding will be done <br> Otherwise, the value is the number of decimal digits to round to, 0 - 9
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
@@ -15,4 +15,4 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | OP1
 
-See [`RnFx`](RnFx) and [`RndGuard`](RndGuard) routines.
+See [RnFx](RnFx) and [RndGuard](RndGuard) routines.

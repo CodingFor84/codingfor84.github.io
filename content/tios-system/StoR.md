@@ -16,14 +16,17 @@ Registers destroyed: | All
 RAM used:            | OP1, OP2, OP4
 
 Note that there is not a RclR routine, but one can be made by:
-B_CALL    [`RName`](RName)         ; set OP1 to R name
-B_CALL    [`RclVarSym`](RclVarSym)     ; do recall
+
+```asm
+    B_CALL RName      ; set OP1 to R name
+    B_CALL RclVarSym  ; do recall
+```
 
 ### Example
 
 ```asm
-; This sets R to 1:
-B_CALL    OP1Set1
-B_CALL    StoR          ; INIT R = 1
-RET
+                 ; This sets R to 1:
+    B_CALL OP1Set1
+    B_CALL StoR  ; INIT R = 1
+    RET
 ```

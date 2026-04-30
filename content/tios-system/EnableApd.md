@@ -14,5 +14,4 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | None
 
-The TI-83 Plus will now power down if not used for approximately
-four minutes.
+The TI-83 Plus will now power down if not used for approximately four minutes.

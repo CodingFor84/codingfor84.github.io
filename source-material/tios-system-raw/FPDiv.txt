@@ -1,0 +1,22 @@
+
+ FPDiv
+ Category:      Math
+ Description:   Floating point division of OP1 and OP2.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = floating-point number, argument one
+                OP2 = floating-point number, argument two
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = floating point result OP1 / OP2
+                OP2 = intact
+ Registers destroyed:      All
+
+
+ RAM used:      OP1, OP2, OP3
+ Remarks:
+ Example:        B_CALL         FPDiv
+
+  

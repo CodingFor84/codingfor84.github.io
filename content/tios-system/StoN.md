@@ -15,6 +15,4 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | OP1, OP2, OP4
 
-This does not store to variable N.
-This will store to the system variable n used in Sequence graphing.
-To recall, see [`RclN`](RclN).
+This does not store to variable N. This will store to the system variable n used in Sequence graphing. To recall, see [RclN](RclN).

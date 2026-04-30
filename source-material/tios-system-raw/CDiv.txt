@@ -1,0 +1,21 @@
+
+ CDiv
+ Category:      Math
+ Description:   Division of two complex numbers.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1/OP2 = second argument
+                FPS1/FPST = first argument
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1/OP2 = complex result (first argument) / (second Argument)
+ Registers destroyed:      All
+
+
+ RAM used:      OP1 � OP4
+ Remarks:       First argument is removed from the FPS (Floating Point Stack).
+ Example:       See CSub.
+
+  

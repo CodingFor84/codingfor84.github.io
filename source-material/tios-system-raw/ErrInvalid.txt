@@ -1,0 +1,18 @@
+
+ErrInvalid
+Category:      Error
+Description:   Jumps to system error handler routine with the message ERR: INVALID.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    None
+
+
+Remarks:
+Example:        B_JUMP      ErrInvalid
+
+

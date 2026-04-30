@@ -13,6 +13,6 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | All
-RAM used:            | OP1 – OP5
+RAM used:            | OP1 - OP5
 
 If exponent of OP1 > 13 then it is considered to be an integer.

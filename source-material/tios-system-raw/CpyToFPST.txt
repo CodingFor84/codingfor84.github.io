@@ -1,0 +1,19 @@
+
+CpyToFPST
+Category:      Floating Point Stack
+Description:   Copies nine-bytes from RAM/ROM to FPST, Floating Point Stack top entry.
+Input:
+    Registers: DE = address of nine-bytes to copy to FPST
+    Flags:     None
+    Others:    None
+Output:
+    Registers: HL = input DE + 9
+               DE = (FPS), next free byte on the stack
+    Flags:     None
+    Others:    None
+Registers destroyed:      All
+
+Remarks:       See Floating Point Stack documentation.
+Example:
+
+

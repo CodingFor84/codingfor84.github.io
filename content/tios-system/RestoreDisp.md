@@ -20,11 +20,10 @@ RAM used:            | curXRow -- 1 byte
 Copy the first 10 lines of the graph buffer to the display.
 
 ```asm
-LD            HL,plotSScreen    ; start of buffer
-LD            B,10              ; 10 rows to display
-;
-B_CALL        RestoreDisp
-;
-EI                              ; re-enable interrupts
-;
+    LD HL,plotSScreen  ; start of buffer
+    LD B,10            ; 10 rows to display
+
+    B_CALL RestoreDisp
+
+    EI                 ; re-enable interrupts
 ```

@@ -1,0 +1,20 @@
+
+ Int
+ Category:      Math
+ Description:   Rounds a floating-point number to an integer.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = floating-point number to round
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = Int (OP1)
+ Registers destroyed:      All
+
+
+ RAM used:      OP1
+ Remarks:       The mantissa sign of the input has no affect on the result.
+ Example:        B_CALL         Int
+
+  

@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP      ErrDomain
+    B_JUMP ErrDomain
 ```

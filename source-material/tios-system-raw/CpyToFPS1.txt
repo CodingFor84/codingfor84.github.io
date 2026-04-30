@@ -1,0 +1,19 @@
+
+CpyToFPS1
+Category:      Floating Point Stack
+Description:   Copies nine-bytes from RAM/ROM to FPS1, Floating Point Stack top entry -1.
+Input:
+    Registers: DE = address of nine-bytes to copy to FPS1
+    Flags:     None
+    Others:    None
+Output:
+    Registers: HL = input DE + 9
+               DE = pointer to FPST entry
+    Flags:     None
+    Others:    None
+Registers destroyed:      All
+
+Remarks:       See Floating Point Stack documentation.
+Example:
+
+

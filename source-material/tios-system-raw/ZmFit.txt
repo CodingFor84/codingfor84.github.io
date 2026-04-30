@@ -1,0 +1,22 @@
+
+ZmFit
+Category:      Graphing and Drawing
+Description:   Changes the window settings such that the minimum and maximum Y value
+               for all selected functions fit in the graph window.
+               The same ZoomFit under the ZOOM menu.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    Current window settings
+Outputs:
+    Registers: None
+    Flags:     graphDraw, (IY + graphFlags) = 1, dirty the graph
+    Others:    Current window settings are moved to ZPrevious.
+               New windows settings set so that all selected functions Y values fit in the
+               display when regraphed.
+Registers destroyed:      All
+
+Remarks:       The graph is marked dirty for redrawing, but the graph is not redrawn.
+Example:
+
+

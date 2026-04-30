@@ -28,15 +28,15 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 
 ## Agent guidance
 
-- If anything is unclear, or there multiple ways to interpret something, ask for clarification before proceeding. If possible, use the `askQuestions` tool to do this.
+- If any instruction is unclear, conflicting, confusing, or there multiple ways to interpret something, ask for clarification before proceeding. If possible, use the `askQuestions` tool to do this.
 - Focus on editing Markdown content and VitePress configuration, not on building a separate application.
 - Preserve the existing site structure and navigation conventions in `content/.vitepress/config.ts`.
 - When adding new pages, keep them under the appropriate section directory and update sidebar/navigation items if needed.
 - Use `markdown-it-multimd-table` and the existing custom icon plugins where appropriate; do not replace them without confirming the effect on site rendering.
 - The `markdown-it-multimd-table` plugin is used for enhanced table formatting, such as headerless tables and cell merging with `||` syntax. Use this syntax for tables that require it.
-- Avoid changing the external `source-material/` files unless the user specifically asks to update reference text conversions.
+- Avoid changing the original `source-material/` files unless the user specifically asks to update reference text conversions.
 
 ## Notes
 
-- There is no existing `AGENTS.md` or `.github/copilot-instructions.md`; this file is the primary source of AI guidance for this repository.
+- There is no existing `.github/copilot-instructions.md`; this file is the primary source of AI guidance for this repository.
 - The site is configured for AU English (`lang: 'en-AU'`) and uses `dark` appearance by default.

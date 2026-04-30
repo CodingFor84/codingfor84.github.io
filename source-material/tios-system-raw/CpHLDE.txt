@@ -1,0 +1,21 @@
+
+ CpHLDE
+  Category:     Utility
+  Description:  Non destructives compare of registers HL and DE.
+  Inputs:
+      Registers: HL = two-byte value
+                DE = two-byte value
+      Flags:    None
+      Others:   None
+  Outputs:
+      Registers: HL, DE intact
+      Flags:    CA = 1 if DE > HL
+                Z = 1 if HL = DE
+                CA = 0 if HL > DE
+      Others:   None
+  Registers destroyed:     None
+
+  Remarks:
+  Example:                      B_CALL       CpHLDE
+
+ 

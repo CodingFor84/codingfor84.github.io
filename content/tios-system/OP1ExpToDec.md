@@ -19,9 +19,7 @@ Overflow Error if |Exp| > 99
 ### Example
 
 ```asm
-; Input OP1 + 1 value -> Output OP1 + 1 and A register
-81h (10^1   )   ->     01h        &  01h
-7Fh (10^-1 )    ->     01h        &  01h
-8Dh (10^13 )    ->     0Dh        &  13h
-73h (10^-13)    ->     0Dh        &  13h
+    ; Input OP1 + 1 value -> Output OP1 + 1 and A register
 ```
+
+81h (10^1   )   ->     01h        &  01h 7Fh (10^-1 )    ->     01h        &  01h 8Dh (10^13 )    ->     0Dh        &  13h 73h (10^-13)    ->     0Dh        &  13h

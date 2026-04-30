@@ -1,0 +1,27 @@
+
+CloseProg
+Category:      Memory
+Description:   This routine is used after EditProg to return unused RAM back to free RAM.
+               The size bytes of the variable are updated by this routine. An application
+               should not update them.
+Inputs:
+    Registers: Each of these are two-bytes:
+               (iMathPtr1) = pointer to the start of the variables data storage area
+               (iMathPtr2) = pointer to the byte following the variable data, this will be used
+                             to calculate the new size of the variable
+               (iMathPtr3) = pointer to the byte AFTER the last byte of free RAM inserted
+               (iMathPtr4) = size of RAM block moved to allow the RAM to be inserted
+                             DO NOT CHANGE THIS VALUE.
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    The variable's size is changed. Unused RAM returned to free RAM. Normal
+               allocating and deallocating of RAM can resume.
+Registers destroyed:      All
+
+Remarks:
+Example:
+
+ 

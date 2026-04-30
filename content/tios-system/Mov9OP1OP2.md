@@ -19,14 +19,14 @@ Registers destroyed: | All but ACC
 Copy the first element of complex list L1 to OP1/OP2:
 
 ```asm
-LD           HL,L1name
-RST          rMov9ToOP1        ; OP1 = L1 name
-B_CALL       FindSym           ; look up, DE = pointer to data
-EX           DE,HL             ; HL = pointer to data
-INC          HL
-INC          HL                ; HL = pointer to 1st element
-;
-B_CALL       Mov9OP1OP2        ; OP1 = real part, OP2 = image
-; part, of element 1
-RET
+    LD HL,L1name
+    RST rMov9ToOP1     ; OP1 = L1 name
+    B_CALL FindSym     ; look up, DE = pointer to data
+    EX DE,HL           ; HL = pointer to data
+    INC HL
+    INC HL             ; HL = pointer to 1st element
+
+    B_CALL Mov9OP1OP2  ; OP1 = real part, OP2 = image
+                       ; part, of element 1
+    RET
 ```

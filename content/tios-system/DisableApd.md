@@ -14,4 +14,4 @@ Outputs:             ||
     --- Others:      | apdAble, (IY + apdFlags) is reset
 Registers destroyed: | None
 
-Applications should re-enable APD before exiting. See [`EnableApd`](EnableApd).
+Applications should re-enable APD before exiting. See [EnableApd](EnableApd).

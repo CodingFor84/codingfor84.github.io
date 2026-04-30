@@ -1,0 +1,20 @@
+
+RclSysTok
+Category:      Parser
+Description:   Recalls a value in system variable specified by token number in the
+               accumulator to OP1.
+Inputs:
+    Registers: A = system variable token number
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: OP1 = contents of system variable
+    Flags:     None
+    Others:    None
+
+
+Remarks:
+Example:                     LD           A,XMINt
+                             B_CALL       RclSysTok       ; OP1 = contents of Xmin
+
+

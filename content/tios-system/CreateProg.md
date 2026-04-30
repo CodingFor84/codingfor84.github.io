@@ -14,21 +14,19 @@ Outputs:             ||
     --- Others:      | OP4 = variable's name
 Registers destroyed: | OP1 and OP2
 
-Memory error if not enough free RAM. No checks are made for duplicate or
-valid names. No initialization is done, assume random. See section on
-Creating Variables.
+Memory error if not enough free RAM. No checks are made for duplicate or valid names. No initialization is done, assume random. See section on Creating Variables.
 
 ### Example
 
 Create Program DOG, 50 bytes in size.
 
 ```asm
-LD          HL,DOGname
-RST         rMov9ToOP1        ; OP1 = name
-;
-LD          HL,50
-B_CALL      CreateProg        ; if returns then
-; variable created
+    LD HL,DOGname
+    RST rMov9ToOP1     ; OP1 = name
 
-DOGname:         DB          ProgObj,'DOG',0
+    LD HL,50
+    B_CALL CreateProg  ; if returns then
+                       ; variable created
+
+DOGname:    DB ProgObj,'DOG',0
 ```

@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP     ErrOverflow
+    B_JUMP ErrOverflow
 ```

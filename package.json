@@ -18,7 +18,10 @@
     "vitepress-plugin-group-icons": "^1.7.1"
   },
   "overrides": {
-    "markdown-it-attrs": "4.2.0"
+    "markdown-it-attrs": "4.2.0",
+    "vitepress": {
+      "markdown-it-attrs": "4.2.0"
+    }
   },
   "type": "module"
 }

@@ -14,17 +14,18 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | None
 
-See: [`PutC`](PutC).
+```asm
+See:    PutC.
+```
 
 ### Example
 
 Display char C in row 3 column 4:
 
 ```asm
-LD           HL,4*256+3
-LD           (curRow),HL       ; set curRow & curCol
-;
-LD           A,'C'
-B_CALL       PutMap
-;
+    LD HL,4*256+3
+    LD (curRow),HL  ; set curRow & curCol
+
+    LD A,'C'
+    B_CALL PutMap
 ```

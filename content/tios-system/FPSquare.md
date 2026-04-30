@@ -18,5 +18,5 @@ RAM used:            | OP1, OP2, OP3
 ### Example
 
 ```asm
-B_CALL          FPSquare
+    B_CALL FPSquare
 ```

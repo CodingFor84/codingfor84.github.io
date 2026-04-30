@@ -19,8 +19,6 @@ Registers destroyed: | All
 Find the number of characters in the `Sin(` token string.
 
 ```asm
-LD           DE,tSin      ; Sin( token
-B_CALL       GetTokLen    ; ACC = 4, the length of `Sin(`
-
-;
+    LD DE,tSin        ; Sin( token
+    B_CALL GetTokLen  ; ACC = 4, the length of `Sin(`
 ```

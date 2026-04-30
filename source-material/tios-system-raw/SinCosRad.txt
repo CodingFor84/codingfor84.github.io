@@ -1,0 +1,21 @@
+
+ SinCosRad
+ Category:      Math
+ Description:   Computes the sine and cosine of a floating point and radian mode is forced.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = floating point
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = sine (floating point)
+                OP2 = cosine (floating point)
+ Registers destroyed:      All
+
+
+ RAM used:      OP1, OP2, OP3, OP4, OP5
+ Remarks:
+ Example:        B_CALL         SinCosRad
+
+  

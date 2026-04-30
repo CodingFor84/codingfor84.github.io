@@ -15,14 +15,13 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | OP1, OP2, OP4
 
-See [`RclY`](RclY) to recall contents of Y.
+See [RclY](RclY) to recall contents of Y.
 
 ### Example
 
 ```asm
-;
-; This sets Y to 2:
-B_CALL     OP1Set2
-B_CALL     StoY            ; INIT Y = 2
-RET
+                 ; This sets Y to 2:
+    B_CALL OP1Set2
+    B_CALL StoY  ; INIT Y = 2
+    RET
 ```

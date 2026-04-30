@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | ACC = X pixel value, 0 – 94, 0 = left most pixel column
+    --- Registers:   | ACC = X pixel value, 0 - 94, 0 = left most pixel column
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | All

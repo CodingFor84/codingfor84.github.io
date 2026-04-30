@@ -14,7 +14,4 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | A, DE, HL
 
-This is like a C language StrCpy() function.
-When complete:
-?           HL is left pointing to the null terminator of the source string.
-?           DE is left pointing to the null terminator of the destination string.
+This is like a C language StrCpy() function. When complete: ?           HL is left pointing to the null terminator of the source string. ?           DE is left pointing to the null terminator of the destination string.

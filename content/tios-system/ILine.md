@@ -14,28 +14,21 @@ Outputs:             ||
     --- Others:      | Line drawn where specified.
 Registers destroyed: | All registers are preserved.
 
-If the draw is going to the buffer, then the contents of the buffer are used to
-draw the line and copied to the screen.
-G-T and HORIZ split-screen modes affect how this routine maps the
-coordinates specified. To avoid this. turn off the split-screen modes.
-See [`ForceFullScreen`](ForceFullScreen).
-No clipping, X, Y points assumed to be defined on the screen.
+If the draw is going to the buffer, then the contents of the buffer are used to draw the line and copied to the screen. G-T and HORIZ split-screen modes affect how this routine maps the coordinates specified. To avoid this. turn off the split-screen modes. See [ForceFullScreen](ForceFullScreen). No clipping, X, Y points assumed to be defined on the screen.
 
 ### Example
 
 Erase a line in the display only, between pixel coordinates (25,30) and (62,50).
 
 ```asm
-;
-LD         BC,25*256+30              ; 1st point, B=25,
-; C=30
-LD         DE,62*256+50              ; 2nd point, D=62,
-; E=50
-;
-SET        plotLoc,(IY+plotFlags)    ; display only
-;
-LD         H,0                       ; signal turn pixels
-; off
-B_CALL     ILine                     ; draw the line
-;
+    LD BC,25*256+30             ; 1st point, B=25,
+                                ; C=30
+    LD DE,62*256+50             ; 2nd point, D=62,
+                                ; E=50
+
+    SET plotLoc,(IY+plotFlags)  ; display only
+
+    LD H,0                      ; signal turn pixels
+                                ; off
+    B_CALL ILine                ; draw the line
 ```

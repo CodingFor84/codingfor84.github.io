@@ -19,6 +19,6 @@ Registers destroyed: | All
 Turn off all stat plots.
 
 ```asm
-LD            B,0
-B_CALL        SetAllPlots
+    LD B,0
+    B_CALL SetAllPlots
 ```

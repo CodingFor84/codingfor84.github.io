@@ -13,15 +13,14 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | Current graph and the line are drawn to the screen and the graph backup <br> buffer, plotSScreen. <br> FPST = name of equation drawn, this must be cleaned by the calling routine.
 Registers destroyed: | All
-RAM used:            | OP1 – OP6
+RAM used:            | OP1 - OP6
 
 ### Example
 
 Draw a vertical line at Y = 3 on the graph screen.
 
 ```asm
-B_CALL      OP1Set3        ; OP1 = 3
-;
-B_CALL      VertCmd        ; draw the line
-;
+    B_CALL OP1Set3  ; OP1 = 3
+
+    B_CALL VertCmd  ; draw the line
 ```

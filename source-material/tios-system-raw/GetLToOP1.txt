@@ -1,0 +1,20 @@
+
+GetLToOP1
+Category:      List
+Description:   Copies a list element to OP1 or OP1/OP2.
+Inputs:
+    Registers: HL = element number to copy
+               DE = pointer to start of list's data storage
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: HL = pointer to next element in the list
+    Flags:     None
+    Others:    OP1 = list element if a real list
+               OP1/OP2 = list element if a complex list
+Registers destroyed:      All
+
+Remarks:
+Example:
+
+

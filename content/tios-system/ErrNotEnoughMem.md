@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP      ErrNotEnoughMem
+    B_JUMP ErrNotEnoughMem
 ```

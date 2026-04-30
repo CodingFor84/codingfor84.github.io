@@ -14,18 +14,14 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | D
 
-If the buffer is specified, then the contents of the buffer are used to draw the
-point.
-G-T and HORIZ split-screen modes affect how this routine maps the
-coordinates specified. To avoid this, turn off the split-screen modes.
-See [`ForceFullScreen`](ForceFullScreen).
+If the buffer is specified, then the contents of the buffer are used to draw the point. G-T and HORIZ split-screen modes affect how this routine maps the coordinates specified. To avoid this, turn off the split-screen modes. See [ForceFullScreen](ForceFullScreen).
 
 ### Example
 
 Turn on the point specified by pixel coordinates at (5,10):
 
 ```asm
-LD           BC,5*256+10
-;
-B_CALL       PointOn            ; turn on the point
+    LD BC,5*256+10
+
+    B_CALL PointOn  ; turn on the point
 ```

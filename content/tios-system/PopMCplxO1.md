@@ -14,6 +14,4 @@ Outputs:             ||
     --- Others:      | OP1 contains 9 bytes of data from FPS1 <br> OP2 contains 9 bytes of data from FPST
 Registers destroyed: | All
 
-This routine will remove 18 bytes of data from the FPS regardless of the data
-type.
-See [`PopRealO1`](PopRealO1), [`PopOP1`](PopOP1). See the Floating Point Stack section.
+This routine will remove 18 bytes of data from the FPS regardless of the data type. See [PopRealO1](PopRealO1), [PopOP1](PopOP1). See the Floating Point Stack section.

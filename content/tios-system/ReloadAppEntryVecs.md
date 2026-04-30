@@ -20,12 +20,11 @@ Assume we have an application that overrode the monitor vectors and our applicat
 
 ```asm
 ChkForQuit:
-CP           kQuit                 ; quit key?
-JR           NZ,notQuit            ; jump if no
-;
-B_CALL       ReloadAppEntryVecs    ; restore monitor to
-; application loader
-B_JUMP       JForceCmdNoChar       ; switch to the home
-; screen
-;
+    CP kQuit                   ; quit key?
+    JR NZ,notQuit              ; jump if no
+
+    B_CALL ReloadAppEntryVecs  ; restore monitor to
+                               ; application loader
+    B_JUMP JForceCmdNoChar     ; switch to the home
+                               ; screen
 ```

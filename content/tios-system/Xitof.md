@@ -5,7 +5,7 @@ In the current graph window converts an X pixel coordinate to the floating-point
 --|--
 Category:            | Graphing and Drawing
 Inputs:              ||
-    --- Registers:   | ACC = X pixel value, 0 – 94, 0 = left most pixel column <br> HL = pointer to location to return floating-point value
+    --- Registers:   | ACC = X pixel value, 0 - 94, 0 = left most pixel column <br> HL = pointer to location to return floating-point value
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

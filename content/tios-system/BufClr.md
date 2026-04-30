@@ -1,6 +1,6 @@
 # BufClr
 
-Executes the routine [`GrBufClr`](GrBufClr) on a bitmap of the graph screen other than plotSScreen, the system graph backup buffer.
+Executes the routine [GrBufClr](GrBufClr) on a bitmap of the graph screen other than plotSScreen, the system graph backup buffer.
 
 --|--
 Category:            | Graphing and Drawing
@@ -14,14 +14,11 @@ Outputs:             ||
     --- Others:      | RAM cleared.
 Registers destroyed: | All
 
-G-T and Horizontal modes will affect how much of the buffer is cleared. In
-order to have the entire buffer cleared set to full screen mode.
-There are two additional bit image display buffers allocated other than
-plotSScreen, they start at addresses appBackUpScreen and saveSScreen.
+G-T and Horizontal modes will affect how much of the buffer is cleared. In order to have the entire buffer cleared set to full screen mode. There are two additional bit image display buffers allocated other than plotSScreen, they start at addresses appBackUpScreen and saveSScreen.
 
 ### Example
 
 ```asm
-LD           HL,appBackUpScreen
-B_CALL       BufClr                ; clear backup
+    LD HL,appBackUpScreen
+    B_CALL BufClr  ; clear backup
 ```

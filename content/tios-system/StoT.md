@@ -16,15 +16,17 @@ Registers destroyed: | All
 RAM used:            | OP1, OP2, OP4
 
 Note that there is not a RclT routine, but one can be made by:
-B_CALL    [`TName`](TName)         ; set OP1 to T name
-B_CALL    [`RclVarSym`](RclVarSym)     ; do recall
+
+```asm
+    B_CALL TName      ; set OP1 to T name
+    B_CALL RclVarSym  ; do recall
+```
 
 ### Example
 
 ```asm
-;
-; This sets T to 0. :B_CALL
-; OP1Set0
-B_CALL    StoT          ; INIT T = 0
-RET
+                 ; This sets T to 0. :B_CALL
+                 ; OP1Set0
+    B_CALL StoT  ; INIT T = 0
+    RET
 ```

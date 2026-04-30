@@ -1,0 +1,21 @@
+
+TimesPt5
+Category:    Math
+Description: Calculates OP1 times 0.5.
+Inputs:
+    Registers: None
+    Flags:   None
+    Others:  OP1 = floating point
+Outputs:
+    Registers: None
+    Flags:   None
+    Others:  OP1 = floating point with value OP1 * 0.5
+             OP2 = floating point 0.5
+Registers destroyed:    A, BC, DE, HL
+
+
+RAM used:    OP1, OP2
+Remarks:
+Example:
+
+

@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP     ErrDivBy0
+    B_JUMP ErrDivBy0
 ```

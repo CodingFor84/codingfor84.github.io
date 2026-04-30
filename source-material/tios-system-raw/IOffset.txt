@@ -1,0 +1,39 @@
+
+IOffset
+Category:      Graphing and Drawing
+Description:   Given a pixel location, computes the offset to add to the start address of the
+               graph buffer to the byte in the buffer containing that pixel.
+               Also returns the bit number in that byte for that pixel.
+               Also computes the row and column commands to set the LCD driver to the
+               display byte for that pixel.
+Inputs:
+    Registers: Pixel's row and column coordinate, (0,0) = lower left pixel of the display.
+               B -- Column coordinate value, (0 � 95)
+               C -- Row coordinate value, (0 � 63)
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: ACC = bit that corresponds to the pixel's location in the byte it resides in is set.
+                            For example, pixel (0,0) would return with ACC = 80h, bit 7 is set.
+               HL = byte offset to add to the start address of the display buffer to the byte
+                           that contains the pixel's bit.
+               (curXRow) = row command to send to the LCD driver for that pixel.
+               (curY) = column command to send to the LCD driver for that pixel.
+    Flags:     None
+    Others:    None
+Registers destroyed:      All but DE
+
+Remarks:
+Example:       Test if pixel (23,14) is set in the graph buffer plotSScreen.
+                               LD             BC,23*256+14      ; BC = 23,14
+                               B_CALL         IOffset
+                ;
+                               LD             DE,plotSScreen    ; start of graph buffer
+                               ADD            HL,DE             ; add offset to byte with
+                                                                ; pixel
+                               AND            (HL)              ; and pixels bit with byte
+                                                                ; in buffer
+                               JR             Z,Pixel_is_Off    ; jump if pixel is not set
+                                                                ; in buffer
+
+

@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP      ErrUndefined
+    B_JUMP ErrUndefined
 ```

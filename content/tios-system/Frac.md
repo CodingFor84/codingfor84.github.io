@@ -20,5 +20,5 @@ No rounding; for example, Frac (1.5) = .5
 ### Example
 
 ```asm
-B_CALL          Frac
+    B_CALL Frac
 ```

@@ -14,8 +14,7 @@ Outputs:             ||
     --- Others:      | Error will be generated if communications fail. <br> An error is also generated if the [ON] key is pressed.
 Registers destroyed: | All
 
-APD can occur while waiting for link activity. See Chapter 2 for Error Handlers
-and Link Port. See entry points [`Rec1stByteNC`](Rec1stByteNC), RecAByte, and [`SendAByte`](SendAByte).
+APD can occur while waiting for link activity. See Chapter 2 for Error Handlers and Link Port. See entry points [Rec1stByteNC](Rec1stByteNC), RecAByte, and [SendAByte](SendAByte).
 
 ### Example
 

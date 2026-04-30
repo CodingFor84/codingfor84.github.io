@@ -14,14 +14,13 @@ Outputs:             ||
     --- Others:      | OP(x) = all 11 bytes 00h
 Registers destroyed: | A(= 0), HL
 
-Combinations Available:
-(x) = 1, 2, 3
+Combinations Available: (x) = 1, 2, 3
 
 ### Example
 
 ```asm
-; Set OP2 contents to all 00h:
-; OP2+0 OP2+1 OP2+3 OP2+4 OP2+5 OP2+6 OP2+7 OP2+8 OP2+9 OP2+10
-; 00h         00h    00h   00h    00h  00h    00h    00h    00h    00h
-B_CALL       ZeroOP2
+    ; Set OP2 contents to all 00h:
+    ; OP2+0 OP2+1 OP2+3 OP2+4 OP2+5 OP2+6 OP2+7 OP2+8 OP2+9 OP2+10
+    ; 00h         00h    00h   00h    00h  00h    00h    00h    00h    00h
+    B_CALL ZeroOP2
 ```

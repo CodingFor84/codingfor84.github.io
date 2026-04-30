@@ -20,5 +20,5 @@ The mantissa sign of the input has no affect on the result.
 ### Example
 
 ```asm
-B_CALL         Int
+    B_CALL Int
 ```

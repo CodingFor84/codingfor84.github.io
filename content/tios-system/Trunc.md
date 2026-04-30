@@ -13,7 +13,7 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | OP1 = Trunc (OP1)
 Registers destroyed: | All
-RAM used:            | OP1 – OP2
+RAM used:            | OP1 - OP2
 
 ### Example
 

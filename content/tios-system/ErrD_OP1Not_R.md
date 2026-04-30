@@ -17,5 +17,5 @@ Registers destroyed: | A
 ### Example
 
 ```asm
-B_JUMP     ErrD_OP1Not_R
+    B_JUMP ErrD_OP1Not_R
 ```

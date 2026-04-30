@@ -5,7 +5,7 @@ Entry point into system error routine. This entry is almost always used in conju
 --|--
 Category:            | Error
 Inputs:              ||
-    --- Registers:   | ACC bits (0 – 6) = error code <br> ACC bit (7) = 0 for no GoTo option <br> ACC bit (7) = 1 for allowing a GoTo option
+    --- Registers:   | ACC bits (0 - 6) = error code <br> ACC bit (7) = 0 for no GoTo option <br> ACC bit (7) = 1 for allowing a GoTo option
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

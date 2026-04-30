@@ -1,0 +1,24 @@
+
+ ClrLCD
+ Category:      Display
+ Description:   Clears the display.
+ Inputs:
+     Registers: None
+     Flags:     G-T and HORIZ split screen modes will affect how this routine maps the
+                coordinates specified. To avoid this, turn off the split screen modes.
+                See ForceFullScreen.
+                grfSplit, (IY + sGrFlags) = 1 if horizontal split mode set
+                vertSplit, (IY + sGrFlags) = 1 if graph-table split mode set
+                grfSplitOverride, (IY + sGrFlags) = 1 to ignore split modes
+     Others:    None
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    None
+ Registers destroyed:      All
+
+ Remarks:       This routine only acts on the display, not the textShadow.
+ Example:       Clear the display using the current split settings:
+                 B_CALL        ClrLCD
+
+

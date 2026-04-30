@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP     ErrStatPlot
+    B_JUMP ErrStatPlot
 ```

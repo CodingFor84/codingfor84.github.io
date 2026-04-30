@@ -15,5 +15,4 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | (ioData) buffer used to store name temporarily.
 
-This creates the graph database if it did not exist already. If it did exist, it is
-resized to fit the size of the variables to be stored.
+This creates the graph database if it did not exist already. If it did exist, it is resized to fit the size of the variables to be stored.

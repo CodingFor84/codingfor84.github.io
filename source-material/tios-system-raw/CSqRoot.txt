@@ -1,0 +1,20 @@
+
+ CSqRoot
+ Category:    Math
+ Description: Computes the square root of a complex number.
+ Inputs:
+     Registers: None
+     Flags:   None
+     Others:  OP1/OP2 = complex number
+ Outputs:
+     Registers: None
+     Flags:   None
+     Others:  OP1/OP2 = complex result
+ Registers destroyed:    All
+
+
+ RAM used:    OP1 � OP6
+ Remarks:
+ Example:     B_CALL         CSqRoot
+
+  

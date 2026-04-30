@@ -14,18 +14,16 @@ Outputs:             ||
     --- Others:      | OP4 = variable's name
 Registers destroyed: | OP1 and OP2
 
-Memory error if not enough free RAM. No checks are made for duplicate or
-valid names. No initialization is done, assume random. See section on
-Creating Variables.
+Memory error if not enough free RAM. No checks are made for duplicate or valid names. No initialization is done, assume random. See section on Creating Variables.
 
 ### Example
 
 Create an empty Y1 equation.
 
 ```asm
-LD             HL,Y1name
-RST            rMov9ToOP1  ; OP1 = name
-B_CALL         Create0Equ  ; if returns then variable created
+    LD HL,Y1name
+    RST rMov9ToOP1     ; OP1 = name
+    B_CALL Create0Equ  ; if returns then variable created
 
-Y1name:    DB             EquObj,tVarEqu,tY1,0,0
+Y1name:    DB EquObj,tVarEqu,tY1,0,0
 ```

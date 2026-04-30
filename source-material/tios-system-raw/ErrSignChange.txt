@@ -1,0 +1,19 @@
+
+ErrSignChange
+Category:      Error
+Description:   Jumps to system error handler routine with the message ERR: NO SIGN
+               CHANGE.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    None
+
+
+Remarks:
+Example:        B_JUMP      ErrSignChange
+
+

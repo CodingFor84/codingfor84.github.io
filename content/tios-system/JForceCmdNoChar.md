@@ -14,22 +14,21 @@ Outputs:             ||
     --- Others:      | The home screen is given control.
 Registers destroyed: | All
 
-Only use a B_JUMP with this entry point.
-This can be used by an application anytime -- the return stack does not
-need to be at any certain level. This routine will set the stack level back to a
-safe level.
-ASM PROGRAMS SHOULD NOT USE THIS ROUTINE TO EXIT BACK TO
-THE SYSTEM.
+Only use a B_JUMP with this entry point. This can be used by an application anytime -- the return stack does not need to be at any certain level. This routine will set the stack level back to a safe level. ASM PROGRAMS SHOULD NOT USE THIS ROUTINE TO EXIT BACK TO THE SYSTEM.
 
 ### Example
 
-Set the monitor vectors to the Application loader and exit the application and return control to the home screen.
+```asm
+    Set the monitor vectors to the Application loader and exit the application and
+```
+
+return control to the home screen.
 
 ```asm
 Exit_App:
-B_CALL       ReloadAppEntryVecs   ; load the monitor vectors
-; to App loader
-;
-B_JUMP       JForceCmdNoChar      ; exit the app and
-; initiate home screen
+    B_CALL ReloadAppEntryVecs  ; load the monitor vectors
+                               ; to App loader
+
+    B_JUMP JForceCmdNoChar     ; exit the app and
+                               ; initiate home screen
 ```

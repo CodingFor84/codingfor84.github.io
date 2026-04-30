@@ -13,4 +13,4 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | OP1 = the angle portion of the polar form of the input rectangular complex <br> number.
 Registers destroyed: | All
-RAM used:            | OP1 – OP5
+RAM used:            | OP1 - OP5

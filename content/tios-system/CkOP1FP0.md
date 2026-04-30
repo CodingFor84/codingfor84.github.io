@@ -18,5 +18,5 @@ RAM used:            | None
 ### Example
 
 ```asm
-B_CALL          CkOP1FP0
+    B_CALL CkOP1FP0
 ```

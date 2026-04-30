@@ -1,0 +1,20 @@
+
+TanH
+Category:      Math
+Description:   Computes the hyperbolic tangent of a floating point.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = floating point
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = hyperbolic tangent (floating point)
+Registers destroyed:      All
+
+
+RAM used:      OP1, OP2, OP3, OP4, OP5
+Remarks:
+Example:        B_CALL          TanH
+
+

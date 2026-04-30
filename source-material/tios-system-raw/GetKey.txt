@@ -1,0 +1,41 @@
+
+GetKey
+Category:      Keyboard
+Description:   Keyboard entry routine that will return second keys, alpha keys -- both capital
+               and lower case, the on key, APD, and link communication. Contrast
+               adjustment is also handled by this routine.
+               When called, this routine scans for keys until one is pressed, or an APD
+               occurs, or the unit is turned off, or link activity is detected.
+Inputs:
+    Registers: None
+    Flags:     indicOnly, (IY + indicFlags) = MUST BE RESET, otherwise no key presses
+                                              will be detected.
+               indicRun, (IY + indicFlags)  = 1 to show the run indicator while waiting for a
+                                              key press.
+               apdAble, (IY + apdFlags)     = 1 if APD is enabled
+                                            = 0 if APD is disabled
+               lwrCaseActive, (IY + appLwrCaseFlag)  = 1 for the key sequence
+                                                           [alpha] [alpha] to access lower
+                                                           case alpha key presses
+                                                     = 0 for normal alpha key operation
+    Others:    None
+Outputs:
+    Registers: ACC = key code, 0 = ON key
+               See TI83plus.inc file.
+    Flags:     onInterrupt, (IY + onFlags) = 1 if ON key, this should be reset
+    Others:    APD: If the auto power down occurs the application will not be notified. Once
+                           the unit is turned back on control is returned to the GetKey routine.
+               OFF: If the unit is turned off the application is put away. When the unit is
+                           turned back on the home screen will be in control.
+               Link Activity: When link activity is initiated, control is given to the silent link
+                             handler. If the communication is from the GRAPH LINK, the
+                             application will be shut down in most cases. The only exception is
+                             getting screen snap shots, in that case the application is not shut
+                             down. After the screen is sent control returns to GetKey.
+Registers destroyed:      DE, HL
+
+Remarks:       If APD is disabled, it should be re-enabled before exiting the application. If
+               lower case is enabled, it should be disabled upon exiting the application.
+Example:
+
+

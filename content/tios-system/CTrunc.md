@@ -15,10 +15,10 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | OP1, OP2
 
-No rounding is done; for example, [`Trunc`](Trunc) (1.5 + 3i) returns 1 + 3i.
+No rounding is done; for example, [Trunc](Trunc) (1.5 + 3i) returns 1 + 3i.
 
 ### Example
 
 ```asm
-B_CALL       CTrunc
+    B_CALL CTrunc
 ```

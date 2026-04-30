@@ -1,12 +1,12 @@
 # DarkPnt
 
-Turns on a point in the display specified by graph coordinates. The point is plotted according to the current window settings: Xmin, Xmax, Ymin, Ymax. This routine should only be used to draw points in reference to the window settings. [`IPoint`](IPoint) can be used to draw points by defining points with pixel coordinates, which causes a faster draw.
+Turns on a point in the display specified by graph coordinates. The point is plotted according to the current window settings: Xmin, Xmax, Ymin, Ymax. This routine should only be used to draw points in reference to the window settings. [IPoint](IPoint) can be used to draw points by defining points with pixel coordinates, which causes a faster draw.
 
 --|--
 Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | G-T and HORIZ split screen modes affect how this routine maps the <br> coordinates specified. To avoid this, turn off the split-screen modes. <br> See [`ForceFullScreen`](ForceFullScreen). <br> grfSplit, (IY + sGrFlags)       = 1 if horizontal split mode set <br> vertSplit, (IY + sGrFlags)      = 1 if graph-table split mode set <br> grfSplitOverride, (IY + sGrFlags) = 1 to ignore split modes <br> plotLoc, (IY + plotFlags)       = 1 to draw to the display only <br> = 0 to draw to display and plotSScreen <br> buffer. <br> bufferOnly, (IY + plotFlag3)    = 1 to draw to plotSScreen buffer only
+    --- Flags:       | G-T and HORIZ split screen modes affect how this routine maps the <br> coordinates specified. To avoid this, turn off the split-screen modes. <br> See [ForceFullScreen](ForceFullScreen). <br> grfSplit, (IY + sGrFlags)       = 1 if horizontal split mode set <br> vertSplit, (IY + sGrFlags)      = 1 if graph-table split mode set <br> grfSplitOverride, (IY + sGrFlags) = 1 to ignore split modes <br> plotLoc, (IY + plotFlags)       = 1 to draw to the display only <br> = 0 to draw to display and plotSScreen <br> buffer. <br> bufferOnly, (IY + plotFlag3)    = 1 to draw to plotSScreen buffer only
     --- Others:      | OP1 -- X Coordinate of point <br> OP2 -- Y Coordinate of point
 Outputs:             ||
     --- Registers:   | None
@@ -14,21 +14,20 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | All
 
-This routine does not copy the graph buffer to the screen or invoke a regraph,
-if needed. Use [`PDspGrph`](PDspGrph) to make sure the graph in the screen is valid.
+This routine does not copy the graph buffer to the screen or invoke a regraph, if needed. Use [PDspGrph](PDspGrph) to make sure the graph in the screen is valid.
 
 ### Example
 
 Draw a point in the graph window at coordinates (1.5,3):
 
 ```asm
-LD           HL,Point_1               ; point to (1.5, 3)
-; in ROM
-B_CALL       Mov9OP1OP2               ; OP1 = 1.5 OP2 = 3
-;
-B_CALL       DarkPnt                  ; draw the point
-RET
+    LD HL,Point_1             ; point to (1.5, 3)
+                              ; in ROM
+    B_CALL Mov9OP1OP2         ; OP1 = 1.5 OP2 = 3
+
+    B_CALL DarkPnt            ; draw the point
+    RET
 Point_1:
-DB           0,80h,15h,0,0,0,0,0,0    ; 1.5
-DB           0,80h,30h,0,0,0,0,0,0    ; 3
+    DB 0,80h,15h,0,0,0,0,0,0  ; 1.5
+    DB 0,80h,30h,0,0,0,0,0,0  ; 3
 ```

@@ -1,0 +1,21 @@
+
+ CTrunc
+ Category:      Math
+ Description:   Returns the integer part of both the real and imaginary components of a
+                complex number; no rounding is done.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1/OP2 = complex number
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1/OP2 = complex result
+ Registers destroyed:      All
+
+
+ RAM used:      OP1, OP2
+ Remarks:       No rounding is done; for example, Trunc (1.5 + 3i) returns 1 + 3i.
+ Example:        B_CALL       CTrunc
+
+  

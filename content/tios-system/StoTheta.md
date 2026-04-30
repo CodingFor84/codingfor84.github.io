@@ -16,15 +16,17 @@ Registers destroyed: | All
 RAM used:            | OP1, OP2, OP4
 
 Note that there is not a RclTheta routine, but one can be made by:
-B_CALL [`ThetaName`](ThetaName)       ; set OP1 to Theta name
-B_CALL [`RclVarSym`](RclVarSym)       ; do recall
+
+```asm
+    B_CALL ThetaName  ; set OP1 to Theta name
+    B_CALL RclVarSym  ; do recall
+```
 
 ### Example
 
 ```asm
-;
-; This sets Theta to 2...
-B_CALL OP1Set2
-B_CALL StoTheta        ; INIT Theta = 2
-RET
+                     ; This sets Theta to 2...
+    B_CALL OP1Set2
+    B_CALL StoTheta  ; INIT Theta = 2
+    RET
 ```

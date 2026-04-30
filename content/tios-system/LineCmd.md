@@ -13,30 +13,27 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | Current graph and line are drawn to the screen and the graph backup buffer, <br> plotSScreen. <br> Inputs are removed from the Floating Point Stack.
 Registers destroyed: | All
-RAM used:            | OP1 – OP6
+RAM used:            | OP1 - OP6
 
-Errors can be generated during the draw. See Error Handlers section. See
-[`CLine`](CLine) and [`ILine`](ILine) to draw lines without graphing. See section on Floating Point
-Stack.
+Errors can be generated during the draw. See Error Handlers section. See [CLine](CLine) and [ILine](ILine) to draw lines without graphing. See section on Floating Point Stack.
 
 ### Example
 
 Draw a line on the current graph screen between (1,2) and (3,4)
 
 ```asm
-B_CALL       OP1Set1         ; OP1 = X1
-B_CALL       PushRealO1      ; to FPS
-;
-B_CALL       Plus1           ; OP1 = OP1 + 1, = Y1
-B_CALL       PushRealO1      ; to FPS
-;
-B_CALL       Plus1           ; OP1 = OP1 + 1, = X2
-B_CALL       PushRealO1      ; to FPS
-;
-B_CALL       Plus1           ; OP1 = OP1 + 1, = Y2
-B_CALL       PushRealO1      ; to FPS
-;
-B_CALL       LineCmd         ; copy graph to screen and
-; draw line
-;
+    B_CALL OP1Set1     ; OP1 = X1
+    B_CALL PushRealO1  ; to FPS
+
+    B_CALL Plus1       ; OP1 = OP1 + 1, = Y1
+    B_CALL PushRealO1  ; to FPS
+
+    B_CALL Plus1       ; OP1 = OP1 + 1, = X2
+    B_CALL PushRealO1  ; to FPS
+
+    B_CALL Plus1       ; OP1 = OP1 + 1, = Y2
+    B_CALL PushRealO1  ; to FPS
+
+    B_CALL LineCmd     ; copy graph to screen and
+                       ; draw line
 ```

@@ -1,0 +1,32 @@
+
+PixelTest
+Category:    Graphing and Drawing
+Description: Tests a pixel in the graph buffer specified by pixel coordinates without copying
+             the graph to the display.
+Inputs:      Pixel coordinate (0,0), (row,col), is the upper left most pixel.
+             FPST = Pixel coordinate's column value, a floating-point number
+                            (0 � 94) in full screen and horizontal split
+                            (0 � 46) in vertical split
+             FPS1 = Pixel coordinate's row value, a floating-point number
+                            (0 � 62) in full screen
+                            (0 � 30) in horizontal split
+                            (0 � 50) in vertical split
+             See Floating Point Stack section.
+    Registers: None
+    Flags:   None
+    Others:  None
+Outputs:
+    Registers: None
+    Flags:   Z = 1 for point off
+             Z = 0 for point on
+    Others:  None
+Registers destroyed:    All
+
+Remarks:
+Example:     Test on the point specified by pixel coordinates at (5,10).
+                                    LD        BC,5*256+10
+             ;
+                                    B_CALL    PixelTest      ; test the point
+             ;
+
+

@@ -1,0 +1,18 @@
+
+ErrDivBy0
+Category:      Error
+Description:   Jumps to system error handler routine with the message ERR: DIVIDE BY 0.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    None
+
+
+Remarks:
+Example:        B_JUMP     ErrDivBy0
+
+

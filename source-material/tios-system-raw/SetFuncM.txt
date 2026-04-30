@@ -1,0 +1,19 @@
+
+SetFuncM
+Category:      Graphing and Drawing
+Description:   Changes from current graph mode to function mode.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    Current flags saved with current mode, function mode flags and pointers set
+               up.
+Registers destroyed:      A, BC, DE, HL
+
+Remarks:
+Example:        B_CALL          SetFuncM
+
+

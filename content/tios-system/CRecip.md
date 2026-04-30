@@ -13,10 +13,10 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | OP1/OP2 = resulting complex number
 Registers destroyed: | All
-RAM used:            | OP1 – OP4
+RAM used:            | OP1 - OP4
 
 ### Example
 
 ```asm
-B_CALL     CRecip
+    B_CALL CRecip
 ```

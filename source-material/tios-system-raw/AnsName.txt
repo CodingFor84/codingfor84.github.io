@@ -1,0 +1,18 @@
+
+ AnsName
+  Category:      Utility
+  Description:   Loads OP1 with the variable name Ans.
+  Inputs:
+      Registers: None
+      Flags:     None
+      Others:    None
+  Outputs:
+      Registers: None
+      Flags:     None
+      Others:    OP1 contains the variable name Ans.
+  Registers destroyed:      All
+
+  Remarks:
+  Example:                        B_CALL       AnsName   ; load OP1 with Ans variable
+
+ 

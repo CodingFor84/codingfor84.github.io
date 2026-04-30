@@ -17,5 +17,5 @@ Registers destroyed: | None
 ### Example
 
 ```asm
-B_CALL          ClrOP2S
+    B_CALL ClrOP2S
 ```

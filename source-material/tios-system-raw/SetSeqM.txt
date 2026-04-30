@@ -1,0 +1,20 @@
+
+SetSeqM
+Category:    Graphing and Drawing
+Description: Changes from current graph mode to sequence mode.
+Inputs:
+    Registers: None
+    Flags:   None
+    Others:  None
+Outputs:
+    Registers: None
+    Flags:   None
+    Others:  Current flags saved with current mode, sequence mode flags and pointers set
+             up.
+Registers destroyed:    A, BC, DE, HL
+
+
+Remarks:
+Example:      B_CALL            SetSeqM
+
+

@@ -17,5 +17,5 @@ Registers destroyed: | All
 ### Example
 
 ```asm
-B_CALL       AnsName   ; load OP1 with Ans variable
+    B_CALL AnsName  ; load OP1 with Ans variable
 ```

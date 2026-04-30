@@ -1,0 +1,21 @@
+
+ Times2
+ Category:      Math
+ Description:   Calculates OP1 times two.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = floating point
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1 = floating point with value OP1 * 2.0
+                OP2 = floating point 2
+ Registers destroyed:      A, BC, DE, HL
+
+
+ RAM used:      OP1, OP2
+ Remarks:       None
+ Example:
+
+  

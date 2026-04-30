@@ -1,0 +1,25 @@
+
+DelVarArc
+ Category:      Memory
+ Description:   Deletes a variable from RAM or the archive.
+ Inputs:
+    Registers: HL = pointer to symbol table entry of variable to delete
+                DE = pointer to start of data for variable
+                B = archived status
+                0 = RAM otherwise the ROM page in Flash for the variable
+    Flags:      None
+    Others:     None
+ Outputs:
+    Registers: None
+    Flags:      None
+    Others:     Variable's symbol entry and data deleted if in RAM, otherwise the symbol table
+                entry is only deleted and the variable data is marked for deletion on the next
+                garbage collection.
+                Graph is marked dirty if variable was used during graphing.
+                All global memory pointers are adjusted.
+ Registers destroyed:      All
+
+ Remarks:       See DelVar and DelVarNoArc routines.
+ Example:
+
+ 

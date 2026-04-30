@@ -1,0 +1,20 @@
+
+GetMToOP1
+Category:      Matrix
+Description:   Copies an element from a matrix to OP1.
+Input:
+    Registers: BC = element to get, row,col
+               DE = pointer to start of matrix's data storage
+    Flags:     None
+    Others:    None
+Output:
+    Registers: HL = pointer to next element in the same row, or the start of the next row of
+                           the matrix.
+    Flags:     None
+    Other:     OP1 = matrix element, floating-point number
+Registers destroyed:      All
+
+Remarks:
+Example:
+
+

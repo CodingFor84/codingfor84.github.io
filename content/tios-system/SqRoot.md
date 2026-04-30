@@ -13,6 +13,6 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | Error if OP1 is negative, else OP1 = Sqrt(OP1)
 Registers destroyed: | All
-RAM used:            | OP1 – OP3
+RAM used:            | OP1 - OP3
 
 See section on Error Handlers.

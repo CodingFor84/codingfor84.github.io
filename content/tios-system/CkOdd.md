@@ -15,15 +15,14 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | None
 
-If exponent of OP1 > 13, then it is considered to be an even.
-If 0 < Abs(OP1) < 1, then it is considered odd, negative exponent.
+If exponent of OP1 > 13, then it is considered to be an even. If 0 < Abs(OP1) < 1, then it is considered odd, negative exponent.
 
 ### Example
 
 Test a floating-point number in OP1 for add/even.
 
 ```asm
-LD           HL,OP1+1
-B_CALL       CkOdd
-JP           Z,Is_Even
+    LD HL,OP1+1
+    B_CALL CkOdd
+    JP Z,Is_Even
 ```

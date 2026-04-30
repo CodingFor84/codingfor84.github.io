@@ -1,0 +1,41 @@
+
+ TwoVarSet
+  Category:      Statistics
+  Description:   Executes two-variable statistics and regressions.
+  Inputs:
+      Registers: ACC = number of arguments input. Must be at least 2.
+                 B = type of calculation
+                             -  0 = LinReg (a+bx)
+                             -  1 = ExpReg
+                             -  2 = LnReg
+                             -  3 = PwrReg
+                             -  4 = LinReg (ax+b)
+                             -  5 = QuadReg
+                             -  6 = CubicReg
+                             -  7 = QuartReg
+                             -  8 = Med-Med
+                             -  9 = 2-Var Stats
+                             -  19h = LinRegTTest
+                             -  1Ah = Logistic
+                             -  1Bh = In use for ANOVA
+                             -  1Ch = SinReg
+
+      Flags:     No_Del_Stat, (IY + more_flags) = 1 if:
+                 Stat results that are not associated with one-variable stats are not to be
+                 deleted when this routine executes.
+                 Also no Min's, Max's, or Quartiles will be computed.
+                 Otherwise: previous statistic results are cleared.
+      Others:    If ACC = 2 then OP1 = Y - data list name.
+                                FPST = X � data list name.
+
+                 If ACC = 3 then OP1 = frequency list name.
+                                 FPST = Y - data list name.
+                                 FPS1 = X � data list name.
+
+                 If ACC = 4 then OP1 = Name of equation to store RegEq to.
+                                FPST = frequency list name.
+                                FPS1 = Y � data list name.
+                                FPS2 = X � data list name
+                 List dimensions must match.
+
+

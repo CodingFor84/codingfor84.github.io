@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP      ErrDataType
+    B_JUMP ErrDataType
 ```

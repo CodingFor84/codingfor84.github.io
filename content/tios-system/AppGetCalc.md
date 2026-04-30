@@ -19,11 +19,10 @@ Variables can be received from both an TI-83 Plus and a TI-83.
 ### Example
 
 ```asm
-;
-B_CALL      AnsName                    ; OP1 = Ans
-; variable name
-B_CALL      AppGetCalc                 ; attempt to get
-; Ans
-BIT         comFailed,(IY+getSendFlg)  ; did it work?
-JP          NZ,GetFailed               ; jump if no
+    B_CALL AnsName                 ; OP1 = Ans
+                                   ; variable name
+    B_CALL AppGetCalc              ; attempt to get
+                                   ; Ans
+    BIT comFailed,(IY+getSendFlg)  ; did it work?
+    JP NZ,GetFailed                ; jump if no
 ```

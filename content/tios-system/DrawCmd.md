@@ -13,22 +13,20 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | Current graph and function are drawn to the screen and the graph backup <br> buffer, plotSScreen. <br> FPST = name of equation drawn, this must be cleaned by the calling routine.
 Registers destroyed: | All
-RAM used:            | OP1 – OP6
+RAM used:            | OP1 - OP6
 
-Errors can be generated during the draw, see Error Handlers section.
-See section on Floating Point Stack
+Errors can be generated during the draw, see Error Handlers section. See section on Floating Point Stack
 
 ### Example
 
 Draw Y1 on the graph screen.
 
 ```asm
-LD             HL,Y1name
-B_CALL         Mov9ToOP1       ; OP1 = Y1
-B_CALL         PushRealO1      ; push Y1 into FPST
-;
-B_CALL         DrawCmd         ; draw
-;
-B_CALL         PopRealO1       ; clean Y1 off of FPS
-;
+    LD HL,Y1name
+    B_CALL Mov9ToOP1   ; OP1 = Y1
+    B_CALL PushRealO1  ; push Y1 into FPST
+
+    B_CALL DrawCmd     ; draw
+
+    B_CALL PopRealO1   ; clean Y1 off of FPS
 ```

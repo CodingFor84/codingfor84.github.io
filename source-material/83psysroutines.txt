@@ -1123,7 +1123,7 @@ Registers destroyed: None
                                   B_CALL   VPutMap
 
 
-
+-----
 
  VPutS
  Category:      Display
@@ -1185,7 +1185,7 @@ Registers destroyed: None
                                DB            "Hello World",0
 
 
-
+-----
 
  VPutSN
  Category:      Display

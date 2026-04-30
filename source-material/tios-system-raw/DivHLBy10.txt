@@ -1,0 +1,20 @@
+
+DivHLBy10
+Category:      Interrupt
+Description:   Divides HL by 10.
+Inputs:
+    Registers: HL = dividend
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: HL = Int(HL/10)
+               A = mod(HL/10)
+    Flags:     None
+    Others:    None
+Registers destroyed:      None
+
+
+Remarks:       None
+Example:
+
+

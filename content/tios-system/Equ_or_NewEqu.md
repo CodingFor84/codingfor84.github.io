@@ -17,11 +17,15 @@ Registers destroyed: | None
 ### Example
 
 ```asm
-; see if ACC is EquObj or NewEquObj
+    ; see if ACC is EquObj or NewEquObj
+```
+
 Equ_or_NewEqu::
-AND             1Fh
-CP              EquObj
-RET             Z
-CP              NewEquObj
-RET
+
+```asm
+    AND 1Fh
+    CP EquObj
+    RET Z
+    CP NewEquObj
+    RET
 ```

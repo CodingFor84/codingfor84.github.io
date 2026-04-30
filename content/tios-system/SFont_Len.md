@@ -19,6 +19,6 @@ Registers destroyed: | All B
 Return the width in pixels of the small font character:
 
 ```asm
-LD          HL,Scolon*8      ; compute offset
-B_CALL      SFont_Len
+    LD HL,Scolon*8  ; compute offset
+    B_CALL SFont_Len
 ```

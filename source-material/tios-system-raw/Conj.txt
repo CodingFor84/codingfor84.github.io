@@ -1,0 +1,20 @@
+
+Conj
+Category:      Math
+Description:   Computes the complex conjugate of a real complex number.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1/OP2 = real complex number
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    OP2 = -OP2, negate imaginary
+               Set OP1/OP2 = current complex mode
+Registers destroyed:      All
+
+
+Remarks:       No error checking. Sets Ans to the current complex mode.
+Example:
+
+

@@ -14,24 +14,20 @@ Outputs:             ||
     --- Others:      | OP1 = pair member name specified <br> OP4 = pair member name not specified
 Registers destroyed: | OP1 and OP2
 
-Memory error if not enough free RAM to create the pair.
-If xt# is specified then yt# is created empty. If yt# is specified then xt# is
-created empty.
-No checks are made for duplicate or valid names. No initialization is done,
-assume random. See section on Creating Variables.
+Memory error if not enough free RAM to create the pair. If xt# is specified then yt# is created empty. If yt# is specified then xt# is created empty. No checks are made for duplicate or valid names. No initialization is done, assume random. See section on Creating Variables.
 
 ### Example
 
 Create parametric pair of equations xt1 and yt1, yt1 at size 50.
 
 ```asm
-LD           HL,yt1name
-RST          rMov9ToOP1  ; OP1 = name
-;
-LD           HL,50
-B_CALL       CreatePair  ; if returns then variables
-; created
-; OP1 = yt1, OP4 = xt1, HL = 50
+    LD HL,yt1name
+    RST rMov9ToOP1     ; OP1 = name
 
-yt1name:         DB           EquObj,tVarEqu,ty1t,0,0
+    LD HL,50
+    B_CALL CreatePair  ; if returns then variables
+                       ; created
+                       ; OP1 = yt1, OP4 = xt1, HL = 50
+
+yt1name:    DB EquObj,tVarEqu,ty1t,0,0
 ```

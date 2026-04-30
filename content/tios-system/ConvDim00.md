@@ -19,6 +19,6 @@ Registers destroyed: | All
 Test OP1 = positive integer < or = 400:
 
 ```asm
-LD      HL,400d          ; test value
-B_CALL  ConvDim00
+    LD HL,400d  ; test value
+    B_CALL ConvDim00
 ```

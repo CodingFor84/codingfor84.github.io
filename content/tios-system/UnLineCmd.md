@@ -13,12 +13,10 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | Current graph and line are drawn to the screen and the graph backup buffer, <br> plotSScreen. <br> Inputs are removed from the Floating Point Stack.
 Registers destroyed: | All
-RAM used:            | OP1 – OP6
+RAM used:            | OP1 - OP6
 
-Errors can be generated during the draw -- see the Error Handlers section.
-See [`UCLineS`](UCLineS) to draw lines without graphing. See the Floating Point Stack
-section.
+Errors can be generated during the draw -- see the Error Handlers section. See [UCLineS](UCLineS) to draw lines without graphing. See the Floating Point Stack section.
 
 ### Example
 
-See [`LineCmd`](LineCmd).
+See [LineCmd](LineCmd).

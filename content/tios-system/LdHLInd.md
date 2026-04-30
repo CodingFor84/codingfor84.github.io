@@ -20,9 +20,9 @@ Same as:
 
 ```asm
 LdHLInd:
-LD            A, (HL)
-INC           HL
-LD            H, (HL)
-LD            L, A
-RET
+    LD A, (HL)
+    INC HL
+    LD H, (HL)
+    LD L, A
+    RET
 ```

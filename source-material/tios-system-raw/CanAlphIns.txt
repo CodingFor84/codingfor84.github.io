@@ -1,0 +1,21 @@
+
+CanAlphIns
+Category:      Keyboard
+Description:   Cancels alpha, alpha lock, and insert mode.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: None
+    Flags:     textInsMode (In textFlags) and shiftALock (In shiftFlags) cleared
+               shiftAlpha (In shiftFlags) and shiftLwrAlph (In shiftFlags) may also be cleared
+               depends on flag shiftKeepAlph (In shiftFlags)
+    Others:    None
+Registers destroyed:      None
+
+
+Remarks:
+Example:        B_CALL        CanAlphIns
+
+

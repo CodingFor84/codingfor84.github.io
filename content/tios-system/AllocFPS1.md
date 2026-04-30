@@ -14,6 +14,4 @@ Outputs:             ||
     --- Others:      | If no memory error, the new entries are allocated on the end of the FPS. <br> FPST = last new entry allocated.
 Registers destroyed: | All
 
-No check is made for the number of bytes being a multiple of nine. No
-initialization of the allocated entries is done. See section on Floating Point
-Stack.
+No check is made for the number of bytes being a multiple of nine. No initialization of the allocated entries is done. See section on Floating Point Stack.

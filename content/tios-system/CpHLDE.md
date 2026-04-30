@@ -17,5 +17,5 @@ Registers destroyed: | None
 ### Example
 
 ```asm
-B_CALL       CpHLDE
+    B_CALL CpHLDE
 ```

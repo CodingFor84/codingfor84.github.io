@@ -17,7 +17,7 @@ Registers destroyed: | A, HL
 ### Example
 
 ```asm
-; Set OP2 = 7.6
-LD           A,76h          ; mantissa digits
-B_CALL       OP2SetA        ; OP2 = 7.6
+                    ; Set OP2 = 7.6
+    LD A,76h        ; mantissa digits
+    B_CALL OP2SetA  ; OP2 = 7.6
 ```

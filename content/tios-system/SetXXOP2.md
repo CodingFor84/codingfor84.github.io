@@ -11,7 +11,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP2 = floating-point integer between 0 – 99
+    --- Others:      | OP2 = floating-point integer between 0 - 99
 Registers destroyed: | All
 RAM used:            | OP2
 
@@ -22,6 +22,6 @@ No error checking is done for invalid input.
 Set OP2 = 75.
 
 ```asm
-LD           A,75
-B_CALL       SetXXOP2          ; OP2 = floating point 75
+    LD A,75
+    B_CALL SetXXOP2  ; OP2 = floating point 75
 ```

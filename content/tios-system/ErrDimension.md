@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP     ErrDimension
+    B_JUMP ErrDimension
 ```

@@ -1,0 +1,23 @@
+
+PopMCplxO1
+Category:      Floating Point Stack
+Description:   Pops a complex value from the FPS (FPS1 = real part; FPST = imaginary
+               part). No checks are made on the data that is popped from the stack.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    FPS1 = real part of complex number
+               FPST = imaginary part of complex number
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 contains 9 bytes of data from FPS1
+               OP2 contains 9 bytes of data from FPST
+Registers destroyed:      All
+
+Remarks:       This routine will remove 18 bytes of data from the FPS regardless of the data
+               type.
+               See PopRealO1, PopOP1. See the Floating Point Stack section.
+Example:
+
+

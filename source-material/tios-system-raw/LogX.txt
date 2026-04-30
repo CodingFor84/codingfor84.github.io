@@ -1,0 +1,20 @@
+
+LogX
+Category:      Math
+Description:   Returns log base 10 of a floating-point number in OP1.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    OP1 = floating-point number, must be positive
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    Error if OP1 is negative
+               Else OP1 = Log(OP1)
+Registers destroyed:      All
+
+RAM used:      OP1 � OP5
+Remarks:       A system error can be generated. See section on Error Handlers.
+Example:       See LnX.
+
+

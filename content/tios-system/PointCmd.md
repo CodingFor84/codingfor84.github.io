@@ -13,26 +13,24 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | Current graph and point operation are drawn to the screen and the graph <br> backup buffer plotSScreen. <br> Inputs are removed from the Floating Point Stack.
 Registers destroyed: | All
-RAM used:            | OP1 – OP6
+RAM used:            | OP1 - OP6
 
-Errors can be generated during the draw. See Error Handlers section. See
-[`CPoint`](CPoint), [`CPointS`](CPointS), and [`IPoint`](IPoint) for point commands without graphing.
+Errors can be generated during the draw. See Error Handlers section. See [CPoint](CPoint), [CPointS](CPointS), and [IPoint](IPoint) for point commands without graphing.
 
 ### Example
 
 Invert point at coordinate (1.5,2)
 
 ```asm
-LD           HL,fp_1p5       ;
-B_CALL       Mov9ToOP1       ; OP1 = X coordinate, 1.5
-B_CALL       PushRealO1      ; to FPS
-;
-B_CALL       OP1Set2         ; OP1 = Y coordinate, 2, resets
-; bit 5 (OP1 + 2)
-B_CALL       PushRealO1      ; to FPS
-;
-LD           A,2             ; command to invert
-B_CALL       PointCmd        ; copy graph to screen and
-; invert point
-;
+    LD HL,fp_1p5
+    B_CALL Mov9ToOP1   ; OP1 = X coordinate, 1.5
+    B_CALL PushRealO1  ; to FPS
+
+    B_CALL OP1Set2     ; OP1 = Y coordinate, 2, resets
+                       ; bit 5 (OP1 + 2)
+    B_CALL PushRealO1  ; to FPS
+
+    LD A,2             ; command to invert
+    B_CALL PointCmd    ; copy graph to screen and
+                       ; invert point
 ```

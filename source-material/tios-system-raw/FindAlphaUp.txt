@@ -1,0 +1,68 @@
+
+FindAlphaUp
+ Category:      Memory
+ Description:   This is used to search the symbol table, for all of the variables of a certain
+                type, alphabetically in ascending order.
+                Each call to this routine returns the next variable name following the one input
+                in OP1.
+ Inputs:
+    Registers: None
+    Flags:      None
+    Others:     OP1 = variable name to find the next after, usually output from the last call to
+                            this routine.
+                (OP1) must have the type of variable searching for set.
+                The name input in order to have the very first name for a certain type varies by
+                the variable's type:
+                Real, Complex, Programs, AppVars, Group Vars:
+                  OP1       +1    +2        +3   +4  +5  +6     +7   +8
+
+                  Object    00    ?         ?    ?   ?   ?      ?    ?
+                  Type
+
+                All other types:
+                  OP1        +1            +2    +3   +4   +5   +6 +7    +8
+
+                  Object    variable       0FFh  ?    ?    ?    ?  ?     ?
+                  Type      token
+
+ Outputs:
+    Registers: If a next variable name is found then:
+                HL = pointer to the symbol table entry of the variable found
+    Flags:      CA = 0 if a next variable name was found
+                    = 1 if no next variable name exists
+    Others:     If a next variable name is found then:
+                OP1 and OP3 = the variable name found
+                Otherwise:
+                OP1 = variable name input
+ Registers destroyed:      All
+
+                                             
+RAM used:     OP2, OP3
+              upDownPtr -- two byte pointer
+Remarks:      ProgObj, ProtProgObj and TempProgObj are grouped together.
+              ListObj and CListObj are grouped together.
+              NewEquObj and EquObj are grouped together.
+              See FindAlphaDn, SrchVLstUp, SrchVLstDn.
+Example:      Find all of the lists that are currently created, search alphabetically in
+              ascending order.
+               FindLists:
+                                 B_CALL   ZeroOP1
+                                 LD       A,ListObj
+                                 LD       (OP1),A       ; looking for a list
+                                 LD       A,tVarLst     ; list designator token
+                                 LD       (OP1+1),A     ;
+                                 LD       A,0FFh        ; set name to FFh, so that the
+                                                        ; first list alphabetically is
+                                                        ; found
+                                 LD       (OP1+1),A
+               FindLoop:
+                                 B_CALL   FindAlphaUp   ; see if find another list name
+                                 RET      C             ; return if no more list names
+                                                        ; not found yet
+               ;
+               ;  OP1 = next list name
+               ;
+                                 JR       FindLoop      ; find next using one just found
+                                                        ; as input
+
+    

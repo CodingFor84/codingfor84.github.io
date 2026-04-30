@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP     ErrTolTooSmall
+    B_JUMP ErrTolTooSmall
 ```

@@ -17,5 +17,5 @@ Registers destroyed: | A
 ### Example
 
 ```asm
-B_CALL         DecO1Exp
+    B_CALL DecO1Exp
 ```

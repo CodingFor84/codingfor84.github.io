@@ -13,12 +13,12 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | OP1 = floating point result, a real number
 Registers destroyed: | All
-RAM used:            | OP1 – OP4
+RAM used:            | OP1 - OP4
 
-[`SqRoot`](SqRoot)(OP1^2 + OP2^2).
+[SqRoot](SqRoot)(OP1^2 + OP2^2).
 
 ### Example
 
 ```asm
-B_CALL      CAbs
+    B_CALL CAbs
 ```

@@ -1,0 +1,18 @@
+
+ ClrOP2S
+ Category:     Display
+ Description:  Sets the floating-point number in OP2 to be positive.
+ Inputs:
+     Registers: None
+     Flags:    None
+     Others:   None
+ Outputs:
+     Registers: None
+     Flags:    None
+     Others:   None
+
+Registers destroyed: None
+ Remarks:
+ Example:      B_CALL          ClrOP2S
+
+

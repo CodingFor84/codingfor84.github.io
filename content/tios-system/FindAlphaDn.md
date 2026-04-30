@@ -15,10 +15,7 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | OP2, OP3 <br> upDownPtr -- two byte pointer
 
-ProgObj, ProtProgObj, and TempProgObj are grouped together.
-ListObj and CListObj are grouped together.
-NewEquObj and EquObj are grouped together.
-See [`FindAlphaUp`](FindAlphaUp), [`SrchVLstUp`](SrchVLstUp), [`SrchVLstDn`](SrchVLstDn).
+ProgObj, ProtProgObj, and TempProgObj are grouped together. ListObj and CListObj are grouped together. NewEquObj and EquObj are grouped together. See [FindAlphaUp](FindAlphaUp), [SrchVLstUp](SrchVLstUp), [SrchVLstDn](SrchVLstDn).
 
 ### Example
 
@@ -26,21 +23,21 @@ Find all of the programs that are currently created, search alphabetically in de
 
 ```asm
 FindPrograms:
-B_CALL   ZeroOP1
-LD       A,ProgObj
-LD       (OP1),A        ; looking for a list
-LD       A,0FEh         ; name = FEh, so the last
-; program alphabetically is
-; found
-LD       (OP1+1),A
+    B_CALL ZeroOP1
+    LD A,ProgObj
+    LD (OP1),A          ; looking for a list
+    LD A,0FEh           ; name = FEh, so the last
+                        ; program alphabetically is
+                        ; found
+    LD (OP1+1),A
 FindLoop:
-B_CALL   FindAlphaDn    ; see if find another program
-; name
-RET      C              ; return if no more program
-; names found yet
-;
-;  OP1 = next list name
-;
-JR       FindLoop       ; find previous using one just
-; found as input
+    B_CALL FindAlphaDn  ; see if find another program
+                        ; name
+    RET C               ; return if no more program
+                        ; names found yet
+
+                        ; OP1 = next list name
+
+    JR FindLoop         ; find previous using one just
+                        ; found as input
 ```

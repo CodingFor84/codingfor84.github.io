@@ -1,6 +1,6 @@
 # RName
 
-Constructs a name for real variable R in the format required by routine [`FindSym`](FindSym).
+Constructs a name for real variable R in the format required by routine [FindSym](FindSym).
 
 --|--
 Category:            | Math
@@ -11,7 +11,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = contains variable name for R in format required by routine [`FindSym`](FindSym)
+    --- Others:      | OP1 = contains variable name for R in format required by routine [FindSym](FindSym)
 Registers destroyed: | A, HL
 
-This routine is used to prepare for a call to routine [`FindSym`](FindSym).
+This routine is used to prepare for a call to routine [FindSym](FindSym).

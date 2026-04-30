@@ -1,0 +1,21 @@
+
+DivHLByA
+Category:      Interrupt
+Description:   Divides HL by accumulator.
+Inputs:
+    Registers: HL = dividend
+               A = divisor
+    Flags:     None
+    Others:    None
+Outputs:
+    Registers: HL = Int(HL/A)
+               A = mod(HL/A) (remainder)
+    Flags:     None
+    Others:    None
+Registers destroyed:      None
+
+
+Remarks:       None
+Example:
+
+

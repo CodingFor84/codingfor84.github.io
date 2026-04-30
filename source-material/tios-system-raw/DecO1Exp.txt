@@ -1,0 +1,19 @@
+
+ DecO1Exp
+ Category:      Math
+ Description:   Decrements OP1 exponent.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    Decrement OP1 exponent by one.
+ Registers destroyed:      A
+
+
+ Remarks:
+ Example:        B_CALL         DecO1Exp
+
+  

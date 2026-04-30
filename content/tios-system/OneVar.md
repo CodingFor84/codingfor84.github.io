@@ -14,26 +14,23 @@ Outputs:             ||
     --- Others:      | If no errors then one-variable stat output variables are updated.
 Registers destroyed: | All
 
-If the input lists have a formula associated with them this routine will not
-execute it and update the list values. This must be done by the calling
-routine.
-See [`Find_Parse_Formula`](Find_Parse_Formula).
+If the input lists have a formula associated with them this routine will not execute it and update the list values. This must be done by the calling routine. See [Find_Parse_Formula](Find_Parse_Formula).
 
 ### Example
 
 Run one-variable stats on data list L1 and freq. list L2.
 
 ```asm
-LD        HL,L1name
-RST       rMov9ToOP1          ; OP1 = L1
-RST       rPushRealO1         ; data ->FPST
-;
-LD        HL,L2name
-RST       rMov9ToOP1          ; OP1 = L2
-;
-B_CALL    OneVar              ; execute 1-variable stats
-;
-RET
-L1name:      DB        ListObj,tVarLst,tL1,0,0
-L2name:      DB        ListObj,tVarLst,tL2,0,0
+    LD HL,L1name
+    RST rMov9ToOP1   ; OP1 = L1
+    RST rPushRealO1  ; data ->FPST
+
+    LD HL,L2name
+    RST rMov9ToOP1   ; OP1 = L2
+
+    B_CALL OneVar    ; execute 1-variable stats
+
+    RET
+L1name:    DB ListObj,tVarLst,tL1,0,0
+L2name:    DB ListObj,tVarLst,tL2,0,0
 ```

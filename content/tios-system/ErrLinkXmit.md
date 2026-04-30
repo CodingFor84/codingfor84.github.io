@@ -16,5 +16,5 @@ Outputs:             ||
 ### Example
 
 ```asm
-B_JUMP      ErrLinkXmit
+    B_JUMP ErrLinkXmit
 ```

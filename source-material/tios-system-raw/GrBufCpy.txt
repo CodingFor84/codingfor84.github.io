@@ -1,0 +1,19 @@
+
+GrBufCpy
+Category:      Graphing and Drawing
+Description:   Copies the graph backup buffer plotSScreen to the display.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    (winBtm) should be = 8
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    Graph buffer sent to display.
+Registers destroyed:      All
+
+Remarks:       Both vertical and horizontal split setting will affect what is copied to the screen.
+               See ForceFullScreen. See RestoreDisp.
+Example:
+
+

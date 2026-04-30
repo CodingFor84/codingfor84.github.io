@@ -14,22 +14,21 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | All
 
-If the variable's data area has size information, like a list has two bytes for
-number of elements, then those bytes are included in the computation.
+If the variable's data area has size information, like a list has two bytes for number of elements, then those bytes are included in the computation.
 
 ### Example
 
 ```asm
-; Find the size in bytes of a complex list with 5 elements:
-LD          A,CListObj      ; ACC = data type information,
-; cplx list
-LD          BC,5            ; number elements
-;
-B_CALL      DataSizeA       ; DE = size of data storage
-;
-;
-;          5 elements *18 for each = 90
-;          2 size bytes               =   2
-;                                     ----
-;                                       92
+                      ; Find the size in bytes of a complex list with 5 elements:
+    LD A,CListObj     ; ACC = data type information,
+                      ; cplx list
+    LD BC,5           ; number elements
+
+    B_CALL DataSizeA  ; DE = size of data storage
+
+
+                      ; 5 elements *18 for each = 90
+                      ; 2 size bytes               =   2
+                      ; ----
+                      ; 92
 ```

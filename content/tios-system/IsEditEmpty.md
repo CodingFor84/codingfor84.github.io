@@ -14,6 +14,4 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | A, DE, HL
 
-This module is essentially a B_Call to isAtBtm followed by a B_Call to
-isAtTop.
-Refer to isAtTop, isAtBtm modules for additional operational details.
+This module is essentially a B_Call to isAtBtm followed by a B_Call to isAtTop. Refer to isAtTop, isAtBtm modules for additional operational details.

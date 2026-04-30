@@ -1,0 +1,19 @@
+
+RandInit
+Category:     Math
+Description:  Initializes random number seeds to default value.
+Inputs:
+    Registers: None
+    Flags:    None
+    Others:   None
+Outputs:
+    Registers: None
+    Flags:    None
+    Others:   None
+Registers destroyed:     HL, DE, BC
+
+
+Remarks:      Seeds initialized.
+Example:
+
+

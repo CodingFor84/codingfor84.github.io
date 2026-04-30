@@ -13,24 +13,25 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | Error if OP1 is negative <br> Else OP1 = Ln(OP1)
 Registers destroyed: | All
-RAM used:            | OP1 – OP5
+RAM used:            | OP1 - OP5
 
 A system error can be generated. See section on Error Handlers.
 
 ### Example
 
-Compute the Ln(OP1), install an error handler to avoid the system reporting the error. AppOnErr     CatchError    ; install error handler
+Compute the Ln(OP1), install an error handler to avoid the system reporting the error.
 
 ```asm
-;
-B_CALL       LnX           ; compute Ln(OP1)
-;
-AppOffErr                  ; remove error handler, no
-; error occurred
-;
-RET
-;
-; come here if LnX generated an error
-;
+    AppOnErr CatchError  ; install error handler
+
+    B_CALL LnX           ; compute Ln(OP1)
+
+    AppOffErr            ; remove error handler, no
+                         ; error occurred
+
+    RET
+
+                         ; come here if LnX generated an error
+
 CatchError:
 ```

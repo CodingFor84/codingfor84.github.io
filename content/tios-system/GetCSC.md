@@ -14,10 +14,9 @@ Outputs:             ||
     --- Others:      | presses are detected in the interrupt handler, this routine returns that value. A <br> 0 value is returned if no key has been pressed since the previous call to <br> GetCSC. <br> This routine does not wait for a key press to return back to the app. Key <br> (kbdScanCode) set to 0. kbdSCR flag reset.
 Registers destroyed: | AF, HL
 
-No silent link activity will be detected if this routine is used to poll for keys.
-Below are the scan code equates.
-;
-;
+No silent link activity will be detected if this routine is used to poll for keys. Below are the scan code equates.
+
+```
 skDown             equ      01h       skCos          equ      1Eh
 skLeft             equ      02h       skPrgm         equ      1Fh
 skRight            equ      03h       skStat         equ      20h
@@ -41,29 +40,29 @@ sk2                equ      1Ah       skTrace        equ      32h
 sk5                equ      1Bh       skZoom         equ      33h
 sk8                equ      1Ch       skWindow       equ      34h
 skLParen           equ      1Dh       skYEqu         equ      35h
-sk2nd          equ      36h
-skMode         equ      37h
-skDel          equ      38h
+                                      sk2nd          equ      36h
+                                      skMode         equ      37h
+                                      skDel          equ      38h
+```
 
 ### Example
 
 Poll for the 2nd key.
 
 ```asm
-EI                           ; enable interrupts
-;
-; the halt is optional, this
-; will help save battery life.
-;
-; you can still use GetCSC at
-; anytime without the halt.
-;
+    EI             ; enable interrupts
+
+                   ; the halt is optional, this
+                   ; will help save battery life.
+
+                   ; you can still use GetCSC at
+                   ; anytime without the halt.
+
 sleep:
-HALT                         ; sleep in low power for a
-; little
-;
-B_CALL       GetCSC          ; check for a scan code
-CP           ksk2nd          ; 2nd key ?
-JR           NZ, sleep       ; jump if no
-;
+    HALT           ; sleep in low power for a
+                   ; little
+
+    B_CALL GetCSC  ; check for a scan code
+    CP ksk2nd      ; 2nd key ?
+    JR NZ, sleep   ; jump if no
 ```

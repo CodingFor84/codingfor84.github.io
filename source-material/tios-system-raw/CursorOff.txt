@@ -1,0 +1,32 @@
+
+CursorOff
+Category:      Edit
+Description:   Turns off the cursor if it is turned on and disable blinking.
+Inputs:
+    Registers: None
+    Flags:     curOn, (IY + curFlags) = 1 if cursor is currently on.
+               appCurGraphic, (IY + appFlags) = 1 if the graphic cursor
+               This mode should not be set by an application.
+               appCurWord, (IY + appFlags) = 1 if a full word cursor
+               This mode should not be set by an application.
+    Others:    If a normal edit cursor:
+               (curRow), (curCol) = cursor location
+               (curUnder) = character the cursor is covering
+               If a graphic cursor:
+               (curGX), (curGY) = center pixel location of cursor
+               (curGStyle) = which graph cursor is active
+               If a full word cursor:
+               These are specific to the current context and entries are made in-line in the
+               cursor blink routine.
+Outputs:
+    Registers: None
+    Flags:     curOn, (IY + curFlags) = is reset
+               curAble, (IY + curFlags) = is reset to disable future blinking
+    Others:    None
+Registers destroyed:      All
+
+Remarks:
+
+Example:
+
+

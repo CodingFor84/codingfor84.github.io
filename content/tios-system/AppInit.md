@@ -14,25 +14,19 @@ Outputs:             ||
     --- Others:      | OP1 contains the variable name Ans.
 Registers destroyed: | All
 
-A common use of AppInit is to override the system's putaway vector. This
-allows the application to save its state or clean up any flags before shutting
-down if the user presses 2nd + OFF or silent link activity is detected during a
-system B_CALL [`GetKey`](GetKey).
-Monitor vector table format:
-VecTab:      DW             CXMainPtr
-DW             CXPPutAwayPtr
-DW             CXPutAwayPtr
-DW             CXRedispPtr
-DW             CXErrorEPPtr
-DW             CXSizeWindPtr
-DB             AppFlagsByte
+A common use of AppInit is to override the system's putaway vector. This allows the application to save its state or clean up any flags before shutting down if the user presses 2nd + OFF or silent link activity is detected during a system B_CALL [GetKey](GetKey). Monitor vector table format:
 
-The application must set all of these pointers to a label somewhere in the
-application. If a vector is not used, it must point to a RET statement.
-If an application uses AppInit to change the system monitor vectors, it must
-perform a B_CALL [`ReloadAppEntryVecs`](ReloadAppEntryVecs) before exiting and also in the
-application's putaway routine.
-See also [`ReloadAppEntryVecs`](ReloadAppEntryVecs).
+```asm
+VecTab:    DW CXMainPtr
+    DW CXPPutAwayPtr
+    DW CXPutAwayPtr
+    DW CXRedispPtr
+    DW CXErrorEPPtr
+    DW CXSizeWindPtr
+    DB AppFlagsByte
+```
+
+The application must set all of these pointers to a label somewhere in the application. If a vector is not used, it must point to a RET statement. If an application uses AppInit to change the system monitor vectors, it must perform a B_CALL [ReloadAppEntryVecs](ReloadAppEntryVecs) before exiting and also in the application's putaway routine. See also [ReloadAppEntryVecs](ReloadAppEntryVecs).
 
 ### Example
 

@@ -1,0 +1,19 @@
+
+ GetBaseVer
+  Category:      Utility
+  Description:   Returns current operating system version number.
+  Inputs:
+      Registers: None
+      Flags:     None
+      Others:    None
+  Outputs:
+      Registers: A = major version number
+                 B = minor version number
+      Flags:     None
+      Others:    None
+  Registers destroyed:      A, B
+
+  Remarks:
+  Example:       For Operating system 1.00: A = 1, B = 0.
+
+ 

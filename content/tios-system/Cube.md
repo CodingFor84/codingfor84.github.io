@@ -13,10 +13,10 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | OP1 = OP1^3
 Registers destroyed: | A, BC, DE, HL
-RAM used:            | OP1 – OP3
+RAM used:            | OP1 - OP3
 
 ### Example
 
 ```asm
-B_CALL      Cube
+    B_CALL Cube
 ```

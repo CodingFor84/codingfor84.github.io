@@ -1,6 +1,6 @@
 # CpyTo1FPS2
 
-This description covers a group of routines that copies a single nine-byte entry from the Floating Point Stack (FPS), to one of the OP registers (OP1 – OP6). For example, CpyTo1FPS2: (FPS2) is copied to OP1.
+This description covers a group of routines that copies a single nine-byte entry from the Floating Point Stack (FPS), to one of the OP registers (OP1 - OP6). For example, CpyTo1FPS2: (FPS2) is copied to OP1.
 
 --|--
 Category:            | Floating Point Stack
@@ -14,6 +14,4 @@ Outputs:             ||
     --- Others:      | OP register = copy of the nine-byte FPS entry <br> For example, CpyTo1FPS2: OP1 = FPS2 entry
 Registers destroyed: | All <br> The OP register is written to.
 
-These routines do not allocate or deallocate entries. See entry point
-[`CpyStack`](CpyStack). See entry point [`CpyO1ToFPST`](CpyO1ToFPST). See Floating Point Stack section
-of Chapter 2.
+These routines do not allocate or deallocate entries. See entry point [CpyStack](CpyStack). See entry point [CpyO1ToFPST](CpyO1ToFPST). See Floating Point Stack section of Chapter 2.

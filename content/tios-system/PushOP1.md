@@ -15,7 +15,4 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | None
 
-When using this routine make sure that the OP1 is not a complex variable
-name. If it is it will be interpreted as a complex value causing two floating-point
-numbers to be pushed onto the FPS. See [`PushRealO1`](PushRealO1), PushMcplxO1. See
-the Floating Point Stack section.
+When using this routine make sure that the OP1 is not a complex variable name. If it is it will be interpreted as a complex value causing two floating-point numbers to be pushed onto the FPS. See [PushRealO1](PushRealO1), PushMcplxO1. See the Floating Point Stack section.

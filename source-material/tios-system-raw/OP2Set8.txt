@@ -1,0 +1,18 @@
+
+OP2Set8
+Category:     Math
+Description:  Sets OP2 = floating point 8.
+Inputs:
+    Registers: None
+    Flags:    None
+    Others:   None
+Outputs:
+    Registers: None
+    Flags:    None
+    Others:   OP2 = floating point 8
+Registers destroyed:     A, HL
+
+Remarks:
+Example:
+
+

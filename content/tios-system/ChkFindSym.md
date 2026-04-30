@@ -14,9 +14,7 @@ Outputs:             ||
     --- Others:      | OP1 = variable name
 Registers destroyed: | All
 
-This will not find system variables that are preallocated in system RAM such
-as Xmin, Xmax etc. Use [`RclSysTok`](RclSysTok) to retrieve their values.
-Note: ChkFindSym will not find Applications.
+This will not find system variables that are preallocated in system RAM such as Xmin, Xmax etc. Use [RclSysTok](RclSysTok) to retrieve their values. Note: ChkFindSym will not find Applications.
 
 ### Example
 
@@ -24,30 +22,30 @@ Look for AppVar MYAPPVAR in the symbol table. If it exists and is archived then 
 
 ```asm
 Relook:
-LD           HL,VarName
-B_CALL       Mov9ToOP1        ; OP1 = variable name
-B_CALL       ChkFindSym       ; look up
-JR           NC,VarCreated    ; jump if it exists
-;
-LD           HL,100           ; size to create at
-B_CALL       CreateAppVar     ; create it, HL = pointer to
-; sym entry, DE = pointer to
-; data
-PUSH         HL
-PUSH         DE               ; save during move
-B_CALL       OP4ToOP1         ; OP1 = name
-POP          DE               ; restore
-POP          HL
-JR           Done
+    LD HL,VarName
+    B_CALL Mov9ToOP1     ; OP1 = variable name
+    B_CALL ChkFindSym    ; look up
+    JR NC,VarCreated     ; jump if it exists
+
+    LD HL,100            ; size to create at
+    B_CALL CreateAppVar  ; create it, HL = pointer to
+                         ; sym entry, DE = pointer to
+                         ; data
+    PUSH HL
+    PUSH DE              ; save during move
+    B_CALL OP4ToOP1      ; OP1 = name
+    POP DE               ; restore
+    POP HL
+    JR Done
 VarCreated:
-LD           A,B              ; check for archived
-OR           A                ; in RAM ?
-JR           Z,done           ; yes
-B_CALL       Arc_Unarc        ; unarchive if enough RAM
-JR           Relook           ; look up pointers again in
-; RAM now done:
-RET
-;
+    LD A,B               ; check for archived
+    OR A                 ; in RAM ?
+    JR Z,done            ; yes
+    B_CALL Arc_Unarc     ; unarchive if enough RAM
+    JR Relook            ; look up pointers again in
+                         ; RAM now done:
+    RET
+
 VarName:
-DB           AppVarObj,'MYAPPVAR',0
+    DB AppVarObj,'MYAPPVAR',0
 ```

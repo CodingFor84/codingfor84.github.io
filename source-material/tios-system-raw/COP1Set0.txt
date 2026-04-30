@@ -1,0 +1,19 @@
+
+ COP1Set0
+ Category:      Math
+ Description:   Puts a complex (0,0) in OP1/OP2.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    None
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    OP1/OP2 = complex (0,0)
+ Registers destroyed:      A, HL
+
+
+ Remarks:       OP1 is not modified.
+ Example:
+
+  

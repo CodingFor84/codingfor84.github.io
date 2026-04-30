@@ -19,6 +19,6 @@ Registers destroyed: | A
 Set OP2 = -1
 
 ```asm
-B_CALL       OP2Set1         ; OP2 = floating point 1
-B_CALL       InvOP2S         ; OP2 = -1
+    B_CALL OP2Set1  ; OP2 = floating point 1
+    B_CALL InvOP2S  ; OP2 = -1
 ```

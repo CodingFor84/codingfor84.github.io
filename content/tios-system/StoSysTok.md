@@ -16,10 +16,10 @@ Outputs:             ||
 ### Example
 
 ```asm
-; Store -3 into Xmin
-B_CALL      OP1Set3     ; register OP1 = floating point 3
-B_CALL      InvOP1S     ; negate FP number in OP1,
-; OP1 = -3
-LD          A,XMINt     ; ACC = Xmin variable token value
-B_CALL      StoSysTok   ; store OP1 to Xmin,
+                      ; Store -3 into Xmin
+    B_CALL OP1Set3    ; register OP1 = floating point 3
+    B_CALL InvOP1S    ; negate FP number in OP1,
+                      ; OP1 = -3
+    LD A,XMINt        ; ACC = Xmin variable token value
+    B_CALL StoSysTok  ; store OP1 to Xmin,
 ```

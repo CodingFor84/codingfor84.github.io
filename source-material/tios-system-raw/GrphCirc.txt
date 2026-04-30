@@ -1,0 +1,32 @@
+
+GrphCirc
+Category:    Graphing and Drawing
+Description: Draws a circle on the screen given the pixel coordinates of the center and a
+             point on the circle.
+Inputs:
+    Registers: None
+    Flags:   useFastCirc, (IY + plotFlag3) = 1 for fast circle routine that draws the circle in
+                                           sections simultaneously
+             useFastCirc, (IY + plotFlag3) = 0 for normal circle routine that draws in a
+                                           circular direction
+             plotLoc, (IY + plotFlags) = 1 to draw to the display only
+             plotLoc, (IY + plotFlags) = 0 to draw to display and buffer
+             bufferOnly, (IY + plotFlag3) = 1 to draw to buffer only.
+    Others:  Pixel coordinates for the center and a point on the circle. Coordinate (0,0) is
+             the pixel in the lower left corner of the display, (x,y).
+             (curGX2) = x coordinate of center
+             (curGY2) = y coordinate of center
+             (curGX) = x coordinate of point on the circle
+             (curGY) = y coordinate of point on the circle
+Outputs:
+    Registers: None
+    Flags:   None
+    Others:  Circle drawn on the display.
+Registers destroyed:    All
+
+Remarks:     The graph screen does not have to be displayed. The current window settings
+             have no affect. If useFastCirc is used, the flag must be reset by the caller. See
+             CircCmd and DrawCirc2 routines.
+Example:
+
+

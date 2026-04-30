@@ -17,5 +17,5 @@ Registers destroyed: | HL
 ### Example
 
 ```asm
-B_CALL        DispDone
+    B_CALL DispDone
 ```

@@ -14,5 +14,4 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | None
 
-The two byte token identifiers are: t2ByteTok, tVarStrng, tGFormat, tVarSys,
-tVarOut, tVarGBD, tVarPict, tVarEqu, tVarLst, and tVarMat.
+The two byte token identifiers are: t2ByteTok, tVarStrng, tGFormat, tVarSys, tVarOut, tVarGBD, tVarPict, tVarEqu, tVarLst, and tVarMat.

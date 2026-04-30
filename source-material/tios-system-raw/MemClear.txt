@@ -1,0 +1,19 @@
+
+ MemClear
+  Category:      Utility
+  Description:   Clears a memory block (to 00h's).
+  Input:
+      Registers: BC = number of bytes in block
+                 HL = address of first byte in memory block
+      Flags:     None
+      Others:    None
+  Outputs:
+      Registers: None
+      Flags:     None
+      Others:    Memory block cleared
+  Registers destroyed:      A, BC, DE, HL
+
+  Remarks:       BC must be > 1
+  Example:       TBD
+
+ 

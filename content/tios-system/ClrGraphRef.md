@@ -17,5 +17,5 @@ Registers destroyed: | HL, DE, BC
 ### Example
 
 ```asm
-B_CALL     ClrGraphRef
+    B_CALL ClrGraphRef
 ```

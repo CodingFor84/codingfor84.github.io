@@ -1,0 +1,25 @@
+
+TanLnF
+Category:      Graphing and Drawing
+Description:   Draws the tangent line for given equation at a given point.
+               The equation itself is not drawn only the tangent line.
+               The graph screen is not displayed -- it is assumed to be displayed already.
+Inputs:
+    Registers: None
+    Flags:     None
+    Others:    FPST = equation name, X is the independent variable
+               Variable X = X coordinate of point
+               OP1 = Y coordinate of point, a floating-point number
+               Window settings for the current graph are used
+Outputs:
+    Registers: None
+    Flags:     None
+    Others:    Tangent line drawn to the display.
+               Equation name removed from the FPS.
+Registers destroyed:      All
+
+RAM used:      OP1 � OP6
+Remarks:       See section on the Floating Point Stack in Chapter 2.
+Example:
+
+

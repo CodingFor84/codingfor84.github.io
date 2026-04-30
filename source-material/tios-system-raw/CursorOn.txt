@@ -1,0 +1,31 @@
+
+ CursorOn
+ Category:      Edit
+ Description:   Enables cursor blinking and show the cursor.
+ Inputs:
+     Registers: None
+     Flags:     curLock, (IY + curFlags) = 1 if cursor is locked disabled, the cursor
+                cannot be turned on to blink.
+                appCurGraphic, (IY + appFlags) = 1 if the graphic cursor
+                This mode should not be set by an application.
+                appCurWord, (IY + appFlags) = 1 if a full word cursor
+                This mode should not be set by an application.
+     Others:    If a normal edit cursor:
+                (curRow), (curCol) = cursor location
+                If a graphic cursor:
+                (curGX), (curGY) = center pixel location of cursor
+                (curGStyle) = which graph cursor is active
+                If a full word cursor:
+                These are specific to the current context and entries are made in-line in the
+                cursor blink routine.
+ Outputs:
+     Registers: None
+     Flags:     curOn, (IY + curFlags) = is set
+                curAble, (IY + curFlags) = is set to enable future blinking
+     Others:    (curUnder) = character the cursor is covering
+ Registers destroyed:      All
+
+ Remarks:
+ Example:
+
+  

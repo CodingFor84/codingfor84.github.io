@@ -1,0 +1,19 @@
+
+ CloseEditEqu
+ Category:      Edit
+ Description:   Returns any unused portion of an edit buffer to memory.
+ Inputs:
+     Registers: None
+     Flags:     editOpen,(IY+editFlags) = 1 if edit buffer is open
+     Others:    None
+ Outputs:
+     Registers: None
+     Flags:     None
+     Others:    Adjusts free RAM pointers.
+
+ Registers destroyed:      All
+
+
+ Remarks:       See also: CloseEditBufNoR
+
+  

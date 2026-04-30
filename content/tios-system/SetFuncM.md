@@ -17,5 +17,5 @@ Registers destroyed: | A, BC, DE, HL
 ### Example
 
 ```asm
-B_CALL          SetFuncM
+    B_CALL SetFuncM
 ```

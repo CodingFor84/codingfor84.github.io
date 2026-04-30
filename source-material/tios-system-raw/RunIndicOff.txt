@@ -1,0 +1,17 @@
+
+ RunIndicOff
+ Category:      Display
+ Description:   Turns off run indicator.
+ Inputs:
+     Registers: None
+     Flags:     None
+     Others:    None
+ Outputs:
+     Registers: None
+     Flags:     indicRun, (IY+indicFlags) = 0
+     Others:    None
+ Registers destroyed:      Flag register
+  Remarks:
+ Example:        B_CALL        RunIndicOff
+
+

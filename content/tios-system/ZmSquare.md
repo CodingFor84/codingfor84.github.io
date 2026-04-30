@@ -1,6 +1,6 @@
 # ZmSquare
 
-Changes the window settings in either the X or Y direction such that –X = –Y. Doing this operation will make a circle drawn have the shape of a circle instead of an ellipse. See the ZSquare selection in the TI-83 Plus ZOOM menu.
+Changes the window settings in either the X or Y direction such that -X = -Y. Doing this operation will make a circle drawn have the shape of a circle instead of an ellipse. See the ZSquare selection in the TI-83 Plus ZOOM menu.
 
 --|--
 Category:            | Graphing and Drawing
