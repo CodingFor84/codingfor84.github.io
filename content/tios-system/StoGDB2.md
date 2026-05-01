@@ -7,7 +7,7 @@ Category:            | Memory
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = graph database name to store to
+    --- Others:      | `OP1` = graph database name to store to
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None

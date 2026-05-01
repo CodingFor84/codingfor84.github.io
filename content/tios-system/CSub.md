@@ -7,19 +7,19 @@ Category:            | Math
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1/OP2 = second argument <br> FPS1/FPST = first argument
+    --- Others:      | `OP1`/`OP2` = second argument <br> `FPS1`/`FPST` = first argument
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1/OP2 = complex result (first argument) - (second argument)
+    --- Others:      | `OP1`/`OP2` = complex result (first argument) - (second argument)
 Registers destroyed: | All
-RAM used:            | OP1 - OP3
+RAM used:            | `OP1` - `OP3`
 
 First argument is removed from the FPS (Floating Point Stack).
 
 ### Example
 
-Assume that variable X and Y both have complex values. Recall the contents and subtract Y from X, such that OP1/OP2 = X - Y
+Assume that variable X and Y both have complex values. Recall the contents and subtract Y from X, such that `OP1`/`OP2` = X - Y
 
 ```asm
     B_CALL RclX         ; OP1/OP2 = complex value of X

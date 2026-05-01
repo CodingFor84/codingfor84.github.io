@@ -7,7 +7,7 @@ Category:            | Memory
 Inputs:              ||
     --- Registers:   | A = tVarGDB
     --- Flags:       | None
-    --- Others:      | OP1 = data base name <br> (chkDelPtr1) contains data pointer
+    --- Others:      | `OP1` = data base name <br> (chkDelPtr1) contains data pointer
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None

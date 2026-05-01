@@ -1,6 +1,6 @@
 # RclSysTok
 
-Recalls a value in system variable specified by token number in the accumulator to OP1.
+Recalls a value in system variable specified by token number in the accumulator to `OP1`.
 
 --|--
 Category:            | Parser
@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | OP1 = contents of system variable
+    --- Registers:   | `OP1` = contents of system variable
     --- Flags:       | None
     --- Others:      | None
 

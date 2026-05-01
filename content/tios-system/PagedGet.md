@@ -1,13 +1,15 @@
 # PagedGet
 
-Used for reading data from the archive with the Caching technique. This routine will return the next byte and also refill the cache when it is emptied. A call to the [SetupPagedPtr](SetupPagedPtr) routine must be done once before using this routine to retrieve data from the archive.
+Used for reading data from the archive with the Caching technique. This routine will return the next byte and also refill the cache when it is emptied.
+
+A call to the [SetupPagedPtr](SetupPagedPtr) routine must be done once before using this routine to retrieve data from the archive.
 
 --|--
 Category:            | Memory
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | These are initially set by the [SetupPagedPtr](SetupPagedPtr) routine and are updated each <br> time a call is made to the PagedGet routine. Applications do not need to <br> modify these RAM locations. <br> (pagedPN) = current Flash page. <br> (pagedGetPtr) = current Flash address.
+    --- Others:      | These are initially set by the [SetupPagedPtr](SetupPagedPtr) routine and are updated each <br> time a call is made to the PagedGet routine. Applications do not need to <br> modify these RAM locations. <br> (pagedPN) = current Flash page. <br> (`pagedGetPtr`) = current Flash address.
 Outputs:             ||
     --- Registers:   | ACC = byte read
     --- Flags:       | None

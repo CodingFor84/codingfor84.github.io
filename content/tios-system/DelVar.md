@@ -5,7 +5,7 @@ Deletes a variable stored in RAM.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | HL = pointer to start of symbol table entry of variable <br> DE = pointer to start of data storage of variable <br> B = 0 if variable resides in RAM else it is the page in the archive it is stored
+    --- Registers:   | `HL` = pointer to start of symbol table entry of variable <br> `DE` = pointer to start of data storage of variable <br> B = 0 if variable resides in RAM else it is the page in the archive it is stored
     --- Flags:       | None
     --- Others:      | It is common to call one of these routines and then call DelVar immediately <br> after. <br> All of the inputs for this routine are the outputs of [FindSym](FindSym) and [ChkFindSym](ChkFindSym). <br> None
 Outputs:             ||
@@ -14,7 +14,7 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | All
 
-OP1 - OP6 are preserved. Variable's symbol entry and data are deleted. Graph is marked dirty if variable was used during graphing. All global memory pointers are adjusted. Error if the variable resides in the archive.
+`OP1` - `OP6` are preserved. Variable's symbol entry and data are deleted. Graph is marked dirty if variable was used during graphing. All global memory pointers are adjusted. Error if the variable resides in the archive.
 
 ### Example
 

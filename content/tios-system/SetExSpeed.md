@@ -18,8 +18,9 @@ This B_CALL is not available on TI-83 Plus version 1.12 or earlier. The calling 
 
 ### Example
 
+Set fast speed if running on 1.13 or higher.
+
 ```asm
-    Set fast speed if running on 1.13 or higher.
     B_CALL GetBaseVer  ; OS version in A, B
     CP 2               ; check major version
     JR NC, Above112    ; if 2.x, then > 1.12

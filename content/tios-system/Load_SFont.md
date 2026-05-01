@@ -5,14 +5,14 @@ Copies small font attributes to RAM for a particular display character.
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | HL = offset into small font table
+    --- Registers:   | `HL` = offset into small font table
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | HL = pointer to sFont_record RAM
+    --- Registers:   | `HL` = pointer to sFont_record RAM
     --- Flags:       | None
     --- Others:      | sFont_record...sFont_record + 7 = font
-Registers destroyed: | DE, HL
+Registers destroyed: | `DE`, `HL`
 
 This might be useful, if you wish to write your own [LoadPattern](LoadPattern) or [VPutMap](VPutMap) routine for displaying small display characters. The system character fonts (large and small) use eight-bytes per character. To convert a character number to a table offset, multiply the number by eight.
 

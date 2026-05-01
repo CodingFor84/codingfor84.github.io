@@ -5,7 +5,7 @@ Copies a bit image of the current display to RAM.
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | HL = pointer to RAM location to save the image -- the bit image of the <br> display is 768 bytes in size.
+    --- Registers:   | `HL` = pointer to RAM location to save the image -- the bit image of the <br> display is 768 bytes in size.
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
@@ -13,7 +13,7 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | Contents of display written to RAM. Interrupts are disabled.
 Registers destroyed: | All
-RAM used:            | curXRow
+RAM used:            | `curXRow`
 
 Split screen modes are ignored, the entire display is copied.
 

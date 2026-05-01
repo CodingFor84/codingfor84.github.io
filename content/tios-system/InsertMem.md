@@ -1,15 +1,19 @@
 # InsertMem
 
-Inserts RAM into an existing variable. This routine will only insert the RAM -- it stays uninitialized and if the variable inserting into has a size field, it is NOT UPDATED. Updating must be done by the application. A check for enough free RAM must be done by the application. This routine assumes the RAM is available.
+Inserts RAM into an existing variable.
+
+This routine will only insert the RAM -- it stays uninitialized and if the variable inserting into has a size field, it is NOT UPDATED. Updating must be done by the application.
+
+A check for enough free RAM must be done by the application. This routine assumes the RAM is available.
 
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | HL = number of bytes of RAM to insert, no check is made for enough free <br> RAM. <br> DE = point of insertion address -- this cannot be the first byte of the variable's <br> data -- if it is, its symbol table entry will not have the correct pointer to <br> the data.
+    --- Registers:   | `HL` = number of bytes of RAM to insert, no check is made for enough free <br> RAM. <br> `DE` = point of insertion address -- this cannot be the first byte of the variable's <br> data -- if it is, its symbol table entry will not have the correct pointer to <br> the data.
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | DE = intact, the point of insertion address
+    --- Registers:   | `DE` = intact, the point of insertion address
     --- Flags:       | None
     --- Others:      | RAM inserted into variable.
 Registers destroyed: | All

@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | A = major version number <br> B = minor version number
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | A, B
+Registers destroyed: | `A`, B
 
 ### Example
 

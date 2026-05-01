@@ -5,7 +5,7 @@ Executes the routine [GrBufCpy](GrBufCpy) on a bitmap of the graph screen other 
 --|--
 Category:            | Graphing and Drawing
 Inputs:              ||
-    --- Registers:   | HL = pointer to start of graph buffer to display, 768 bytes
+    --- Registers:   | `HL` = pointer to start of graph buffer to display, 768 bytes
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

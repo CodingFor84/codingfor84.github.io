@@ -1,6 +1,6 @@
 # COP1Set0
 
-Puts a complex (0,0) in OP1/OP2.
+Puts a complex (0,0) in `OP1`/`OP2`.
 
 --|--
 Category:            | Math
@@ -11,7 +11,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1/OP2 = complex (0,0)
-Registers destroyed: | A, HL
+    --- Others:      | `OP1`/`OP2` = complex (0,0)
+Registers destroyed: | `A`, `HL`
 
-OP1 is not modified.
+`OP1` is not modified.

@@ -1,6 +1,6 @@
 # OP2Set8
 
-Sets OP2 = floating point 8.
+Sets `OP2` = floating point 8.
 
 --|--
 Category:            | Math
@@ -11,5 +11,5 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP2 = floating point 8
-Registers destroyed: | A, HL
+    --- Others:      | `OP2` = floating point 8
+Registers destroyed: | `A`, `HL`

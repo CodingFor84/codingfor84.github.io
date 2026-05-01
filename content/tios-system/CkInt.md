@@ -5,7 +5,7 @@ Tests floating-point number to be an integer.
 --|--
 Category:            | Math
 Inputs:              ||
-    --- Registers:   | HL = pointer to the exponent of the number to check
+    --- Registers:   | `HL` = pointer to the exponent of the number to check
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
@@ -13,6 +13,6 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | All
-RAM used:            | OP1 - OP5
+RAM used:            | `OP1` - `OP5`
 
-If exponent of OP1 > 13 then it is considered to be an integer.
+If exponent of `OP1` > 13 then it is considered to be an integer.

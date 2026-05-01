@@ -4,3 +4,6 @@ cache
 
 # temporarily ignore the built site output, as it can be large and is not source content
 content/.vitepress/dist/
+content/tios-system/OLD BACKUPS/OLD BACKUPS.zip
+__pycache__/
+source-material/others/83psysroutines (*).txt

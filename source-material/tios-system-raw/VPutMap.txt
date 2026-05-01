@@ -1,3 +1,4 @@
+
  VPutMap
  Category:    Display
  Description: Displays a character at the current pen location. Uses either the variable
@@ -30,7 +31,5 @@
                                   LD       (penCol),HL      ; set penRow and penCol
                                   LD       A,'C'
                                   B_CALL   VPutMap
-
-
 
 

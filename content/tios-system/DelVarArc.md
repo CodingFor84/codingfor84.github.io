@@ -5,7 +5,7 @@ Deletes a variable from RAM or the archive.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | HL = pointer to symbol table entry of variable to delete <br> DE = pointer to start of data for variable <br> B = archived status <br> 0 = RAM otherwise the ROM page in Flash for the variable
+    --- Registers:   | `HL` = pointer to symbol table entry of variable to delete <br> `DE` = pointer to start of data for variable <br> B = archived status <br> 0 = RAM otherwise the ROM page in Flash for the variable
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

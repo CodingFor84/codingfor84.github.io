@@ -1,6 +1,6 @@
 # ErrD_OP1Not_R
 
-If OP1 is not real, domain error system will take over with message ERR: DOMAIN.
+If `OP1` is not real, domain error system will take over with message ERR: DOMAIN.
 
 --|--
 Category:            | Error
@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | A
+Registers destroyed: | `A`
 
 ### Example
 

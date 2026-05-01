@@ -1,18 +1,20 @@
 # ZeroOP
 
-Sets 11 bytes in OP(x) to 00h. Note that this does not set the value to floating point 0.0.
+Sets 11 bytes in OP(x) to 00h.
+
+Note that this does not set the value to floating point 0.0.
 
 --|--
 Category:            | Math
 Inputs:              ||
-    --- Registers:   | HL = pointer to OP(x), x = 1...6
+    --- Registers:   | `HL` = pointer to OP(x), x = 1...6
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | OP(x) = all 11 bytes 00h
-Registers destroyed: | A (= 0), HL
+Registers destroyed: | `A` (= 0), `HL`
 
 ### Example
 

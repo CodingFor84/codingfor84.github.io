@@ -6,7 +6,7 @@ Closes edit buffer, but does not delete it.
 Category:            | Edit
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | editOpen, (IY + editFlags) set if open
+    --- Flags:       | `editOpen`, (`IY` + `editFlags`) set if open
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None

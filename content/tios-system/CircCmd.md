@@ -6,8 +6,8 @@ Displays the current graph screen and draws a circle on the graph screen given t
 Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | useFastCirc, (IY + plotFlag3) = 1 for fast circle routine that draws the circle in <br> sections simultaneously <br> useFastCirc, (IY + plotFlag3) = 0 for normal circle routine that draws in a <br> circular direction <br> bufferOnly, (IY + plotFlag3) = 1 if draw to the backup buffer plotSScreen, not <br> to the display
-    --- Others:      | FPST = radius, a floating-point number <br> FPS1 = Y value of center, a floating-point number <br> FPS2 = X value of center, a floating-point number <br> The center specified is with respect to the current window settings.
+    --- Flags:       | useFastCirc, (`IY` + plotFlag3) = 1 for fast circle routine that draws the circle in <br> sections simultaneously <br> useFastCirc, (`IY` + plotFlag3) = 0 for normal circle routine that draws in a <br> circular direction <br> bufferOnly, (`IY` + plotFlag3) = 1 if draw to the backup buffer plotSScreen, not <br> to the display
+    --- Others:      | `FPST` = radius, a floating-point number <br> `FPS1` = Y value of center, a floating-point number <br> `FPS2` = X value of center, a floating-point number <br> The center specified is with respect to the current window settings.
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None

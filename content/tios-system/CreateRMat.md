@@ -5,14 +5,14 @@ Creates a real matrix variable in RAM.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | HL = dimension of matrix, (row,col), 99 is maximum row or column
+    --- Registers:   | `HL` = dimension of matrix, (row,col), 99 is maximum row or column
     --- Flags:       | None
-    --- Others:      | OP1 = name of matrix to create
+    --- Others:      | `OP1` = name of matrix to create
 Outputs:             ||
-    --- Registers:   | HL = pointer to variable's symbol table entry <br> DE = pointer to variable's data storage, dimension
+    --- Registers:   | `HL` = pointer to variable's symbol table entry <br> `DE` = pointer to variable's data storage, dimension
     --- Flags:       | None
-    --- Others:      | OP4 = variable's name
-Registers destroyed: | OP1 and OP2
+    --- Others:      | `OP4` = variable's name
+Registers destroyed: | `OP1` and `OP2`
 
 Memory error if not enough free RAM. No checks are made for duplicate or valid names. No initialization of the elements is done, assume random. See section on Creating Variables.
 

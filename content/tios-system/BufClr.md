@@ -5,7 +5,7 @@ Executes the routine [GrBufClr](GrBufClr) on a bitmap of the graph screen other 
 --|--
 Category:            | Graphing and Drawing
 Inputs:              ||
-    --- Registers:   | HL = pointer to start of graph buffer to clear, 768 bytes
+    --- Registers:   | `HL` = pointer to start of graph buffer to clear, 768 bytes
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

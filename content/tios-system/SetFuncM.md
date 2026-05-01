@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Current flags saved with current mode, function mode flags and pointers set <br> up.
-Registers destroyed: | A, BC, DE, HL
+Registers destroyed: | `A`, `BC`, `DE`, `HL`
 
 ### Example
 

@@ -1,6 +1,6 @@
 # Rcl_StatVar
 
-Recalls a statistic result variable to OP1.
+Recalls a statistic result variable to `OP1`.
 
 --|--
 Category:            | Statistics
@@ -11,7 +11,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = stat variable value, floating-point number
+    --- Others:      | `OP1` = stat variable value, floating-point number
 Registers destroyed: | All but the ACC.
 
 The statistic variables are validated by running a regression or one/two variable statistic commands. This routine does not check that the statistic variables are valid. Recalling one when not valid may result in random values.

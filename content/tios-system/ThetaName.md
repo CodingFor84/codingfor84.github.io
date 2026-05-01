@@ -11,7 +11,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = contains variable name for Theta in format required by routine <br> [FindSym](FindSym)
-Registers destroyed: | A, HL
+    --- Others:      | `OP1` = contains variable name for Theta in format required by routine <br> [FindSym](FindSym)
+Registers destroyed: | `A`, `HL`
 
 This routine is used to prepare for a call to routine [FindSym](FindSym).

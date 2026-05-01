@@ -1,6 +1,6 @@
 # AnsName
 
-Loads OP1 with the variable name Ans.
+Loads `OP1` with the variable name Ans.
 
 --|--
 Category:            | Utility
@@ -11,7 +11,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 contains the variable name Ans.
+    --- Others:      | `OP1` contains the variable name Ans.
 Registers destroyed: | All
 
 ### Example

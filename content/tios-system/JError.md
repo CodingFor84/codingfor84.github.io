@@ -1,6 +1,10 @@
 # JError
 
-Entry point into system error routine. This entry is almost always used in conjunction with an error exception handler. After an error exception handler is tripped and control is returned to an application, the application may choose to modify the error by changing the error to another or most likely removing the GoTo option. This entry point is where the application would B_JUMP to continue on with the error after modifying it. See the Error Handers section in Chapter 2.
+Entry point into system error routine. This entry is almost always used in conjunction with an error exception handler.
+
+After an error exception handler is tripped and control is returned to an application, the application may choose to modify the error by changing the error to another or most likely removing the GoTo option. This entry point is where the application would B_JUMP to continue on with the error after modifying it.
+
+See the Error Handers section in Chapter 2.
 
 --|--
 Category:            | Error

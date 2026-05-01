@@ -7,13 +7,13 @@ Category:            | Math
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = floating-point number
+    --- Others:      | `OP1` = floating-point number
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = OP1^3
-Registers destroyed: | A, BC, DE, HL
-RAM used:            | OP1 - OP3
+    --- Others:      | `OP1` = `OP1`^3
+Registers destroyed: | `A`, `BC`, `DE`, `HL`
+RAM used:            | `OP1` - `OP3`
 
 ### Example
 

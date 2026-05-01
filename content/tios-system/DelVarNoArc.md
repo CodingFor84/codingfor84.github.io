@@ -1,11 +1,13 @@
 # DelVarNoArc
 
-Deletes variable from RAM. No archive checking performed.
+Deletes variable from RAM.
+
+No archive checking performed.
 
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | HL = pointer to symbol table entry of variable to delete <br> DE = data pointer to data
+    --- Registers:   | `HL` = pointer to symbol table entry of variable to delete <br> `DE` = data pointer to data
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

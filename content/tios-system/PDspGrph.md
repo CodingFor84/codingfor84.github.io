@@ -6,7 +6,7 @@ Tests if the graph of the current mode needs to be regraphed. If so, the graph i
 Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | bufferOnly, (IY + plotFlag3) = 1 if draw to the backup buffer plotSScreen, not <br> to the display
+    --- Flags:       | bufferOnly, (`IY` + plotFlag3) = 1 if draw to the backup buffer plotSScreen, not <br> to the display
     --- Others:      | Current graph window settings and equations
 Outputs:             ||
     --- Registers:   | None

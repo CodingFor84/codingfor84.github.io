@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | A = first page of application <br> C = number of 16K pages the application uses
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | BC, DE
+Registers destroyed: | `BC`, `DE`
 
 If an application was not found on the given page, C will equal 0.
 

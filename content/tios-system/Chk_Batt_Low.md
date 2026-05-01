@@ -18,7 +18,7 @@ An application should check the battery condition before attempting to archive a
 
 ### Example
 
-Archive variable whose name is in OP1 if batteries are not low:
+Archive variable whose name is in `OP1` if batteries are not low:
 
 ```asm
     B_CALL Chk_Batt_Low  ; check battery level

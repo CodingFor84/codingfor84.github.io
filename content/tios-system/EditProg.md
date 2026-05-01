@@ -1,11 +1,13 @@
 # EditProg
 
-This routine will insert all of free RAM into a Program, Equation, or AppVar. The intent is for the variable to be able to be edited without having to continuously allocate and deallocate memory. Once the edit is completed, a call to [CloseProg](CloseProg) is made to return what is not used back to free RAM.
+This routine will insert all of free RAM into a Program, Equation, or AppVar.
+
+The intent is for the variable to be able to be edited without having to continuously allocate and deallocate memory. Once the edit is completed, a call to [CloseProg](CloseProg) is made to return what is not used back to free RAM.
 
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | DE = pointer to start of variables data storage area
+    --- Registers:   | `DE` = pointer to start of variables data storage area
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

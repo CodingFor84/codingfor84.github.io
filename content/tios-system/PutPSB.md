@@ -5,14 +5,14 @@ Displays a string with a leading length byte residing in RAM, at the current cur
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | HL = pointer to length byte of string followed by the string
-    --- Flags:       | textInverse, (IY + textFlags) = 1 to display in reverse video <br> appTextSave, (IY + appFlags) = 1 to write character to textShadow also. <br> preClrForMode, (IY + newDispF) = 1 to preclear the character space before <br> writing. This is done when toggling <br> between inverted and noninverted.
-    --- Others:      | (curRow) = cursor row position, (0 - 7) <br> (curCol) = cursor column position, (0 - 15)
+    --- Registers:   | `HL` = pointer to length byte of string followed by the string
+    --- Flags:       | `textInverse`, (`IY` + `textFlags`) = 1 to display in reverse video <br> `appTextSave`, (`IY` + `appFlags`) = 1 to write character to textShadow also. <br> `preClrForMode`, (`IY` + newDispF) = 1 to preclear the character space before <br> writing. This is done when toggling <br> between inverted and noninverted.
+    --- Others:      | (`curRow`) = cursor row position, (0 - 7) <br> (`curCol`) = cursor column position, (0 - 15)
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | Carry = 1 if entire string was displayed <br> Carry = 0 if string did not fit in the display
-    --- Others:      | curRow and curCol are updated to the position after the last character <br> displayed.
-Registers destroyed: | All but DE
+    --- Others:      | `curRow` and `curCol` are updated to the position after the last character <br> displayed.
+Registers destroyed: | All but `DE`
 
 It is recommended that this routine be placed in-line so that strings can be displayed from an application without copying them to RAM first. See the Display Routines section in Chapter 2 for further information.
 

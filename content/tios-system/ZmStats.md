@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | graphDraw, (IY + graphFlags) = 1, dirty the graph
+    --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1, dirty the graph
     --- Others:      | Current window settings are moved to ZPrevious. <br> New windows settings set.
 Registers destroyed: | All
 

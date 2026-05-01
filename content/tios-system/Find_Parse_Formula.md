@@ -7,7 +7,7 @@ Category:            | List
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = name of list
+    --- Others:      | `OP1` = name of list
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None

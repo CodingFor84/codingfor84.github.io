@@ -5,13 +5,13 @@ Deletes one or more elements from an existing list, residing in RAM.
 --|--
 Category:            | List
 Inputs:              ||
-    --- Registers:   | A = ListObj if the list has real elements <br> = CListObj if the list has complex elements <br> DE = pointer to start of list's data storage, output of [FindSym](FindSym) <br> HL = number of elements to delete <br> BC = element number to start deleting at
+    --- Registers:   | A = ListObj if the list has real elements <br> = CListObj if the list has complex elements <br> `DE` = pointer to start of list's data storage, output of [FindSym](FindSym) <br> `HL` = number of elements to delete <br> `BC` = element number to start deleting at
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | HL = pointer to start of list's data storage, output of [FindSym](FindSym) <br> DE = new dimension of the list.
+    --- Registers:   | `HL` = pointer to start of list's data storage, output of [FindSym](FindSym) <br> `DE` = new dimension of the list.
     --- Flags:       | None
-    --- Others:      | (insDelPtr) = pointer to start of the list
+    --- Others:      | (`insDelPtr`) = pointer to start of the list
 Registers destroyed: | All
 
 DO NOT ATTEMPT ON AN ARCHIVED LIST. The size bytes of the list are adjusted. All pointers in the symbol table are updated

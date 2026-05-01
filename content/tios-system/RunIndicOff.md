@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | indicRun, (IY+indicFlags) = 0
+    --- Flags:       | indicRun, (`IY`+`indicFlags`) = 0
     --- Others:      | None
 Registers destroyed: | Flag register
 

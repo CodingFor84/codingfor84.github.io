@@ -7,12 +7,12 @@ Category:            | Math
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 + 1 = exponent to convert
+    --- Others:      | `OP1` + 1 = exponent to convert
 Outputs:             ||
-    --- Registers:   | (HL) = OP1 + 1 = |Exp| as hex <br> A = |Exp| as bcd
+    --- Registers:   | (`HL`) = `OP1` + 1 = |Exp| as hex <br> A = |Exp| as bcd
     --- Flags:       | None
-    --- Others:      | OP1 + 1 = |Exp| as hex
-Registers destroyed: | A, BC
+    --- Others:      | `OP1` + 1 = |Exp| as hex
+Registers destroyed: | `A`, `BC`
 
 Overflow Error if |Exp| > 99
 

@@ -5,15 +5,15 @@ Redimensions an existing matrix.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | HL = new dimension of matrix wanted
+    --- Registers:   | `HL` = new dimension of matrix wanted
     --- Flags:       | None
-    --- Others:      | OP1 = name of matrix
+    --- Others:      | `OP1` = name of matrix
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All, iMathPtr1, insDelPtr
-RAM used:            | OP1, OP3
+Registers destroyed: | All, iMathPtr1, `insDelPtr`
+RAM used:            | `OP1`, `OP3`
 
 If not enough room, then a memory error will occur. The space is allocated/deallocated. The pointers are adjusted accordingly. All the new elements are set to 0. The old values of the elements that are not removed are kept. A Matrix cannot be modified if it is archived.
 

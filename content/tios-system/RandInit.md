@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | HL, DE, BC
+Registers destroyed: | `HL`, `DE`, `BC`
 
 Seeds initialized.

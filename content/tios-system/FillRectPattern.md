@@ -6,7 +6,7 @@ Fills a rectangular area on the screen with a pattern.
 Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | H = upper left corner pixel row <br> L = upper left corner pixel column <br> D = lower right corner pixel row <br> E = lower right corner pixel column
-    --- Flags:       | plotLoc, (IY + plotFlags): <br> 0: update display and graph buffer <br> 1: update display only
+    --- Flags:       | plotLoc, (`IY` + `plotFlags`): <br> 0: update display and graph buffer <br> 1: update display only
     --- Others:      | RectFillPHeight = pattern's height in pixel rows (byte, 1 - 8) <br> RectFillPWidth = pattern's width in pixel columns (byte, 1 - 8) <br> RectFillPattern = one-byte for each pattern pixel row <br> Pattern is right justified -- bit 0 is right-most pixel in pattern row. First byte is <br> the top row of the pattern.
 Outputs:             ||
     --- Registers:   | None

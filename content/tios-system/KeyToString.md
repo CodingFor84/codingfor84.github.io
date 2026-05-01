@@ -5,16 +5,16 @@ Converts key to a string value.
 --|--
 Category:            | Edit
 Inputs:              ||
-    --- Registers:   | DE = key <br> D = 0 if a one-byte key
+    --- Registers:   | `DE` = key <br> D = 0 if a one-byte key
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | HL = keyToStrRam (keyForStr + 1)
+    --- Registers:   | `HL` = keyToStrRam (keyForStr + 1)
     --- Flags:       | None
     --- Others:      | keyForStr initialized to string
-Registers destroyed: | AF, BC, DE, HL
+Registers destroyed: | `AF`, `BC`, `DE`, `HL`
 
-Keys are converted to tokens (if possible) and the token string copied to the keyForStr RAM area (18 bytes). HL points to the length byte of the string (in keyToStrRam). See TI83plus.inc for key and token values.
+Keys are converted to tokens (if possible) and the token string copied to the keyForStr RAM area (18 bytes). `HL` points to the length byte of the string (in keyToStrRam). See TI83plus.inc for key and token values.
 
 ### Example
 

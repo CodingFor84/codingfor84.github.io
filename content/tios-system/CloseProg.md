@@ -1,6 +1,8 @@
 # CloseProg
 
-This routine is used after [EditProg](EditProg) to return unused RAM back to free RAM. The size bytes of the variable are updated by this routine. An application should not update them.
+This routine is used after [EditProg](EditProg) to return unused RAM back to free RAM.
+
+The size bytes of the variable are updated by this routine. An application should not update them.
 
 --|--
 Category:            | Memory

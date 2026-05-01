@@ -6,7 +6,7 @@ Draws a circle on the screen given the pixel coordinates of the center and a poi
 Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | useFastCirc, (IY + plotFlag3) = 1 for fast circle routine that draws the circle in <br> sections simultaneously <br> useFastCirc, (IY + plotFlag3) = 0 for normal circle routine that draws in a <br> circular direction <br> plotLoc, (IY + plotFlags) = 1 to draw to the display only <br> plotLoc, (IY + plotFlags) = 0 to draw to display and buffer <br> bufferOnly, (IY + plotFlag3) = 1 to draw to buffer only.
+    --- Flags:       | useFastCirc, (`IY` + plotFlag3) = 1 for fast circle routine that draws the circle in <br> sections simultaneously <br> useFastCirc, (`IY` + plotFlag3) = 0 for normal circle routine that draws in a <br> circular direction <br> plotLoc, (`IY` + `plotFlags`) = 1 to draw to the display only <br> plotLoc, (`IY` + `plotFlags`) = 0 to draw to display and buffer <br> bufferOnly, (`IY` + plotFlag3) = 1 to draw to buffer only.
     --- Others:      | Pixel coordinates for the center and a point on the circle. Coordinate (0,0) is <br> the pixel in the lower left corner of the display, (x,y). <br> (curGX2) = x coordinate of center <br> (curGY2) = y coordinate of center <br> (curGX) = x coordinate of point on the circle <br> (curGY) = y coordinate of point on the circle
 Outputs:             ||
     --- Registers:   | None

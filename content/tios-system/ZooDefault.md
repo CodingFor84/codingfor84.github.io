@@ -1,6 +1,8 @@
 # ZooDefault
 
-Changes the window settings back to the default settings of (-10,10) for both X and Y ranges. The same ZStandard under the ZOOM menu.
+Changes the window settings back to the default settings of (-10,10) for both X and Y ranges.
+
+The same ZStandard under the ZOOM menu.
 
 --|--
 Category:            | Graphing and Drawing
@@ -10,7 +12,7 @@ Inputs:              ||
     --- Others:      | Current window settings
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | graphDraw, (IY + graphFlags) = 1, dirty the graph
+    --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1, dirty the graph
     --- Others:      | New windows settings set to X: -10 to 10, Y: -10 to 10
 Registers destroyed: | All
 

@@ -5,11 +5,11 @@ Deletes RAM from an existing variable. This routine will only delete the RAM. If
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | HL = address of first byte to delete <br> DE = number of bytes to delete
+    --- Registers:   | `HL` = address of first byte to delete <br> `DE` = number of bytes to delete
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | DE = intact <br> BC = amount deleted <br> RAM deleted
+    --- Registers:   | `DE` = intact <br> `BC` = amount deleted <br> RAM deleted
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | All

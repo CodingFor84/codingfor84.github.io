@@ -7,11 +7,11 @@ Category:            | Parser
 Inputs:              ||
     --- Registers:   | ACC = function to execute (see table below)
     --- Flags:       | None
-    --- Others:      | OP1 = fifth argument <br> FPST = fourth argument (pushed onto FPS fourth) <br> FPS1 = third argument (pushed onto FPS third) <br> FPS2 = second argument (pushed onto FPS second) <br> FPS3 = first argument (pushed onto FPS first)
+    --- Others:      | `OP1` = fifth argument <br> `FPST` = fourth argument (pushed onto FPS fourth) <br> `FPS1` = third argument (pushed onto FPS third) <br> `FPS2` = second argument (pushed onto FPS second) <br> `FPS3` = first argument (pushed onto FPS first)
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = result
+    --- Others:      | `OP1` = result
 Registers destroyed: | All
 
 Checks for valid argument types are done. The values pushed onto the FPS are removed. This entry point should only be used if direct access to a particular function is not available. Valid arguments can be gotten from the TI-83 Plus Guidebook.
@@ -39,11 +39,11 @@ Y1Name:    DB EquObj,tVarEqu,tY1,0,0
 Point5:    DB 0,80h,50h,0,0,0,0,0,0
 ```
 
-```
 FiveExec equates and functions
 
-Equate     Function     Equate      Function    Equate       Function
-
-OPSeq      seq(         OPQuad      fnInt(      OPFmin       fmin(
-OPFmax     fMax(
-```
+| Equate | Function |
+| --- | --- |
+| OPSeq | seq( |
+| OPQuad | fnInt( |
+| OPFmin | fmin( |
+| OPFmax | fMax( |

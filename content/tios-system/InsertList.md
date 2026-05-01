@@ -5,13 +5,13 @@ Inserts one or more elements into an existing list, residing in RAM.
 --|--
 Category:            | List
 Inputs:              ||
-    --- Registers:   | A = ListObj if the list has real elements <br> A = CListObj if the list has complex elements <br> DE = pointer to start of list's data storage, output of [FindSym](FindSym) <br> HL = number of elements to insert <br> BC = List element number to insert after
+    --- Registers:   | A = ListObj if the list has real elements <br> A = CListObj if the list has complex elements <br> `DE` = pointer to start of list's data storage, output of [FindSym](FindSym) <br> `HL` = number of elements to insert <br> `BC` = List element number to insert after
     --- Flags:       | CA = 0 to set new elements to 0 <br> CA = 1 to set new elements to 1
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | DE = intact <br> HL = new dimension of the list.
+    --- Registers:   | `DE` = intact <br> `HL` = new dimension of the list.
     --- Flags:       | None
-    --- Others:      | (insDelPtr) = pointer to start of the list
+    --- Others:      | (`insDelPtr`) = pointer to start of the list
 Registers destroyed: | All
 
 DO NOT ATTEMPT ON AN ARCHIVED LIST. A memory error will be generated if insufficient RAM. The size bytes of the list are adjusted. All pointers in the symbol table are updated

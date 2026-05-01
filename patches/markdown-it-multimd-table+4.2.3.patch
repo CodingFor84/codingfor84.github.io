@@ -1,0 +1,17 @@
+diff --git a/node_modules/markdown-it-multimd-table/index.js b/node_modules/markdown-it-multimd-table/index.js
+index 94f48a8..c3266a7 100644
+--- a/node_modules/markdown-it-multimd-table/index.js
++++ b/node_modules/markdown-it-multimd-table/index.js
+@@ -300,6 +300,12 @@ module.exports = function multimd_table_plugin(md, options) {
+         tag = (trToken.meta.type === 0x00100) ? 'thead' : 'tbody';
+         token     = state.push(tag + '_open', tag, 1);
+         token.map = tgroupLines = [ trToken.map[0], 0 ];  // array ref
++        // markdown-it-attrs expects tbody_open.meta to be an object.
++        // For headerless tables there is no thead-derived colsnum metadata,
++        // so only ensure non-null meta to avoid null dereference.
++        if (options.headerless && tag === 'tbody') {
++          token.meta = md.utils.assign({}, token.meta || {});
++        }
+         upTokens  = [];
+       }
+       trToken.block = true;

@@ -10,6 +10,6 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | smartGraph_inv, (IY + smartFlags) is set to invalidate smart graph <br> reTable, (IY + tblFlags) is set to dirty the table, if not graphing <br> graphDraw, (IY + graphFlags) is set to dirty the graph
+    --- Flags:       | smartGraph_inv, (`IY` + `smartFlags`) is set to invalidate smart graph <br> reTable, (`IY` + `tblFlags`) is set to dirty the table, if not graphing <br> `graphDraw`, (`IY` + `graphFlags`) is set to dirty the graph
     --- Others:      | None
 Registers destroyed: | None

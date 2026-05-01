@@ -1,17 +1,17 @@
 # HLTimes9
 
-Multiplies HL by nine.
+Multiplies `HL` by nine.
 
 --|--
 Category:            | Math
 Inputs:              ||
-    --- Registers:   | HL = multiplicand
+    --- Registers:   | `HL` = multiplicand
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | HL = HL * 9 modulo 65536
+    --- Registers:   | `HL` = `HL` * 9 modulo 65536
     --- Flags:       | CA = 1: answer larger than 65535 <br> CA = 0: answer less than 65535
     --- Others:      | None
-Registers destroyed: | BC
+Registers destroyed: | `BC`
 
 None

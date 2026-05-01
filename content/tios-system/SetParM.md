@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Current flags saved with current mode. Parametric mode flags and pointer set <br> up.
-Registers destroyed: | A, BC, DE, HL
+Registers destroyed: | `A`, `BC`, `DE`, `HL`
 
 ### Example
 

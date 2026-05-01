@@ -1,6 +1,14 @@
 # JForceCmdNoChar
 
-Exits the Application and returns to the home screen. This should not be used to exit an application if the TI-83 Plus system monitor is closing the application due to link activity or turning off. This routine will be the used in most applications to Close the application and return control to the TI-83 Plus system. Before an application jumps to this entry point it must make certain the systems monitor vectors are set to the Application loader context. See Entering and Exiting an Application Properly.
+Exits the Application and returns to the home screen.
+
+This should not be used to exit an application if the TI-83 Plus system monitor is closing the application due to link activity or turning off.
+
+This routine will be the used in most applications to Close the application and return control to the TI-83 Plus system.
+
+Before an application jumps to this entry point it must make certain the systems monitor vectors are set to the Application loader context.
+
+See Entering and Exiting an Application Properly.
 
 --|--
 Category:            | Utility
@@ -18,11 +26,7 @@ Only use a B_JUMP with this entry point. This can be used by an application anyt
 
 ### Example
 
-```asm
-    Set the monitor vectors to the Application loader and exit the application and
-```
-
-return control to the home screen.
+Set the monitor vectors to the Application loader and exit the application and return control to the home screen.
 
 ```asm
 Exit_App:

@@ -7,10 +7,10 @@ Category:            | Math
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = floating point
+    --- Others:      | `OP1` = floating point
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = inverse sine (floating point)
+    --- Others:      | `OP1` = inverse sine (floating point)
 Registers destroyed: | All
-RAM used:            | OP1, OP2, OP3, OP4, OP5
+RAM used:            | `OP1`, `OP2`, `OP3`, `OP4`, `OP5`

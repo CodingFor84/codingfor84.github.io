@@ -5,16 +5,16 @@ Read two consecutive bytes of data from any ROM page. The main use of this routi
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | B = ROM page of first of two bytes to read <br> HL = address of byte on the ROM page, <br> (4000h-7FFFh)
+    --- Registers:   | B = ROM page of first of two bytes to read <br> `HL` = address of byte on the ROM page, <br> (4000h-7FFFh)
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | E = first byte read <br> D = second byte read
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | DE, C
+Registers destroyed: | `DE`, C
 
-B, HL are set to the address of the second byte read. If the second byte of data is not on the same ROM page as the first, the switch to the next ROM page is handled. See the [LoadCIndPaged](LoadCIndPaged) routine. Also, see the Accessing Archived Variables Without Unarchiving section in Chapter 2.
+B, `HL` are set to the address of the second byte read. If the second byte of data is not on the same ROM page as the first, the switch to the next ROM page is handled. See the [LoadCIndPaged](LoadCIndPaged) routine. Also, see the Accessing Archived Variables Without Unarchiving section in Chapter 2.
 
 ### Example
 

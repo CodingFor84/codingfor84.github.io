@@ -5,11 +5,11 @@ Checks if an imputed amount of RAM is available. This routine will also attempt 
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | HL = amount of RAM to check for being available
+    --- Registers:   | `HL` = amount of RAM to check for being available
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | DE = amount of RAM to check for being available
+    --- Registers:   | `DE` = amount of RAM to check for being available
     --- Flags:       | CA = one (set) if there is insufficient RAM available
     --- Others:      | None
 Registers destroyed: | All

@@ -1,15 +1,15 @@
 # StoSysTok
 
-Stores a value in OP1 to system variable specified by token number in the accumulator.
+Stores a value in `OP1` to system variable specified by token number in the accumulator.
 
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | A = system variable token number <br> OP1 = real number to save
+    --- Registers:   | A = system variable token number <br> `OP1` = real number to save
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | OP1 = contents of system variable
+    --- Registers:   | `OP1` = contents of system variable
     --- Flags:       | None
     --- Others:      | None
 

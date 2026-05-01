@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | Z = 1 (edit buffer is empty) <br> = 0 (edit buffer is not empty)
     --- Others:      | None
-Registers destroyed: | A, DE, HL
+Registers destroyed: | `A`, `DE`, `HL`
 
 This module is essentially a B_Call to isAtBtm followed by a B_Call to isAtTop. Refer to isAtTop, isAtBtm modules for additional operational details.

@@ -7,13 +7,13 @@ Category:            | Math
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = floating-point number to round
+    --- Others:      | `OP1` = floating-point number to round
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = Int (OP1)
+    --- Others:      | `OP1` = Int (`OP1`)
 Registers destroyed: | All
-RAM used:            | OP1
+RAM used:            | `OP1`
 
 The mantissa sign of the input has no affect on the result.
 

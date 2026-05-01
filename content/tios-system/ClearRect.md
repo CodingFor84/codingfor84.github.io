@@ -6,7 +6,7 @@ Clears a rectangular area on the screen (to Pixel off).
 Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | H = upper left corner pixel row <br> L = upper left corner pixel column <br> D = lower right corner pixel row <br> E = lower right corner pixel column
-    --- Flags:       | plotLoc, (IY + plotFlags): <br> 0: update display and graph buffer <br> 1: update display only
+    --- Flags:       | plotLoc, (`IY` + `plotFlags`): <br> 0: update display and graph buffer <br> 1: update display only
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None

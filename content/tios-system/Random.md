@@ -11,8 +11,8 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = floating point random number
+    --- Others:      | `OP1` = floating point random number
 Registers destroyed: | All
-RAM used:            | OP1 - OP3
+RAM used:            | `OP1` - `OP3`
 
 See [RnFx](RnFx) and [Round](Round) routines.

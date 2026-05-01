@@ -1,6 +1,6 @@
 # ClrOP1S
 
-Clears the mantissa sign bit in OP1.
+Clears the mantissa sign bit in `OP1`.
 
 --|--
 Category:            | Math

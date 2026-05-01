@@ -7,14 +7,14 @@ Category:            | Display
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | curRow, curCol point to screen position.
+    --- Others:      | `curRow`, `curCol` point to screen position.
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | None, saves registers beforehand.
 
-curRow, curCol are also saved and restored. If the sEditRunning, (IY + apiFlg3) flag is set (sfont running).
+`curRow`, `curCol` are also saved and restored. If the sEditRunning, (`IY` + apiFlg3) flag is set (sfont running).
 
 ### Example
 

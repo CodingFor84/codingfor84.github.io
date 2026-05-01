@@ -5,11 +5,11 @@ If not enough memory, memory error system will take over with message ERR: MEMOR
 --|--
 Category:            | Error
 Inputs:              ||
-    --- Registers:   | HL = number of bytes needed.
+    --- Registers:   | `HL` = number of bytes needed.
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | DE = Amount of memory requested.
+    --- Registers:   | `DE` = Amount of memory requested.
     --- Flags:       | CA = 1 if not enough room.
     --- Others:      | None
 

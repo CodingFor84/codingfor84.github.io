@@ -1,19 +1,21 @@
 # FindAlphaDn
 
-This is used to search the symbol table, for all of the variables of a certain type, alphabetically in descending order. Each call to this routine returns the variable name preceding the one input in OP1.
+This is used to search the symbol table, for all of the variables of a certain type, alphabetically in descending order.
+
+Each call to this routine returns the variable name preceding the one input in `OP1`.
 
 --|--
 Category:            | Memory
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = variable name to find the previous before, usually output from the last <br> call to this routine. <br> (OP1) must have the type of variable searching for set. <br> The name input in order to have the very last name for a certain type varies by <br> the variable's type: <br> Real, Complex, Programs, AppVars, Group Vars: <br> OP1       +1       +2  +3       +4   +5  +6    +7   +8 <br> Object    0FEh     ?   ?        ?    ?   ?     ?    ? <br> Type <br> All other types: <br> OP1       +1          +2         +3   +4   +5  +6 +7    +8 <br> Object    variable    0FEh       ?    ?    ?   ?  ?     ? <br> Type      token
+    --- Others:      | `OP1` = variable name to find the previous before, usually output from the last <br> call to this routine. <br> (`OP1`) must have the type of variable searching for set. <br> The name input in order to have the very last name for a certain type varies by <br> the variable's type: <br> Real, Complex, Programs, AppVars, Group Vars: <br> `OP1`       +1       +2  +3       +4   +5  +6    +7   +8 <br> Object    0FEh     ?   ?        ?    ?   ?     ?    ? <br> Type <br> All other types: <br> `OP1`       +1          +2         +3   +4   +5  +6 +7    +8 <br> Object    variable    0FEh       ?    ?    ?   ?  ?     ? <br> Type      token
 Outputs:             ||
-    --- Registers:   | If a previous variable name is found then: <br> HL = pointer to the symbol table entry of the variable found
+    --- Registers:   | If a previous variable name is found then: <br> `HL` = pointer to the symbol table entry of the variable found
     --- Flags:       | CA = 0 if a previous variable name was found <br> = 1 if no previous variable name exists
-    --- Others:      | If a previous variable name is found then: <br> OP1 and OP3 = the variable name found <br> Otherwise : <br> OP1 = variable name input
+    --- Others:      | If a previous variable name is found then: <br> `OP1` and `OP3` = the variable name found <br> Otherwise : <br> `OP1` = variable name input
 Registers destroyed: | All
-RAM used:            | OP2, OP3 <br> upDownPtr -- two byte pointer
+RAM used:            | `OP2`, `OP3` <br> `upDownPtr` -- two byte pointer
 
 ProgObj, ProtProgObj, and TempProgObj are grouped together. ListObj and CListObj are grouped together. NewEquObj and EquObj are grouped together. See [FindAlphaUp](FindAlphaUp), [SrchVLstUp](SrchVLstUp), [SrchVLstDn](SrchVLstDn).
 

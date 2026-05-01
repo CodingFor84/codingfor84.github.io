@@ -7,11 +7,11 @@ Category:            | Parser
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = name of equation or program to execute
+    --- Others:      | `OP1` = name of equation or program to execute
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | If executed an equation, then OP1 and Ans contain the result. <br> If executed a program, then no result is returned. <br> Errors will be generated during parsing -- to avoid them from being displayed, <br> install an error handler before parsing.
+    --- Others:      | If executed an equation, then `OP1` and Ans contain the result. <br> If executed a program, then no result is returned. <br> Errors will be generated during parsing -- to avoid them from being displayed, <br> install an error handler before parsing.
 Registers destroyed: | All
 
 See the Parsing Function, Temporary Variables section in Chapter 2 for further information.

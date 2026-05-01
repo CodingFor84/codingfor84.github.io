@@ -26,6 +26,39 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 - `npm run serve` — serve the built site locally.
 - `npm run build-and-serve` — build and then serve the site.
 
+## TI-OS Routine Generation Workflow
+
+- The current authoritative TI-OS routine generator is `generate_routine_docs_v3.py`.
+- The source input for this pipeline is `source-material/83psysroutines.txt`.
+- Generation is two-stage:
+	1. Raw export stage writes exact per-routine text files to `source-material/tios-system-raw/`.
+	2. Markdown stage converts raw files to `content/tios-system/*.md`.
+- Raw export is intended to preserve source content exactly (no normalization or text cleanup in raw files).
+- Markdown conversion may normalize problematic conversion artifacts for readability.
+
+### Regeneration rules
+
+- Prefer fixing conversion issues in `generate_routine_docs_v3.py` and re-running generation, instead of hand-editing generated routine pages.
+- Do not re-introduce a standalone post-processing linker pass; routine cross-linking is integrated in the generator.
+- Keep links out of fenced code blocks.
+- Do not overwrite these manually maintained files in `content/tios-system/`:
+	- `index.md`
+	- `Bit_VertSplit.md`
+	- `CheckSplitFlag.md`
+	- `ClearRow.md`
+	- `ClrLCD.md`
+
+### Routine doc generation command
+
+- Run from repo root:
+	- `python generate_routine_docs_v3.py`
+
+### Validation after regeneration
+
+- Build docs to confirm there are no rendering/build regressions:
+	- `npm run build`
+- If shell policy blocks npm execution in PowerShell, use `cmd /c npm run build`.
+
 ## Agent guidance
 
 - If any instruction is unclear, conflicting, confusing, or there multiple ways to interpret something, ask for clarification before proceeding. If possible, use the `askQuestions` tool to do this.

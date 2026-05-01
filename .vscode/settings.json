@@ -1,5 +1,7 @@
 {
 	"files.exclude": {
 		"**/dist": true
-	}
+	},
+	"editor.detectIndentation": false,
+	"editor.insertSpaces": true
 }

@@ -26,10 +26,10 @@ OUTPUT_DIR = ROOT_DIR / 'content' / 'tios-system'
 # Manually crafted template files - never overwrite.
 PRESERVED = {
     'index.md',
-    'Bit_VertSplit.md',
-    'CheckSplitFlag.md',
-    'ClearRow.md',
-    'ClrLCD.md',
+    # 'Bit_VertSplit.md',
+    # 'CheckSplitFlag.md',
+    # 'ClearRow.md',
+    # 'ClrLCD.md',
 }
 
 MIN_LINK_NAME_LEN = 4
@@ -55,6 +55,16 @@ LABEL_ONLY_RE = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*:$')
 LABEL_WITH_CODE_RE = re.compile(r'^([A-Za-z_][A-Za-z0-9_]*:)\s+(.+)$')
 TABLE_ROW_RE = re.compile(r'^[A-Za-z0-9_>\-\(\)!\+\^]+(?:\s{2,}\S+){2,}$')
 TABLE_OPCODE_ROW_RE = re.compile(r'^(?:OP|t)[A-Za-z0-9_]+\b')
+
+MONOSPACE_RE = re.compile(
+    r'\b(?:AF|BC|DE|HL|SP|PC|IX|IY)\b'
+    r'|\b(?:OP\d{1,2}|FPS\d{1,2}|FPST)\b'
+    r'|\b(?:penCol|penRow|curRow|curCol|fracDrawLFont|textInverse|textEraseBelow|'
+    r'textWrite|textFlags|sGrFlags|fontFlags|editOpen|editFlags)\b'
+    r'|\b[a-z][A-Za-z0-9]*(?:Flags|Flag|Flg|Row|Col|Mode|Counter|Ptr|Addr|'
+    r'Lock|Open|Write|Save|Override|Split|Able|Draw)\b'
+    r'|\b(?:Sin|Cos|Tan|ASin|ACos|ATan|ln|log|sqrt)\('
+)
 
 
 ASM_OPS = {
@@ -282,6 +292,8 @@ def parse_fields(lines):
             blank_seen = True
             if state in ('remarks', 'example'):
                 acc[state].append('')
+            elif state == 'description':
+                acc[state].append('')
             elif state == 'example':
                 acc['example'].append('')
             continue
@@ -300,6 +312,44 @@ def parse_fields(lines):
         cleaned = [part for part in parts if part]
         return ' '.join(cleaned)
 
+    def should_split_description(line, next_line):
+        current = line.strip()
+        following = next_line.strip()
+        if not current or not following:
+            return False
+        if not current.endswith('.'):
+            return False
+        # Heuristic: if this sentence-ending line could still fit the next word,
+        # the source likely intended a paragraph break at this line boundary.
+        if len(current) > 88:
+            return False
+        next_word = following.split()[0]
+        return (len(current) + 1 + len(next_word)) <= 88
+
+    def join_description(parts):
+        paragraphs = []
+        current = []
+
+        for index, part in enumerate(parts):
+            stripped = part.strip()
+            if not stripped:
+                if current:
+                    paragraphs.append(' '.join(current))
+                    current = []
+                continue
+
+            current.append(stripped)
+
+            next_line = parts[index + 1] if index + 1 < len(parts) else ''
+            if should_split_description(stripped, next_line):
+                paragraphs.append(' '.join(current))
+                current = []
+
+        if current:
+            paragraphs.append(' '.join(current))
+
+        return '\n\n'.join(paragraphs)
+
     def join_cell(parts):
         cleaned = [part for part in parts if part]
         return ' <br> '.join(cleaned) if cleaned else ''
@@ -317,7 +367,7 @@ def parse_fields(lines):
 
     return {
         'category': join_inline(acc['category']),
-        'description': join_inline(acc['description']),
+        'description': join_description(acc['description']),
         'inputs_registers': join_cell(acc['inputs_registers']),
         'inputs_flags': join_cell(acc['inputs_flags']),
         'inputs_others': join_cell(acc['inputs_others']),
@@ -338,6 +388,13 @@ def classify_content_line(line):
     if not stripped:
         return 'blank'
 
+    if stripped.startswith('Combinations Available:'):
+        return 'table'
+    if stripped in ('(x)', '(y)', 'Byte', 'Btye'):
+        return 'table'
+    if re.match(r'^\d{2}\s{2,}\S+', stripped):
+        return 'table'
+
     if stripped.endswith('equates and functions'):
         return 'table'
     if stripped.startswith('Equate') and 'Function' in stripped:
@@ -352,6 +409,10 @@ def classify_content_line(line):
     if stripped.startswith('Same as:'):
         return 'prose'
     if stripped.startswith('Set ') and '=' in stripped:
+        return 'prose'
+    if stripped.startswith('Set ') and '=' not in stripped and len(stripped.split()) > 3:
+        return 'prose'
+    if stripped.startswith('Set the '):
         return 'prose'
     if stripped.startswith(('Display ', 'Draw ', 'Parse ', 'Copy ', 'Delete ', 'Find ', 'A loop ', 'To ')):
         return 'prose'
@@ -457,7 +518,114 @@ def render_prose(lines):
     return '\n\n'.join(paragraphs)
 
 
+def split_table_cells(line):
+    stripped = line.strip()
+    if not stripped:
+        return []
+    return [cell for cell in re.split(r'\s{2,}', stripped) if cell]
+
+
+def render_markdown_table(headers, rows):
+    if not headers:
+        return ''
+
+    width = len(headers)
+    normalized_rows = []
+    for row in rows:
+        padded = list(row[:width]) + [''] * max(0, width - len(row))
+        normalized_rows.append(padded[:width])
+
+    header_line = '| ' + ' | '.join(headers) + ' |'
+    sep_line = '| ' + ' | '.join(['---'] * width) + ' |'
+    body_lines = ['| ' + ' | '.join(row) + ' |' for row in normalized_rows]
+    return '\n'.join([header_line, sep_line] + body_lines)
+
+
+def try_render_wrapped_pair_table(lines):
+    cleaned = [line.strip() for line in lines if line.strip()]
+    if len(cleaned) < 3:
+        return None
+
+    title = None
+    header_index = 0
+    if cleaned[0].endswith('equates and functions'):
+        title = cleaned[0]
+        header_index = 1
+
+    if header_index >= len(cleaned):
+        return None
+
+    header_cells = split_table_cells(cleaned[header_index])
+    if len(header_cells) < 4 or len(header_cells) % 2 != 0:
+        return None
+
+    first_left = header_cells[0].lower()
+    first_right = header_cells[1].lower()
+    repeating_pair = True
+    for index in range(2, len(header_cells), 2):
+        if header_cells[index].lower() != first_left or header_cells[index + 1].lower() != first_right:
+            repeating_pair = False
+            break
+
+    if not repeating_pair:
+        return None
+
+    rows = []
+    equate_token_re = re.compile(r'\bOP[A-Za-z0-9_]+\b|\bt[A-Z][A-Za-z0-9_]*\b|\bPacos\b|\bOpnegate\b')
+    for line in cleaned[header_index + 1:]:
+        if line.startswith('Note:'):
+            break
+
+        matches = list(equate_token_re.finditer(line))
+        if not matches:
+            continue
+
+        for index, match in enumerate(matches):
+            left = match.group(0).strip()
+            right_start = match.end()
+            right_end = matches[index + 1].start() if index + 1 < len(matches) else len(line)
+            right = line[right_start:right_end].strip()
+            if left or right:
+                rows.append([left, right])
+
+    if not rows:
+        return None
+
+    table = render_markdown_table(header_cells[:2], rows)
+    if title:
+        return title + '\n\n' + table
+    return table
+
+
+def try_render_byte_table(lines):
+    cleaned = [line.strip() for line in lines if line.strip()]
+    if not cleaned:
+        return None
+
+    has_byte_marker = any(line in ('Byte', 'Btye') for line in cleaned)
+    byte_rows = []
+    for line in cleaned:
+        if line in ('Byte', 'Btye'):
+            continue
+        match = re.match(r'^(\d{2})\s{2,}(.+)$', line)
+        if match:
+            byte_rows.append([match.group(1), match.group(2).strip()])
+
+    if not has_byte_marker or len(byte_rows) < 2:
+        return None
+
+    return render_markdown_table(['Byte', 'Description'], byte_rows)
+
+
 def render_preformatted(lines):
+    wrapped_pair_table = try_render_wrapped_pair_table(lines)
+    if wrapped_pair_table:
+        return wrapped_pair_table
+
+    byte_table = try_render_byte_table(lines)
+    if byte_table:
+        return byte_table
+
     nonblank = [line for line in lines if line.strip()]
     if not nonblank:
         return ''
@@ -602,6 +770,59 @@ def render_mixed_section(text):
     return '\n\n'.join(rendered_parts)
 
 
+def format_registers_destroyed(value):
+    # Scope single-letter accumulator wrapping to the Registers destroyed field only.
+    return re.sub(r'(?<!`)\bA\b(?!`)', r'`A`', value)
+
+
+def maybe_build_exchange_matrix(group_names):
+    if not group_names:
+        return None
+
+    pairs = []
+    for name in group_names:
+        match = re.fullmatch(r'(OP\d+)Ex(OP\d+)', name)
+        if not match:
+            return None
+        left = match.group(1)
+        right = match.group(2)
+        pairs.append((left, right))
+
+    if not pairs:
+        return None
+
+    registers = sorted({reg for pair in pairs for reg in pair}, key=lambda token: int(token[2:]))
+    matrix = {left: {right: False for right in registers} for left in registers}
+    for left, right in pairs:
+        matrix[left][right] = True
+        matrix[right][left] = True
+
+    headers = ['(x)'] + ['`' + reg + '`' for reg in registers]
+    rows = []
+    for left in registers:
+        row = ['`' + left + '`']
+        for right in registers:
+            row.append('X' if matrix[left][right] else '')
+        rows.append(row)
+
+    return 'Combinations Available:\n\n' + render_markdown_table(headers, rows)
+
+
+def render_remarks_with_overrides(remarks_text, group_names):
+    if not remarks_text.strip():
+        return ''
+
+    exchange_matrix = maybe_build_exchange_matrix(group_names)
+    if exchange_matrix and 'Combinations Available:' in remarks_text:
+        before, _sep, _after = remarks_text.partition('Combinations Available:')
+        before_rendered = render_mixed_section(before)
+        if before_rendered:
+            return before_rendered + '\n\n' + exchange_matrix
+        return exchange_matrix
+
+    return render_mixed_section(remarks_text)
+
+
 # -- Markdown generation ------------------------------------------------------
 
 def cell(value, fallback='None'):
@@ -636,6 +857,39 @@ def add_links_to_segment(text, pattern):
     return ''.join(output)
 
 
+def add_monospace_to_segment(text):
+    if not text:
+        return text
+
+    output = []
+    position = 0
+    for match in PROTECT_RE.finditer(text):
+        plain = text[position:match.start()]
+        if plain:
+            updated = MONOSPACE_RE.sub(lambda m: '`' + m.group(0) + '`', plain)
+            output.append(updated)
+        output.append(match.group(0))
+        position = match.end()
+
+    tail = text[position:]
+    if tail:
+        updated = MONOSPACE_RE.sub(lambda m: '`' + m.group(0) + '`', tail)
+        output.append(updated)
+
+    return ''.join(output)
+
+
+def add_monospace_to_markdown(markdown):
+    parts = FENCE_RE.split(markdown)
+    output = []
+    for index, part in enumerate(parts):
+        if index % 2 == 1:
+            output.append(part)
+        else:
+            output.append(add_monospace_to_segment(part))
+    return ''.join(output)
+
+
 def add_links_to_markdown(markdown, current_name, all_names):
     candidates = [
         name for name in all_names
@@ -656,12 +910,17 @@ def add_links_to_markdown(markdown, current_name, all_names):
     return ''.join(output)
 
 
-def generate_markdown(name, fields, routine_names):
+def generate_markdown(name, fields, routine_names, group_names=None):
     parts = ['# ' + name, '']
 
     description = fields.get('description', '').strip()
     if description:
         parts.append(description)
+        parts.append('')
+
+    if group_names and len(group_names) > 1:
+        see_also = ', '.join('[' + group_name + '](' + group_name + ')' for group_name in group_names)
+        parts.append('See also: ' + see_also)
         parts.append('')
 
     parts.append('--|--')
@@ -681,13 +940,13 @@ def generate_markdown(name, fields, routine_names):
 
     registers_destroyed = fields.get('registers_destroyed', '').strip()
     if registers_destroyed:
-        parts.append('Registers destroyed: | ' + registers_destroyed)
+        parts.append('Registers destroyed: | ' + format_registers_destroyed(registers_destroyed))
 
     ram_used = fields.get('ram_used', '').strip()
     if ram_used:
         parts.append('RAM used:            | ' + ram_used)
 
-    remarks = render_mixed_section(fields.get('remarks', ''))
+    remarks = render_remarks_with_overrides(fields.get('remarks', ''), group_names)
     if remarks:
         parts.append('')
         parts.append(remarks)
@@ -700,6 +959,7 @@ def generate_markdown(name, fields, routine_names):
         parts.append(example)
 
     markdown = '\n'.join(parts).rstrip() + '\n'
+    markdown = add_monospace_to_markdown(markdown)
     return add_links_to_markdown(markdown, name, routine_names)
 
 
@@ -740,8 +1000,8 @@ def main():
                 errors.append((name, 'Could not parse raw block'))
                 continue
 
-            _names, fields = parsed
-            markdown = generate_markdown(name, fields, routine_names)
+            names_from_block, fields = parsed
+            markdown = generate_markdown(name, fields, routine_names, names_from_block)
 
             with open(OUTPUT_DIR / destination_name, 'w', encoding='utf-8', newline='') as handle:
                 handle.write(markdown)

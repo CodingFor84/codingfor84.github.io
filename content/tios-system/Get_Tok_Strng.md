@@ -1,19 +1,19 @@
 # Get_Tok_Strng
 
-Copy a token's string to OP3 and return the number of characters in the string.
+Copy a token's string to `OP3` and return the number of characters in the string.
 
 --|--
 Category:            | Utility
 Inputs:              ||
-    --- Registers:   | HL = pointer to either a one or two byte token
+    --- Registers:   | `HL` = pointer to either a one or two byte token
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | A = number of characters in the token's string <br> BC = also contains the number of characters in the token's string <br> HL = address of OP3, location the string was copied to
+    --- Registers:   | A = number of characters in the token's string <br> `BC` = also contains the number of characters in the token's string <br> `HL` = address of `OP3`, location the string was copied to
     --- Flags:       | None
-    --- Others:      | String copied to RAM, starting at OP3
+    --- Others:      | String copied to RAM, starting at `OP3`
 Registers destroyed: | All
-RAM used:            | OP3 - OP3 + (length of string)
+RAM used:            | `OP3` - `OP3` + (length of string)
 
 ### Example
 

@@ -5,13 +5,13 @@ Increments the size of an existing list in RAM by adding one element at the end 
 --|--
 Category:            | List
 Inputs:              ||
-    --- Registers:   | A           = ListObj if the list has real elements <br> = CListObj if the list has complex elements <br> DE          = pointer to start of list's data storage, output of [FindSym](FindSym)
+    --- Registers:   | A           = ListObj if the list has real elements <br> = CListObj if the list has complex elements <br> `DE`          = pointer to start of list's data storage, output of [FindSym](FindSym)
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | DE = intact <br> HL = new dimension of the list
+    --- Registers:   | `DE` = intact <br> `HL` = new dimension of the list
     --- Flags:       | None
-    --- Others:      | (insDelPtr) = pointer to start of the list
+    --- Others:      | (`insDelPtr`) = pointer to start of the list
 Registers destroyed: | All
 
 DO NOT ATTEMPT ON AN ARCHIVED LIST. A memory error will be generated if insufficient RAM. The size bytes of the list are adjusted. All pointers in the symbol table are updated.

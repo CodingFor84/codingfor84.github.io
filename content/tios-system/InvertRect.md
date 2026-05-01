@@ -7,7 +7,7 @@ Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | H = upper left corner pixel row <br> L = upper left corner pixel column <br> D = lower right corner pixel row <br> E = lower right corner pixel column
     --- Flags:       | None
-    --- Others:      | plotLoc, (IY + plotFlags): <br> 0: update display and graph buffer <br> 1: update display only
+    --- Others:      | plotLoc, (`IY` + `plotFlags`): <br> 0: update display and graph buffer <br> 1: update display only
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None

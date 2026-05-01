@@ -1,18 +1,18 @@
 # OP2SetA
 
-Sets OP2 = floating-point value between 0 and 9.9.
+Sets `OP2` = floating-point value between 0 and 9.9.
 
 --|--
 Category:            | Math
 Inputs:              ||
-    --- Registers:   | ACC = two digits of mantissa to set OP2 to
+    --- Registers:   | ACC = two digits of mantissa to set `OP2` to
     --- Flags:       | None
-    --- Others:      | OP2 set to floating-point value
+    --- Others:      | `OP2` set to floating-point value
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | A, HL
+Registers destroyed: | `A`, `HL`
 
 ### Example
 

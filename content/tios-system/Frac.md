@@ -7,13 +7,13 @@ Category:            | Math
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = floating-point number
+    --- Others:      | `OP1` = floating-point number
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = floating-point result
+    --- Others:      | `OP1` = floating-point result
 Registers destroyed: | All
-RAM used:            | OP1
+RAM used:            | `OP1`
 
 No rounding; for example, Frac (1.5) = .5
 

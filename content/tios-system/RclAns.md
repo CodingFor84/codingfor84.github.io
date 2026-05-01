@@ -1,6 +1,6 @@
 # RclAns
 
-Recalls answer to OP1[,OP2] or at least set up pointers to it.
+Recalls answer to `OP1`[,`OP2`] or at least set up pointers to it.
 
 --|--
 Category:            | Utility
@@ -11,8 +11,8 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1[,OP2] if real [or complex]
-Registers destroyed: | AF, BC, DE, HL,
+    --- Others:      | `OP1`[,`OP2`] if real [or complex]
+Registers destroyed: | `AF`, `BC`, `DE`, `HL`,
 
 Entire code:
 
@@ -23,7 +23,7 @@ Entire code:
                   ; info
 ```
 
-[AnsName](AnsName) puts the name of Ans into OP1 = 00h,tAns,00h,00h,.....00h = 00h,072h,00h,00h,.....00h [RclVarSym](RclVarSym) will recall the contents of the variable to OP1 if it is real, to OP1 and OP2 if the variable is complex and otherwise leaves the name as is in OP1 and returns HL as the symbol table pointer and DE as the data pointer as in [ChkFindSym](ChkFindSym).
+[AnsName](AnsName) puts the name of Ans into `OP1` = 00h,tAns,00h,00h,.....00h = 00h,072h,00h,00h,.....00h [RclVarSym](RclVarSym) will recall the contents of the variable to `OP1` if it is real, to `OP1` and `OP2` if the variable is complex and otherwise leaves the name as is in `OP1` and returns `HL` as the symbol table pointer and `DE` as the data pointer as in [ChkFindSym](ChkFindSym).
 
 ### Example
 

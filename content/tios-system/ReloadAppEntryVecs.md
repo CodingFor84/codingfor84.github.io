@@ -1,6 +1,10 @@
 # ReloadAppEntryVecs
 
-Sets the system monitor vector table to the Application loader context. This routine is used by advanced applications that override the system monitor vector table. This routine should be called by the application just before exiting. This routine should only be used by applications, not ASM programs.
+Sets the system monitor vector table to the Application loader context.
+
+This routine is used by advanced applications that override the system monitor vector table. This routine should be called by the application just before exiting.
+
+This routine should only be used by applications, not ASM programs.
 
 --|--
 Category:            | Utility

@@ -5,13 +5,13 @@ Executes the basic GetCalc command to retrieve a variable from another TI-83 Plu
 --|--
 Category:            | IO
 Inputs:              ||
-    --- Registers:   | OP1 = name of variable to attempt to retrieve
+    --- Registers:   | `OP1` = name of variable to attempt to retrieve
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | comFailed, (IY + getSendFlg) = 0 if variable received <br> comFailed, (IY + getSendFlg) = 1 if variable not received <br> Variable updated or created if received
+    --- Others:      | comFailed, (`IY` + `getSendFlg`) = 0 if variable received <br> comFailed, (`IY` + `getSendFlg`) = 1 if variable not received <br> Variable updated or created if received
 Registers destroyed: | All
 
 Variables can be received from both an TI-83 Plus and a TI-83.

@@ -6,7 +6,7 @@ Clears the display entirely ignoring split screen settings. If textShadow is in 
 Category:            | Display
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | appTextSave, (IY + appFlags) = 1 if the textShadow is to be cleared also
+    --- Flags:       | `appTextSave`, (`IY` + `appFlags`) = 1 if the textShadow is to be cleared also
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None

@@ -5,14 +5,14 @@ Computes the size, in bytes, of the data portion of a variable in RAM.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | ACC = data type <br> HL = pointer to first byte of data storage
+    --- Registers:   | ACC = data type <br> `HL` = pointer to first byte of data storage
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | DE = size of data storage in bytes <br> HL = intact
+    --- Registers:   | `DE` = size of data storage in bytes <br> `HL` = intact
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | A, BC
+Registers destroyed: | `A`, `BC`
 
 This routine cannot be used on archived variables or applications. If the variable's data area has size information, like a list has two-bytes for number of elements, then those bytes are included in the computation.
 

@@ -1,6 +1,8 @@
 # VtoWHLDE
 
-In the current graph window converts a pixel point to its corresponding X and Y values, floating-point numbers. The graph must be up to date for this routine to return correct values.
+In the current graph window converts a pixel point to its corresponding X and Y values, floating-point numbers.
+
+The graph must be up to date for this routine to return correct values.
 
 --|--
 Category:            | Graphing and Drawing
@@ -11,8 +13,8 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = floating-point value representing X pixel coordinate <br> OP4 = floating-point value representing Y pixel coordinate
+    --- Others:      | `OP1` = floating-point value representing X pixel coordinate <br> `OP4` = floating-point value representing Y pixel coordinate
 Registers destroyed: | All
-RAM used:            | OP1, OP2, OP3, OP4
+RAM used:            | `OP1`, `OP2`, `OP3`, `OP4`
 
 The bottom row of pixels is not used. Graph is up to date.

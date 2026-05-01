@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Error if nonreal input to command. <br> Screen will have data type error menu.
-Registers destroyed: | A, B
+Registers destroyed: | `A`, B
 
 ### Example
 

@@ -1,19 +1,23 @@
 # FormBase
 
-Converts a RealObj (single floating-point number) in OP1 into a displayable string. Use the current mode settings SCI, ENG, NORMAL and FIX setting to format the string. The output can also be formatted as a fraction or a Degrees, Minutes, Seconds (DMS) number.
+Converts a RealObj (single floating-point number) in `OP1` into a displayable string.
+
+Use the current mode settings SCI, ENG, NORMAL and FIX setting to format the string.
+
+The output can also be formatted as a fraction or a Degrees, Minutes, Seconds (DMS) number.
 
 --|--
 Category:            | Display
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | To use the current format settings: <br> (Flags + fmtFlags) copies to (Flags + fmtOverride) <br> To override the current settings, modify the following flags: <br> Resetting the next two flags sets NORMAL display mode. <br> fmtExponent, (fmtOverride) = 1 for scientific display mode <br> fmtEng, (fmtOverride) = 1 for engineering display mode <br> Setting the next three flags will signify DMS formatting. <br> fmtBin, (fmtOverride) <br> fmtHex, (fmtOverride) <br> fmtOct, (fmtOverride) <br> Setting the next two flags will signify Fraction formatting. <br> fmtHex, (fmtOverride) <br> fmtOct, (fmtOverride)
-    --- Others:      | (fmtDigits) = 0FFh for FLOAT, no fix setting <br> = 0 - 9 if fix setting is specified <br> OP1 = value to format.
+    --- Flags:       | To use the current format settings: <br> (Flags + `fmtFlags`) copies to (Flags + `fmtOverride`) <br> To override the current settings, modify the following flags: <br> Resetting the next two flags sets NORMAL display mode. <br> fmtExponent, (`fmtOverride`) = 1 for scientific display mode <br> fmtEng, (`fmtOverride`) = 1 for engineering display mode <br> Setting the next three flags will signify DMS formatting. <br> fmtBin, (`fmtOverride`) <br> fmtHex, (`fmtOverride`) <br> fmtOct, (`fmtOverride`) <br> Setting the next two flags will signify Fraction formatting. <br> fmtHex, (`fmtOverride`) <br> fmtOct, (`fmtOverride`)
+    --- Others:      | (fmtDigits) = 0FFh for FLOAT, no fix setting <br> = 0 - 9 if fix setting is specified <br> `OP1` = value to format.
 Outputs:             ||
-    --- Registers:   | BC = length of string
+    --- Registers:   | `BC` = length of string
     --- Flags:       | None
-    --- Others:      | String returned in RAM starting in OP3, and is 0 terminated
+    --- Others:      | String returned in RAM starting in `OP3`, and is 0 terminated
 Registers destroyed: | All
-RAM used:            | OP1 - OP6
+RAM used:            | `OP1` - `OP6`
 
 If the current display mode settings are SCI or ENG, the output string will reflect the setting. The value is rounded based on the maximum width entered and the current fix setting.
 

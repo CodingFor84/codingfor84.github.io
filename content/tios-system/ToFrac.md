@@ -7,14 +7,14 @@ Category:            | Math
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = floating-point number
+    --- Others:      | `OP1` = floating-point number
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | Carry = 0: Success <br> = 1: Failure.
-    --- Others:      | OP1: <br> On Failure -- unchanged. <br> On Success -- Numerator (floating-point integer) <br> OP2: <br> On Failure -- unchanged. <br> On Success -- Denominator (floating-point integer)
+    --- Others:      | `OP1`: <br> On Failure -- unchanged. <br> On Success -- Numerator (floating-point integer) <br> `OP2`: <br> On Failure -- unchanged. <br> On Success -- Denominator (floating-point integer)
 Registers destroyed: | All
 
-Also modifies OP3, OP4, OP5, OP6. Smallest possible denominator is created. Fails if denominator must be > 999.
+Also modifies `OP3`, `OP4`, `OP5`, `OP6`. Smallest possible denominator is created. Fails if denominator must be > 999.
 
 ### Example
 

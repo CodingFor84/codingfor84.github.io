@@ -5,14 +5,14 @@ Displays a zero (0) terminated string residing in RAM at the current cursor posi
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | HL = pointer to start of string
-    --- Flags:       | textInverse, (IY + textFlags) = 1 to display in reverse video <br> appAutoScroll, (IY + appFlags) = 1 to scroll if need to display past the <br> bottom of the display. <br> appTextSave, (IY + appFlags) = 1 to write character to textShadow also. <br> preClrForMode, (IY + newDispF) = 1 to preclear the character space before <br> writing. This is done when toggling <br> between inverted and noninverted.
-    --- Others:      | (curRow) = cursor row position, (0 - 7) <br> (curCol) = cursor column position, (0 - 15)
+    --- Registers:   | `HL` = pointer to start of string
+    --- Flags:       | `textInverse`, (`IY` + `textFlags`) = 1 to display in reverse video <br> appAutoScroll, (`IY` + `appFlags`) = 1 to scroll if need to display past the <br> bottom of the display. <br> `appTextSave`, (`IY` + `appFlags`) = 1 to write character to textShadow also. <br> `preClrForMode`, (`IY` + newDispF) = 1 to preclear the character space before <br> writing. This is done when toggling <br> between inverted and noninverted.
+    --- Others:      | (`curRow`) = cursor row position, (0 - 7) <br> (`curCol`) = cursor column position, (0 - 15)
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | Carry = 1 if entire string was displayed <br> Carry = 0 if string did not fit in the display
-    --- Others:      | curRow and curCol are updated to the position after the last character <br> displayed.
-Registers destroyed: | HL
+    --- Others:      | `curRow` and `curCol` are updated to the position after the last character <br> displayed.
+Registers destroyed: | `HL`
 
 To avoid having to copy strings from an application to RAM before using this routine, it is much more efficient to place this routine inside of the application. By doing so, the application can display strings without first having to copy to RAM.
 

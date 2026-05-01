@@ -1,6 +1,6 @@
 # ClrOP2S
 
-Sets the floating-point number in OP2 to be positive.
+Sets the floating-point number in `OP2` to be positive.
 
 --|--
 Category:            | Display

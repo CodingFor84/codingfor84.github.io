@@ -7,11 +7,11 @@ Category:            | Parser
 Inputs:              ||
     --- Registers:   | ACC = function to execute (see table below)
     --- Flags:       | None
-    --- Others:      | OP1 = fourth argument <br> FPST = third argument (pushed onto FPS third) <br> FPS1 = second argument (pushed onto FPS second) <br> FPS2 = first argument (pushed onto FPS first)
+    --- Others:      | `OP1` = fourth argument <br> `FPST` = third argument (pushed onto FPS third) <br> `FPS1` = second argument (pushed onto FPS second) <br> `FPS2` = first argument (pushed onto FPS first)
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = result
+    --- Others:      | `OP1` = result
 Registers destroyed: | All
 
 Checks for valid argument types are done. The values pushed onto the FPS are removed. This entry point should only be used if direct access to a particular function is not available. Valid arguments can be obtained from the TI-83 Plus Guidebook.
@@ -36,13 +36,17 @@ Y1Name:    DB EquObj,tVarEqu,tY1,0,0
 Point5:    DB 0,80h,50h,0,0,0,0,0,0
 ```
 
-```
 FourExec equates and functions
 
-Equate         Function     Equate       Function    Equate       Function
-
-OPNpv          npv(         OPNormal     normalcdf(  OPMltRadd    *row+(
-OPSeq          seq(         OPQuad       fnInt(      OPDeriv81    nDeriv(
-OPSolve        solve(       OPFmin       fMin(       OPFmax       fMax(
-OPDf           Fcdf(
-```
+| Equate | Function |
+| --- | --- |
+| OPNpv | npv( |
+| OPNormal | normalcdf( |
+| OPMltRadd | *row+( |
+| OPSeq | seq( |
+| OPQuad | fnInt( |
+| OPDeriv81 | nDeriv( |
+| OPSolve | solve( |
+| OPFmin | fMin( |
+| OPFmax | fMax( |
+| OPDf | Fcdf( |

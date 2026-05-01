@@ -1,17 +1,23 @@
 # ChkFindSym
 
-Searches the symbol table structure for a variable. This particular search routine must be used if the variable to search for is either a Program, AppVar, or Group. It will also work for variables of other types as long as the data type in OP1 input is correct. This is used to determine if a variable is created and also to return pointers to both its symbol table entry and data storage area. This will also indicate whether or not the variable is located in RAM or has been archived in Flash ROM.
+Searches the symbol table structure for a variable.
+
+This particular search routine must be used if the variable to search for is either a Program, AppVar, or Group. It will also work for variables of other types as long as the data type in `OP1` input is correct.
+
+This is used to determine if a variable is created and also to return pointers to both its symbol table entry and data storage area.
+
+This will also indicate whether or not the variable is located in RAM or has been archived in Flash ROM.
 
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | (OP1) = one-byte, data type of variable to search for. <br> This routine will fail if this data type is not correct. <br> (OP1 + 1) to (OP1 + 8) = variable name
+    --- Registers:   | (`OP1`) = one-byte, data type of variable to search for. <br> This routine will fail if this data type is not correct. <br> (`OP1` + 1) to (`OP1` + 8) = variable name
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | CA flag = 1 if symbol was not found <br> = 0 if symbol was found <br> Also if found: <br> ACC lower 5 bits = data type <br> ACC upper 3 bits = system flags about variable, do "AND 1Fh" to get type only <br> B = 0 if variable is located in RAM else variable is archived <br> B = ROM page located on <br> If variable is archived then its data cannot be accessed directly, it must be <br> unarchived first. <br> HL = pointer to the start of the variables symbol table entry <br> DE = pointer to the start of the variables data area if in RAM
+    --- Registers:   | CA flag = 1 if symbol was not found <br> = 0 if symbol was found <br> Also if found: <br> ACC lower 5 bits = data type <br> ACC upper 3 bits = system flags about variable, do "AND 1Fh" to get type only <br> B = 0 if variable is located in RAM else variable is archived <br> B = ROM page located on <br> If variable is archived then its data cannot be accessed directly, it must be <br> unarchived first. <br> `HL` = pointer to the start of the variables symbol table entry <br> `DE` = pointer to the start of the variables data area if in RAM
     --- Flags:       | None
-    --- Others:      | OP1 = variable name
+    --- Others:      | `OP1` = variable name
 Registers destroyed: | All
 
 This will not find system variables that are preallocated in system RAM such as Xmin, Xmax etc. Use [RclSysTok](RclSysTok) to retrieve their values. Note: ChkFindSym will not find Applications.

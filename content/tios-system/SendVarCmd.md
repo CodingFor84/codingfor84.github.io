@@ -1,17 +1,17 @@
 # SendVarCmd
 
-Attempts to send a variable whose name is in OP1 to CBL/CBL2 or CBR device.
+Attempts to send a variable whose name is in `OP1` to CBL/CBL2 or CBR device.
 
 --|--
 Category:            | IO
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 contains name of variable to send.
+    --- Others:      | `OP1` contains name of variable to send.
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | ComFailed, (IY+getSendFlg) = 1 if send failed. <br> ComFailed, (IY+getSendFlg) = 0 if successful.
-    --- Others:      | OP1 is left intact.
+    --- Flags:       | ComFailed, (`IY`+`getSendFlg`) = 1 if send failed. <br> ComFailed, (`IY`+`getSendFlg`) = 0 if successful.
+    --- Others:      | `OP1` is left intact.
 Registers destroyed: | All
 
 No system error is generated if link is not successful.

@@ -6,11 +6,11 @@ Executes one-variable statistics.
 Category:            | Statistics
 Inputs:              ||
     --- Registers:   | ACC = number of arguments input
-    --- Flags:       | No_Del_Stat, (IY + more_flags) = 1 if: <br> Stat results that are not associated with one-variable stats are not to be <br> deleted when this routine executes. <br> Also no Min's, Max's, or Quartiles will be computed. <br> Otherwise: previous statistic results are cleared.
-    --- Others:      | If ACC = 1 then OP1 = data list name. <br> If ACC = 2 then OP1 = frequency list name. <br> FPST = data list name. <br> Dimensions must match if two arguments.
+    --- Flags:       | No_Del_Stat, (`IY` + more_flags) = 1 if: <br> Stat results that are not associated with one-variable stats are not to be <br> deleted when this routine executes. <br> Also no Min's, Max's, or Quartiles will be computed. <br> Otherwise: previous statistic results are cleared.
+    --- Others:      | If ACC = 1 then `OP1` = data list name. <br> If ACC = 2 then `OP1` = frequency list name. <br> `FPST` = data list name. <br> Dimensions must match if two arguments.
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | statANSDISP, (IY+statFlags) = 1
+    --- Flags:       | statANSDISP, (`IY`+`statFlags`) = 1
     --- Others:      | If no errors then one-variable stat output variables are updated.
 Registers destroyed: | All
 

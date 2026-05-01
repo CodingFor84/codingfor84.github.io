@@ -9,10 +9,10 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | HL = amount of RAM available, in bytes
+    --- Registers:   | `HL` = amount of RAM available, in bytes
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | BC, HL
+Registers destroyed: | `BC`, `HL`
 
 If a system editor is open, this will always return 0 bytes available. System edits use all of free RAM during the edit. The amount returned may be inaccurate if there are any temporary variables that are marked as dirty but not yet deleted. There are two ways/options to solve this:
 

@@ -1,6 +1,8 @@
 # GetCSC
 
-Gets and clears keyboard scan code. This routine should be used to read the keyboard only when an app does not care about second keys or alpha keys or pull down menus. This routine only returns to the application which physical key on the keyboard was last pressed.
+Gets and clears keyboard scan code. This routine should be used to read the keyboard only when an app does not care about second keys or alpha keys or pull down menus.
+
+This routine only returns to the application which physical key on the keyboard was last pressed.
 
 --|--
 Category:            | Keyboard
@@ -12,7 +14,7 @@ Outputs:             ||
     --- Registers:   | A = (kbdScanCode) value
     --- Flags:       | None
     --- Others:      | presses are detected in the interrupt handler, this routine returns that value. A <br> 0 value is returned if no key has been pressed since the previous call to <br> GetCSC. <br> This routine does not wait for a key press to return back to the app. Key <br> (kbdScanCode) set to 0. kbdSCR flag reset.
-Registers destroyed: | AF, HL
+Registers destroyed: | `AF`, `HL`
 
 No silent link activity will be detected if this routine is used to poll for keys. Below are the scan code equates.
 

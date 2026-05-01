@@ -12,4 +12,4 @@ Outputs:             ||
     --- Registers:   | (apdTimer)
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | HL
+Registers destroyed: | `HL`

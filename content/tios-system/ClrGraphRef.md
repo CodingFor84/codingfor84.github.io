@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Graph reference reset
-Registers destroyed: | HL, DE, BC
+Registers destroyed: | `HL`, `DE`, `BC`
 
 ### Example
 

@@ -7,12 +7,12 @@ Category:            | Math
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = floating-point number to round to 10 mantissa digits <br> (fmtDigits) = current fix value <br> 0ffh = floating, no rounding will be done <br> Otherwise, the value is the number of decimal <br> Digits to round to, 0 - 9
+    --- Others:      | `OP1` = floating-point number to round to 10 mantissa digits <br> (fmtDigits) = current fix value <br> 0ffh = floating, no rounding will be done <br> Otherwise, the value is the number of decimal <br> Digits to round to, 0 - 9
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | OP1 = input floating point rounded to 10 mantissas digits
+    --- Others:      | `OP1` = input floating point rounded to 10 mantissas digits
 Registers destroyed: | All
-RAM used:            | OP1
+RAM used:            | `OP1`
 
 See the [RnFx](RnFx) and [Round](Round) routines.

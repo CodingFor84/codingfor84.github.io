@@ -1,13 +1,17 @@
 # DrawCirc2
 
-Draws a circle given the center and the radius, relative to the current window settings. The current graph screen is not put into the display by this routine. This icircle routine is one of two available, and is the faster of the two.
+Draws a circle given the center and the radius, relative to the current window settings.
+
+The current graph screen is not put into the display by this routine.
+
+This icircle routine is one of two available, and is the faster of the two.
 
 --|--
 Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | plotLoc, (IY + plotFlags) = 1 to draw to the display only <br> plotLoc, (IY + plotFlags) = 0 to draw to display and buffer <br> bufferOnly, (IY + plotFlag3) = 1 to draw to buffer only
-    --- Others:      | FPST = radius, a floating-point number <br> FPS1 = Y value of center, a floating-point number <br> FPS2 = X value of center, a floating-point number <br> The center specified is with respect to the current window settings.
+    --- Flags:       | plotLoc, (`IY` + `plotFlags`) = 1 to draw to the display only <br> plotLoc, (`IY` + `plotFlags`) = 0 to draw to display and buffer <br> bufferOnly, (`IY` + plotFlag3) = 1 to draw to buffer only
+    --- Others:      | `FPST` = radius, a floating-point number <br> `FPS1` = Y value of center, a floating-point number <br> `FPS2` = X value of center, a floating-point number <br> The center specified is with respect to the current window settings.
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
