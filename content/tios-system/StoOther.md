@@ -1,6 +1,6 @@
 # StoOther
 
-General purpose routine that stores data to user created variables that are not of type ProgObj, GDBObj, GroupObj, AppObj or PictObj.
+General purpose routine that stores data to user created variables that are not of type [ProgObj](ProgObj), [GDBObj](GDBObj), [GroupObj](GroupObj), [AppObj](AppObj) or [PictObj](PictObj).
 
 Also, this routine should not be used to store to system variables such as Xmin.
 
@@ -9,7 +9,7 @@ Category:            | Memory
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | `OP1` = name and type of variable to store to. <br> (`OP1`) = data type, followed by the name. <br> `FPST` = data to store if not storing to CplxObj <br> `FPS1`/`FPST` = data to store if storing to CplxObj <br> If the variable storing to is RealObj or CplxObj, then the data storing CANNOT <br> be another variable. The FPS must contain the literal data stored. <br> If the variable storing to is not RealObj or CplxObj, then the data storing MUST <br> be another variable. This variable can either be user created or a temporary <br> variable returned by the parser after executing an expression. <br> If the variable storing to is already created, then it must reside in RAM and not <br> the archive.
+    --- Others:      | `OP1` = name and type of variable to store to. <br> (`OP1`) = data type, followed by the name. <br> `FPST` = data to store if not storing to [CplxObj](CplxObj) <br> `FPS1`/`FPST` = data to store if storing to [CplxObj](CplxObj) <br> If the variable storing to is [RealObj](RealObj) or [CplxObj](CplxObj), then the data storing CANNOT <br> be another variable. The FPS must contain the literal data stored. <br> If the variable storing to is not [RealObj](RealObj) or [CplxObj](CplxObj), then the data storing MUST <br> be another variable. This variable can either be user created or a temporary <br> variable returned by the parser after executing an expression. <br> If the variable storing to is already created, then it must reside in RAM and not <br> the archive.
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | Both the graph and the table can be marked dirty if the variable stored to was <br> used in a graph equation.

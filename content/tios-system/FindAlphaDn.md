@@ -17,7 +17,7 @@ Outputs:             ||
 Registers destroyed: | All
 RAM used:            | `OP2`, `OP3` <br> `upDownPtr` -- two byte pointer
 
-ProgObj, ProtProgObj, and TempProgObj are grouped together. ListObj and CListObj are grouped together. NewEquObj and EquObj are grouped together. See [FindAlphaUp](FindAlphaUp), [SrchVLstUp](SrchVLstUp), [SrchVLstDn](SrchVLstDn).
+[ProgObj](ProgObj), [ProtProgObj](ProtProgObj), and [TempProgObj](TempProgObj) are grouped together. [ListObj](ListObj) and [CListObj](CListObj) are grouped together. [NewEquObj](NewEquObj) and [EquObj](EquObj) are grouped together. See [FindAlphaUp](FindAlphaUp), [SrchVLstUp](SrchVLstUp), [SrchVLstDn](SrchVLstDn).
 
 ### Example
 

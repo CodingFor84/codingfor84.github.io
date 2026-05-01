@@ -1,6 +1,6 @@
 # FormDCplx
 
-Converts a CplxObj (pair of floating-point numbers) in `OP1`/`OP2` into a displayable string.
+Converts a [CplxObj](CplxObj) (pair of floating-point numbers) in `OP1`/`OP2` into a displayable string.
 
 Use the current mode settings SCI, ENG, NORMAL, FIX setting, and complex number display format to format the string.
 

@@ -8,6 +8,10 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 - Content is written in Markdown under `content/`.
 - The site is a coding reference for TI-84+ routines, TI-BASIC, and TI-OS system behavior.
 
+## OS
+
+- The development OS is Windows 10. When running console commands and writing shell scripts, do NOT use Bash. Use Python, Node, Powershell, or Windows Command Prompt syntax as appropriate. And pay close attention to escaping and quoting rules for these environments. AI LLMs can be prone to generating Bash syntax by default, or create errors due to not following Windows escaping rules.
+
 ## Key files and directories
 
 - `package.json` - contains development scripts and dependencies.
@@ -18,13 +22,6 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 - `content/.vitepress/ti-basic.tmLanguage2.json` - custom syntax highlighting for TI-BASIC/8XP.
 - `content/ti-basic/`, `content/tios-system/`, `content/ti-84-asm/` - main topical sections for calculator programming.
 - `source-material/` - converted reference text that can be used for source verification.
-
-## Development commands
-
-- `npm run dev` — start local VitePress dev server for editing and previewing Markdown pages.
-- `npm run build` — build the static site.
-- `npm run serve` — serve the built site locally.
-- `npm run build-and-serve` — build and then serve the site.
 
 ## TI-OS Routine Generation Workflow
 
@@ -43,21 +40,11 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 - Keep links out of fenced code blocks.
 - Do not overwrite these manually maintained files in `content/tios-system/`:
 	- `index.md`
-	- `Bit_VertSplit.md`
-	- `CheckSplitFlag.md`
-	- `ClearRow.md`
-	- `ClrLCD.md`
 
 ### Routine doc generation command
 
 - Run from repo root:
 	- `python generate_routine_docs_v3.py`
-
-### Validation after regeneration
-
-- Build docs to confirm there are no rendering/build regressions:
-	- `npm run build`
-- If shell policy blocks npm execution in PowerShell, use `cmd /c npm run build`.
 
 ## Agent guidance
 

@@ -4,7 +4,7 @@ This description covers three entry points that are similar. The description is 
 
 These routines will pop either one or two floating-point numbers off of the top of the FPS. They are used to either pop a real or a complex value off of the top of the FPS without knowing in advance whether a real or a complex value is on the top of the stack.
 
-The top entry (`FPST`) is popped into `OP1`. The sign byte of the popped value in `OP1` is checked for CplxObj. If it is complex, `OP1` is moved to `OP2` and the new `FPST` is popped into `OP1`. If it is not complex, the floating-point number popped into `OP1` is left there.
+The top entry (`FPST`) is popped into `OP1`. The sign byte of the popped value in `OP1` is checked for [CplxObj](CplxObj). If it is complex, `OP1` is moved to `OP2` and the new `FPST` is popped into `OP1`. If it is not complex, the floating-point number popped into `OP1` is left there.
 
 See also: [PopOP1](PopOP1), [PopOP3](PopOP3), [PopOP5](PopOP5)
 
@@ -17,7 +17,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | If the data type of `FPST` = RealObj then `OP1` = `FPST` <br> If the data type of `FPST` = CplxObj then `OP1` = `FPS1`, <br> the real part of the complex value <br> `OP2` = `FPST`, the imaginary part of the complex value.
+    --- Others:      | If the data type of `FPST` = [RealObj](RealObj) then `OP1` = `FPST` <br> If the data type of `FPST` = [CplxObj](CplxObj) then `OP1` = `FPS1`, <br> the real part of the complex value <br> `OP2` = `FPST`, the imaginary part of the complex value.
 Registers destroyed: | All
 RAM used:            | `OP1`/`OP2` or `OP3`/`OP4` or `OP5`/`OP6` depending on which of the routines is <br> used.
 

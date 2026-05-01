@@ -11,5 +11,5 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | Error if not `OP1` -- it does not have the data type RealObj.
+    --- Others:      | Error if not `OP1` -- it does not have the data type [RealObj](RealObj).
 Registers destroyed: | `A`

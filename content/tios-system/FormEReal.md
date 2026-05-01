@@ -1,6 +1,6 @@
 # FormEReal
 
-Converts a RealObj (single floating-point number) in `OP1` into a displayable string.
+Converts a [RealObj](RealObj) (single floating-point number) in `OP1` into a displayable string.
 
 This routine will ignore all format settings.
 

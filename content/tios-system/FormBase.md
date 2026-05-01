@@ -1,6 +1,6 @@
 # FormBase
 
-Converts a RealObj (single floating-point number) in `OP1` into a displayable string.
+Converts a [RealObj](RealObj) (single floating-point number) in `OP1` into a displayable string.
 
 Use the current mode settings SCI, ENG, NORMAL and FIX setting to format the string.
 

@@ -4,7 +4,7 @@ This description covers three entry points that are similar. The description is 
 
 These routines will push either one or two floating-point numbers onto the FPS. It is used to either push a real or a complex value onto the FPS without knowing in advance whether a real or a complex value is being pushed onto the stack.
 
-The sign byte of `OP1` is checked for CplxObj. If it is Complex, `OP1` is pushed on to the stack and the `OP2` is pushed onto the stack. If it is not complex, the floating-point number in `OP1` is only pushed onto the stack.
+The sign byte of `OP1` is checked for [CplxObj](CplxObj). If it is Complex, `OP1` is pushed on to the stack and the `OP2` is pushed onto the stack. If it is not complex, the floating-point number in `OP1` is only pushed onto the stack.
 
 See also: [PushOP1](PushOP1), [PushOP3](PushOP3), [PushOP5](PushOP5)
 
@@ -17,7 +17,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | If the data type of `OP1` = RealObj then `FPST` = `OP1` <br> If the data type of `OP1` = CplxObj then `FPS1` = `OP1`, <br> the real part of the complex value <br> `FPST` = `OP2`, the imaginary part of the complex value.
+    --- Others:      | If the data type of `OP1` = [RealObj](RealObj) then `FPST` = `OP1` <br> If the data type of `OP1` = [CplxObj](CplxObj) then `FPS1` = `OP1`, <br> the real part of the complex value <br> `FPST` = `OP2`, the imaginary part of the complex value.
 Registers destroyed: | All
 RAM used:            | None
 
