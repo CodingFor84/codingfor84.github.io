@@ -20,7 +20,7 @@ This routine does not check to see if the element's address requested is within 
 
 ### Example
 
-Compute the address of element number 23 of list L1.
+Compute the address of element number 23 of list `L1`.
 
 ```asm
     LD HL,L1Name

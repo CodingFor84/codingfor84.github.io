@@ -9,14 +9,14 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None <br> `OP1` = floating-point number
 Outputs:             ||
-    --- Registers:   | `DE` = pointer to next element in the matrix. This will be the next element in the <br> same row or the start of the next row.
+    --- Registers:   | `DE` = pointer to next element in the matrix. This will be the next element in the same row or the start of the next row.
     --- Flags:       | None
     --- Others:      | `OP1` = intact
 Registers destroyed: | ALL
 
 ### Example
 
-Look up MatA and store 1 to element (5,7).
+Look up `MatA` and store 1 to element (5,7).
 
 ```asm
     LD HL,MatAname

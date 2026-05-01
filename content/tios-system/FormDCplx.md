@@ -10,12 +10,12 @@ The output can also be formatted as a fraction or a Degrees, Minutes, Seconds (D
 Category:            | Display
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | To use the current format settings: <br> (Flags + `fmtFlags`) copies to (Flags + `fmtOverride`) <br> To override the current settings, modify the following flags: <br> Resetting the next two flags sets the NORMAL display mode. <br> fmtExponent, (`fmtOverride`) = 1 for scientific display mode <br> fmtEng, (`fmtOverride`) = 1 for engineering display mode <br> These flags control the formatting of complex numbers. <br> `rectMode`, (`fmtOverride`) = 1 for rectangular complex display <br> fmtEng, (`fmtOverride`) = 1 for polar complex display <br> Setting the next three flags will signify DMS formatting. <br> fmtBin, (`fmtOverride`) <br> fmtHex, (`fmtOverride`) <br> fmtOct, (`fmtOverride`) <br> Setting the next two flags will signify Fraction formatting. <br> fmtHex, (`fmtOverride`) <br> fmtOct, (`fmtOverride`)
-    --- Others:      | (fmtDigits) = 0FFh for FLOAT, no fix setting <br> = 0 - 9 if fix setting is specified <br> `OP1` = value to format
+    --- Flags:       | To use the current format settings: <br> (`Flags` + `fmtFlags`) copies to (`Flags` + `fmtOverride`) <br> To override the current settings, modify the following flags: <br> Resetting the next two flags sets the NORMAL display mode. <br> `fmtExponent`, (`fmtOverride`) = 1 for scientific display mode <br> `fmtEng`, (`fmtOverride`) = 1 for engineering display mode <br> These flags control the formatting of complex numbers. <br> `rectMode`, (`fmtOverride`) = 1 for rectangular complex display <br> `fmtEng`, (`fmtOverride`) = 1 for polar complex display <br> Setting the next three flags will signify DMS formatting. <br> `fmtBin`, (`fmtOverride`) <br> `fmtHex`, (`fmtOverride`) <br> `fmtOct`, (`fmtOverride`) <br> Setting the next two flags will signify Fraction formatting. <br> `fmtHex`, (`fmtOverride`) <br> `fmtOct`, (`fmtOverride`)
+    --- Others:      | (`fmtDigits`) = `0FFh` for FLOAT, no fix setting <br> = 0 - 9 if fix setting is specified <br> `OP1` = value to format
 Outputs:             ||
     --- Registers:   | `BC` = length of string
     --- Flags:       | None
-    --- Others:      | String returned in RAM starting in (fmtString), and is 0 terminated.
+    --- Others:      | String returned in RAM starting in (`fmtString`), and is 0 terminated.
 Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 

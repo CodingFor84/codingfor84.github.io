@@ -18,7 +18,7 @@ DO NOT ATTEMPT ON AN ARCHIVED LIST. The size bytes of the list are adjusted. All
 
 ### Example
 
-Delete three elements from list L1 starting with element number two.
+Delete three elements from list `L1` starting with element number two.
 
 ```asm
     LD HL,L1Name

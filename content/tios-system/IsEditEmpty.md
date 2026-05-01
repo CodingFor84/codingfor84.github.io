@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | editTop, editCursor, editTail and editBtm pointer values must be valid - the edit <br> session must be active.
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | `Z` = 1 (edit buffer is empty) <br> = 0 (edit buffer is not empty)
+    --- Flags:       | `Z` = 1 (edit buffer is empty) <br> `Z`= 0 (edit buffer is not empty)
     --- Others:      | None
 Registers destroyed: | `A`, `DE`, `HL`
 

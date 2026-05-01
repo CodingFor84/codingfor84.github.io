@@ -18,7 +18,7 @@ Registers destroyed: | ALL but `ACC`
 
 ### Example
 
-Copy the first element of complex list L1 to `OP1`/`OP2`:
+Copy the first element of complex list `L1` to `OP1`/`OP2`:
 
 ```asm
     LD HL,L1name

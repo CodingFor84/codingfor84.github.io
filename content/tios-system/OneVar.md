@@ -18,7 +18,7 @@ If the input lists have a formula associated with them this routine will not exe
 
 ### Example
 
-Run one-variable stats on data list L1 and freq. list L2.
+Run one-variable stats on data list `L1` and freq. list `L2`.
 
 ```asm
     LD HL,L1name

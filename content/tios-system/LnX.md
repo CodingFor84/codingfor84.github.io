@@ -19,7 +19,7 @@ A system error can be generated. See section on Error Handlers.
 
 ### Example
 
-Compute the Ln(`OP1`), install an error handler to avoid the system reporting the error.
+Compute the `Ln(OP1)`, install an error handler to avoid the system reporting the error.
 
 ```asm
     AppOnErr CatchError  ; install error handler

@@ -18,7 +18,7 @@ DO NOT ATTEMPT ON AN ARCHIVED LIST. A memory error will be generated if insuffic
 
 ### Example
 
-Insert three new elements in list L1 after its second element, set the new elements to 0's.
+Insert three new elements in list `L1` after its second element, set the new elements to 0's.
 
 ```asm
     LD HL,L1Name

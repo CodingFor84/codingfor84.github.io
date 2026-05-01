@@ -1,6 +1,6 @@
 # ClearRow
 
-Clears eight consecutive LCD display drive rows.
+Clears eight consecutive LCD display driver rows.
 
 --|--
 Category:            | Display

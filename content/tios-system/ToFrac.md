@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | `OP1` = floating-point number
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | Carry = 0: Success <br> = 1: Failure.
+    --- Flags:       | `CA` (carry) = 0: Success <br> `CA`= 1: Failure.
     --- Others:      | `OP1`: <br> On Failure -- unchanged. <br> On Success -- Numerator (floating-point integer) <br> `OP2`: <br> On Failure -- unchanged. <br> On Success -- Denominator (floating-point integer)
 Registers destroyed: | ALL
 

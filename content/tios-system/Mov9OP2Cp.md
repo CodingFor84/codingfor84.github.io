@@ -18,7 +18,7 @@ Both `OP1` and the float copied to `OP2` are preserved.
 
 ### Example
 
-Copy the first element of real list L1 to `OP2` and compare it to a floating- point number in `OP1`.
+Copy the first element of real list `L1` to `OP2` and compare it to a floating- point number in `OP1`.
 
 ```asm
     LD HL,L1name

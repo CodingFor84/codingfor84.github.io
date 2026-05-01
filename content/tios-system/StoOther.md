@@ -20,7 +20,7 @@ See the [StoSysTok](StoSysTok) routine. See Chapter 2 for Error Handlers and Flo
 
 ### Example
 
-Store list L1 to list L3.
+Store list `L1` to list `L3`.
 
 ```asm
     LD HL,L1name

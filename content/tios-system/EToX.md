@@ -1,6 +1,6 @@
 # EToX
 
-Computes e^`OP1` = 10^(`OP1`*LOG(e)).
+Computes `e^OP1 = 10^(OP1*LOG(e))`.
 
 --|--
 Category:            | Math
