@@ -12,7 +12,7 @@ Inputs:              ||
     --- Others:      | `OP1` = variable name to find the next after, usually output from the last call to <br> this routine. <br> (`OP1`) must have the type of variable searching for set. <br> The name input in order to have the very first name for a certain type varies by <br> the variable's type: <br> Real, Complex, Programs, AppVars, Group Vars: <br> `OP1`       +1    +2        +3   +4  +5  +6     +7   +8 <br> Object    00    ?         ?    ?   ?   ?      ?    ? <br> Type <br> All other types: <br> `OP1`        +1            +2    +3   +4   +5   +6 +7    +8 <br> Object    variable       0FFh  ?    ?    ?    ?  ?     ? <br> Type      token
 Outputs:             ||
     --- Registers:   | If a next variable name is found then: <br> `HL` = pointer to the symbol table entry of the variable found
-    --- Flags:       | CA = 0 if a next variable name was found <br> = 1 if no next variable name exists
+    --- Flags:       | `CA` (carry) = 0 if a next variable name was found <br> = 1 if no next variable name exists
     --- Others:      | If a next variable name is found then: <br> `OP1` and `OP3` = the variable name found <br> Otherwise: <br> `OP1` = variable name input
 Registers destroyed: | ALL
 RAM used:            | `OP2`, `OP3` <br> `upDownPtr` -- two byte pointer

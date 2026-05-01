@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | `OP1` = the name to find an application greater than <br> If searching for all of the application names in ascending alphabetical order <br> then this name is either the previous one found or the initial name used to start <br> the search. <br> To initialize the search set `OP1` = all 0's with a system call to [ZeroOP1](ZeroOP1).
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | CA = 1 if no application with a greater name exists. The previous found is the <br> last alphabetically. <br> CA = 0 if an application greater than `OP1` was found
+    --- Flags:       | `CA` (carry) = 1 if no application with a greater name exists. The previous found is the <br> last alphabetically. <br> `CA` (carry) = 0 if an application greater than `OP1` was found
     --- Others:      | `OP1` = application name found if one exists
 Registers destroyed: | ALL
 RAM used:            | `OP2`, `OP3`, appSearchPage (two-bytes)

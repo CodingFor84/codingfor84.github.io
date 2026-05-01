@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | CA = 1 if out of graph window <br> = 0 if in graph window
+    --- Flags:       | `CA` (carry) = 1 if out of graph window <br> = 0 if in graph window
     --- Others:      | Line drawn where specified.
 Registers destroyed: | ALL registers are preserved.
 

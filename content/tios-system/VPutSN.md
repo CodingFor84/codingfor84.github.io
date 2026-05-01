@@ -13,7 +13,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | CA = 1 if could not fit on the row of the screen entirely
+    --- Others:      | `CA` (carry) = 1 if could not fit on the row of the screen entirely
 Registers destroyed: | `HL`
 
 Pen location (0,0) is the upper left corner of the display. If `fracDrawLFont` is set, it must be reset. It is recommended that the following routine be placed in-line so that strings can be displayed from an application without copying them to RAM first. See the Display Routines section in Chapter 2 for further information.

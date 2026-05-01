@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | `OP4` = floating-point value <br> `OP3` = floating-point value
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | Z = 1: `OP4` = `OP3` <br> Z = 0, CA = 1: `OP4` < `OP3` <br> Z = 0, CA = 0: `OP4` >= `OP3`
+    --- Flags:       | `Z` = 1: `OP4` = `OP3` <br> `Z` = 0, `CA` (carry) = 1: `OP4` < `OP3` <br> `Z` = 0, `CA` (carry) = 0: `OP4` >= `OP3`
     --- Others:      | None
 Registers destroyed: | `A`, `BC`, `DE`, `HL`
 RAM used:            | `OP1`, `OP2`

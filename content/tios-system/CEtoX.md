@@ -1,6 +1,6 @@
 # CEtoX
 
-Returns e^X where X is a complex number.
+Returns `e^X` where `X` is a complex number.
 
 --|--
 Category:            | Math

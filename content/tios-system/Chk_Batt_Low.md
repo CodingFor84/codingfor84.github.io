@@ -1,6 +1,6 @@
 # Chk_Batt_Low
 
-Check for low battery. Return Z = 1 if battery is low.
+Check for low battery. Return `Z` = 1 if battery is low.
 
 --|--
 Category:            | Utility
@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | Z = 1 if battery is low. <br> Z = 0 if battery is not low.
+    --- Registers:   | `Z` = 1 if battery is low. <br> `Z` = 0 if battery is not low.
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | ALL

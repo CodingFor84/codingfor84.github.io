@@ -14,7 +14,7 @@ Outputs:             ||
     --- Others:      | `OP4` = variable's name
 Registers destroyed: | `OP1` and `OP2`
 
-Memory error if not enough free RAM. No checks are made for duplicate or valid names. This should not be used to create temp storage space, A-Z or THETA. No initialization is done, assume random. See section on Creating Variables.
+Memory error if not enough free RAM. No checks are made for duplicate or valid names. This should not be used to create temp storage space, `A`-`Z` or `THETA`. No initialization is done, assume random. See section on Creating Variables.
 
 ### Example
 

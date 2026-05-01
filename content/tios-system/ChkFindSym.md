@@ -15,16 +15,20 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | CA flag = 1 if symbol was not found <br> = 0 if symbol was found <br> Also if found: <br> `ACC` lower 5 bits = data type <br> `ACC` upper 3 bits = system flags about variable, do "AND 1Fh" to get type only <br> B = 0 if variable is located in RAM else variable is archived <br> B = ROM page located on <br> If variable is archived then its data cannot be accessed directly, it must be <br> unarchived first. <br> `HL` = pointer to the start of the variables symbol table entry <br> `DE` = pointer to the start of the variables data area if in RAM
+    --- Registers:   | `CA` (carry) flag = 1 if symbol was not found <br> = 0 if symbol was found <br><br> Also if found: <br> `ACC` lower 5 bits = data type <br> `ACC` upper 3 bits = system flags about variable, do "AND 1Fh" to get type only <br> `B` = 0 if variable is located in RAM else variable is archived <br> `B` = ROM page located on <br><br> If variable is archived then its data cannot be accessed directly, it must be <br> unarchived first. <br> `HL` = pointer to the start of the variables symbol table entry <br> `DE` = pointer to the start of the variables data area if in RAM
     --- Flags:       | None
     --- Others:      | `OP1` = variable name
 Registers destroyed: | ALL
 
-This will not find system variables that are preallocated in system RAM such as Xmin, Xmax etc. Use [RclSysTok](RclSysTok) to retrieve their values. Note: ChkFindSym will not find Applications.
+This will not find system variables that are preallocated in system RAM such as Xmin, Xmax etc. Use [RclSysTok](RclSysTok) to retrieve their values. 
+
+::: warning
+Note: ChkFindSym will not find Applications.
+:::
 
 ### Example
 
-Look for AppVar MYAPPVAR in the symbol table. If it exists and is archived then unarchive it and relook it up. If it does not exist ; create it with a size of 100 ; bytes.
+This code looks for the AppVar `MYAPPVAR` in the symbol table. If it exists and is archived then it unarchives it and relooks it up. If it does not exist, it creates it with a size of 100 bytes.
 
 ```asm
 Relook:
@@ -43,6 +47,7 @@ Relook:
     POP DE               ; restore
     POP HL
     JR Done
+    
 VarCreated:
     LD A,B               ; check for archived
     OR A                 ; in RAM ?

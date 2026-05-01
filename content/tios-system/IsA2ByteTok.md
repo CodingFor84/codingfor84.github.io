@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | Z = 1 if A is the first byte of a two byte token <br> Z = 0 if A is not a two byte token.
+    --- Flags:       | `Z` = 1 if A is the first byte of a two byte token <br> `Z` = 0 if A is not a two byte token.
     --- Others:      | None
 Registers destroyed: | None
 

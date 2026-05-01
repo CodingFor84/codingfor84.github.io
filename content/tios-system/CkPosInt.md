@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | If `OP1` is a positive integer, then Z = 1.
+    --- Registers:   | If `OP1` is a positive integer, then `Z` = 1.
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | ALL

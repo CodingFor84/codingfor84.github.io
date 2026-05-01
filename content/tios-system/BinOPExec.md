@@ -18,7 +18,7 @@ Checks for valid argument types are done. The values pushed onto the FPS are rem
 
 ### Example
 
-.5 + L1
+`.5 + L1`
 
 ```asm
     LD HL,Point5
@@ -97,6 +97,6 @@ BinOPExec equates and functions
 | OPPtorx | P>Rx( |
 | OPPtoRy | P>Ry( |
 
-Note: For tEvalF there are really three inputs but execution still goes through the entry point for two arguments. The Equation name needs to be pushed onto the FPS first, then the second argument and the third in `OP1`. This is only valid in Sequential graph mode.
+Note: For `tEvalF` there are really three inputs but execution still goes through the entry point for two arguments. The Equation name needs to be pushed onto the `FPS` first, then the second argument and the third in `OP1`. This is only valid in Sequential graph mode.
 
 The second argument is the start value. The third argument is the end value. A list of results is returned.

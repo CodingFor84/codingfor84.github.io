@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | `OP1` = the name to find an application less than <br> If searching for all of the application names in descending alphabetical order <br> then this name is either the previous one found or the initial name used to start <br> the search. <br> To initialize the search to find the last application name alphabetically, set <br> (`OP1` + 1) = 0FEh.
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | CA = 1 if no application with a lesser name exists. The previous found is the <br> first alphabetically. <br> CA = 0 if an application less than `OP1` was found.
+    --- Flags:       | `CA` (carry) = 1 if no application with a lesser name exists. The previous found is the <br> first alphabetically. <br> `CA` (carry) = 0 if an application less than `OP1` was found.
     --- Others:      | `OP1` = application name found if one exists.
 Registers destroyed: | ALL
 RAM used:            | `OP2`, `OP3`, appSearchPage (two-bytes)

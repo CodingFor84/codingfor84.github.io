@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | `DE` = Amount of memory requested.
-    --- Flags:       | CA = 1 if not enough room.
+    --- Flags:       | `CA` (carry) = 1 if not enough room.
     --- Others:      | None
 
 ### Example

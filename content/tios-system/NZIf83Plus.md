@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | NZ = status if TI-83 Plus <br> Z = status if TI-83 Plus Silver Edition
+    --- Flags:       | `NZ` = status if TI-83 Plus <br> `Z` = status if TI-83 Plus Silver Edition
     --- Others:      | None
 Registers destroyed: | None
 
@@ -18,7 +18,7 @@ This `B_CALL` is not available on TI-83 Plus version 1.12 or earlier. The callin
 
 ### Example
 
-Return NZ if running on TI-83 Plus
+Return `NZ` if running on TI-83 Plus
 
 ```asm
     B_CALL GetBaseVer   ; OS version in A, B

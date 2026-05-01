@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | Z = 1 if integer, Z = 0 if noninteger
+    --- Registers:   | `Z` = 1 if integer, `Z` = 0 if non-integer
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | ALL

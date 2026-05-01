@@ -18,7 +18,7 @@ See the Parsing Function, Temporary Variables section in Chapter 2 for further i
 
 ### Example
 
-Parse the graph equation y1 and store the answer in Y. Install an error handler around the parsing and the storing to catch any errors. `RET` CA = 0 if OK, else `RET` CA = 1.
+Parse the graph equation y1 and store the answer in Y. Install an error handler around the parsing and the storing to catch any errors. `RET` `CA` (carry) = 0 if OK, else `RET` `CA` (carry) = 1.
 
 ```asm
     LD HL,y1Name

@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | (0,0), (row,col) <br> The system does not normally draw in the last column, and the bottom row of <br> the screen, column 95 and row 0. <br> This routine can be made to use column 95 and row 0 by setting the flag: <br> `fullScrnDraw`, (`IY` + apiFlg4) <br> The pixels are addressed with the lower left corner of the display being pixel <br> None
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | For option 3 (test) <br> Z = 1 for point off <br> Z = 0 for point on
+    --- Flags:       | For option 3 (test) <br> `Z` = 1 for point off <br> `Z` = 0 for point on
     --- Others:      | None
 Registers destroyed: | None, except for option 3 (test) then all.
 

@@ -6,7 +6,7 @@ Inserts one or more elements into an existing list, residing in RAM.
 Category:            | List
 Inputs:              ||
     --- Registers:   | A = [ListObj](ListObj) if the list has real elements <br> A = [CListObj](CListObj) if the list has complex elements <br> `DE` = pointer to start of list's data storage, output of [FindSym](FindSym) <br> `HL` = number of elements to insert <br> `BC` = List element number to insert after
-    --- Flags:       | CA = 0 to set new elements to 0 <br> CA = 1 to set new elements to 1
+    --- Flags:       | `CA` (carry) = 0 to set new elements to 0 <br> `CA` (carry) = 1 to set new elements to 1
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | `DE` = intact <br> `HL` = new dimension of the list.

@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | If even, then Z = 1. If odd, then Z = 0.
+    --- Flags:       | If even, then `Z` = 1. If odd, then `Z` = 0.
     --- Others:      | None
 Registers destroyed: | ALL
 RAM used:            | None

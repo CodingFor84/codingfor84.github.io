@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | A = type with flags reset
-    --- Flags:       | Z set if A = [EquObj](EquObj) or [NewEquObj](NewEquObj) type
+    --- Flags:       | `Z` set if A = [EquObj](EquObj) or [NewEquObj](NewEquObj) type
     --- Others:      | None
 Registers destroyed: | None
 

@@ -12,7 +12,7 @@ Inputs:              ||
     --- Others:      | (varClass) should be set to 9 to search through the entire list.
 Outputs:             ||
     --- Registers:   | `HL` = pointer to symbol table entry if found
-    --- Flags:       | CA = 0 if found <br> CA = 1 if did not find anything
+    --- Flags:       | `CA` (carry) = 0 if found <br> `CA` (carry) = 1 if did not find anything
     --- Others:      | `OP1` = var format of next variable if found
 Registers destroyed: | ALL registers
 

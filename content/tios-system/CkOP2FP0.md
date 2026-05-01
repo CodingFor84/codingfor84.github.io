@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | `OP2` = floating-point number
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | If `OP2` = 0, then Z = 1; otherwise, Z = 0.
+    --- Flags:       | If `OP2` = 0, then `Z` = 1; otherwise, `Z` = 0.
     --- Others:      | None
 Registers destroyed: | `A`
 RAM used:            | None

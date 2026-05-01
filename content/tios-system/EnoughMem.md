@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | `DE` = amount of RAM to check for being available
-    --- Flags:       | CA = one (set) if there is insufficient RAM available
+    --- Flags:       | `CA` (carry) = one (set) if there is insufficient RAM available
     --- Others:      | None
 Registers destroyed: | ALL
 RAM used:            | None

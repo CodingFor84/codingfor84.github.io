@@ -15,7 +15,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | CA (carry) = 1 if could not fit in screen
+    --- Others:      | `CA` (carry) = 1 if could not fit in screen
 Registers destroyed: | ALL but `BC` and `HL`
 
 Pen location (0,0) is the upper left corner of the display. The formatting flags are normally reset. An application should make sure that these flags are managed properly during execution and reset before returning to normal system operation.
