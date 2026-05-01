@@ -20,7 +20,7 @@ Outputs:             ||
     --- Others:      | `OP1` = variable name
 Registers destroyed: | ALL
 
-This will not find system variables that are preallocated in system RAM such as Xmin, Xmax etc. Use [RclSysTok](RclSysTok) to retrieve their values. 
+This will not find system variables that are preallocated in system RAM such as `Xmin`, `Xmax` etc. Use [RclSysTok](RclSysTok) to retrieve their values. 
 
 ::: warning
 Note: ChkFindSym will not find Applications.

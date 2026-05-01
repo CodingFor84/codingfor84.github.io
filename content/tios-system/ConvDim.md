@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | `OP1` = FP number
 Outputs:             ||
-    --- Registers:   | A = LSB HEX VALUE, `DE` = ENTIRE HEX VALUE
+    --- Registers:   | `A` = LSB HEX VALUE, `DE` = ENTIRE HEX VALUE
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | `A`, `BC`, `DE`, `HL`, `OP1`

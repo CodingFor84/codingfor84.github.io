@@ -5,7 +5,7 @@ Stores a value in `OP1` to system variable specified by token number in the accu
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | A = system variable token number <br> `OP1` = real number to save
+    --- Registers:   | `A` = system variable token number <br> `OP1` = real number to save
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

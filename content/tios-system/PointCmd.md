@@ -8,12 +8,12 @@ Same as TI-83 Plus instructions Pt-On(, Pt-Off(, Pt-Change(.
 Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | `ACC` = point command <br> 0 = On <br> 1 = Off <br> 2 = Change
-    --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1 if current graph is dirty and needs to be <br> redrawn <br> = 0 if graph buffer is up to date and is copied to <br> the screen <br> bufferOnly, (`IY` + plotFlag3) = 1 if draw to the backup buffer plotSScreen, not <br> to the display
+    --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1 if current graph is dirty and needs to be <br> redrawn <br> = 0 if graph buffer is up to date and is copied to <br> the screen <br> bufferOnly, (`IY` + plotFlag3) = 1 if draw to the backup buffer `plotSScreen`, not <br> to the display
     --- Others:      | Bit 5 of RAM location (`OP1` + 2) MUST = 0 <br> `FPST` = `Y` coordinate of the point, a floating-point number <br> `FPS1` = `X` coordinate of the point, a floating-point number
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | Current graph and point operation are drawn to the screen and the graph <br> backup buffer plotSScreen. <br> Inputs are removed from the Floating Point Stack.
+    --- Others:      | Current graph and point operation are drawn to the screen and the graph <br> backup buffer `plotSScreen`. <br> Inputs are removed from the Floating Point Stack.
 Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 

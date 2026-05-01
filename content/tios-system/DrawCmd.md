@@ -6,12 +6,12 @@ Displays the current graph screen and draws a function on it. Same as TI-83 Plus
 Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1 if current graph is dirty and needs to be <br> redrawn <br> = 0 if graph buffer is up to date and is copied <br> to the screen <br> bufferOnly, (`IY` + plotFlag3) = 1 if draw to the backup buffer plotSScreen, not <br> to the display
+    --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1 if current graph is dirty and needs to be <br> redrawn <br> = 0 if graph buffer is up to date and is copied <br> to the screen <br> bufferOnly, (`IY` + plotFlag3) = 1 if draw to the backup buffer `plotSScreen`, not <br> to the display
     --- Others:      | `FPST` = name of equation to evaluate and draw, with `X` being the independent <br> variable.
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | Current graph and function are drawn to the screen and the graph backup <br> buffer, plotSScreen. <br> `FPST` = name of equation drawn, this must be cleaned by the calling routine.
+    --- Others:      | Current graph and function are drawn to the screen and the graph backup <br> buffer, `plotSScreen`. <br> `FPST` = name of equation drawn, this must be cleaned by the calling routine.
 Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 
@@ -19,7 +19,7 @@ Errors can be generated during the draw, see Error Handlers section. See section
 
 ### Example
 
-Draw Y1 on the graph screen.
+Draw `Y1` on the graph screen.
 
 ```asm
     LD HL,Y1name

@@ -5,7 +5,7 @@ Deletes one or more elements from an existing list, residing in RAM.
 --|--
 Category:            | List
 Inputs:              ||
-    --- Registers:   | A = [ListObj](ListObj) if the list has real elements <br> = [CListObj](CListObj) if the list has complex elements <br> `DE` = pointer to start of list's data storage, output of [FindSym](FindSym) <br> `HL` = number of elements to delete <br> `BC` = element number to start deleting at
+    --- Registers:   | `A` = [ListObj](ListObj) if the list has real elements <br> `A` = [CListObj](CListObj) if the list has complex elements <br> `DE` = pointer to start of list's data storage, output of [FindSym](FindSym) <br> `HL` = number of elements to delete <br> `BC` = element number to start deleting at
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

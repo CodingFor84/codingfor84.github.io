@@ -5,11 +5,11 @@ Finds the number of 16K pages an application uses in archive memory
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | A = first page of application
+    --- Registers:   | `A` = first page of application
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | A = first page of application <br> `C` = number of 16K pages the application uses
+    --- Registers:   | `A` = first page of application <br> `C` = number of 16K pages the application uses
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | `BC`, `DE`

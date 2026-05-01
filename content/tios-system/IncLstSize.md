@@ -5,7 +5,7 @@ Increments the size of an existing list in RAM by adding one element at the end 
 --|--
 Category:            | List
 Inputs:              ||
-    --- Registers:   | A           = [ListObj](ListObj) if the list has real elements <br> = [CListObj](CListObj) if the list has complex elements <br> `DE`          = pointer to start of list's data storage, output of [FindSym](FindSym)
+    --- Registers:   | `A`           = [ListObj](ListObj) if the list has real elements <br> = [CListObj](CListObj) if the list has complex elements <br> `DE`          = pointer to start of list's data storage, output of [FindSym](FindSym)
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

@@ -1,6 +1,6 @@
 # GrBufCpy
 
-Copies the graph backup buffer plotSScreen to the display.
+Copies the graph backup buffer `plotSScreen` to the display.
 
 --|--
 Category:            | Graphing and Drawing

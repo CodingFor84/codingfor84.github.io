@@ -5,7 +5,7 @@ Displays a character and advance cursor.
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | A = character to display
+    --- Registers:   | `A` = character to display
     --- Flags:       | `textInverse`, (`IY`+`textFlags`): 0 = normal character; 1 = invert character
     --- Others:      | `curRow`, `curCol` = display row and column values
 Outputs:             ||

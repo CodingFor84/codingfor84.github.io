@@ -20,7 +20,7 @@ Registers destroyed: | ALL but `DE`
 
 ### Example
 
-Test if pixel (23,14) is set in the graph buffer plotSScreen.
+Test if pixel (23,14) is set in the graph buffer `plotSScreen`.
 
 ```asm
     LD BC,23*256+14    ; BC = 23,14

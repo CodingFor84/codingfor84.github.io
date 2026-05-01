@@ -5,7 +5,7 @@ Set execution speed to fast or slow.
 --|--
 Category:            | Utility
 Inputs:              ||
-    --- Registers:   | A = 0 to set slow speed (6Mhz) <br> A = 1 to set 15Mhz <br> A = FF to set fastest future speed
+    --- Registers:   | `A` = 0 to set slow speed (6Mhz) <br> A = 1 to set 15Mhz <br> A = FF to set fastest future speed
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

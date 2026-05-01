@@ -5,7 +5,7 @@ Sets a memory block to a given value.
 --|--
 Category:            | Utility
 Inputs:              ||
-    --- Registers:   | A = value to set all bytes in memory block <br> `BC` = number of bytes in block <br> `HL` = address of first byte in memory block
+    --- Registers:   | `A` = value to set all bytes in memory block <br> `BC` = number of bytes in block <br> `HL` = address of first byte in memory block
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

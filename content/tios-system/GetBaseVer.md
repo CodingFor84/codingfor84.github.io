@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | A = major version number <br> `B` = minor version number
+    --- Registers:   | `A` = major version number <br> `B` = minor version number
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | `A`, `B`

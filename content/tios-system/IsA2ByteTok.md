@@ -5,7 +5,7 @@ Determines if token in A is a one or two byte token.
 --|--
 Category:            | Utility
 Inputs:              ||
-    --- Registers:   | A = First byte of token
+    --- Registers:   | `A` = First byte of token
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

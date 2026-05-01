@@ -11,7 +11,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | A = (kbdScanCode) value
+    --- Registers:   | `A` = (kbdScanCode) value
     --- Flags:       | None
     --- Others:      | presses are detected in the interrupt handler, this routine returns that value. A <br> 0 value is returned if no key has been pressed since the previous call to <br> GetCSC. <br> This routine does not wait for a key press to return back to the app. Key <br> (kbdScanCode) set to 0. kbdSCR flag reset.
 Registers destroyed: | `AF`, `HL`

@@ -6,7 +6,7 @@ Returns the angle portion of a complex number in rectangular form.
 Category:            | Math
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | trigDeg, (`IY` + `trigFlags`) = 1 to return angle in degrees <br> = 0 to return angle in radians
+    --- Flags:       | `trigDeg`, (`IY` + `trigFlags`) = 1 to return angle in degrees <br> = 0 to return angle in radians
     --- Others:      | `OP1` = imaginary part of complex number, floating-point number <br> `OP2` = real part of complex number, floating-point number
 Outputs:             ||
     --- Registers:   | None

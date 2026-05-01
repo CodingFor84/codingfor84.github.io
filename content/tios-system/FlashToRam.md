@@ -5,7 +5,7 @@ Copies bytes from Flash to RAM.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | A = page of source (Flash) <br> `HL` = offset of source (Flash) <br> `DE` = RAM location of destination <br> `BC` = number of bytes to copy
+    --- Registers:   | `A` = page of source (Flash) <br> `HL` = offset of source (Flash) <br> `DE` = RAM location of destination <br> `BC` = number of bytes to copy
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

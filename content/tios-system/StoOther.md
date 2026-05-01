@@ -2,7 +2,7 @@
 
 General purpose routine that stores data to user created variables that are not of type [ProgObj](ProgObj), [GDBObj](GDBObj), [GroupObj](GroupObj), [AppObj](AppObj) or [PictObj](PictObj).
 
-Also, this routine should not be used to store to system variables such as Xmin.
+Also, this routine should not be used to store to system variables such as `Xmin`.
 
 --|--
 Category:            | Memory

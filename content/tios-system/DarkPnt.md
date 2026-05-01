@@ -2,7 +2,7 @@
 
 Turns on a point in the display specified by graph coordinates.
 
-The point is plotted according to the current window settings: Xmin, Xmax, Ymin, Ymax.
+The point is plotted according to the current window settings: `Xmin`, `Xmax`, `Ymin`, `Ymax`.
 
 This routine should only be used to draw points in reference to the window settings.
 
@@ -12,7 +12,7 @@ This routine should only be used to draw points in reference to the window setti
 Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | G-T and HORIZ split screen modes affect how this routine maps the <br> coordinates specified. To avoid this, turn off the split-screen modes. <br> See [ForceFullScreen](ForceFullScreen). <br> `grfSplit`, (`IY` + `sGrFlags`)       = 1 if horizontal split mode set <br> `vertSplit`, (`IY` + `sGrFlags`)      = 1 if graph-table split mode set <br> `grfSplitOverride`, (`IY` + `sGrFlags`) = 1 to ignore split modes <br> plotLoc, (`IY` + `plotFlags`)       = 1 to draw to the display only <br> = 0 to draw to display and plotSScreen <br> buffer. <br> bufferOnly, (`IY` + plotFlag3)    = 1 to draw to plotSScreen buffer only
+    --- Flags:       | G-T and HORIZ split screen modes affect how this routine maps the <br> coordinates specified. To avoid this, turn off the split-screen modes. <br> See [ForceFullScreen](ForceFullScreen). <br> `grfSplit`, (`IY` + `sGrFlags`)       = 1 if horizontal split mode set <br> `vertSplit`, (`IY` + `sGrFlags`)      = 1 if graph-table split mode set <br> `grfSplitOverride`, (`IY` + `sGrFlags`) = 1 to ignore split modes <br> `plotLoc`, (`IY` + `plotFlags`)       = 1 to draw to the display only <br> = 0 to draw to display and `plotSScreen` <br> buffer. <br> bufferOnly, (`IY` + plotFlag3)    = 1 to draw to `plotSScreen` buffer only
     --- Others:      | `OP1` -- `X` Coordinate of point <br> `OP2` -- `Y` Coordinate of point
 Outputs:             ||
     --- Registers:   | None

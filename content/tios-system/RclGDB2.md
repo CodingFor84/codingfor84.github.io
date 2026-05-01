@@ -5,7 +5,7 @@ Recalls graph database.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | A = tVarGDB
+    --- Registers:   | `A` = tVarGDB
     --- Flags:       | None
     --- Others:      | `OP1` = data base name <br> (chkDelPtr1) contains data pointer
 Outputs:             ||

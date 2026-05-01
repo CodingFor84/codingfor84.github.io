@@ -10,6 +10,6 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | `HL` = pointer to next element in the same row, or the start of the next row of <br> the matrix.
-    --- Flags:       | None <br> Other:     `OP1` = matrix element, floating-point number
+    --- Flags:       | None <br> Other:    `OP1` = matrix element, floating-point number
     --- Others:      | None
 Registers destroyed: | ALL

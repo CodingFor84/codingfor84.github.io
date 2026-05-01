@@ -5,7 +5,7 @@ Clears eight consecutive LCD display drive rows.
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | A = LCD display driver row coordinate (0x80 - 0xBF)
+    --- Registers:   | `A` = LCD display driver row coordinate (0x80 - 0xBF)
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

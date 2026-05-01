@@ -6,7 +6,7 @@ Displays a bitmap image stored in RAM.
 Category:            | Display
 Inputs:              ||
     --- Registers:   | `HL` = pointer to image structure <br> Height of image in pixels -- one-byte <br> Width of image in pixels -- one-byte <br> Image data by rows <br> The first byte contains the data for the first eight-pixels of the first row. Bit 7 <br> is the left-most pixel of the first row. <br> Each new row starts on a byte boundary. <br> There may be unused bits in the last byte of each row if the image is not a <br> multiple of eight in width. <br> `DE` = location on screen to place the upper left corner of the image. <br> (row, column) <br> (0,0) = upper left corner of the screen. <br> The image can be oriented off of the screen: ffh = -1. The only restriction is <br> that the image cannot be entirely off screen.
-    --- Flags:       | plotLoc, (`IY` + `plotFlags`)      = 1 if image drawn to display only. <br> = 0 if image drawn to display and graph buffer. <br> bufferOnly, (`IY` + `plotFlags`) = 1 if image drawn to graph buffer only. <br> This flag overrides the plotLoc flag.
+    --- Flags:       | `plotLoc`, (`IY` + `plotFlags`)      = 1 if image drawn to display only. <br> = 0 if image drawn to display and graph buffer. <br> bufferOnly, (`IY` + `plotFlags`) = 1 if image drawn to graph buffer only. <br> This flag overrides the `plotLoc` flag.
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None

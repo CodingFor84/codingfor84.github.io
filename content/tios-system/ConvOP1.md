@@ -9,6 +9,6 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | A = LSB hex value <br> `DE` = entire hex value <br> If `OP1` exponent > 3 error
+    --- Registers:   | `A` = LSB hex value <br> `DE` = entire hex value <br> If `OP1` exponent > 3 error
     --- Flags:       | None
     --- Others:      | None

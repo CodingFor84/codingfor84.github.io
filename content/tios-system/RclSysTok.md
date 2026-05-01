@@ -5,7 +5,7 @@ Recalls a value in system variable specified by token number in the accumulator 
 --|--
 Category:            | Parser
 Inputs:              ||
-    --- Registers:   | A = system variable token number
+    --- Registers:   | `A` = system variable token number
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

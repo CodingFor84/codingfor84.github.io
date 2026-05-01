@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | A = number of characters in the token's string <br> `BC` = also contains the number of characters in the token's string <br> `HL` = address of `OP3`, location the string was copied to
+    --- Registers:   | `A` = number of characters in the token's string <br> `BC` = also contains the number of characters in the token's string <br> `HL` = address of `OP3`, location the string was copied to
     --- Flags:       | None
     --- Others:      | String copied to RAM, starting at `OP3`
 Registers destroyed: | ALL

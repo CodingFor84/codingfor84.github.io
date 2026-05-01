@@ -11,7 +11,7 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | `OP1` = floating-point result `OP1`  `OP1` <br> `OP2` = input `OP1`
+    --- Others:      | `OP1` = floating-point result `OP1` `OP1` <br> `OP2` = input `OP1`
 Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`, `OP3`
 

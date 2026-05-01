@@ -1,6 +1,6 @@
 # GrBufClr
 
-Clears out the graph backup buffer plotSScreen.
+Clears out the graph backup buffer `plotSScreen`.
 
 --|--
 Category:            | Graphing and Drawing
@@ -11,5 +11,5 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | All 768 bytes of plotSScreen set to 0.
+    --- Others:      | All 768 bytes of `plotSScreen` set to 0.
 Registers destroyed: | ALL
