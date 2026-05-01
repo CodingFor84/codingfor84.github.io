@@ -12,4 +12,4 @@ Outputs:             ||
     --- Registers:   | `HL` = pointer to next element in the list
     --- Flags:       | None
     --- Others:      | `OP1` = list element if a real list <br> `OP1`/`OP2` = list element if a complex list
-Registers destroyed: | All
+Registers destroyed: | ALL

@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = floating point random number
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP3`
 
 See [RnFx](RnFx) and [Round](Round) routines.

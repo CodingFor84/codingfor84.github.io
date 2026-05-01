@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | statANSDISP, (`IY`+`statFlags`) = 1
     --- Others:      | If no errors then one-variable stat output variables are updated.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 If the input lists have a formula associated with them this routine will not execute it and update the list values. This must be done by the calling routine. See [Find_Parse_Formula](Find_Parse_Formula).
 

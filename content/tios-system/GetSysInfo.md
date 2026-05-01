@@ -12,9 +12,9 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | (`HL`)...(`HL`+8) contain system information.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
-This B_CALL is not available on TI-83 Plus version 1.12 and earlier. The calling routine needs to check the software version before performing this B_CALL. See [GetBaseVer](GetBaseVer). This routine returns nine bytes of data representing various aspects of system operation:
+This `B_CALL` is not available on TI-83 Plus version 1.12 and earlier. The calling routine needs to check the software version before performing this `B_CALL`. See [GetBaseVer](GetBaseVer). This routine returns nine bytes of data representing various aspects of system operation:
 
 | Byte | Description |
 | --- | --- |

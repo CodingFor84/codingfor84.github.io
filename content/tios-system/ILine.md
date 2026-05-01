@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Line drawn where specified.
-Registers destroyed: | All registers are preserved.
+Registers destroyed: | ALL registers are preserved.
 
 If the draw is going to the buffer, then the contents of the buffer are used to draw the line and copied to the screen. G-T and HORIZ split-screen modes affect how this routine maps the coordinates specified. To avoid this. turn off the split-screen modes. See [ForceFullScreen](ForceFullScreen). No clipping, X, Y points assumed to be defined on the screen.
 

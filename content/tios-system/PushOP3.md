@@ -18,7 +18,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | If the data type of `OP1` = [RealObj](RealObj) then `FPST` = `OP1` <br> If the data type of `OP1` = [CplxObj](CplxObj) then `FPS1` = `OP1`, <br> the real part of the complex value <br> `FPST` = `OP2`, the imaginary part of the complex value.
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | None
 
 When using this routine make sure that the `OP1` is not a complex variable name. If it is it will be interpreted as a complex value causing two floating-point numbers to be pushed onto the FPS. See [PushRealO1](PushRealO1), PushMcplxO1. See the Floating Point Stack section.

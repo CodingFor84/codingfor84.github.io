@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | `HL` = pointer to start of list's data storage, output of [FindSym](FindSym) <br> `DE` = new dimension of the list.
     --- Flags:       | None
     --- Others:      | (`insDelPtr`) = pointer to start of the list
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 DO NOT ATTEMPT ON AN ARCHIVED LIST. The size bytes of the list are adjusted. All pointers in the symbol table are updated
 

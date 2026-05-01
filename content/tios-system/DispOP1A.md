@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`, `OP3`, `OP4`
 
 Displaying stops if the right edge of the screen is reached.

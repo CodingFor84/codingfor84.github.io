@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | If no error, then the list values are updated.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 If no formula is attached, nothing is done to the existing list data. Any error that occurs during the parsing of the formula will cause an error screen to be displayed if no error handler is invoked. If the resulting type from the formula parsing is not a list, this will also generate an error. See Error Handlers.

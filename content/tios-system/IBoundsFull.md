@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | CA = 1 if out of graph window <br> = 0 if in graph window
     --- Others:      | Line drawn where specified.
-Registers destroyed: | All registers are preserved.
+Registers destroyed: | ALL registers are preserved.
 
 G-T and HORIZ split screen modes will affect how this routine maps the coordinates specified. To avoid this, turn off the split screen modes. See the [ForceFullScreen](ForceFullScreen) and [IBounds](IBounds) routines for further information.

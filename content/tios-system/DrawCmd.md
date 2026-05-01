@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Current graph and function are drawn to the screen and the graph backup <br> buffer, plotSScreen. <br> `FPST` = name of equation drawn, this must be cleaned by the calling routine.
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 
 Errors can be generated during the draw, see Error Handlers section. See section on Floating Point Stack

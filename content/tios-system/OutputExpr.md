@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | System errors can be generated, See the Error Handlers section in Chapter <br> 2. <br> String output to display.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 Previous cursor setting is restored to `curRow` and `curCol`. Output will wrap to next line if complete string does not fit on a single line. Output will stop at bottom of screen.
 

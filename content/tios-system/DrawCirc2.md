@@ -16,7 +16,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Circle is drawn either to the display, the buffer, or both. <br> Inputs are removed from the Floating Point Stack.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 If a zoom square is not done before using this routine the output circle will most likely not look circular but skewed in either the X or Y axis direction. See [CircCmd](CircCmd). See Floating Point Stack section.
 

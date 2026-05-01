@@ -16,7 +16,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Monitor system vectors are now set to the application loader.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | ACC = number of pixels needed to display the character using the small <br> font.
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All B
+Registers destroyed: | ALL B
 
 ### Example
 

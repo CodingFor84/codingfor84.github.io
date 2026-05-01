@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP2` = floating-point integer between 0 - 99
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP2`
 
 No error checking is done for invalid input.

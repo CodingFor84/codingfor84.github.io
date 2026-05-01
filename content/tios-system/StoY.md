@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Sets chkDelPtr3 = system table pointer <br> Sets chkDelPtr1 = data pointer
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`, `OP4`
 
 See [RclY](RclY) to recall contents of Y.

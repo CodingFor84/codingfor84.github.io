@@ -14,4 +14,3 @@ Outputs:             ||
     --- Others:      | `OP1` = floating point with value (Abs(`OP1`) + Abs(`OP2`))
 Registers destroyed: | `A`, `BC`, `DE`, `HL`
 
-None

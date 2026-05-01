@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Variable's symbol entry and data deleted if in RAM, otherwise the symbol table <br> entry is only deleted and the variable data is marked for deletion on the next <br> garbage collection. <br> Graph is marked dirty if variable was used during graphing. <br> All global memory pointers are adjusted.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 See [DelVar](DelVar) and [DelVarNoArc](DelVarNoArc) routines.

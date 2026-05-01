@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 Rectangle is defined by pixel coordinates, where row = 0, column = 0 is upper left corner of screen and row = 63, column = 95 is lower right corner of screen. Area includes row and column of both coordinates. Inputs must satisfy conditions: D  H, E  L. You should not use the right-most column (95). This routine fails if you try to use it. Modifies saveSScreen RAM area. The pattern is written across the screen and is truncated at the right edge of the specified rectangle. The pattern will also be truncated at the bottom of the rectangle if needed.
 

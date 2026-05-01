@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Contents of display written to RAM. Interrupts are disabled.
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `curXRow`
 
 Split screen modes are ignored, the entire display is copied.

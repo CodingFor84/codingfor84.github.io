@@ -12,4 +12,4 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | `graphDraw` set if graph reference flag was on.
     --- Others:      | `OP1` = value originally on FP stack <br> `FPST` was popped, value no longer on `FPST` <br> Value was stored to the matrix
-Registers destroyed: | All
+Registers destroyed: | ALL

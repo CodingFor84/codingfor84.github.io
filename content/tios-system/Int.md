@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = Int (`OP1`)
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`
 
 The mantissa sign of the input has no affect on the result.

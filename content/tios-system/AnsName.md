@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` contains the variable name Ans.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

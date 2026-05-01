@@ -18,7 +18,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 
 This routine does not copy the graph buffer to the screen or invoke a regraph if needed. Use [PDspGrph](PDspGrph) to make sure the graph in the screen is valid.

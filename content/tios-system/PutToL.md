@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | `DE` = pointer to next element in the list
     --- Flags:       | None
     --- Others:      | `OP1`/`OP2` = intact
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

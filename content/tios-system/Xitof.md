@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Floating-point value representing X pixel coordinate returned at input `HL` to <br> `HL` + 8.
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`, `OP3`
 
 The bottom row of pixels is not used. Graph is up to date.

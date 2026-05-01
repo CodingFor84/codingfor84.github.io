@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None <br> Flags      None
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 Rectangle is defined by pixel coordinates, where row = 0, column = 0 is the upper left corner of screen and row = 63, column = 95 is the lower right corner of screen. Area includes row and column of both coordinates. Inputs must satisfy conditions: D >= H, E >= L Modifies saveSScreen RAM area.
 

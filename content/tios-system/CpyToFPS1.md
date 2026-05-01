@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | `HL` = input `DE` + 9 <br> `DE` = pointer to `FPST` entry
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 See Floating Point Stack documentation.

@@ -14,6 +14,6 @@ Outputs:             ||
     --- Registers:   | `HL` = pointer to symbol table entry if found
     --- Flags:       | CA = 0 if found <br> CA = 1 if did not find anything
     --- Others:      | `OP1` = var format of next variable if found
-Registers destroyed: | All registers
+Registers destroyed: | ALL registers
 
 This calls [FindAlphaUp](FindAlphaUp)/[FindAlphaDn](FindAlphaDn) to find variables within each variable type.

@@ -12,9 +12,9 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Symbol table and data area (RAM and Flash) modified.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
-Destroys `OP3` as well. Will unarchive a variable already archived and will archive a variable that is currently unarchived. Gives an Err: Variable for any name that is not archivable or unarchivable (e.g., Groups cannot be unarchived and X cannot be archived). Gives an Err: Undefined for any name that does not already exist. Does memory checking to make sure there is enough space (in RAM or in Archive) to store the variable. Generates a memory error if not.
+Destroys `OP3` as well. Will unarchive a variable already archived and will archive a variable that is currently unarchived. Gives an `Err: Variable` for any name that is not archivable or unarchivable (e.g., Groups cannot be unarchived and X cannot be archived). Gives an `Err: Undefined` for any name that does not already exist. Does memory checking to make sure there is enough space (in RAM or in Archive) to store the variable. Generates a memory error if not.
 
 ### Example
 
@@ -33,11 +33,9 @@ Destroys `OP3` as well. Will unarchive a variable already archived and will arch
     JR Z, skip         ; not archived, so no need to
                        ; unarchive
     B_CALL Arc_Unarc   ; unarchive variable.
-```
 
 .....
 
-```asm
 NzlfArchived:
     LD A,B  ; B has page information, NZ
             ; if archived.

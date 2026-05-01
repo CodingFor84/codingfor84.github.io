@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | `DE` = intact <br> `BC` = amount deleted <br> RAM deleted
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 See [InsertMem](InsertMem) routine.
 

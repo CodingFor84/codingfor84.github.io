@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = input floating point rounded to 10 mantissas digits
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`
 
 See the [RnFx](RnFx) and [Round](Round) routines.

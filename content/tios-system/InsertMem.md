@@ -16,7 +16,7 @@ Outputs:             ||
     --- Registers:   | `DE` = intact, the point of insertion address
     --- Flags:       | None
     --- Others:      | RAM inserted into variable.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 See [DelMem](DelMem).
 

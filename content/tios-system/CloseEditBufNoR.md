@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Adjusts free RAM pointers
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 An edit session allocates all available RAM, but generally only a portion of that RAM is actually used. This routine is used to free up any extra RAM after an edit is finished and before the parser is invoked to evaluate the input. Same as:
 

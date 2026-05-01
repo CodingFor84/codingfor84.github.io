@@ -12,5 +12,5 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = floating-point number representing the radian angle of the input value
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`, `OP3`

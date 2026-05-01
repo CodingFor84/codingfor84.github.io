@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | `DE` = pointer to next element in the matrix. This will be the next element in the <br> same row or the start of the next row.
     --- Flags:       | None
     --- Others:      | `OP1` = intact
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

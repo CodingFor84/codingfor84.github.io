@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | String displayed with wrapping.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

@@ -14,4 +14,4 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | The variable's size is changed. Unused RAM returned to free RAM. Normal <br> allocating and deallocating of RAM can resume.
-Registers destroyed: | All
+Registers destroyed: | ALL

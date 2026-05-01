@@ -11,8 +11,8 @@ Inputs:              ||
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | comFailed, (`IY` + `getSendFlg`) = 0 if variable received <br> comFailed, (`IY` + `getSendFlg`) = 1 if variable not received <br> Variable updated or created if received
-Registers destroyed: | All
+    --- Others:      | `comFailed`, (`IY` + `getSendFlg`) = 0 if variable received <br> `comFailed`, (`IY` + `getSendFlg`) = 1 if variable not received <br> Variable updated or created if received
+Registers destroyed: | ALL
 
 ### Example
 

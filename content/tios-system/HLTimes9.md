@@ -14,4 +14,3 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | `BC`
 
-None

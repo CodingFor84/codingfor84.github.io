@@ -5,7 +5,7 @@ Computes the RAM address of an element of a list.
 --|--
 Category:            | List
 Inputs:              ||
-    --- Registers:   | `DE` = pointer to start of list's data storage, output of [FindSym](FindSym) <br> `HL` = element number in list to compute address of. List element number one <br> is checked for real or complex data type to determine if the list is real or <br> complex.
+    --- Registers:   | `DE` = pointer to start of list's data storage, output of [FindSym](FindSym) <br> `HL` = element number in list to compute address of. List element number one is checked for real or complex data type to determine if the list is real or complex.
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
@@ -14,7 +14,9 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | `AF`, `BC`
 
+::: warning
 This routine does not check to see if the element's address requested is within the current size of the list. Do not use this routine on a list that does not have element number 1 initialized.
+:::
 
 ### Example
 

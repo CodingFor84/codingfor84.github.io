@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 `OP1` - `OP6` are preserved. Variable's symbol entry and data are deleted. Graph is marked dirty if variable was used during graphing. All global memory pointers are adjusted. Error if the variable resides in the archive.
 

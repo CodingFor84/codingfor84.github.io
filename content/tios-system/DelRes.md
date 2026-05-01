@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Statistic result variables marked as undefined. <br> RegEq variable is deleted.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 Note that this routine does not set the `graphDraw` flag even if the stat result variable is used in a graph equation. This is a known problem.
 

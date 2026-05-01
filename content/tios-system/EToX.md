@@ -12,4 +12,4 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = result
-Registers destroyed: | All, `OP2`, `OP3`, `OP4`
+Registers destroyed: | ALL, `OP2`, `OP3`, `OP4`

@@ -14,4 +14,3 @@ Outputs:             ||
     --- Others:      | Nine bytes originally at `DE` are now at original `HL` <br> Nine bytes originally at `HL` are now at original `DE`
 Registers destroyed: | `A`, `BC`, `DE`, `HL`
 
-None

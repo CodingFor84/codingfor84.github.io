@@ -12,4 +12,4 @@ Outputs:             ||
     --- Registers:   | ACC and B = number of pixels needed to display the string using the small <br> font.
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All but `HL`
+Registers destroyed: | ALL but `HL`

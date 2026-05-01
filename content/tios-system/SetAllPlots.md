@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | If any plot's selection stat changes then the graph is marked dirty.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

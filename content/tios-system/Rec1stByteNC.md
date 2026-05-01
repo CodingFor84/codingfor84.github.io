@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | ACC = byte received if one
     --- Flags:       | None
     --- Others:      | Error will be generated if communications fail. An error is also generated if the <br> [ON] key is pressed.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 APD can occur while waiting for link activity. See Chapter 2 for Error Handlers and Link Port. See entry points [Rec1stByte](Rec1stByte), RecAByte, and [SendAByte](SendAByte).
 

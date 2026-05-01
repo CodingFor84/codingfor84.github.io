@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | `HL` = pointer to byte after the entry just copied from. <br> `DE` = `DE` + 9
     --- Flags:       | None
     --- Others:      | Nine bytes copied to the RAM from the stack entry.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 See Floating Point Stack documentation.
 

@@ -12,13 +12,13 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | If executed an equation, then `OP1` and Ans contain the result. <br> If executed a program, then no result is returned. <br> Errors will be generated during parsing -- to avoid them from being displayed, <br> install an error handler before parsing.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 See the Parsing Function, Temporary Variables section in Chapter 2 for further information.
 
 ### Example
 
-Parse the graph equation y1 and store the answer in Y. Install an error handler around the parsing and the storing to catch any errors. RET CA = 0 if OK, else RET CA = 1.
+Parse the graph equation y1 and store the answer in Y. Install an error handler around the parsing and the storing to catch any errors. `RET` CA = 0 if OK, else `RET` CA = 1.
 
 ```asm
     LD HL,y1Name

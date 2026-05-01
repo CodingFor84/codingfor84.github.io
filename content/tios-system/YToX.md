@@ -12,5 +12,5 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = result if no error, floating point
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`

@@ -16,7 +16,7 @@ Outputs:             ||
     --- Registers:   | ACC = X pixel value, 0 - 94, 0 = left most pixel column
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`, `OP3`
 
 The right most column is not used. Graph is up to date.

@@ -16,4 +16,4 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | (errNo) = error code (one-byte) <br> System error is displayed or another error. <br> Exception handler is tripped and the error is suppressed.
-Registers destroyed: | All
+Registers destroyed: | ALL

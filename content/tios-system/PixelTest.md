@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | Z = 1 for point off <br> Z = 0 for point on
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

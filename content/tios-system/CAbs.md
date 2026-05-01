@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = floating point result, a real number
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP4`
 
 [SqRoot](SqRoot)(`OP1`^2 + `OP2`^2).

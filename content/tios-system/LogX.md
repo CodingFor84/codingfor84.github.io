@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Error if `OP1` is negative <br> Else `OP1` = Log(`OP1`)
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP5`
 
 A system error can be generated. See section on Error Handlers.

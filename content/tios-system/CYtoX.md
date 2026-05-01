@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1`/`OP2` = complex result first_argument^(second_argument)
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 
 First argument is removed from the FPS (Floating Point Stack).

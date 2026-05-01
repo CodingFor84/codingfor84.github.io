@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | `HL` = input `DE` + 9 <br> `DE` = (FPS), next free byte on the stack
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 See Floating Point Stack documentation.

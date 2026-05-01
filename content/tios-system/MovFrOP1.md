@@ -12,4 +12,4 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `HL` = `OP1` + 9 <br> `DE` = `DE` + 9 <br> `OP1` copied to (`DE`)
-Registers destroyed: | All but ACC
+Registers destroyed: | ALL but ACC

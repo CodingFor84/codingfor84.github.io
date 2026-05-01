@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | Z = 1 if battery is low. <br> Z = 0 if battery is not low.
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 An application should check the battery condition before attempting to archive a variable. There is a risk of corrupting the archive if the attempt fails due to low batteries.
 

@@ -16,7 +16,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Tangent line drawn to the display. <br> Equation name removed from the FPS.
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 
 See section on the Floating Point Stack in Chapter 2.

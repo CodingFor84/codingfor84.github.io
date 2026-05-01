@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | `DE` = intact <br> `HL` = new dimension of the list.
     --- Flags:       | None
     --- Others:      | (`insDelPtr`) = pointer to start of the list
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 DO NOT ATTEMPT ON AN ARCHIVED LIST. A memory error will be generated if insufficient RAM. The size bytes of the list are adjusted. All pointers in the symbol table are updated
 

@@ -14,4 +14,3 @@ Outputs:             ||
     --- Others:      | Memory block cleared
 Registers destroyed: | B, `HL`
 
-None

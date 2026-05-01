@@ -16,6 +16,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | (`OP1`)...(`OP1`+8) and (`OP2`)...(`OP2`+8) contain 18 bytes of data to be pushed. <br> `FPS1` = 9 bytes from `OP1` <br> `FPST` = 9 bytes from `OP2`
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 Memory error if not enough free RAM. See [PushRealO1](PushRealO1), [PushOP1](PushOP1). See the Floating Point Stack section.

@@ -5,14 +5,14 @@ Computes the RAM address of an element of a matrix.
 --|--
 Category:            | List
 Inputs:              ||
-    --- Registers:   | `DE` = pointer to start of matrix's data storage, output of [FindSym](FindSym) <br> `BC` = element's (row, column) to compute address of Matrix Element (1,1) is <br> checked for real or complex data type to determine if the matrix is real or <br> complex.
+    --- Registers:   | `DE` = pointer to start of matrix's data storage, output of [FindSym](FindSym) <br> `BC` = element's (row, column) to compute address of Matrix Element (1,1) is  checked for real or complex data type to determine if the matrix is real or  complex.
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | `HL` = pointer in RAM to start of desired element
-    --- Flags:       | None <br> Other:    None
+    --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 This routine does not check to see if the element's address requested is within the current dimension of the matrix. Do not use this routine on a matrix that does not have element (1,1) initialized.
 

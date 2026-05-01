@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Current graph and the line are drawn to the screen and the graph backup <br> buffer, plotSScreen. <br> `FPST` = name of equation drawn, this must be cleaned by the calling routine.
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 
 ### Example

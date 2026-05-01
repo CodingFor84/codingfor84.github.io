@@ -12,4 +12,4 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | curOn, (`IY` + `curFlags`) = is reset <br> `curAble`, (`IY` + `curFlags`) = is reset to disable future blinking
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL

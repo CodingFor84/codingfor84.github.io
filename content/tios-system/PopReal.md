@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | `DE` = `DE` + 9
     --- Flags:       | None
     --- Others:      | The nine-byte entry `FPST` is removed from the FPS and copied to the <br> nine-bytes starting at address `DE`.
-Registers destroyed: | All but the ACC
+Registers destroyed: | ALL but the ACC
 
 The entry is removed from the FPS shrinking the size of the FPS by nine-bytes. See the Floating Point Stack section.

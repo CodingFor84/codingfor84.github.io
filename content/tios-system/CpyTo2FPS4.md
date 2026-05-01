@@ -16,6 +16,6 @@ Outputs:             ||
     --- Registers:   | `HL` = FPS entry following one copied <br> For example, [CpyTo1FPS2](CpyTo1FPS2): `HL` = address of `FPS1` <br> `DE` = OP register + 9 <br> For example, [CpyTo1FPS2](CpyTo1FPS2): `DE` = `OP1` + 9
     --- Flags:       | None
     --- Others:      | OP register = copy of the nine-byte FPS entry <br> For example, [CpyTo1FPS2](CpyTo1FPS2): `OP1` = `FPS2` entry
-Registers destroyed: | All <br> The OP register is written to.
+Registers destroyed: | ALL <br> The OP register is written to.
 
 These routines do not allocate or deallocate entries. See entry point [CpyStack](CpyStack). See entry point [CpyO1ToFPST](CpyO1ToFPST). See Floating Point Stack section of Chapter 2.

@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1`/`OP2` = complex result, `OP1`/`OP2`  `OP3` <br> `OP3` = intact
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP4`
 
 ### Example

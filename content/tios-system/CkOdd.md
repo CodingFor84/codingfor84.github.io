@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | If even, then Z = 1. If odd, then Z = 0.
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | None
 
 If exponent of `OP1` > 13, then it is considered to be an even. If 0 < Abs(`OP1`) < 1, then it is considered odd, negative exponent.

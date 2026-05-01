@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 G-T and HORIZ split screen modes will affect how this routine maps the coordinates specified. To avoid this situation, turn off the split screen modes. See the [ForceFullScreen](ForceFullScreen) routine for further information.
 

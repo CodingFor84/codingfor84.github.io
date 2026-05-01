@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | If no error on the input: <br> A = LSB hex value of `OP1` <br> `DE` = entire hex value of `OP1`
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

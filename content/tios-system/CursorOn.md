@@ -12,4 +12,4 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | curOn, (`IY` + `curFlags`) = is set <br> `curAble`, (`IY` + `curFlags`) = is set to enable future blinking
     --- Others:      | (curUnder) = character the cursor is covering
-Registers destroyed: | All
+Registers destroyed: | ALL

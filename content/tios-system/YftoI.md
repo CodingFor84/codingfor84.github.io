@@ -16,7 +16,7 @@ Outputs:             ||
     --- Registers:   | ACC = Y pixel value, 1 - 62, 1 = next to last row of pixels from bottom
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`, `OP3`
 
 The bottom row of pixels is not used. Graph is up to date.

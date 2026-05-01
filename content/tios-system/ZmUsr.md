@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1, dirty the graph
     --- Others:      | Current window settings are moved to ZPrevious. <br> New windows settings set.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 The graph is marked dirty for redrawing, but the graph is not redrawn.

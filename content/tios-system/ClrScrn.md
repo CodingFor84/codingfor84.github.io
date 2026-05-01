@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Display and possibly textShadow cleared.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

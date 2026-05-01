@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Adjusts free RAM pointers
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 See [CloseEditBufNoR](CloseEditBufNoR) for example.

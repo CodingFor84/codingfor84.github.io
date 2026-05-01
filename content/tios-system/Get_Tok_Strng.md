@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | A = number of characters in the token's string <br> `BC` = also contains the number of characters in the token's string <br> `HL` = address of `OP3`, location the string was copied to
     --- Flags:       | None
     --- Others:      | String copied to RAM, starting at `OP3`
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP3` - `OP3` + (length of string)
 
 ### Example

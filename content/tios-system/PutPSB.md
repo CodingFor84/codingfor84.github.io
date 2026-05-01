@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | Carry = 1 if entire string was displayed <br> Carry = 0 if string did not fit in the display
     --- Others:      | `curRow` and `curCol` are updated to the position after the last character <br> displayed.
-Registers destroyed: | All but `DE`
+Registers destroyed: | ALL but `DE`
 
 It is recommended that this routine be placed in-line so that strings can be displayed from an application without copying them to RAM first. See the Display Routines section in Chapter 2 for further information.
 

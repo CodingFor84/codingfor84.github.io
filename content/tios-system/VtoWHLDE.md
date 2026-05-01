@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = floating-point value representing X pixel coordinate <br> `OP4` = floating-point value representing Y pixel coordinate
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`, `OP3`, `OP4`
 
 The bottom row of pixels is not used. Graph is up to date.

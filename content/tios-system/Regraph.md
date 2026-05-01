@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Graph redrawn to the display and backup buffer plotSScreen, or the <br> plotSScreen only.
-Registers destroyed: | All but `AF`
+Registers destroyed: | ALL but `AF`
 
 G-T and HORIZ split screen modes will affect how this routine maps the coordinates specified. . To avoid this situation, turn off the split screen modes. See the [ForceFullScreen](ForceFullScreen) routine for further information. Also, see the Smart Regraphing section.
 

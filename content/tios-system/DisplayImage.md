@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Screen, graph buffer <br> RAM locations @ ioPrompt - ioPrompt + 7
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

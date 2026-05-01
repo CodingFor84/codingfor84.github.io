@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | If a previous variable name is found then: <br> `HL` = pointer to the symbol table entry of the variable found
     --- Flags:       | CA = 0 if a previous variable name was found <br> = 1 if no previous variable name exists
     --- Others:      | If a previous variable name is found then: <br> `OP1` and `OP3` = the variable name found <br> Otherwise : <br> `OP1` = variable name input
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP2`, `OP3` <br> `upDownPtr` -- two byte pointer
 
 [ProgObj](ProgObj), [ProtProgObj](ProtProgObj), and [TempProgObj](TempProgObj) are grouped together. [ListObj](ListObj) and [CListObj](CListObj) are grouped together. [NewEquObj](NewEquObj) and [EquObj](EquObj) are grouped together. See [FindAlphaUp](FindAlphaUp), [SrchVLstUp](SrchVLstUp), [SrchVLstDn](SrchVLstDn).

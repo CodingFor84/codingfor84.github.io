@@ -12,5 +12,5 @@ Outputs:             ||
     --- Registers:   | A = ROM page application starts on if found
     --- Flags:       | CA = 0 if application exists <br> CA = 1 if application does not exist
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | appSearchPage (two-bytes)

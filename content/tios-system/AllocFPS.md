@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | If no memory error, the new entries are allocated on the end of the FPS. <br> `FPST` = last new entry allocated.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 No initialization of the allocated entries is done. See section on Floating Point Stack.

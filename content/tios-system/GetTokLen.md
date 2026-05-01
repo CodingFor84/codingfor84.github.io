@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | A = number of characters in the token's string <br> `HL` = address of string in Flash ROM.
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 ### Example
 

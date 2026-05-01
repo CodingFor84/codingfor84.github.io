@@ -18,7 +18,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Current graph and line are drawn to the screen and the graph backup buffer, <br> plotSScreen. <br> Inputs are removed from the Floating Point Stack.
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 
 Errors can be generated during the draw. See Error Handlers section. See [CLine](CLine) and [ILine](ILine) to draw lines without graphing. See section on Floating Point Stack.

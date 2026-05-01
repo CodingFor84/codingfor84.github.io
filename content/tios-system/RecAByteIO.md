@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | ACC = byte if successful
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 If no link activity is detected within about 1.1 seconds, a system error is generated. See entry points [Rec1stByte](Rec1stByte), [Rec1stByteNC](Rec1stByteNC), and [SendAByte](SendAByte).
 

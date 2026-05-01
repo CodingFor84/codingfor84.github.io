@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP2` = floating-point integer between 0 - 65535
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP2`
 
 ### Example

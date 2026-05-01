@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | `DE` = pointer to data storage of converted list
     --- Flags:       | None
     --- Others:      | Error if not enough free RAM to convert to complex. <br> Each element of the list is converted to a complex number with a 0 imaginary <br> part. <br> `FPST` = name of variable converted, see Floating Point Stack. <br> All symbol table pointers are updated.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 Do not use this routine if the input list is already a complex list.
 

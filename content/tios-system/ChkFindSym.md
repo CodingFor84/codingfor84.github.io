@@ -18,7 +18,7 @@ Outputs:             ||
     --- Registers:   | CA flag = 1 if symbol was not found <br> = 0 if symbol was found <br> Also if found: <br> ACC lower 5 bits = data type <br> ACC upper 3 bits = system flags about variable, do "AND 1Fh" to get type only <br> B = 0 if variable is located in RAM else variable is archived <br> B = ROM page located on <br> If variable is archived then its data cannot be accessed directly, it must be <br> unarchived first. <br> `HL` = pointer to the start of the variables symbol table entry <br> `DE` = pointer to the start of the variables data area if in RAM
     --- Flags:       | None
     --- Others:      | `OP1` = variable name
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 This will not find system variables that are preallocated in system RAM such as Xmin, Xmax etc. Use [RclSysTok](RclSysTok) to retrieve their values. Note: ChkFindSym will not find Applications.
 

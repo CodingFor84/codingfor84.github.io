@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | `DE` = size of data storage in bytes
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 If the variable's data area has size information, like a list has two bytes for number of elements, then those bytes are included in the computation.
 

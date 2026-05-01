@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1, dirty the graph
     --- Others:      | Current window settings are moved to ZPrevious. <br> New windows settings set to X: -(47/24) * pi, Y: (47/24) * pi <br> If the current angle mode setting is radians, then those values are used. If the <br> current angle mode setting is degrees, then those values are converted from <br> radians to degrees.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 The graph is marked dirty for redrawing, but the graph is not redrawn.

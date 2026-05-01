@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | `DE` = `DE` + 18
     --- Flags:       | None
     --- Others:      | First nine-bytes `OP1` and first nine-bytes of `OP2` contain the 18 bytes <br> copied.
-Registers destroyed: | All but ACC
+Registers destroyed: | ALL but ACC
 
 ### Example
 

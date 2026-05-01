@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = input rounded to at maximum of 10 mantissa digits
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`
 
 See [RnFx](RnFx) and [RndGuard](RndGuard) routines.

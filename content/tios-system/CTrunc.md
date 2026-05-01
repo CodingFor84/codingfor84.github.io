@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1`/`OP2` = complex result
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`
 
 No rounding is done; for example, [Trunc](Trunc) (1.5 + 3i) returns 1 + 3i.

@@ -12,4 +12,4 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | All 768 bytes of plotSScreen set to 0.
-Registers destroyed: | All
+Registers destroyed: | ALL

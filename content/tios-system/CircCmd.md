@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Current graph, and point operation are drawn to the screen and the graph <br> backup buffer, plotSScreen. <br> Inputs are removed from the Floating Point Stack.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 If a zoom square is not done before using this routine the output circle will most likely not look circular but skewed in either the X or Y axis direction. If useFastCirc is used, the flag must be reset by the caller.
 

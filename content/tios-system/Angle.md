@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = real representing complex angle
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 `OP1` is not modified.

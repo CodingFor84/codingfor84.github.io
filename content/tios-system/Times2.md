@@ -15,4 +15,3 @@ Outputs:             ||
 Registers destroyed: | `A`, `BC`, `DE`, `HL`
 RAM used:            | `OP1`, `OP2`
 
-None

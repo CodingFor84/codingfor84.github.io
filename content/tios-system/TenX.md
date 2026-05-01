@@ -12,5 +12,5 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = 10^(`OP1`)
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP4`

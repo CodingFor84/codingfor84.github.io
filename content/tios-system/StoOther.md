@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | Both the graph and the table can be marked dirty if the variable stored to was <br> used in a graph equation.
     --- Others:      | Error if the data is not the correct type to be stored to the variable -- for <br> example, store list data to a matrix. <br> Error if the variable storing to is archived. <br> Error if not enough memory. <br> If no errors: <br> If the variable storing to was not created on input, this routine will create it. <br> Data stored to the variable. <br> `OP1`/`OP2` = data that was stored. <br> The data is removed from the FPS.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 See the [StoSysTok](StoSysTok) routine. See Chapter 2 for Error Handlers and Floating Point Stack.
 

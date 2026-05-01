@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | Z = 1 if `OP1` = `OP2` <br> Z = 0, CA = 1: `OP1` < `OP2` <br> Z = 0, CA = 0: `OP1`  `OP2`
     --- Others:      | `OP1` = intact <br> `OP2` = floating-point number copied
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 Both `OP1` and the float copied to `OP2` are preserved.
 

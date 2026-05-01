@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = result
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 This entry point should only be used if direct access to a particular function is not available. It is also useful to use this entry point when arguments are not simply real numbers. See example below. Valid arguments can be obtained from the TI-83 Plus Guidebook.
 

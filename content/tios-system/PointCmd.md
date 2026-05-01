@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Current graph and point operation are drawn to the screen and the graph <br> backup buffer plotSScreen. <br> Inputs are removed from the Floating Point Stack.
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 
 Errors can be generated during the draw. See Error Handlers section. See [CPoint](CPoint), [CPointS](CPointS), and [IPoint](IPoint) for point commands without graphing.

@@ -14,7 +14,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | [Regraph](Regraph) flag set if varGraphRef flag of symbol was set.
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 See [DelVar](DelVar) for more information. This routine should only be called if you are sure that your variable will never be archived. Generally, it is better to use the [DelVarArc](DelVarArc) or [DelVar](DelVar) routines. Variable's symbol entry and data are deleted. Graph is marked dirty if variable was used during graphing. All global memory pointers are adjusted. Error if the variable resides in the archive.
 

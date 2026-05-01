@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | ComFailed, (`IY`+`getSendFlg`) = 1 if send failed. <br> ComFailed, (`IY`+`getSendFlg`) = 0 if successful.
     --- Others:      | `OP1` is left intact.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 No system error is generated if link is not successful.
 

@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Data written to the display. <br> Interrupts are disabled, turn them back on if needed.
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `curXRow` -- 1 byte
 
 ### Example

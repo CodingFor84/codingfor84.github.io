@@ -12,6 +12,6 @@ Outputs:             ||
     --- Registers:   | `HL` = `HL` + 9
     --- Flags:       | None
     --- Others:      | `FPST` = nine-bytes at `HL` pushed onto the stack
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 The previous `FPST` is now entry `FPS1`. See [PushRealO1](PushRealO1), [PushOP1](PushOP1). See the Floating Point Stack section.

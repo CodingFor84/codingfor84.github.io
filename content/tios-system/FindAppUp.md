@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | CA = 1 if no application with a greater name exists. The previous found is the <br> last alphabetically. <br> CA = 0 if an application greater than `OP1` was found
     --- Others:      | `OP1` = application name found if one exists
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP2`, `OP3`, appSearchPage (two-bytes)
 
 No information about what ROM page the application resides on is returned. To get this information a [FindApp](FindApp) needs to be done.

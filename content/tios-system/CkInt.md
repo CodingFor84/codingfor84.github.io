@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | Z = 1 if integer, Z = 0 if noninteger
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP5`
 
 If exponent of `OP1` > 13 then it is considered to be an integer.

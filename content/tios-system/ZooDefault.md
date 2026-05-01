@@ -14,6 +14,6 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1, dirty the graph
     --- Others:      | New windows settings set to X: -10 to 10, Y: -10 to 10
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 The graph is marked dirty for redrawing, but the graph is not redrawn.

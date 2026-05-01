@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = result
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 Checks for valid argument types are done. The values pushed onto the FPS are removed. This entry point should only be used if direct access to a particular function is not available. It can also be used in cases of mixed argument types. Like the example below where a real is added to a list. Valid arguments can be obtained from the TI-83 Plus Guidebook.
 

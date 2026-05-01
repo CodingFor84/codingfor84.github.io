@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | RAM cleared.
-Registers destroyed: | All
+Registers destroyed: | ALL
 
 G-T and Horizontal modes will affect how much of the buffer is cleared. In order to have the entire buffer cleared set to full screen mode. There are two additional bit image display buffers allocated other than plotSScreen, they start at addresses appBackUpScreen and saveSScreen.
 

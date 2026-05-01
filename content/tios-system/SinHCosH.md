@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` = hyperbolic sine (floating point) <br> `OP2` = hyperbolic cosine (floating point)
-Registers destroyed: | All
+Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`, `OP3`, `OP4`, `OP5`
 
 ### Example
