@@ -1,6 +1,6 @@
 # ZooDefault
 
-Changes the window settings back to the default settings of (-10,10) for both X and Y ranges.
+Changes the window settings back to the default settings of (-10,10) for both `X` and `Y` ranges.
 
 The same ZStandard under the ZOOM menu.
 

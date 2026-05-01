@@ -2,7 +2,7 @@
 
 Displays the current graph screen and draws a function along the Y-axis.
 
-The equation is evaluated with respect to X, but the value of X will range between Ymin and Ymax, and the result of each evaluation will be the X coordinate, and the Y coordinate will be the value of X. It is the same as switching X and Y, and having Y be the independent variable. But it is important to write the expression in terms of X.
+The equation is evaluated with respect to X, but the value of `X` will range between Ymin and Ymax, and the result of each evaluation will be the `X` coordinate, and the `Y` coordinate will be the value of X. It is the same as switching `X` and Y, and having `Y` be the independent variable. But it is important to write the expression in terms of X.
 
 Same as TI-83 Plus instruction DrawInv.
 

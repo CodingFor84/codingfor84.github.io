@@ -18,7 +18,7 @@ The statistic variables are validated by running a regression or one/two variabl
 
 ### Example
 
-Recall statistic result variable X mean, assume statistic have been computed.
+Recall statistic result variable `X` mean, assume statistic have been computed.
 
 ```asm
     LD A,tXMean         ; token value for XMean

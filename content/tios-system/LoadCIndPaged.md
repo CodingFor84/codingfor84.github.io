@@ -5,16 +5,16 @@ Reads a byte of data from any ROM page. Main use is for applications to read dat
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | B = ROM page to read byte from <br> `HL` = address of byte on the ROM page, <br> (4000h-7FFFh)
+    --- Registers:   | `B` = ROM page to read byte from <br> `HL` = address of byte on the ROM page, <br> (4000h-7FFFh)
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | C = byte of data from input ROM page and Offset
+    --- Registers:   | `C` = byte of data from input ROM page and Offset
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | C
+Registers destroyed: | `C`
 
-B, `HL` are not changed. See the [LoadDEIndPaged](LoadDEIndPaged) routine. Also, see the Accessing Archived Variables Without Unarchiving section in Chapter 2.
+`B`, `HL` are not changed. See the [LoadDEIndPaged](LoadDEIndPaged) routine. Also, see the Accessing Archived Variables Without Unarchiving section in Chapter 2.
 
 ### Example
 

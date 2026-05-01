@@ -7,14 +7,14 @@ Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | useFastCirc, (`IY` + plotFlag3) = 1 for fast circle routine that draws the circle in <br> sections simultaneously <br> useFastCirc, (`IY` + plotFlag3) = 0 for normal circle routine that draws in a <br> circular direction <br> bufferOnly, (`IY` + plotFlag3) = 1 if draw to the backup buffer plotSScreen, not <br> to the display
-    --- Others:      | `FPST` = radius, a floating-point number <br> `FPS1` = Y value of center, a floating-point number <br> `FPS2` = X value of center, a floating-point number <br> The center specified is with respect to the current window settings.
+    --- Others:      | `FPST` = radius, a floating-point number <br> `FPS1` = `Y` value of center, a floating-point number <br> `FPS2` = `X` value of center, a floating-point number <br> The center specified is with respect to the current window settings.
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Current graph, and point operation are drawn to the screen and the graph <br> backup buffer, plotSScreen. <br> Inputs are removed from the Floating Point Stack.
 Registers destroyed: | ALL
 
-If a zoom square is not done before using this routine the output circle will most likely not look circular but skewed in either the X or Y axis direction. If useFastCirc is used, the flag must be reset by the caller.
+If a zoom square is not done before using this routine the output circle will most likely not look circular but skewed in either the `X` or `Y` axis direction. If useFastCirc is used, the flag must be reset by the caller.
 
 ### Example
 

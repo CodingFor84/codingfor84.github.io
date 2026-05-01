@@ -22,7 +22,7 @@ Pen location (0,0) is the upper left corner of the display. The formatting flags
 
 ### Example
 
-Draw the character C at pen location (0,0):
+Draw the character `C` at pen location (0,0):
 
 ```asm
     LD HL,0

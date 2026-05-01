@@ -5,7 +5,7 @@ Copies nine-bytes to one of the systems nine-byte stacks, FPS and ES. Only the F
 --|--
 Category:            | Floating Point Stack
 Inputs:              ||
-    --- Registers:   | C = number of bytes from the next free byte in the stack back to the entry <br> copying to. This will always be a multiple of nine. <br> `HL` = address of next free byte for the stack, for the FPS the address is stored <br> in the bytes (FPS). <br> `DE` = pointer to the nine-bytes to copy to the stack.
+    --- Registers:   | `C` = number of bytes from the next free byte in the stack back to the entry <br> copying to. This will always be a multiple of nine. <br> `HL` = address of next free byte for the stack, for the FPS the address is stored <br> in the bytes (FPS). <br> `DE` = pointer to the nine-bytes to copy to the stack.
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

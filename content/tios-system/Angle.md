@@ -7,7 +7,7 @@ Category:            | Math
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | `OP1` = real representing complex X <br> `OP2` = real representing complex Y
+    --- Others:      | `OP1` = real representing complex `X` <br> `OP2` = real representing complex `Y` 
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None

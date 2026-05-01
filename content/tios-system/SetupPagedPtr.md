@@ -7,7 +7,7 @@ The [PagedGet](PagedGet) routine is used to read data from the archive after thi
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | Start address of the first byte of data to be read <br> B = ROM page of the first byte <br> `DE` = address of first byte, on the ROM page <br> (4000h-7FFFh)
+    --- Registers:   | Start address of the first byte of data to be read <br> `B` = ROM page of the first byte <br> `DE` = address of first byte, on the ROM page <br> (4000h-7FFFh)
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

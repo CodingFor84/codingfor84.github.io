@@ -7,7 +7,7 @@ Only the FPS (Floating Point Stack) is documented for application use. This rout
 --|--
 Category:            | Floating Point Stack
 Inputs:              ||
-    --- Registers:   | C = number of bytes from the next free byte in the stack back to the entry <br> copying from. This will always be a multiple of nine. <br> `HL` = address of next free byte for the stack, for the FPS the address is stored <br> in the bytes (FPS). <br> `DE` = pointer to the nine-bytes of RAM to copy the entry to.
+    --- Registers:   | `C` = number of bytes from the next free byte in the stack back to the entry <br> copying from. This will always be a multiple of nine. <br> `HL` = address of next free byte for the stack, for the FPS the address is stored <br> in the bytes (FPS). <br> `DE` = pointer to the nine-bytes of RAM to copy the entry to.
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | H = (`HL`+1) <br> L = (`HL`)
+    --- Registers:   | `H` = (`HL`+1) <br> `L` = (`HL`)
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | `A`, `HL`

@@ -11,7 +11,7 @@ Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | `FPST` = equation name, X is the independent variable <br> Variable X = X coordinate of point <br> `OP1` = Y coordinate of point, a floating-point number <br> Window settings for the current graph are used
+    --- Others:      | `FPST` = equation name, `X` is the independent variable <br> Variable `X` = `X` coordinate of point <br> `OP1` = `Y` coordinate of point, a floating-point number <br> Window settings for the current graph are used
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None

@@ -20,7 +20,7 @@ See:    PutC.
 
 ### Example
 
-Display char C in row 3 column 4:
+Display char `C` in row 3 column 4:
 
 ```asm
     LD HL,4*256+3

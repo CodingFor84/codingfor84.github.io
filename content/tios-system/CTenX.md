@@ -1,6 +1,6 @@
 # CTenX
 
-Returns 10^X where X is a complex number.
+Returns 10^X where `X` is a complex number.
 
 --|--
 Category:            | Math

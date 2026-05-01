@@ -7,7 +7,7 @@ Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1 if current graph is dirty and needs to be <br> redrawn <br> = 0 if graph buffer is up to date and is copied <br> to the screen <br> bufferOnly, (`IY` + plotFlag3) = 1 if draw to the backup buffer plotSScreen, not <br> to the display
-    --- Others:      | `FPST` = name of equation to evaluate and draw, with X being the independent <br> variable.
+    --- Others:      | `FPST` = name of equation to evaluate and draw, with `X` being the independent <br> variable.
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None

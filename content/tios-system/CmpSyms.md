@@ -5,11 +5,11 @@ Compares Name @`HL` with Name @`DE`.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | `HL` = end of first name in RAM <br> `DE` = end of second name in RAM <br> B = length of name
+    --- Registers:   | `HL` = end of first name in RAM <br> `DE` = end of second name in RAM <br> `B` = length of name
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | C = number of letters that match <br> C = original B if all letters match
+    --- Registers:   | `C` = number of letters that match <br> `C` = original `B` if all letters match
     --- Flags:       | Carry set if Sym2 (`HL`) > Sym1 (`DE`)
     --- Others:      | None
 Registers destroyed: | `AF`, `BC`, `DE`, `HL`

@@ -5,7 +5,7 @@ Exchanges blocks of memory of up to 256 bytes.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | B = number of bytes; 0 = 256 <br> `DE` = address of start of one nine-byte block <br> `HL` = address of start of second nine-byte block
+    --- Registers:   | `B` = number of bytes; 0 = 256 <br> `DE` = address of start of one nine-byte block <br> `HL` = address of start of second nine-byte block
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

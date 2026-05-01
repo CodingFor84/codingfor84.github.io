@@ -5,7 +5,7 @@ Displays the string for a token at the current cursor location.
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | `DE` = token value. If a one-byte token then D = 0, E = token.
+    --- Registers:   | `DE` = token value. If a one-byte token then `D` = 0, `E` = token.
     --- Flags:       | None
     --- Others:      | (`curRow`) = home screen row to display in, 0 - 7 <br> (`curCol`) = home screen column to display in, 0 - 5
 Outputs:             ||

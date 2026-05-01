@@ -5,7 +5,7 @@ Converts key to a string value.
 --|--
 Category:            | Edit
 Inputs:              ||
-    --- Registers:   | `DE` = key <br> D = 0 if a one-byte key
+    --- Registers:   | `DE` = key <br> `D` = 0 if a one-byte key
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
@@ -32,4 +32,4 @@ To display the string for the Continue key:
                         ; need be.
 ```
 
-keyToStrRam would appear as follows: 08h, 43h, 6Fh, 6Eh, 74h, 69h, 6Eh, 75h, 65h (Length of string is eight bytes, followed by the ASCII characters Continue.) See TI83plus.inc or Appendix B for the TI-83 Plus character set values.
+keyToStrRam would appear as follows: 08h, 43h, 6Fh, 6Eh, 74h, 69h, 6Eh, 75h, 65h (Length of string is eight bytes, followed by the ASCII characters Continue.) See TI83plus.inc or Appendix `B` for the TI-83 Plus character set values.

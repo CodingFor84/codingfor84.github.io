@@ -5,7 +5,7 @@ Selects or deselects all statplots.
 --|--
 Category:            | Graphing and Drawing
 Inputs:              ||
-    --- Registers:   | B = 0 to unselect <br> B = 1 to select
+    --- Registers:   | `B` = 0 to unselect <br> `B` = 1 to select
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

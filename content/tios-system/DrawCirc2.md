@@ -11,14 +11,14 @@ Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | plotLoc, (`IY` + `plotFlags`) = 1 to draw to the display only <br> plotLoc, (`IY` + `plotFlags`) = 0 to draw to display and buffer <br> bufferOnly, (`IY` + plotFlag3) = 1 to draw to buffer only
-    --- Others:      | `FPST` = radius, a floating-point number <br> `FPS1` = Y value of center, a floating-point number <br> `FPS2` = X value of center, a floating-point number <br> The center specified is with respect to the current window settings.
+    --- Others:      | `FPST` = radius, a floating-point number <br> `FPS1` = `Y` value of center, a floating-point number <br> `FPS2` = `X` value of center, a floating-point number <br> The center specified is with respect to the current window settings.
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | Circle is drawn either to the display, the buffer, or both. <br> Inputs are removed from the Floating Point Stack.
 Registers destroyed: | ALL
 
-If a zoom square is not done before using this routine the output circle will most likely not look circular but skewed in either the X or Y axis direction. See [CircCmd](CircCmd). See Floating Point Stack section.
+If a zoom square is not done before using this routine the output circle will most likely not look circular but skewed in either the `X` or `Y` axis direction. See [CircCmd](CircCmd). See Floating Point Stack section.
 
 ### Example
 

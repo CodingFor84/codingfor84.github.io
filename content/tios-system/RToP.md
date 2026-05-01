@@ -7,7 +7,7 @@ Category:            | Math
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | `OP1` = floating-point number X part of complex number <br> `OP2` = floating-point number Y part of complex number
+    --- Others:      | `OP1` = floating-point number `X` part of complex number <br> `OP2` = floating-point number `Y` part of complex number
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None

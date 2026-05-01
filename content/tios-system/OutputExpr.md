@@ -5,7 +5,7 @@ Converts a numeric value, string or equation, into a string and displays it usin
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | H = column number to display at: e.g., 0...15 <br> L = row number to display at: e.g., 0...7
+    --- Registers:   | `H` = column number to display at: e.g., 0...15 <br> `L` = row number to display at: e.g., 0...7
     --- Flags:       | `textInverse`, (`IY` + `textFlags`) = 1 to display in reverse video <br> `appTextSave`, (`IY` + `appFlags`) = 1 to write character to textShadow also
     --- Others:      | `OP1`/`OP2` = what to display: <br> Floating-point number in `OP1` <br> Complex number in `OP1`/`OP2` <br> A variable name in `OP1` of type: complex, list (real/complex), matrix, <br> string, equation.
 Outputs:             ||

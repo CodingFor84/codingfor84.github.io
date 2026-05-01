@@ -9,7 +9,7 @@ Also computes the row and column commands to set the LCD driver to the display b
 --|--
 Category:            | Graphing and Drawing
 Inputs:              ||
-    --- Registers:   | Pixel's row and column coordinate, (0,0) = lower left pixel of the display. <br> B -- Column coordinate value, (0 - 95) <br> C -- Row coordinate value, (0 - 63)
+    --- Registers:   | Pixel's row and column coordinate, (0,0) = lower left pixel of the display. <br> `B` -- Column coordinate value, (0 - 95) <br> `C` -- Row coordinate value, (0 - 63)
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

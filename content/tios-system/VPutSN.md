@@ -7,7 +7,7 @@ The advantage to displaying the large font with this routine instead of the [Put
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | `HL` = pointer to first character of string in RAM <br> B = number of characters to display
+    --- Registers:   | `HL` = pointer to first character of string in RAM <br> `B` = number of characters to display
     --- Flags:       | `textInverse`, (`IY` + `textFlags`)    =  1 for reverse video <br> `textEraseBelow`, (`IY` + `textFlags`) = 1 to erase line below character <br> `textWrite`, (`IY` + `sGrFlags`)       = 1 to write to graph buffer not display <br> `fracDrawLFont`, (`IY` + `fontFlags`)  =  1 use 5x7 font <br> = 0 use variable width font (default)
     --- Others:      | (`penCol`) = pen column to display at <br> (`penRow`) = pen row to display at
 Outputs:             ||

@@ -1,16 +1,24 @@
 {
 	"version": "2.0.0",
 	"tasks": [
-		{
-			"type": "npm",
-			"script": "docs:dev",
-			"problemMatcher": [],
-			"label": "npm: docs:dev",
-			"detail": "npm run docs:dev",
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			}
-		}
-	]
+        {
+            "type": "npm",
+            "script": "docs:dev",
+            "problemMatcher": [],
+            "label": "npm: docs:dev",
+            "detail": "npm run docs:dev",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "type": "npm",
+            "script": "build",
+            "group": "build",
+            "problemMatcher": [],
+            "label": "npm: build",
+            "detail": "vitepress build content"
+        }
+    ]
 }

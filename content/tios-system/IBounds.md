@@ -5,7 +5,7 @@ Tests if a pixel coordinate lies within the graph window defined by the current 
 --|--
 Category:            | Graphing and Drawing
 Inputs:              ||
-    --- Registers:   | B = X pixel coordinate <br> C = Y pixel coordinate
+    --- Registers:   | `B` = `X` pixel coordinate <br> `C` = `Y` pixel coordinate
     --- Flags:       | The current split screen setting.
     --- Others:      | None
 Outputs:             ||

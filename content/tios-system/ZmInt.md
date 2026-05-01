@@ -7,7 +7,7 @@ Category:            | Graphing and Drawing
 Inputs:              ||
     --- Registers:   | None
     --- Flags:       | None
-    --- Others:      | `OP1` = X coordinate of new center of the screen, floating-point number <br> `OP5` = Y coordinate of new center of the screen, floating-point number <br> Current window settings.
+    --- Others:      | `OP1` = `X` coordinate of new center of the screen, floating-point number <br> `OP5` = `Y` coordinate of new center of the screen, floating-point number <br> Current window settings.
 Outputs:             ||
     --- Registers:   | None
     --- Flags:       | `graphDraw`, (`IY` + `graphFlags`) = 1, dirty the graph
