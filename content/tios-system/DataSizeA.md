@@ -7,7 +7,7 @@ This routine applies to equations, lists, matrices, programs, AppVars.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | ACC = data type <br> `BC` = two byte size information: dimension, number of bytes, number of <br> elements
+    --- Registers:   | `ACC` = data type <br> `BC` = two byte size information: dimension, number of bytes, number of <br> elements
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

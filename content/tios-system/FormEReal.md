@@ -9,7 +9,7 @@ Specify the maximum width allowed for the string generated.
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | ACC = maximum width of output, minimum of six
+    --- Registers:   | `ACC` = maximum width of output, minimum of six
     --- Flags:       | None
     --- Others:      | `OP1` = value to format
 Outputs:             ||

@@ -5,7 +5,7 @@ Executes functions that have three arguments as input.
 --|--
 Category:            | Parser
 Inputs:              ||
-    --- Registers:   | ACC = function to execute (see table below)
+    --- Registers:   | `ACC` = function to execute (see table below)
     --- Flags:       | None
     --- Others:      | `OP1` = third argument <br> `FPST` = second argument (pushed onto FPS second) <br> `FPS1` = first argument (pushed onto FPS first)
 Outputs:             ||

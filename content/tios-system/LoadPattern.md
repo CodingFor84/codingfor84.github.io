@@ -5,7 +5,7 @@ Loads the font pattern for a character to RAM. Also includes the characters widt
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | ACC = character equate
+    --- Registers:   | `ACC` = character equate
     --- Flags:       | `fracDrawLFont`, (`IY` + `fontFlags`) = 1 to use Large 5x7 font <br> = 0 to use variable width font
     --- Others:      | None
 Outputs:             ||

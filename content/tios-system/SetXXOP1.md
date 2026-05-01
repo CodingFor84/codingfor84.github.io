@@ -5,7 +5,7 @@ Sets `OP1` equal to a floating-point integer between 0 and 99.
 --|--
 Category:            | Utility
 Inputs:              ||
-    --- Registers:   | ACC = integer value to set `OP1` equal to
+    --- Registers:   | `ACC` = integer value to set `OP1` equal to
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

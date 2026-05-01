@@ -15,7 +15,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | CA flag = 1 if symbol was not found <br> = 0 if symbol was found <br> If symbol is found, additional outputs are: <br> ACC lower 5 bits  = data type <br> ACC upper 3 bits  = system flags about variable. Mask via "AND" with a <br> value of 1Fh to obtain data type only. <br> B              = 0 if variable is located in RAM else variable is archived <br> B              = ROM page located on <br> If variable is archived then its data cannot be accessed directly, it <br> must be unarchived first. <br> `HL`             = pointer to the start of the variables symbol table entry <br> `DE`             = pointer to the start of the variables data area if in RAM
+    --- Registers:   | CA flag = 1 if symbol was not found <br> = 0 if symbol was found <br> If symbol is found, additional outputs are: <br> `ACC` lower 5 bits  = data type <br> `ACC` upper 3 bits  = system flags about variable. Mask via "AND" with a <br> value of 1Fh to obtain data type only. <br> B              = 0 if variable is located in RAM else variable is archived <br> B              = ROM page located on <br> If variable is archived then its data cannot be accessed directly, it <br> must be unarchived first. <br> `HL`             = pointer to the start of the variables symbol table entry <br> `DE`             = pointer to the start of the variables data area if in RAM
     --- Flags:       | None
     --- Others:      | `OP1` = variable name
 Registers destroyed: | ALL

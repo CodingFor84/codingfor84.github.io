@@ -5,7 +5,7 @@ Executes functions that have two arguments as inputs.
 --|--
 Category:            | Parser
 Inputs:              ||
-    --- Registers:   | ACC = function to execute (see table below)
+    --- Registers:   | `ACC` = function to execute (see table below)
     --- Flags:       | None
     --- Others:      | `OP1` = second argument <br> `FPST` = first argument (Floating Point Stack Top), see example
 Outputs:             ||

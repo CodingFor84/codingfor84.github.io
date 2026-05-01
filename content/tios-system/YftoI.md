@@ -13,7 +13,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | ACC = Y pixel value, 1 - 62, 1 = next to last row of pixels from bottom
+    --- Registers:   | `ACC` = Y pixel value, 1 - 62, 1 = next to last row of pixels from bottom
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | ALL

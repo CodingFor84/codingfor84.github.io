@@ -11,10 +11,10 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | These are initially set by the [SetupPagedPtr](SetupPagedPtr) routine and are updated each <br> time a call is made to the PagedGet routine. Applications do not need to <br> modify these RAM locations. <br> (pagedPN) = current Flash page. <br> (`pagedGetPtr`) = current Flash address.
 Outputs:             ||
-    --- Registers:   | ACC = byte read
+    --- Registers:   | `ACC` = byte read
     --- Flags:       | None
     --- Others:      | None
-Registers destroyed: | ACC
+Registers destroyed: | `ACC`
 
 Crossing ROM page boundaries is handled. See the [SetupPagedPtr](SetupPagedPtr), [LoadCIndPaged](LoadCIndPaged), and [LoadDEIndPaged](LoadDEIndPaged) routines. Also, see the Accessing Archived Variables Without Unarchiving section in Chapter 2.
 

@@ -9,7 +9,7 @@ See the Error Handers section in Chapter 2.
 --|--
 Category:            | Error
 Inputs:              ||
-    --- Registers:   | ACC bits (0 - 6) = error code <br> ACC bit (7) = 0 for no GoTo option <br> ACC bit (7) = 1 for allowing a GoTo option
+    --- Registers:   | `ACC` bits (0 - 6) = error code <br> `ACC` bit (7) = 0 for no GoTo option <br> `ACC` bit (7) = 1 for allowing a GoTo option
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

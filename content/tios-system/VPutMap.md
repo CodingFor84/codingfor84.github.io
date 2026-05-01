@@ -9,7 +9,7 @@ With [PutC](PutC) routine, the characters can only be displayed in the 8 row by 
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | ACC = character to display
+    --- Registers:   | `ACC` = character to display
     --- Flags:       | `textInverse`, (`IY` + `textFlags`) = 1 for reverse video <br> `textEraseBelow`, (`IY` + `textFlags`) = 1 to erase line below character applies to <br> variable width font only <br> `textWrite`, (`IY` + `sGrFlags`) = 1 to write to graph buffer instead of the display <br> `fracDrawLFont`, (`IY` + `fontFlags`) = 1 to use large font, not small font
     --- Others:      | (`penCol`) = pen column to display at <br> (`penRow`) = pen row to display at
 Outputs:             ||

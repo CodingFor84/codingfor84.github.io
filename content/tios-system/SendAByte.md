@@ -5,7 +5,7 @@ Attempts to send a byte of data over the link port.
 --|--
 Category:            | IO
 Inputs:              ||
-    --- Registers:   | ACC = byte to send.
+    --- Registers:   | `ACC` = byte to send.
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

@@ -13,7 +13,7 @@ See Entering and Exiting an Application Properly.
 --|--
 Category:            | Utility
 Inputs:              ||
-    --- Registers:   | ACC = key to execute in the graph screen
+    --- Registers:   | `ACC` = key to execute in the graph screen
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

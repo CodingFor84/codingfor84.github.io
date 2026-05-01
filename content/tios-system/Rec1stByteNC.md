@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | ACC = byte received if one
+    --- Registers:   | `ACC` = byte received if one
     --- Flags:       | None
     --- Others:      | Error will be generated if communications fail. An error is also generated if the <br> [ON] key is pressed.
 Registers destroyed: | ALL

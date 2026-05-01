@@ -9,7 +9,7 @@ This routine should only be used to draw points in reference to the window setti
 --|--
 Category:            | Graphing and Drawing
 Inputs:              ||
-    --- Registers:   | ACC = what to do <br> 0: turn point off <br> 1: turn point on <br> 2: invert point
+    --- Registers:   | `ACC` = what to do <br> 0: turn point off <br> 1: turn point on <br> 2: invert point
     --- Flags:       | G-T and HORIZ split screen modes will affect how this routine maps the <br> coordinates specified. To avoid this, turn off the split screen modes. <br> See [ForceFullScreen](ForceFullScreen). <br> `grfSplit`, (`IY` + `sGrFlags`)       = 1 if horizontal split mode set <br> `vertSplit`, (`IY` + `sGrFlags`)      = 1 if graph-table split mode set <br> `grfSplitOverride`, (`IY` + `sGrFlags`) = 1 to ignore split modes <br> plotLoc, (`IY` + `plotFlags`)       = 1 to draw to the display only <br> = 0 to draw to display and plotSScreen <br> buffer <br> bufferOnly, (`IY` + plotFlag3)    = 1 to draw to plotSScreen buffer only
     --- Others:      | `FPS1` -- X Coordinate of point <br> `FPST` -- Y Coordinate of point
 Outputs:             ||

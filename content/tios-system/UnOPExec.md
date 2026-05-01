@@ -5,7 +5,7 @@ Executes functions that have one argument as the input.
 --|--
 Category:            | Parser
 Inputs:              ||
-    --- Registers:   | ACC = function to execute (see table below)
+    --- Registers:   | `ACC` = function to execute (see table below)
     --- Flags:       | None
     --- Others:      | `OP1` = argument
 Outputs:             ||

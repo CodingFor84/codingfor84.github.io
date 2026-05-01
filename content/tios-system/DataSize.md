@@ -5,7 +5,7 @@ Computes the size, in bytes, of the data portion of a variable in RAM.
 --|--
 Category:            | Memory
 Inputs:              ||
-    --- Registers:   | ACC = data type <br> `HL` = pointer to first byte of data storage
+    --- Registers:   | `ACC` = data type <br> `HL` = pointer to first byte of data storage
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||

@@ -5,7 +5,7 @@ Sets `OP2` = floating-point value between 0 and 9.9.
 --|--
 Category:            | Math
 Inputs:              ||
-    --- Registers:   | ACC = two digits of mantissa to set `OP2` to
+    --- Registers:   | `ACC` = two digits of mantissa to set `OP2` to
     --- Flags:       | None
     --- Others:      | `OP2` set to floating-point value
 Outputs:             ||

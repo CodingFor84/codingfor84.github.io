@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | None
 Outputs:             ||
-    --- Registers:   | ACC = byte if successful
+    --- Registers:   | `ACC` = byte if successful
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | ALL

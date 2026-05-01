@@ -9,7 +9,7 @@ Inputs:              ||
     --- Flags:       | None
     --- Others:      | (`OP1`) = objects data type byte
 Outputs:             ||
-    --- Registers:   | ACC = data type of object in `OP2`
+    --- Registers:   | `ACC` = data type of object in `OP2`
     --- Flags:       | If `OP2` contains a real number, then Z = 1; otherwise, Z = 0.
     --- Others:      | None
 Registers destroyed: | `A`

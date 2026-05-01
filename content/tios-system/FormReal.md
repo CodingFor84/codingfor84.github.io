@@ -7,7 +7,7 @@ Specify the maximum width allowed for the string generated.
 --|--
 Category:            | Display
 Inputs:              ||
-    --- Registers:   | ACC = maximum width of output, minimum of six
+    --- Registers:   | `ACC` = maximum width of output, minimum of six
     --- Flags:       | fmtExponent, (`fmtFlags`) = 1 for scientific display mode <br> fmtEng, (`fmtFlags`) = 1 for engineering display mode <br> If both of the above flags are reset, then NORMAL display mode.
     --- Others:      | (fmtDigits) = 0FFh for FLOAT, no fix setting <br> = 0 - 9 if fix setting is specified <br> `OP1` = value to format
 Outputs:             ||

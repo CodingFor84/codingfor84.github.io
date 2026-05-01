@@ -12,7 +12,7 @@ Outputs:             ||
     --- Registers:   | None
     --- Flags:       | None
     --- Others:      | `OP1` contains the nine-bytes
-Registers destroyed: | ALL but ACC
+Registers destroyed: | ALL but `ACC`
 
 ### Example
 
