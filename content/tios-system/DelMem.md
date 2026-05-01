@@ -14,7 +14,7 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | ALL
 
-See [InsertMem](InsertMem) routine.
+See also: [InsertMem](InsertMem) routine.
 
 ### Example
 

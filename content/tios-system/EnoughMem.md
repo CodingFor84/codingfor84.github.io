@@ -15,4 +15,4 @@ Outputs:             ||
 Registers destroyed: | ALL
 RAM used:            | None
 
-No error is generated. See [MemChk](MemChk).
+No error is generated. See also: [MemChk](MemChk).

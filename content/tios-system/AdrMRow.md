@@ -14,4 +14,6 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | ALL
 
-This routine does not check to see if the row address requested is within the current dimension of the matrix. See [AdrMEle](AdrMEle) routine.
+This routine does not check to see if the row address requested is within the current dimension of the matrix. 
+
+See also: [AdrMEle](AdrMEle) routine

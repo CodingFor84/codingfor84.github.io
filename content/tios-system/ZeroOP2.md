@@ -4,7 +4,7 @@ Sets 11 bytes in OP(x) to 00h.
 
 Note that this does not set the value to floating point 0.0.
 
-See also: [ZeroOP1](ZeroOP1), [ZeroOP2](ZeroOP2), [ZeroOP3](ZeroOP3)
+See also: [ZeroOP](ZeroOP), [ZeroOP1](ZeroOP1), [ZeroOP2](ZeroOP2), [ZeroOP3](ZeroOP3)
 
 --|--
 Category:            | Math
@@ -17,12 +17,7 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | OP(x) = all 11 bytes 00h
 Registers destroyed: | `A`(= 0), `HL`
-
-```
-Combinations Available:
-```
-
-(x) = 1, 2, 3
+Combinations available: | (x) = 1, 2, 3
 
 ### Example
 

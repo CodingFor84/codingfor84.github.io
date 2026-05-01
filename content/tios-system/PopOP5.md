@@ -21,4 +21,6 @@ Outputs:             ||
 Registers destroyed: | ALL
 RAM used:            | `OP1`/`OP2` or `OP3`/`OP4` or `OP5`/`OP6` depending on which of the routines is <br> used.
 
-When using this routine make sure that the `FPST` entry is not a complex variable name. If it is, it will be interpreted as a complex value causing two floating-point numbers to be popped from the FPS. See [PopRealO1](PopRealO1) and PopMcplxO1. See Floating Point Stack section.
+When using this routine make sure that the `FPST` entry is not a complex variable name. If it is, it will be interpreted as a complex value causing two floating-point numbers to be popped from the FPS. 
+
+See also: [PopRealO1](PopRealO1), [PopMCplxO1](PopCplxO1), and the Floating Point Stack section

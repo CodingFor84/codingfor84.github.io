@@ -18,7 +18,7 @@ Outputs:             ||
     --- Others:      | RAM inserted into variable.
 Registers destroyed: | ALL
 
-See [DelMem](DelMem).
+See also: [DelMem](DelMem).
 
 ### Example
 

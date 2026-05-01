@@ -15,4 +15,4 @@ Outputs:             ||
 Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP4`
 
-See [CpOP1OP2](CpOP1OP2), for non destructive compare.
+See [CpOP1OP2](CpOP1OP2) for non-destructive compare.

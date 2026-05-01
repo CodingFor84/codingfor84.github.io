@@ -123,6 +123,14 @@ $brand-color: rgb(214, 64, 14);
   margin: 0 auto;
 } */
 
+//---------------- DOCS PAGES ---------------------------------
+
+/* Remove table row striping */
+.vp-doc tr:nth-child(2n) {
+    background-color: var(--vp-c-bg);
+}
+
+
 //---------------- CODE BLOCKS ---------------------------------
 
 // Code block titles

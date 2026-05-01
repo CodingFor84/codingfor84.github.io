@@ -16,16 +16,16 @@ Outputs:             ||
     --- Others:      | OP(X) = former contents of OP(Y) <br> OP(Y) = former contents of OP(X)
 Registers destroyed: | `A`, `BC`, `DE`, `HL`
 
-Combinations Available:
+Combinations available:
 
-| (x) | `OP1` | `OP2` | `OP3` | `OP4` | `OP5` | `OP6` |
+|  | `OP1` | `OP2` | `OP3` | `OP4` | `OP5` | `OP6` |
 | --- | --- | --- | --- | --- | --- | --- |
-| `OP1` |  | X | X | X | X | X |
-| `OP2` | X |  |  | X | X | X |
-| `OP3` | X |  |  |  |  |  |
-| `OP4` | X | X |  |  |  |  |
-| `OP5` | X | X |  |  |  | X |
-| `OP6` | X | X |  |  | X |  |
+| `OP1` |  | [OP1ExOP2](OP1ExOP2) | [OP1ExOP3](OP1ExOP3) | [OP1ExOP4](OP1ExOP4) | [OP1ExOP5](OP1ExOP5) | [OP1ExOP6](OP1ExOP6) |
+| `OP2` | [OP2ExOP1](OP2ExOP1) |  |  | [OP2ExOP4](OP2ExOP4) | [OP2ExOP5](OP2ExOP5) | [OP2ExOP6](OP2ExOP6) |
+| `OP3` | [OP3ExOP1](OP3ExOP1) |  |  |  |  |  |
+| `OP4` | [OP4ExOP1](OP4ExOP1) | [OP4ExOP2](OP4ExOP2) |  |  |  |  |
+| `OP5` | [OP5ExOP1](OP5ExOP1) | [OP5ExOP2](OP5ExOP2) |  |  |  | [OP5ExOP6](OP5ExOP6) |
+| `OP6` | [OP6ExOP1](OP6ExOP1) | [OP6ExOP2](OP6ExOP2) |  |  | [OP6ExOP5](OP6ExOP5) |  |
 
 ### Example
 

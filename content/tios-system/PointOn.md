@@ -13,6 +13,7 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | None
 Registers destroyed: | `D` 
+
 If the buffer is specified, then the contents of the buffer are used to draw the point. G-T and HORIZ split-screen modes affect how this routine maps the coordinates specified. To avoid this, turn off the split-screen modes. See [ForceFullScreen](ForceFullScreen).
 
 ### Example

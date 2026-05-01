@@ -4,14 +4,14 @@ layout: home
 hero:
   name: Coding for TI-84
   text: "A reference guide for the world’s most programmable calculator: the Texas TI-84+"
-  tagline: Powerpack assists with coding TI&#8209;Basic 8XP programs for TI&#8209;84+ calculators — compiling and compressing them to provide new features, trim file size, and make coding a more enjoyable experience.
+  tagline: 
   # image: 
   #   src: /rocket.png
   #   alt: TI Basic PowerPack
-  # actions:
-  #   - text: Download
-  #     icon: vpi-arrow-down
-  #     link: /download
+  actions:
+    - text: TIOS System Routines
+      icon: vpi-arrow-down
+      link: /tios-system/
   #   - theme: brand
   #     text: How it works
   #     link: /what-is-powerpack

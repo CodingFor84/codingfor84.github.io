@@ -17,6 +17,5 @@ RAM used:            | `OP1` - `OP4`
 
 First argument is removed from the FPS (Floating Point Stack).
 
-### Example
+See [CSub](CSub) for example code.
 
-See [CSub](CSub).

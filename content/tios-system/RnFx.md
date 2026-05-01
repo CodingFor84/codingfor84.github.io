@@ -17,4 +17,4 @@ Outputs:             ||
 Registers destroyed: | ALL
 RAM used:            | `OP1`
 
-See [Round](Round) and [RndGuard](RndGuard) routines.
+See also: [Round](Round) and [RndGuard](RndGuard) routines

@@ -15,4 +15,4 @@ Outputs:             ||
 Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`, `OP3`
 
-See [DToR](DToR) routine.
+See also: [DToR](DToR) routine

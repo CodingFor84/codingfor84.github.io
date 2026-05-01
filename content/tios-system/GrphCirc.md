@@ -14,4 +14,6 @@ Outputs:             ||
     --- Others:      | Circle drawn on the display.
 Registers destroyed: | ALL
 
-The graph screen does not have to be displayed. The current window settings have no affect. If `useFastCirc` is used, the flag must be reset by the caller. See [CircCmd](CircCmd) and [DrawCirc2](DrawCirc2) routines.
+The graph screen does not have to be displayed. The current window settings have no affect. If `useFastCirc` is used, the flag must be reset by the caller. 
+
+See also: [CircCmd](CircCmd), [DrawCirc2](DrawCirc2) routines

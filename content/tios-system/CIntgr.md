@@ -15,7 +15,9 @@ Outputs:             ||
 Registers destroyed: | ALL
 RAM used:            | `OP1`, `OP2`
 
-Return the next integer less than or equal to, for both the real and imaginary parts of the complex number. See [Intgr](Intgr).
+Return the next integer less than or equal to, for both the real and imaginary parts of the complex number. 
+
+See also: [Intgr](Intgr)
 
 ### Example
 

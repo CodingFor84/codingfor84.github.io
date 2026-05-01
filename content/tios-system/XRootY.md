@@ -1,6 +1,6 @@
 # XRootY
 
-Inverses power function and returns `OP1`^(1/`OP2`).
+Inverses power function and returns `OP1^(1/OP2)`.
 
 --|--
 Category:            | Math

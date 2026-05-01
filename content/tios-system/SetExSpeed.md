@@ -14,7 +14,15 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | Flag register modified
 
-This `B_CALL` is not available on TI-83 Plus version 1.12 or earlier. The calling routine must check the software version before performing this `B_CALL`. This routine is not as intrusive as [GetSysInfo](GetSysInfo) if all you need to know is if the calculator is an earlier edition of TI-83 Plus. See [GetBaseVer](GetBaseVer), [GetSysInfo](GetSysInfo) This routine can be called on a TI-83 Plus unit running software version 1.13 and higher, but will not effect the operating speed of that unit. On the TI-83 Plus Silver Edition, the operating system will set the speed back to fast once the application or assembly program returns, regardless of any settings changed. An exception to this is that the error handler will leave the speed setting intact in the event a GoTo is desired. Some system routines such as the IO utilities may set slow speed for certain operations. These routines will restore the current speed upon completion. Other routines, such as JforceCmdNoChar force fast speed. Normally an application will not execute these routines except on completion.
+This `B_CALL` is not available on TI-83 Plus version 1.12 or earlier. The calling routine must check the software version before performing this `B_CALL`. This routine is not as intrusive as [GetSysInfo](GetSysInfo) if all you need to know is if the calculator is an earlier edition of TI-83 Plus. 
+
+See also: [GetBaseVer](GetBaseVer), [GetSysInfo](GetSysInfo) 
+
+This routine can be called on a TI-83 Plus unit running software version 1.13 and higher, but will not effect the operating speed of that unit. On the TI-83 Plus Silver Edition, the operating system will set the speed back to fast once the application or assembly program returns, regardless of any settings changed. An exception to this is that the error handler will leave the speed setting intact in the event a GoTo is desired. 
+
+Some system routines such as the IO utilities may set slow speed for certain operations. These routines will restore the current speed upon completion. 
+
+Other routines, such as [JForceCmdNoChar](JForceCmdNoChar) force fast speed. Normally an application will not execute these routines except on completion.
 
 ### Example
 
@@ -35,8 +43,6 @@ Above112:
     B_CALL SetExSpeed
     JR Done
 Below112:              ; earlier than 1.12
-
-
 
 Done:
 ```

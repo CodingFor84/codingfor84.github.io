@@ -1,6 +1,6 @@
 # YToX
 
-Power function, returns `OP1`^`OP2`.
+Power function, returns `OP1^OP2`.
 
 --|--
 Category:            | Math

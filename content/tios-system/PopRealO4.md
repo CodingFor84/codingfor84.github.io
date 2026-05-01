@@ -17,4 +17,6 @@ Outputs:             ||
     --- Flags:       | None
     --- Others:      | The nine-byte entry `FPST` is removed from the FPS and copied to the <br> nine-bytes starting at address `OP1`.
 
-The entry is removed from the FPS shrinking the size of the FPS by nine-bytes. See [PopOP1](PopOP1). See the Floating Point Stack section.
+The entry is removed from the FPS shrinking the size of the FPS by nine-bytes. 
+
+See also: [PopOP1](PopOP1) and the Floating Point Stack section

@@ -2,7 +2,7 @@
 
 Searches the symbol table structure for a variable.
 
-This search routine is used to find variables that are not programs, AppVar, or Groups. See [ChkFindSym](ChkFindSym).
+This search routine is used to find variables that are not programs, AppVar, or Groups. See also: [ChkFindSym](ChkFindSym).
 
 This is used to determine if a variable is created and also to return pointers to both its symbol table entry and data storage area.
 

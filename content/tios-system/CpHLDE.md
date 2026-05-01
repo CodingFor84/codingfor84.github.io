@@ -1,6 +1,6 @@
 # CpHLDE
 
-Non destructive compare of registers `HL` and `DE`.
+Non-destructive compare of registers `HL` and `DE`.
 
 --|--
 Category:            | Utility

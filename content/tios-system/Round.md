@@ -15,4 +15,4 @@ Outputs:             ||
 Registers destroyed: | ALL
 RAM used:            | `OP1`
 
-See [RnFx](RnFx) and [RndGuard](RndGuard) routines.
+See also: [RnFx](RnFx) and [RndGuard](RndGuard) routines

@@ -21,8 +21,8 @@ Outputs:             ||
 Registers destroyed: | ALL
 RAM used:            | `OP1` - `OP6`
 
-Errors can be generated during the draw -- see the Error Handlers section. See [UCLineS](UCLineS) to draw lines without graphing. See the Floating Point Stack section.
+Errors can be generated during the draw -- see the Error Handlers section. See [UCLineS](UCLineS) to draw lines without graphing. See also the Floating Point Stack section.
 
 ### Example
 
-See [LineCmd](LineCmd).
+For a code example, see the [LineCmd](LineCmd) routine.

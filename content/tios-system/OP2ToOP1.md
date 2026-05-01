@@ -16,21 +16,16 @@ Outputs:             ||
     --- Others:      | OP(y) = former contents of OP(x)
 Registers destroyed: | `BC`, `DE`, `HL`
 
-```
-Combinations Available:
-          Dest(y)    OP1   OP2      OP3    OP4   OP5   OP6
-```
+Combinations available:
 
-Source(x)
-
-```
-OP1                 X      X      X     X     X
-OP2         X              X      X     X     X
-OP3         X       X             X     X
-OP4         X       X      X            X     X
-OP5         X       X      X      X           X
-OP6         X       X                   X
-```
+        | OP1 | OP2   | OP3   | OP4  | OP5  | OP6
+-|------------------|-----|-------|-------|------|------|------
+OP1 |     |  [OP1toOP2](OP1toOP2)  |  [OP1toOP3](OP1toOP3)  |  [OP1toOP4](OP1toOP4)  |  [OP1toOP5](OP1toOP5)   |  [OP1toOP6](OP1toOP6)
+OP2 |  [OP2toOP1](OP2toOP1)  |     |  [OP2toOP3](OP2toOP3)  |  [OP2toOP4](OP2toOP4)  |  [OP2toOP5](OP2toOP5)   |  [OP2toOP6](OP2toOP6)
+OP3 |  [OP3toOP1](OP3toOP1)  |  [OP3toOP2](OP3toOP2)  |     |  [OP3toOP4](OP3toOP4)  |  [OP3toOP5](OP3toOP5) |
+OP4 |  [OP4toOP1](OP4toOP1)  |  [OP4toOP2](OP4toOP2)  |  [OP4toOP3](OP4toOP3)  |     |  [OP4toOP5](OP4toOP5)   |  [OP4toOP6](OP4toOP6)
+OP5 |  [OP5toOP1](OP5toOP1)  |  [OP5toOP2](OP5toOP2)  |  [OP5toOP3](OP5toOP3)  |  [OP5toOP4](OP5toOP4)  |      |  [OP5toOP6](OP5toOP6)
+OP6 |  [OP6toOP1](OP6toOP1)  |  [OP6toOP2](OP6toOP2)  |     |     |  [OP6toOP5](OP6toOP5) |
 
 ### Example
 

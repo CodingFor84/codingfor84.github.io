@@ -27,4 +27,4 @@ This routine does not copy the graph buffer to the screen or invoke a regraph if
 
 ### Example
 
-See the [CLineS](CLineS) routine.
+For a code example, see the [CLineS](CLineS) routine.

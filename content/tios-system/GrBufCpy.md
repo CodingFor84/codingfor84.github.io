@@ -14,4 +14,6 @@ Outputs:             ||
     --- Others:      | Graph buffer sent to display.
 Registers destroyed: | ALL
 
-Both vertical and horizontal split setting will affect what is copied to the screen. See [ForceFullScreen](ForceFullScreen). See [RestoreDisp](RestoreDisp).
+Both vertical and horizontal split setting will affect what is copied to the screen. 
+
+See also: [ForceFullScreen](ForceFullScreen), [RestoreDisp](RestoreDisp)

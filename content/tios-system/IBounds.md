@@ -14,4 +14,6 @@ Outputs:             ||
     --- Others:      | Line drawn where specified.
 Registers destroyed: | ALL registers are preserved.
 
-G-T and HORIZ split screen modes will affect how this routine maps the coordinates specified. To avoid this, turn off the split screen modes. See [ForceFullScreen](ForceFullScreen) and [IBoundsFull](IBoundsFull) routines for further information.
+G-T and HORIZ split screen modes will affect how this routine maps the coordinates specified. To avoid this, turn off the split screen modes. 
+
+See [ForceFullScreen](ForceFullScreen) and [IBoundsFull](IBoundsFull) routines for further information.

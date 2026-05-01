@@ -14,7 +14,9 @@ Outputs:             ||
     --- Others:      | None
 Registers destroyed: | None
 
-This `B_CALL` is not available on TI-83 Plus version 1.12 or earlier. The calling routine must check the software version before performing this `B_CALL`. This routine is not as intrusive as [GetSysInfo](GetSysInfo) if all you need to know is if the calculator is an earlier edition of TI-83 Plus. See [GetBaseVer](GetBaseVer), [GetSysInfo](GetSysInfo)
+This `B_CALL` is not available on TI-83 Plus version 1.12 or earlier. The calling routine must check the software version before performing this `B_CALL`. This routine is not as intrusive as [GetSysInfo](GetSysInfo) if all you need to know is if the calculator is an earlier edition of TI-83 Plus. 
+
+See also: [GetBaseVer](GetBaseVer), [GetSysInfo](GetSysInfo)
 
 ### Example
 
