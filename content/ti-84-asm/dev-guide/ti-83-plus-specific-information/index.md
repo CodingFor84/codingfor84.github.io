@@ -1,0 +1,28 @@
+---
+title: TI-83 Plus Specific Information
+chapterNumber: 2
+sourcePages: "3-63"
+breadcrumb:
+  - "TI83+ Assembly"
+  - "[Developer Guide](/ti-84-asm/dev-guide)"
+---
+
+# TI-83 Plus Specific Information
+
+This chapter covers the calculator architecture, memory layout, system RAM, user RAM, and the developer-facing routines that sit on top of those layers.
+
+The visible title omits the source chapter number, but the number remains in frontmatter so later cross-reference and breadcrumb automation can still locate the correct chapter.
+
+## First Pass Pages
+
+- [Architecture and Hardware](./architecture-and-hardware/)
+- [System Development Environment](./system-development-environment/)
+- [System RAM and System Variables](./system-ram-and-system-variables/)
+- [User RAM and Variable Structures](./user-ram-and-variable-structures/)
+- [Variable Naming Conventions](./variable-naming-conventions/)
+- [Accessing User Variables Stored in RAM](./accessing-user-variables-stored-in-ram/)
+
+## Source Notes
+
+- The page split follows the TOC and the early chapter 2 hierarchy.
+- Figures and tables from the source are being converted in grouped chunks, not one page at a time.

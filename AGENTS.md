@@ -2,15 +2,21 @@
 
 This repository is a VitePress documentation website for Texas Instruments TI-84+ calculator programming.
 
+## General guidelines
+
+- Be concise. Responses are billed per token, so avoid unnecessary verbosity.
+
 ## What this project is
 
 - A static documentation site built with VitePress.
 - Content is written in Markdown under `content/`.
-- The site is a coding reference for TI-84+ routines, TI-BASIC, and TI-OS system behavior.
+- The site is a coding reference for the Texas TI-84+ calculator, including system OS routines, TI-BASIC, and TI-OS system behavior.
 
 ## OS
 
-- The development OS is Windows 10. When running console commands and writing shell scripts, do NOT use Bash. Use Python, Node, Powershell, or Windows Command Prompt syntax as appropriate. And pay close attention to escaping and quoting rules for these environments. AI LLMs can be prone to generating Bash syntax by default, or create errors due to not following Windows escaping rules.
+- The development OS for this site is Windows 10.
+- When running console commands and writing shell scripts, do NOT use Bash. Use Python, Node, Powershell, or Windows Command Prompt syntax as appropriate. 
+- Pay close attention to escaping and quoting rules for these environments. AI LLMs can be prone to generating Bash syntax by default, or create errors due to not following Windows escaping rules.
 
 ## Key files and directories
 
@@ -19,11 +25,12 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 - `content/index.md` - home page.
 - `content/.vitepress/config.ts` - VitePress site configuration.
 - `content/.vitepress/theme/` - theme customizations.
-- `content/.vitepress/ti-basic.tmLanguage2.json` - custom syntax highlighting for TI-BASIC/8XP.
 - `content/ti-basic/`, `content/tios-system/`, `content/ti-84-asm/` - main topical sections for calculator programming.
 - `source-material/` - converted reference text that can be used for source verification.
 
 ## TI-OS Routine Generation Workflow
+
+(This was used for initial generation of TI-OS routine reference pages which have since been manually edited for formatting and readability. Future updates may need manual editing or regeneration depending on the nature of the update.)
 
 - The current authoritative TI-OS routine generator is `generate_routine_docs_v3.py`.
 - The source input for this pipeline is `source-material/83psysroutines.txt`.
@@ -35,8 +42,6 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 
 ### Regeneration rules
 
-- Prefer fixing conversion issues in `generate_routine_docs_v3.py` and re-running generation, instead of hand-editing generated routine pages.
-- Do not re-introduce a standalone post-processing linker pass; routine cross-linking is integrated in the generator.
 - Keep links out of fenced code blocks.
 - Do not overwrite these manually maintained files in `content/tios-system/`:
 	- `index.md`
@@ -55,6 +60,8 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 - Use `markdown-it-multimd-table` and the existing custom icon plugins where appropriate; do not replace them without confirming the effect on site rendering.
 - The `markdown-it-multimd-table` plugin is used for enhanced table formatting, such as headerless tables and cell merging with `||` syntax. Use this syntax for tables that require it.
 - Avoid changing the original `source-material/` files unless the user specifically asks to update reference text conversions.
+- For PDF-to-Markdown conversion work, preserve the source page order, indentation, list nesting, and note/callout structure from the PDF renderings; do not flatten those into generic prose during the first pass.
+- Keep fenced assembly/code examples raw. Do not add inline Markdown formatting inside a fenced code block.
 
 ## Notes
 
