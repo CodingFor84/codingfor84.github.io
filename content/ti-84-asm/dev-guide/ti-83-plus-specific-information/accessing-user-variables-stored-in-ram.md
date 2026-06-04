@@ -134,8 +134,7 @@ Example: Look up program ABC. If it is archived, then unarchive it.
                         B_CALL      Arc_Unarc
 NotArchived:
 
-ProgABC:                            DB      ProgObj, ABC, 0
-                        DB
+ProgABC:                DB      ProgObj, 'ABC', 0
 ```
 
 Example: Search for list L1 and set DE = to the number of elements in the list.
@@ -163,57 +162,37 @@ This is returned for both archived and unarchived variables. The Symbol Table en
 
 ## Creating Variables
 
-All of these variables have a type designator (for example, `tVarLst`) as the first token in their variable name. See the naming conventions section above.
+There are two ways that variables can be created.
 
-The routine to search the Symbol Table for these variables is `FindSym`.
-
+- Use system routines that create them directly.
 - Use system routines that store a value to a variable, creating that variable if it does not already exist.
-- The routine to search the Symbol Table for these variables is `ChkFindSym`.
-- This section addresses the first method, and the following section deals with the second method.
-- If the search is for a program variable having the data type in `OP1` set to `ProgObj`, the search also finds variables of the `ProtProgObj` data type.
+
+This section addresses the first method, and the following section deals with the second method.
+
 - Variables can only be created in RAM. Once created, they can be archived to the Flash ROM.
 
-For example, if an application wants to look up program ABC but does not know whether it is a normal program, `ProgObj`, or a protected program, `ProtProgObj`, using `OP1` as indicated below finds program ABC if it exists and is set to either program data type.
+- A variable that already exists, even if archived, should not be recreated without first deleting the current one. See Deleting Variables section below.
 
-Routines that create variables do not check to see if a variable currently exists before creating it. An application must check by searching the Symbol Table for the variable. See routines `FindSym` and `ChkFindSym`. If this is not done, multiple versions of the same variable exist leading to unpredictable side effects.
+Routines that create variables do not check to see if a variable currently exists before creating it. An application must check by searching the Symbol Table for the variable. See routines FindSym and ChkFindSym. If this is not done, multiple versions of the same variable exist leading to unpredictable side effects.
 
-| `ProgObj` | `tA` | `tB` | `tC` | `00` | ? | ? | ? | ? |
+- The graphing equations always exist, and therefore must be deleted before recreating them. Always create the equation immediately after deleting it to avoid system crashes.
 
-Do not create variables with sizes outside of their specified limits. For example, do not create a list with 1000 elements. The system does not check for these types of errors when creating a variable.
+- Do not create variables with sizes outside of their specified limits. For example, do not create a list with 1000 elements. The system does not check for these types of errors when creating a variable.
 
 Some system routines will fail and may cause a lock-up condition if bad data is input to them.
 
-Example:
-
 For more information see the Variable Data Structure section earlier in this chapter.
 
-```asm
-B_CALL      FindSym        ; look up variable in OP1
-JR          C,NotFound     ; jump if it is not created
-```
+- If there is not enough free memory available to create a variable, a system memory error is generated, and the system's error context will take over execution.
 
 This can be avoided in two ways.
 
-`ACC` (accumulator) = data type of the variable
-`OP1` object type is also set to the variable data type.
-
+- Use the routine MemChk to see if there is enough free memory available before attempting to create the variable.
 - Use an error exception handler to trap the memory error (if one is generated).
-
-Example: Search for list `L1` to determine if it is a real or complex list.
 
 To use option one, the size of the Symbol Table entry and the data structure must be computed by the application. Therefore, the easiest is option two.
 
-```asm
-                            LD          HL,L1name          ; OP1 = list L1 name
-                            B_CALL      Mov9ToOP1
-                            B_CALL      FindSym            ; remove none data type bits
-                            JR          C,NotFound         ; jump if the list was complex
-                            AND         1Fh
-L1name:                     CP          CListObj
-                            JR          Z,ComplexList
-
-                            DB          ListObj, tVarLst, tL1, 0
-```
+See the Error Handlers section.
 
 - When a variable is created, its data structure is not initialized. Only the two-byte size field, if one is part of the structure, is initialized to the size the variable was created at. For example, after creating a complex variable, the entire 18 bytes of the data structure contain random values.
 
@@ -223,36 +202,90 @@ If created data structures are not initialized by applications before returning 
 
 - Routines for creating variables:
 
-  Create0Equ                  CreateEqu       CreatePair      CreateStrng
-  CreateRList                 CreateCList     CreateRMat
-  CreateReal                  CreateCplx      CreatePict
+  ```
+  Create0Equ    CreateEqu     CreatePair    CreateStrng
+  CreateRList   CreateCList   CreateRMat
+  CreateReal    CreateCplx    CreatePict
+  CreateAppVar  CreateProg    CreateProtProg
+  ```
 
-- `B` register = 0 if the variable resides in RAM.
-- `B` register does not = 0 if the variable resides in archive.
-- `OP1` = variable name to create.
-- Example: Look up program ABC. If it is archived, then unarchive it.
-- See the System Routine Documentation for exact inputs for each routine.
+- Inputs:
+  - OP1 = variable name to create.
+  - HL = Number of bytes, number of elements or a dimension for some.
+  - See the System Routine Documentation for exact inputs for each routine.
+
+- Outputs:
+  - Possible memory error, see above.
+  - OP4 = variable name created with its sign byte set to the correct data type
+  - OP1 = random
+  - DE = pointer to data structure
+  - HL = pointer to Symbol Table entry
+
+For example, create a real list CAT with one element and initialize that element to a value of five. Return CA = 0 if the variable is created, else CA = 1 if there is not enough memory.
 
 ```asm
-                                LD          HL,ProgABC         ; OP1 = program ABC name
-                                B_CALL      Mov9ToOP1
-                                B_CALL      ChkFindSym         ; jump if it is not created
-                                LD          A,B                ; is it archived?
-```
+Create_CAT:
 
-- `OP4` = variable name created with its sign byte set to the correct data type
-- `DE` = pointer to data structure
-- `HL` = pointer to Symbol Table entry
+                        LD         HL,CatName
+
+                        B_CALL     Mov9ToOP1    ; OP1 = name
+
+;
+
+                        AppOnErr NoMem          ; install error handler
+
+;
+
+                        LD         HL,1         ; 1 element list
+
+                        B_CALL     CreateRList  ; ret from call if no mem error
+
+                        INC        DE
+
+                        INC        DE           ; DE = pointer to start of element 1
+
+                        LD         HL,FP_5
+
+                        LD         BC,9
+
+                        LDIR                    ; set first element = 5
+
+;
+
+                        AppOffErr               ; remove error handler
+
+;
+
+                        OR         A            ; CA = 0 if successful
+
+                        RET
+
+CatName:
+
+                        DB         ListObj, tVarLst, 'CAT', 0
+
+FP_5:
+
+                        DB         00h,80h,50h,00h,00,00,00,00,00
+
+;
+
+; control comes here if memory error during create
+
+;
+
+NoMem:
+
+                        SCF                     ; CA = 1 if not successful
+
+                        RET
+```
 
 ## Storing to Variables
 
 There are system routines that can be used to store to the entire contents of a variable's data structure.
 
-The graphing equations always exist, and therefore must be deleted before recreating them. Always create the equation immediately after deleting it to avoid system crashes.
-
-These routines store a real or complex variable to N, X, Y, R, T, and related predefined variables.
-
-Routines for storing variables:
+These routines store a real or complex variable to N, X, Y, R, T, θ.
 
 StoN                    StoX          StoY
 
@@ -260,34 +293,45 @@ StoR                    StoT          StoTheta
 
 StoAns stores any numeric, equation or string to Ans.
 
-Inputs:
+StoOther stores to any numeric, equation or string variable.
 
-`OP1` = variable name to create.
-`HL` = number of bytes, number of elements or a dimension for some.
+Attributes of these routines include:
 
-Outputs:
-
+- If the variable that is being stored to does not exist, it is created if enough free RAM is available.
 - The current contents of the variable are not deleted if the new data being stored to the variable does not fit in memory.
-- `OP4` = variable name created with its sign byte set to the correct data type
-- `OP1` = random
-- `DE` = pointer to data structure
-- `HL` = pointer to Symbol Table entry
+- Error checking is done to make sure that the data type being stored to the variable is valid for that variable.
+- If the variable being stored to is archived, a system error is generated.
+- Since system errors can be generated by these routines, an error handler should be placed around calls to them. See the Error Handlers section.
 
 The details on inputs and outputs for these routines can be found in the System Routine Documentation.
 
-Note: The following example uses the routine PushRealO1. See the Floating Point Stack section for details.
+::: info Note
+The following example uses the routine PushRealO1. See the Floating Point Stack section for details.
+:::
 
 Example: Store a value of 1.5 to variable Z
 
-Return `CA` = 0 if successful, or `CA` = 1 if failed to store.
+return CA = 0 if successful
+CA = 1 if failed to store
 
 ```asm
 Sto_Z:                      B_CALL     OP1Set1     ; OP1 = 1
 ;                           LD         A,15h       ; OP1 = 1.5
-                            LD         (OP1+1),A
+                            LD         (OP1+2),A   ; 1.5 -> FPST
+;                                                  ; OP1 = 00000000000
+;                           B_CALL     PushRealO1  ; OP1 = Z VAR NAME
+;                           B_CALL     ZeroOP1     ; install error handler
+Fail:                       LD         A,'Z'       ; attempt to store, RET if no error
+                            LD         (OP1+1),A   ; remove error handler
+                                                   ; CA = 0 for store is good
+                            AppOnErr Fail
+                                                   ; CA = 1 for no store
                             B_CALL     StoOther
 
+                            AppOffErr
+
                             OR         A
+
                             RET
 
                             SCF
@@ -308,7 +352,23 @@ Attributes of these routines include:
 
 Note: Since system errors can be generated by these routines, an error handler should be placed around calls to them.
 
-## Deleting Variables
+The details on inputs and outputs for these routines can be found in the System Routine Documentation.
+
+Example: Recall the contents of variable C, assume it is created and not archived, and check if it is real.
+
+```asm
+                        B_CALL  ZeroOP1    ; OP1 = 00000000000
+
+                        LD      A,'C'
+
+                        LD      (OP1+1),A  ; OP1 = C var name
+
+;
+
+                        B_CALL  RclVarSym  ; OP1/OP2 = value
+
+                        B_CALL  CkOP1Real  ; ACC = type, Z = 1 if real
+```
 
 - Any variable that has an entry in the Symbol Table can be deleted, even if the data is archived.
 - Preallocated system variables located in system RAM, such as `Xmin`, cannot be deleted.
@@ -320,27 +380,96 @@ Some of these variables include `#` and `!`, which are two program variables use
 
 If an application wants to free the RAM used by a graph equation, it can delete the equation and immediately recreate the equation with a size of 0 bytes. See the `Create0Equ` routine for further information.
 
-- There are no holes left in RAM when a variable is deleted. Both the user memory and Symbol Table are immediately compressed, and all of the freed RAM now becomes part of the free RAM area.
+- When a variable is deleted, its Symbol Table entry and its data structure are removed from RAM. If the data was archived, only the Symbol Table entry is removed from RAM and the archive space made available. Deleting an archived variable will not free much RAM space for other uses.
 
-- There are three routines for deleting variables: `DelVar`, `DelVarArc`, and `DelVarNoArc`. The difference between them is how an archived variable is handled.
+There are no holes left in RAM when a variable is deleted. Both the user memory and Symbol Table are immediately compressed, and all of the freed RAM now becomes part of the free RAM area.
+
+- There are three routines for deleting variables -- `DelVar`, `DelVarArc`, and `DelVarNoArc`. The difference between them is how an archived variable is handled.
 
 Common inputs:
 
-`DE` = pointer to the variable's data structure
+HL = pointer to the variable's Symbol Table entry
 
-Note: These inputs are output from a successful Symbol Table search, such as `FindSym`.
+DE = pointer to the variable's data structure
+
+::: info Note
+These inputs are output from a successful Symbol Table search, such as `FindSym`.
+:::
 
 | Routine | Behaviour |
 | --- | --- |
-| `DelVar` | Errors if the variable is archived. Checks `B` to be non-zero and generates a system error if the variable is archived. |
-| `DelVarArc` | Deletes the variable whether archived or unarchived. Checks `B` to determine whether the variable is archived, then deletes from RAM or archive accordingly. |
-| `DelVarNoArc` | Assumes the variable is not archived and deletes it from RAM. Does not check `B` and assumes RAM pointers. |
+| `DelVar` | Errors if the variable is archived. Checks `B` to be non-zero. If the contents is non-zero, it assumes the variable is archived and generates a system error. Otherwise, deletes it from RAM. The `B` register is set by any of the Symbol Table search routines to reflect whether or not a variable is archived. |
+| `DelVarArc` | Deletes the variable if archived or unarchived. Checks `B` to be non-zero. If the content is non-zero, then it assumes the variable is archived and deletes it from the archive. Otherwise, deletes it from RAM. The `B` register is set by any of the Symbol Table search routines to reflect whether or not a variable is archived. |
+| `DelVarNoArc` | Assumes the variable is not archived and deletes it from RAM. Does not check `B` and assumes the pointers input are RAM pointers, not pointers into the archive space. Only use this routine if you are absolutely sure that the variable resides in RAM. |
 
-Note: `OP1` through `OP6` are kept intact.
+::: info Note
+OP1 through OP6 are kept intact.
+:::
 
 For example, if matrix `[A]` exists and is not archived, delete it and recreate it with a dimension of five rows and three columns.
 
-Return `CA` = 0 if successful, or `CA` = 1 if it was archived or there was not enough free RAM to create it.
+return CA = 0 if successful, or
+CA = 1 if it was archived or there was not enough free RAM to create it.
+
+```asm
+Create_MatA:
+
+                        LD         HL,MatAname
+
+                        B_CALL     Mov9ToOP1    ; OP1 = name
+
+                        B_CALL     FindSym      ; look up
+
+                        JR         C,CreateIt   ; jump if it does not exist
+
+;
+
+                        LD         A,B
+
+                        OR         A            ; archived?
+
+                        JR         NZ,Failed    ; jump if it is archived
+
+;
+
+                        B_CALL     DelVarNoArc  ; delete it, it is not archived
+
+CreateIt:
+
+                        AppOnErr Failed         ; install error handler
+
+;
+
+                        LD         HL,5*256+3   ; dim wanted 5x3
+
+                        B_CALL     CreateRMat   ; ret from call if no mem error
+
+;
+
+                        AppOffErr               ; remove error handler
+
+;
+
+                        OR         A            ; CA = 0 if successful
+
+                        RET
+
+MatAName:
+
+                        DB         MatObj, tVarMat, tMatA, 0
+
+;
+
+; control comes here if memory error during create
+
+;
+
+Failed:
+
+                        SCF                     ; CA = 1 if not successful
+
+                        RET
+```
 
 ## Archiving and Unarchiving
 
@@ -375,15 +504,20 @@ As an Archive example, archive the variable whose name is in `OP1`.
 
 ```asm
                             B_CALL     Chk_Batt_Low ; check battery level
-                            RET        Z             ; return if low batteries
+                            RET        Z            ; ret if low batteries
 
-                            RET        C             ; get archived status
-                            RET        NZ            ; install error handler
+;                           B_CALL     ChkFindSym   ; return if variable does not exist
+                            RET        C            ; get archived status
+;                           LD         A,B          ; if non zero then it is archived
+;                           OR         A            ; already archived
+errorHand:                                          ; ret if archived
+                            RET        NZ           ; install error handler
                             AppOnErr   errorHand
 
-                            B_CALL     Arc_Unarc     ; archive or unarchive the variable
+                            B_CALL     Arc_Unarc    ; archives the variable
 
-                            AppOffErr                ; remove error handler
+                            AppOffErr               ; remove error handler
+
                             RET
 ```
 
