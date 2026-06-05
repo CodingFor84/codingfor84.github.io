@@ -20,9 +20,9 @@ All of the utility routines that move floating-point numbers in RAM can be used 
 
 The general format of variable names is illustrated here using OP1.
 
-| OP1 | +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T | Variable Name |  |  |  |  |  |  |  |
+OP1 | +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8
+--- | :---: | --- | --- | --- | --- | --- | --- | ---
+T | Variable Name |||||||| | | | | | | |
 
 Table 2.10: Variable Name Format
 

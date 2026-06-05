@@ -19,4 +19,5 @@ The guide is being rebuilt as a set of smaller Markdown pages so the original st
 
 - Chapter numbering is preserved in page metadata for cross-reference generation.
 - Each page carries breadcrumb metadata for parent navigation only.
-- The first conversion pass focuses on the opening part of chapter 2 before moving on to later chapters.
+- Corrections made to early Chapter 2 pages for code block fidelity (matching PDF renders), inclusion of full Table 2.1, removal of non-source meta, deduplication of sections, and improved diagram descriptions.
+- Images for figures pending; tables and lists preserved or reconstructed from PDF page visuals.

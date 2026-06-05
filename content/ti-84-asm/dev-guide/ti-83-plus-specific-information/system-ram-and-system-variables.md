@@ -24,11 +24,57 @@ Some system flags that an application might use are listed in Table 2.1, along w
 
 The values for these symbols are located in the include file, TI83plus.inc.
 
-### Practical Notes
+## Table 2.1: System Flags
 
-- Many of these flags are mode indicators, not persistent storage.
-- Application-defined flags should be treated as temporary.
-- Some comments in the source describe interactions with graphing, cursor, or key handling that should be preserved in the final conversion.
+| Flag Name | IY Offset | Equate Description | Comments |
+| --- | --- | --- | --- |
+| trigDeg | trigFlags | 0 = radian angle mode<br>1 = degree angle mode |  |
+| plotLoc | plotFlags | 0 = write to display and buffer<br>1 = write to display only | Determines whether the graph line and point routines draw to the display or to the graph backup buffer, `plotSScreen`. |
+| plotDisp | plotFlags | 0 = graph screen not in display<br>1 = graph in display |  |
+| grfFuncM | grfModeFlags | 1 = function graph mode |  |
+| grfPolarM | grfModeFlags | 1 = polar graph mode |  |
+| grfParamM | grfModeFlags | 1 = parametric graph mode |  |
+| grfRecurM | grfModeFlags | 1 = sequence graph mode |  |
+| graphDraw | graphFlags | 0 = graph is up to date<br>1 = graph needs to be updated |  |
+| grfDot | grfDBFlags | 0 = graph connected draw mode<br>1 = graph dot draw mode |  |
+| grfSimul | grfDBFlags | 0 = sequential graph draw mode<br>1 = simultaneous graph draw mode |  |
+| grfGrid | grfDBFlags | 0 = graph mode grid off<br>1 = graph mode grid on |  |
+| grfPolar | grfDBFlags | 0 = graph — rectangular coordinates<br>1 = graph — polar coordinates |  |
+| grfNoCoord | grfDBFlags | 0 = graph coordinates off<br>1 = graph coordinates on |  |
+| grfNoAxis | grfDBFlags | 0 = graph draw axis<br>1 = graph no axis |  |
+| grfLabel | grfDBFlags | 0 = graph labels off<br>1 = graph labels on |  |
+| textEraseBelow | textFlags | 1 = erase line below small font when writing small font | Deals with displaying small variable font characters, when set the pixels below the character displayed are cleared. See routines `VPutMap` and `VPutS`. |
+| textInverse | textFlags | 1 = write in reverse video | Affects both the normal 5–7 font and the small variable width font. |
+| onInterrupt | onFlags | 1 = [ON] key interrupt occurred | The [ON] key is interrupt driven, but it does not automatically stop execution. Flag is set by the interrupt handler when the [ON] key is pressed. An application must poll (test) this flag to implement the [ON] key press as a break. |
+| statsValid | statFlags | 1 = stat results are valid |  |
+| fmtExponent | fmtFlags | 1 = scientific display mode | Resetting signifies NORMAL mode setting. |
+| fmtEng | fmtFlags | 1 = engineering display mode | Resetting signifies NORMAL mode setting. |
+| fmtReal | fmtFlags | 1 = real math mode | See Comment 1 below. |
+| fmtRect | fmtFlags | 1 = rect complex math mode | See Comment 1 below. |
+| fmtPolar | fmtFlags | 1 = polar complex math mode | See Comment 1 below. |
+| curAble | curFlags | 1 = cursor flash enabled |  |
+| curOn | curFlags | 1 = cursor is showing |  |
+| curLock | curFlags | 1 = cursor is locked off |  |
+| appTextSave | appFlags | 1 = save characters written in `textShadow` | Places a copy of the character, normal font only, written to the display into the `textShadow` buffer. |
+| appAutoScroll | appFlags | 1 = auto-scroll text on last line | Causes the screen to automatically scroll when the normal font is written to the display and goes beyond the last row of the current window. |
+| indicRun | indicFlags | 1 = run indicator is enabled<br>0 = run indicator is disabled | Controls the run indicator that is displayed in the upper right corner of the display. See Run Indicator section. |
+| comFailed | getSendFlg | 1 = com failed<br>0 = com did not fail |  |
+| apdRunning | apdFlags | 1 = APD is running<br>0 = APD is not running |  |
+| indicOnly | indicFlags | 1 = only update run indicator | Sets the interrupt handler to update the run indicator, but not to process keys. It is useful when executing I/O link port operations for speed. |
+| shift2nd | shiftFlags | 1 = second key pressed |  |
+| shiftAlpha | shiftFlags | 1 = alpha mode |  |
+| shiftLwrAlpha | shiftFlags | 1 = lower case, shift alpha set also |  |
+| shiftALock | shiftFlags | 1 = alpha lock, shift alpha set also |  |
+| grfSplit | sGrFlags | 1 = horizontal graph split mode |  |
+| vertSplit | sGrFlags | 1 = vertical graph split mode |  |
+| textWrite | sGrFlags | 1 = small font writes to buffer<br>0 = small font writes to display | Use when writing small font characters. Determines if the character will be written to the display or to the graph backup buffer location in the graph backup buffer, `plotSScreen`. Useful for building a screen in RAM and then displaying it in its entirety at once. |
+| fullScrnDraw | apiFlg4 | 1 = allows draws to use column 95 and row 0 |  |
+| bufferOnly | plotFlg3 | 1 = draw to graph buffer only | Causes all of the graph line and point routines (pixel coordinates as inputs) to be drawn to the graph backup buffer instead of to the display. |
+| fracDrawLFont | fontFlags | 1 = draw large font in UserPutMap | Enables the normal font to be drawn using the small font coordinate system. See section on Display in the System Routine Documentation. |
+| customFont | fontFlags | 1 = draw custom characters | Allows an application to have the small font routines display a font defined by an application. See section on Display in the System Routine Documentation. |
+| lwrCaseActive | appLwrCaseFlag | 1 = enable lower case in GetKey loop | Causes the GetKey routine to recognize lower case alpha key presses. When set, the key sequence [ALPHA][ALPHA] causes lower case alpha mode to be set. |
+
+**Comment 1:** Controls the mode setting: REAL a + bi re^θi located on the mode screen.
 
 ## OP1 through OP6 RAM Registers
 
@@ -90,6 +136,8 @@ ZeroOP1                 ZeroOP2   ZeroOP3     ZeroOP
 
 Table 2.7: Set an OP register to all zeros (11 byte operation)
 
+The OP registers are also used as inputs and outputs for floating-point and complex number math. See Floating Point and Complex Math sections. 
+
 ## Safe RAM Locations for Application Use
 
 If the amount of RAM an application needs is not too great, use safe pieces of RAM that exist in the System RAM area. These are chunks of RAM that are not used by system routines except under rare circumstances. They are, therefore, available as scratch RAM for the application.
@@ -100,6 +148,10 @@ If the amount of RAM an application needs is not too great, use safe pieces of R
 | `statVars` | 531 bytes | Used for statistical results |
 | `appBackUpScreen` | 768 bytes | Intended for applications and ASM |
 | `tempSwapArea` | 323 bytes | Used during Flash ROM loading |
+
+::: warning
+The RAM is safe to use only until the application exits. Data in any of these areas of RAM may be destroyed between successive executions of an application. Therefore, any data that must remain between executions cannot be kept in these areas. This RAM is only for the variables that can be discarded when the application exits. 
+:::
 
 ## System Variables Area
 
@@ -143,6 +195,7 @@ These are the statistical output variables. They are stored to after executing e
 
 Recall these values using the following system routine.
 
-`Rcl_StatVar`      Recalls a statistical result into `OP1`, if statistics are valid. The accumulator contains a token value of the statistical variable to recall.
+-|-
+`Rcl_StatVar` | Recalls a statistical result into `OP1`, if statistics are valid. The accumulator contains a token value of the statistical variable to recall.
 
 The token values are contained in the include file, TI83plus.inc.

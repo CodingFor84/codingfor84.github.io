@@ -13,16 +13,17 @@ This chapter covers the calculator architecture, memory layout, system RAM, user
 
 The visible title omits the source chapter number, but the number remains in frontmatter so later cross-reference and breadcrumb automation can still locate the correct chapter.
 
-## First Pass Pages
+## Pages in This Chapter
 
-- [Architecture and Hardware](./architecture-and-hardware/)
-- [System Development Environment](./system-development-environment/)
-- [System RAM and System Variables](./system-ram-and-system-variables/)
-- [User RAM and Variable Structures](./user-ram-and-variable-structures/)
-- [Variable Naming Conventions](./variable-naming-conventions/)
-- [Accessing User Variables Stored in RAM](./accessing-user-variables-stored-in-ram/)
+- [Architecture and Hardware](./architecture-and-hardware/) (source pages 3-11)
+- [System Development Environment](./system-development-environment/) (source pages 11-12)
+- [System RAM and System Variables](./system-ram-and-system-variables/) (source pages 13-22; includes full Table 2.1 System Flags)
+- [User RAM and Variable Structures](./user-ram-and-variable-structures/) (source ~22-26)
+- [Variable Naming Conventions](./variable-naming-conventions/) (source 26-33)
+- [Accessing User Variables Stored in RAM](./accessing-user-variables-stored-in-ram/) (source 33+; covers search, create, store, recall, delete, archive)
 
-## Source Notes
+## Notes on Conversion
 
 - The page split follows the TOC and the early chapter 2 hierarchy.
-- Figures and tables from the source are being converted in grouped chunks, not one page at a time.
+- Figures and tables from the source are converted in grouped chunks.
+- Images for diagrams (e.g. Fig. 2.1 architecture pyramid, Fig. 2.4 RAM structure, Flash ROM charts) are pending extraction or recreation.

@@ -1,14 +1,14 @@
 ---
 title: Accessing User Variables Stored in RAM
 chapterNumber: 2
-sourcePages: "33-39"
+sourcePages: "33-43"
 breadcrumb:
   - "TI83+ Assembly"
   - "[Developer Guide](/ti-84-asm/dev-guide)"
   - "[TI-83 Plus Specific Information](/ti-84-asm/dev-guide/ti-83-plus-specific-information)"
 ---
 
-# Accessing User Variables Stored in RAM
+# Accessing User Variables Stored in RAM (Unarchived)
 
 There are two ways to access variables.
 
@@ -91,17 +91,20 @@ Only the lower five bits of both the ACC and OP1 are set. The remaining bits are
 Example: Search for list L1 to determine if it is a real or complex list.
 
 ```asm
-;                           LD      HL,L1name          ; OP1 = list L1 name
-                            B_CALL  Mov9ToOP1          ; look up list variable in OP1
-;                                                      ; jump if it is not created
-                            B_CALL  FindSym            ; remove none data type bits
-.                           JR      C,NotFound         ; jump if the list was complex
-.
-.                           AND     1Fh
-L1name:                     CP      CListObj
-                            JR      Z,ComplexList
-
-                            DB      ListObj, tVarLst, tL1, 0
+    LD      HL,L1name
+    B_CALL  Mov9ToOP1     ; OP1 = list L1 name
+    ;
+    B_CALL  FindSym       ; look up list variable in OP1
+    JR      C,NotFound    ; jump if it is not created
+    ;
+    AND     1Fh           ; remove none data type bits
+    CP      CListObj
+    JR      Z,ComplexList ; jump if the list was complex
+    .
+    .
+    .
+L1name:
+    DB      ListObj, tVarLst, tL1, 0
 ```
 
 - Is the variable's data in RAM or archived in Flash ROM?
@@ -121,38 +124,42 @@ Note: An archived variable may need to be unarchived to be used in certain syste
 Example: Look up program ABC. If it is archived, then unarchive it.
 
 ```asm
-                        LD          HL,ProgABC         ; OP1 = program ABC name
-                        B_CALL      Mov9ToOP1
-;                                                      ; look up program
-                        B_CALL      ChkFindSym         ; jump if it is not created
-                        JR          C,NotFound
-;                                                      ; ACC = archived/unarchived info
-                        LD          A,B                ; is it archived?
-                        OR          A                  ; jump if not
-                        JR          Z,NotArchived
-;                                                      ; unarchive the var
-                        B_CALL      Arc_Unarc
+    LD          HL,ProgABC         ; OP1 = program ABC name
+    B_CALL      Mov9ToOP1
+    ;
+    B_CALL      ChkFindSym         ; look up program
+    JR          C,NotFound         ; jump if it is not created
+    ;
+    LD          A,B                ; ACC = archived/unarchived info
+    OR          A                  ; is it archived?
+    JR          Z,NotArchived      ; jump if not
+    ;
+    B_CALL      Arc_Unarc          ; unarchive the var
 NotArchived:
 
-ProgABC:                DB      ProgObj, 'ABC', 0
+ProgABC:
+    DB      ProgObj, 'ABC', 0
 ```
 
 Example: Search for list L1 and set DE = to the number of elements in the list.
 Assume it is not archived.
 
 ```asm
-;                       LD      HL,L1Name   ; OP1 = list L1 name
-                            B_CALL  Mov9ToOP1
-;                                           ; look up list variable in OP1
-                            B_CALL  FindSym     ; jump if it is not created
-    .                       JR      C,NotFound
-    .                                           ; HL = pointer to data structure
-    .                       EX      DE,HL       ; get the LSB of the number elements
-    L1Name:                 LD      E,(HL)      ; move to MSB
-                            INC     HL          ; DE = number elements in L1
-                            LD      D,(HL)
-
-                            DB      ListObj, tVarLst, tL1, 0
+    LD      HL,L1Name   ; OP1 = list L1 name
+    B_CALL  Mov9ToOP1
+    ;
+    B_CALL  FindSym     ; look up list variable in OP1
+    JR      C,NotFound  ; jump if it is not created
+    ;
+    EX      DE,HL       ; HL = pointer to data structure
+    LD      E,(HL)      ; get the LSB of the number elements
+    INC     HL          ; move to MSB
+    LD      D,(HL)      ; DE = number elements in L1
+    .
+    .
+    .
+L1Name:
+    DB      ListObj, tVarLst, tL1, 0
 ```
 
 - A pointer to the variable's Symbol Table entry.
@@ -315,27 +322,26 @@ return CA = 0 if successful
 CA = 1 if failed to store
 
 ```asm
-Sto_Z:                      B_CALL     OP1Set1     ; OP1 = 1
-;                           LD         A,15h       ; OP1 = 1.5
-                            LD         (OP1+2),A   ; 1.5 -> FPST
-;                                                  ; OP1 = 00000000000
-;                           B_CALL     PushRealO1  ; OP1 = Z VAR NAME
-;                           B_CALL     ZeroOP1     ; install error handler
-Fail:                       LD         A,'Z'       ; attempt to store, RET if no error
-                            LD         (OP1+1),A   ; remove error handler
-                                                   ; CA = 0 for store is good
-                            AppOnErr Fail
-                                                   ; CA = 1 for no store
-                            B_CALL     StoOther
-
-                            AppOffErr
-
-                            OR         A
-
-                            RET
-
-                            SCF
-                            RET
+Sto_Z:
+    B_CALL     OP1Set1     ; OP1 = 1
+    LD         A,15h       ; OP1 = 1.5
+    LD         (OP1+2),A   ; OP1 = 1.5
+    ;
+    B_CALL     PushRealO1  ; 1.5 -> FPST
+    B_CALL     ZeroOP1     ; OP1 = 00000000000
+    LD         A,'Z'       ; OP1 = Z VAR NAME
+    LD         (OP1+1),A
+    ;
+    AppOnErr   Fail          ; install error handler
+    ;
+    B_CALL     StoOther      ; attempt to store, RET if no error
+    ;
+    AppOffErr                ; remove error handler
+    OR         A             ; CA = 0 for store is good
+    RET
+Fail:
+    SCF                      ; CA = 1 for no store
+    RET
 ```
 
 ## Recalling Variables
@@ -369,6 +375,8 @@ Example: Recall the contents of variable C, assume it is created and not archive
 
                         B_CALL  CkOP1Real  ; ACC = type, Z = 1 if real
 ```
+
+## Deleting Variables
 
 - Any variable that has an entry in the Symbol Table can be deleted, even if the data is archived.
 - Preallocated system variables located in system RAM, such as `Xmin`, cannot be deleted.

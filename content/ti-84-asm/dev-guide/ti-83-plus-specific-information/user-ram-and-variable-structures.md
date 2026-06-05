@@ -1,7 +1,7 @@
 ---
 title: User RAM and Variable Structures
 chapterNumber: 2
-sourcePages: "22-33"
+sourcePages: "22-26"
 breadcrumb:
   - "TI83+ Assembly"
   - "[Developer Guide](/ti-84-asm/dev-guide)"
@@ -24,9 +24,10 @@ The source divides variable data into several families.
 
 This class of data types is built of floating-point numbers, and in some cases, a size field. These data types include Real, Complex, Real List, Complex List, and Matrix.
 
-| 9 Bytes |  |
+| 9 Bytes |||||||||
 | --- | --- |
-| `0` `+1` `+2` `+3` `+4` `+5` `+6` `+7` `+8` | `T EXP DD DD DD DD DD DD DD` |
+| 0 | +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8 |
+| T | EXP | DD | DD | DD | DD | DD | DD | DD |
 
 Table 2.9: Floating-Point Number Format
 
@@ -60,18 +61,3 @@ Complex numbers stored in a variable are two consecutive floating-point numbers,
 0C 7F 25 00 00 00 00 00 00 = -234.5 + 0.25i
 
 Note: When complex numbers are handled in the OP1 to OP6 areas, the real and imaginary parts are not in consecutive RAM locations. They are, however, in consecutive OP registers.
-
-## Variable Naming Conventions
-
-Variable Name Spellings and Predefined Variable Names are covered in the source after the data-structure description.
-
-Key subsections that should remain separately reviewable in the final conversion include:
-
-- Variable Name Spellings
-- Predefined Variable Names
-- User-Defined Variable Names
-- Programs, lists, application variables, matrices, and string naming patterns
-
-## First-Pass Scope
-
-This page is intentionally narrower than the full source chapter so the variable-structure rules can be reviewed before the later pages on creating, storing, recalling, deleting, archiving, and manipulating variables are converted.
