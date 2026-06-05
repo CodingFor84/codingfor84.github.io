@@ -69,6 +69,23 @@ export default {
 
     // sidebarMenuLabel: 'Guide Menu',
     sidebar: {
+      '/ti-84-asm/dev-guide/': [
+        { text: 'Developer Guide Home', link: '/ti-84-asm/dev-guide/' },
+        { text: 'Introduction', link: '/ti-84-asm/dev-guide/introduction' },
+        {
+          text: 'TI-83 Plus Specific Information (Chapter 2)',
+          collapsed: false,
+          items: [
+            { text: 'Architecture and Hardware', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/architecture-and-hardware' },
+            { text: 'System Development Environment', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/system-development-environment' },
+            { text: 'System RAM and System Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/system-ram-and-system-variables' },
+            { text: 'User RAM and Variable Structures', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/user-ram-and-variable-structures' },
+            { text: 'Variable Naming Conventions', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/variable-naming-conventions' },
+            { text: 'Accessing User Variables Stored in RAM', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/accessing-user-variables-stored-in-ram' },
+          ]
+        },
+        // Additional chapters (e.g. Application Development Process, Development Tools) will be added here as they are converted.
+      ],
       '/tios-system/': [
             { text: 'All System Routines (A-Z)', link: '/tios-system/' },
             { text: 'System Routines', items: [

@@ -4,7 +4,11 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 
 ## General guidelines
 
-- Be concise. Responses are billed per token, so avoid unnecessary verbosity.
+- **KNOW YOUR LIMITATIONS**
+    - If you are asked to do something that is outside your capabilities, explain why and suggest a workaround.
+    - If you cannot read or view something the way a human would (e.g. a PDF page, webpage, image, video, interactive element, complex table etc.), explain the limitations and suggest how to proceed (e.g. ask for text extraction, a description of the image, or a simplified table).
+    - If you are unsure about something, ask for clarification before proceeding.
+- Be concise. Responses are billed per token, so avoid unnecessary verbosity as long as you're clear.
 
 ## What this project is
 
@@ -14,8 +18,7 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 
 ## OS
 
-- The development OS for this site is Windows 10.
-- When running console commands and writing shell scripts, do NOT use Bash. Use Python, Node, Powershell, or Windows Command Prompt syntax as appropriate. 
+- When running console commands and writing shell scripts, if the current environment is Windows, do NOT use Bash. Use Python, Node, Powershell, or Windows Command Prompt syntax as appropriate. 
 - Pay close attention to escaping and quoting rules for these environments. AI LLMs can be prone to generating Bash syntax by default, or create errors due to not following Windows escaping rules.
 
 ## Key files and directories
@@ -67,3 +70,91 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 
 - There is no existing `.github/copilot-instructions.md`; this file is the primary source of AI guidance for this repository.
 - The site is configured for AU English (`lang: 'en-AU'`) and uses `dark` appearance by default.
+
+## PDF Conversion (sdk83pguide.pdf) Learnings, Common Issues & Workarounds
+
+When converting pages from source-material/others/sdk83pguide.pdf (188 pages) to content/ti-84-asm/dev-guide/... MD:
+
+**PDF Page Numbering**
+- User feedback quotes "PDF page numbers" as shown in a PDF reader (1-based, cover ~p1, TOC spans ~p3-10, Ch1 content starts ~p11-12, Ch2 Architecture embedded-p3 ~ reader p13).
+- Embedded headers (e.g. "7" on Ch2 p7) differ from reader pages. Always confirm with `pdftotext -f N -l N -layout` for the quoted reader page N. Note both in sourcePages frontmatter if helpful (e.g. "reader 17 / embedded 7").
+
+**Extraction Approach (using poppler, now available)**
+- Primary for text/layout: `pdftotext -f <reader-page> -l <reader-page> -layout "source-material/others/sdk83pguide.pdf" -` (or to temp file). This gives the closest to visual render for prose, lists, code, tables.
+- The pre-existing layout TXT in source-material/others/ is useful for TOC/structure/keyword search but unreliable for code blocks (alignment bleed, stray ;/. comments, column mangling) and continued tables — always cross-verify against specific -f/-l pages or full visual.
+- For images/diagrams (early Figs are often text/vector, not embedded bitmaps): `pdftoppm -png -f N -l N -r 150 "..." content/ti-84-asm/dev-guide/images/fig-2-1-foo` (produces ...-0NN.png). Use `pdfimages -png ...` for later embedded ones. Store in `content/ti-84-asm/dev-guide/images/`. Embed from sub-MD pages with relative like `../images/xxx.png` (or site-absolute `/ti-84-asm/dev-guide/images/...`).
+- Indexing tip: Run `pdfinfo` for page count; to build a quick map, a small python helper looping pdftotext -f p -l p + grep for key phrases (e.g. "Fig. 2.1", "Table 2.8", "Free RAM") + first 200 chars. Store a `source-material/others/sdk83p-page-map.txt` or update this section if pages shift. For large batches, extract TOC first (`pdftotext -f 3 -l 10`), then target by embedded/reader.
+- Always preserve source page order, exact indentation, list nesting (including content under bullets), and callout structure from the render. Do not flatten.
+
+**Common Issues & Fixes (from 2026 feedback round)**
+- Flags table (Table 2.1) missing continued rows on "p16" (asm_Flag1_0..7, asm_Flag2_*, asm_Flag3_* + Comment 2). Append to the MD table (with "See Comment 2"), add the comment after. Continued tables often repeat header + " (continued)".
+- Code blocks: extraneous blank lines (from ; or labels in layout), incorrect content (archive example had wrong commented lines/order vs render), . placeholders. Clean to match pdftotext -layout or render exactly (use ; lines for structure/separators as in PDF, minimal \n inside fence, logical indent for ... on one line e.g. "            ..."). Replace stray "." lines with "            ..." .
+- Bullet/list nesting: sub-content ("The carry flag is set...", "DE register = ...", examples, notes) appears at top level instead of indented under parent - item. In MD: indent 2 spaces (or 4) the sub-paras/subs under the list item. Sub-bullets as "  - foo". Check every "Is the ...", "Does the ...", "Accessing..." etc.
+- Boxed notes/warnings: must be `::: info Note ... :::` or `::: warning ... :::` (not plain "Note:" or **Note**). Convert every bordered one.
+- Headerless tables: encouraged for important short defs (e.g. `Rcl_StatVar` | desc ) using -|- syntax for scannability. Use where it improves over normal table (per multimd plugin).
+- Tables in general: reconstruct wrapped/continued as one MD table. For complex visual (byte maps, Flash layout): mix MD table + preformatted block + image embed.
+- Dupe/missing in splits: when sourcePages overlap (e.g. 11-19 vs 13-22), consolidate details (flags/OP/safe) into one page; cross-ref from overview pages.
+- Images: early figs not bitmaps → pdftoppm page renders work as visual anchor (even if includes text; caption "see diagram"). Link relatively.
+  - **Never embed full pages** (headers/footers/duplicate text). Always crop to diagram area.
+  - Re-render at 200 DPI: `pdftoppm -png -f N -l N -r 200 ... fig-foo-hires`
+  - Crop with sips (macOS): `sips --cropOffset 160 80 --cropToHeightWidth 1750 1520 hires.png --out fig-foo.png` (tune per figure; ~7-10% top + bottom + sides). Move fulls to `full-pages/`.
+  - For true bitmaps (p66+): `pdfimages -png -j pdf ...`
+  - Clean names `fig-2-5-xxx.png`; see `images/README.md` for details + rationale (used on 2.1/2.5). Update README + this list for new figures.
+- Other: update sourcePages, indexes, and this learnings list after each batch. For Ch1 (short): single MD with conventions/purpose/structure from its 1-2 pages.
+
+## Terminal Tools / Scripts for PDF-to-MD Conversion (sdk83pguide)
+
+A small suite of simple, commented shell scripts lives in `scripts/`. They wrap the verbose poppler + sips + rg commands that were used heavily during the conversion, making them reliable, discoverable, and less error-prone.
+
+All scripts:
+- Are executable (`chmod +x` already done).
+- Have `--help` / usage.
+- Default to the project's `source-material/others/sdk83pguide.pdf` (or the dev-guide content tree for MD search).
+- Are heavily commented at the top explaining purpose, options, and examples.
+- Assume you run them from the repository root.
+
+Current scripts (as of this writing):
+
+- **`scripts/pdf-extract.sh`**  
+  Extract specific page ranges.  
+  - Text + layout/indent mode (default, best for most prose/code when writing MD).  
+  - Formatted/structured modes: `--mode xml` (font/position info useful for bold/italic detection), `--mode svg` (vector-accurate visual formatting).  
+  Examples: `./scripts/pdf-extract.sh 13`, `./scripts/pdf-extract.sh --mode xml -f 16 -l 18`
+
+- **`scripts/pdf-find.sh`**  
+  Search for a string/regex inside the PDF and report exactly which page(s) contain it + context.  
+  Replaces manual per-page loops or full-text greps that lose page information.  
+  Supports page ranges, context (`-C`), case sensitivity, and `--pages-only`.  
+  Example: `./scripts/pdf-find.sh "Applications should never use this area" -C 1`
+
+- **`scripts/md-search.sh`**  
+  Fast search inside the generated Markdown (defaults to `content/ti-84-asm/dev-guide/`).  
+  Uses ripgrep with good defaults (context, color, heading, MD-only).  
+  Example: `./scripts/md-search.sh "Table 2.1" -C 3`
+
+- **`scripts/pdf-render.sh`**  
+  Render specific page(s) to high-res PNG(s) using pdftoppm.  
+  Great for diagram extraction workflow and visual reference.  
+  Defaults output to `content/ti-84-asm/dev-guide/images/full-pages/`.  
+  Example: `./scripts/pdf-render.sh 18 --dpi 200`
+
+- **`scripts/pdf-crop-diagram.sh`**  
+  Crop a full-page render down to just the diagram using tuned `sips` defaults (removes header/footer/side margins).  
+  Encapsulates the exact cropping process refined for Fig. 2.1 / 2.5.  
+  Example: `./scripts/pdf-crop-diagram.sh full-pages/xxx-018.png images/fig-2-5-flash-rom-structure.png`
+
+### How to use the suite effectively
+- Always prefer these scripts over raw one-liners so that improvements (better defaults, bug fixes, new options) benefit everyone.
+- After using a script for something new (new figure type, different PDF, etc.), update the comments in the script + the list above + `images/README.md` (if image-related).
+- The scripts are intentionally small and focused — they are not a full conversion pipeline.
+- They are macOS + poppler friendly (the environment used for this work). If you are on another OS you may need minor adjustments (e.g. different crop tool instead of sips).
+
+When you add a new helper script, document it in exactly the same style in this section of AGENTS.md.
+
+**Sidebar / VitePress**
+- Use context-specific sidebar in config.ts for '/ti-84-asm/dev-guide/' (see `sidebar: { '/ti-84-asm/dev-guide/': [ ... ] }`).
+- Add Ch1, sub sections, future chapters progressively.
+
+Re-run targeted pdftotext + compare to MD before "accepting" a page (per original plan verification 14). Update plan-sdk83pGuide.prompt.md with any new conventions.
+
+This keeps future agents (and you) from repeating the same formatting pitfalls on the remaining ~140 pages.

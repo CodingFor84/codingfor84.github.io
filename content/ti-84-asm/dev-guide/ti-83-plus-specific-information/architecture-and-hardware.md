@@ -14,7 +14,9 @@ breadcrumb:
 
 Fig. 2.1 represents the TI-83 Plus architecture, which is composed of several layers and elements.
 
-(See Fig. 2.1: the pyramid diagram with Programming at top, then Tools and Utilities, Drivers, Hardware at bottom.)
+![Fig. 2.1: TI-83 Plus Architecture](../images/fig-2-1-architecture.png)
+
+(See the diagram above for the pyramid with Programming at top, then Tools and Utilities, Drivers, Hardware at bottom.)
 
 The **Hardware layer** contains the functional components of the unit — the Z80 processor, Random Access Memory (RAM), Flash ROM (also called Flash), Read Only Memory (ROM), and TI BASIC (not included in this guide).
 
@@ -109,6 +111,10 @@ This area is used during equation parsing and execution. It provides temporary s
 
 This is the RAM that is currently not in use. The arrows in Fig. 2.4 show that the structures below and above Free RAM grow toward it.
 
+::: info Note
+Applications should never use this area. Information about which RAM areas are available for applications will be provided, as well as how to create variables for long-term storage of data.
+:::
+
 #### Operator Stack
 
 This area of RAM is used by the system code for math expression evaluation and equation parsing (execution). No detailed description of this RAM area is provided since applications do not use the Operator Stack.
@@ -129,9 +135,36 @@ None of the TI-83 Plus system routines use recursion that will overflow the Hard
 
 The TI-83 Plus Flash ROM is composed of 512K bytes divided into 32 pages, each of which is 16K bytes in size. Fig. 2.5 represents the Flash ROM structure.
 
+![Fig. 2.5: TI-83 Plus Flash ROM Structure](../images/fig-2-5-flash-rom-structure.png)
+
+The detailed layout (from the figure) shows memory mapping with specific address ranges, pages, and sizes:
+
+```
+Addr      Page(s)   Size     Area
+---------------------------------------------
+00000     03 – 00   64 K     OS
+          07 – 04   64K      OS
+          0B – 08   64K      SWAP/USER DATA
+          0F – 0C   64K      SWAP/USER APPS/DATA
+          13 – 10   64 K     USER APPS/DATA
+          15 – 14   32K      USER APPS/DATA
+          17 – 16   32 K     CERTIFICATE LIST
+          1B – 18   64K      OS
+          1D – 1C   32K      SYSTEM PRIVILEGED
+          1E        16K      CERTIFICATION
+7FFFF     1F        16K      BOOT
+```
+
+**Legend:**
+- SWAP and/or User APPS Area
+- Update System (OS) Area
+- Fixed Area — changeable only by TI
+
 The TI-83 Plus Silver Edition Flash ROM is composed of 2048K (2M) bytes divided into 128 pages, each of which is 16K bytes in size. The structure is generally the same as the TI-83 Plus except for the inclusion of 96 additional 16K pages (24 additional 64K sectors).
 
 The TI-83 Plus Flash structure chart (Fig. 2.5) is correct up to page `14h`; at that point, the TI-83 Plus Silver Edition includes more data pages. The TI-83 Plus Silver Edition also has OS residing at the high 8 pages of Flash, `78h...7Fh`. The TI-83 Plus high memory is `18h...1Fh`.
+
+High-level areas:
 
 | Area | Purpose |
 | --- | --- |
@@ -144,7 +177,7 @@ The TI-83 Plus Flash structure chart (Fig. 2.5) is correct up to page `14h`; at 
 
 The explanations of some Flash ROM areas below are for informational purposes only.
 
-Boot (Code) Area
+### Boot (Code) Area
 
 This area contains the following unalterable items.
 
@@ -155,7 +188,7 @@ This area contains the following unalterable items.
 - Software product ID
 - Product code update loader
 
-Certification Area
+### Certification Area
 
 This area contains program authentication information.
 
@@ -166,18 +199,18 @@ This area contains program authentication information.
 - Unit certificate and license status
 - Group certificates
 
-Operating System (OS) Area
+### Operating System (OS) Area
 
 This area contains the operating system of the calculator -- math, display, keyboard, I/O, etc. routines.
 
-Certificate List Area
+### Certificate List Area
 
 This area contains a list of unit certificates for the specific calculator.
 
-User APPS (Calculator Software Applications)/Data Area
+### User APPS (Calculator Software Applications)/Data Area
 
 This area is shared by applications and variables archived by the user for long-term storage.
 
-Swap Area/User APPS/Data Area
+### Swap Area/User APPS/Data Area
 
 This area is dynamically allocated for use by the system as needed in the space indicated in Fig. 2.5 and 2.5b.

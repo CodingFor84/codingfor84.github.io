@@ -73,8 +73,34 @@ The values for these symbols are located in the include file, TI83plus.inc.
 | fracDrawLFont | fontFlags | 1 = draw large font in UserPutMap | Enables the normal font to be drawn using the small font coordinate system. See section on Display in the System Routine Documentation. |
 | customFont | fontFlags | 1 = draw custom characters | Allows an application to have the small font routines display a font defined by an application. See section on Display in the System Routine Documentation. |
 | lwrCaseActive | appLwrCaseFlag | 1 = enable lower case in GetKey loop | Causes the GetKey routine to recognize lower case alpha key presses. When set, the key sequence [ALPHA][ALPHA] causes lower case alpha mode to be set. |
+| asm_Flag1_0 | asm_Flag1 | available for ASM programming | See Comment 2 below. |
+| asm_Flag1_1 | asm_Flag1 | available for ASM programming | See Comment 2 below. |
+| asm_Flag1_2 | asm_Flag1 | available for ASM programming | See Comment 2 below. |
+| asm_Flag1_3 | asm_Flag1 | available for ASM programming | See Comment 2 below. |
+| asm_Flag1_4 | asm_Flag1 | available for ASM programming | See Comment 2 below. |
+| asm_Flag1_5 | asm_Flag1 | available for ASM programming | See Comment 2 below. |
+| asm_Flag1_6 | asm_Flag1 | available for ASM programming | See Comment 2 below. |
+| asm_Flag1_7 | asm_Flag1 | available for ASM programming | See Comment 2 below. |
+| asm_Flag2_0 | asm_Flag2 | available for ASM programming | See Comment 2 below. |
+| asm_Flag2_1 | asm_Flag2 | available for ASM programming | See Comment 2 below. |
+| asm_Flag2_2 | asm_Flag2 | available for ASM programming | See Comment 2 below. |
+| asm_Flag2_3 | asm_Flag2 | available for ASM programming | See Comment 2 below. |
+| asm_Flag2_4 | asm_Flag2 | available for ASM programming | See Comment 2 below. |
+| asm_Flag2_5 | asm_Flag2 | available for ASM programming | See Comment 2 below. |
+| asm_Flag2_6 | asm_Flag2 | available for ASM programming | See Comment 2 below. |
+| asm_Flag2_7 | asm_Flag2 | available for ASM programming | See Comment 2 below. |
+| asm_Flag3_0 | asm_Flag3 | available for ASM programming | See Comment 2 below. |
+| asm_Flag3_1 | asm_Flag3 | available for ASM programming | See Comment 2 below. |
+| asm_Flag3_2 | asm_Flag3 | available for ASM programming | See Comment 2 below. |
+| asm_Flag3_3 | asm_Flag3 | available for ASM programming | See Comment 2 below. |
+| asm_Flag3_4 | asm_Flag3 | available for ASM programming | See Comment 2 below. |
+| asm_Flag3_5 | asm_Flag3 | available for ASM programming | See Comment 2 below. |
+| asm_Flag3_6 | asm_Flag3 | available for ASM programming | See Comment 2 below. |
+| asm_Flag3_7 | asm_Flag3 | available for ASM programming | See Comment 2 below. |
 
 **Comment 1:** Controls the mode setting: REAL a + bi re^θi located on the mode screen.
+
+**Comment 2:** Used by applications to provide easy bit flag implementation. Once an application completes, flag will most likely be changed by another application. It will not hold its state.
 
 ## OP1 through OP6 RAM Registers
 
@@ -89,6 +115,8 @@ This area of RAM is used extensively by the TI-83 Plus system routines for such 
 There are six OP registers allocated -- OP1, OP2, OP3, OP4, OP5, and OP6. Each of these labels are equated in the include file, TI83plus.inc.
 
 Each of these OP registers is 11 bytes in length; they are allocated in contiguous RAM.
+
+The size of these registers was determined by the size of the TI-83 Plus floating-point number format and by the maximum size (nine bytes) of a variable name. The 10th and 11th bytes in each register are used by the floating-point math routines for extra precision.
 
 | Register | Size | Use |
 | --- | --- | --- |
@@ -163,6 +191,13 @@ There are two classes of system variables -- those that you can store to and rec
 
 In general, these values should only be changed by system routines that applications can call. Modifying these variables directly, rather than modifying them through the appropriate system routine, could corrupt the state of the system. Most of these system variables have restrictions on what values are valid to store to them. Using the system routine to store to them guarantees that the proper checks are made on the values being stored to them.
 
+### System Variable Characteristics
+
+- There are no Symbol Table entries for system variables.
+- These variables can be changed by the user, but cannot be deleted or renamed. For example, you can change `Xmax`, but you cannot delete it.
+- These variables are initialized to a predetermined value upon reset.
+- These variables always reside in RAM. For example, it is not possible to archive `Xmin`.
+
 ### Storing and Recalling System Variable Values
 
 Since system variables are located at a fixed location in RAM, an application can access the contents of a system variable directly. This method is safe only when recalling a single system variable.
@@ -173,7 +208,9 @@ There is also a system routine that copies the contents of a system variable to 
 
 `StoSysTok` Stores the contents of `OP1`, if valid, to a system variable.
 
-Note: An application should not modify the contents of a system variable directly; it should always use this system routine.
+::: info Note
+An application should not modify the contents of a system variable directly; it should always use this system routine.
+:::
 
 The system variable stored to is determined by the value in the accumulator.
 
@@ -188,6 +225,40 @@ Example: If you want to recall the contents of `Xmin` to `OP1`:
 
             LD         A,XMINt
             B_CALL     RclSysTok     ; OP1 = contents of Xmin, -3
+
+Table 2.8 lists each system variable, its RAM address equate, and the token values used to access them with the routines above.
+
+| Variable Name | RAM Equate | SysTok Value |
+| --- | --- | --- |
+| Xscl | Xscl | XSCLt |
+| Yscl | Yscl | YSCLt |
+| Xmin | Xmin | XMINt |
+| Xmax | Xmax | XMAXt |
+| Ymin | Ymin | YMINt |
+| Ymax | Ymax | YMAXt |
+| tMin | TMin | TMINt |
+| tMax | TMax | TMAXt |
+| θmin | ThetaMin | THETMINt |
+| θmax | ThetaMax | THETMAXt |
+| PlotStart | PlotStart | PLOTSTARTt |
+| nMin | NMin | NMINt |
+| nMax | NMax | NMAXt |
+| deltaTbl | TblStep | TBLSTEPt |
+| Tstep | Tstep | TSTEPt |
+| θstep | ThetaStep | THETSTEPt |
+| deltaX | DeltaX | DELTAXt |
+| deltaY | DeltaY | DELTAYt |
+| XFact | Xfact | XFACTt |
+| YFact | Yfact | YFACTt |
+| Xres | XresO | XRESt |
+| PlotStep | PlotStep | PLOTSTEPt |
+| N (TVM) | fin_N | FINNt |
+| I% | fin_I | FINIt |
+| PV | fin_PV | FINPVt |
+| PMT | fin_PMT | FINPMTt |
+| FV | fin_FV | FINFVt |
+| C/Y | fin_CY | FINCYt |
+| P/Y | fin_PY | FINPYt |
 
 ### System Variables that Are Output Only
 

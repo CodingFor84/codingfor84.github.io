@@ -1,7 +1,7 @@
 ---
 title: Accessing User Variables Stored in RAM
 chapterNumber: 2
-sourcePages: "33-43"
+sourcePages: "33-51"
 breadcrumb:
   - "TI83+ Assembly"
   - "[Developer Guide](/ti-84-asm/dev-guide)"
@@ -67,11 +67,11 @@ The output is the same for both search routines above.
 
 - Does the variable exist?
 
-The carry flag is set if the variable is not found.
+  The carry flag is set if the variable is not found.
 
-The carry flag is reset if the variable is found.
+  The carry flag is reset if the variable is found.
 
-Example:
+  Example:
 
 ```asm
 B_CALL  FindSym        ; look up variable in OP1
@@ -100,26 +100,27 @@ Example: Search for list L1 to determine if it is a real or complex list.
     AND     1Fh           ; remove none data type bits
     CP      CListObj
     JR      Z,ComplexList ; jump if the list was complex
-    .
-    .
-    .
+            ...
+
 L1name:
     DB      ListObj, tVarLst, tL1, 0
 ```
 
 - Is the variable's data in RAM or archived in Flash ROM?
 
-This is important information since variables that are archived need to be unarchived for use by nearly all system routines and also for easier direct access by applications.
+  This is important information since variables that are archived need to be unarchived for use by nearly all system routines and also for easier direct access by applications.
 
-- B register = 0 if the variable resides in RAM.
+  - B register = 0 if the variable resides in RAM.
 
-DE register = address in RAM of the first byte of the variable data structure.
+    DE register = address in RAM of the first byte of the variable data structure.
 
-The address returned is valid as long as no memory is created or deleted by archiving, unarchiving, creating, or deleting variables. If any of these actions are taken, it is necessary to relook up the variable and get the new address of the data structure.
+    The address returned is valid as long as no memory is created or deleted by archiving, unarchiving, creating, or deleting variables. If any of these actions are taken, it is necessary to relook up the variable and get the new address of the data structure.
 
-- B register does not = 0 if the variable resides in archive.
+  - B register does not = 0 if the variable resides in archive.
 
-Note: An archived variable may need to be unarchived to be used in certain system routines.
+::: info Note
+An archived variable may need to be unarchived to be used in certain system routines.
+:::
 
 Example: Look up program ABC. If it is archived, then unarchive it.
 
@@ -155,9 +156,8 @@ Assume it is not archived.
     LD      E,(HL)      ; get the LSB of the number elements
     INC     HL          ; move to MSB
     LD      D,(HL)      ; DE = number elements in L1
-    .
-    .
-    .
+            ...
+
 L1Name:
     DB      ListObj, tVarLst, tL1, 0
 ```
@@ -232,60 +232,35 @@ For example, create a real list CAT with one element and initialize that element
 
 ```asm
 Create_CAT:
-
-                        LD         HL,CatName
-
-                        B_CALL     Mov9ToOP1    ; OP1 = name
-
-;
-
-                        AppOnErr NoMem          ; install error handler
-
-;
-
-                        LD         HL,1         ; 1 element list
-
-                        B_CALL     CreateRList  ; ret from call if no mem error
-
-                        INC        DE
-
-                        INC        DE           ; DE = pointer to start of element 1
-
-                        LD         HL,FP_5
-
-                        LD         BC,9
-
-                        LDIR                    ; set first element = 5
-
-;
-
-                        AppOffErr               ; remove error handler
-
-;
-
-                        OR         A            ; CA = 0 if successful
-
-                        RET
+    LD         HL,CatName
+    B_CALL     Mov9ToOP1    ; OP1 = name
+    ;
+    AppOnErr   NoMem        ; install error handler
+    ;
+    LD         HL,1         ; 1 element list
+    B_CALL     CreateRList  ; ret from call if no mem error
+    INC        DE
+    INC        DE           ; DE = pointer to start of element 1
+    LD         HL,FP_5
+    LD         BC,9
+    LDIR                    ; set first element = 5
+    ;
+    AppOffErr               ; remove error handler
+    ;
+    OR         A            ; CA = 0 if successful
+    RET
 
 CatName:
-
-                        DB         ListObj, tVarLst, 'CAT', 0
+    DB         ListObj, tVarLst, 'CAT', 0
 
 FP_5:
-
-                        DB         00h,80h,50h,00h,00,00,00,00,00
-
-;
-
-; control comes here if memory error during create
-
-;
-
+    DB         00h,80h,50h,00h,00,00,00,00,00
+    ;
+    ; control comes here if memory error during create
+    ;
 NoMem:
-
-                        SCF                     ; CA = 1 if not successful
-
-                        RET
+    SCF                     ; CA = 1 if not successful
+    RET
 ```
 
 ## Storing to Variables
@@ -356,7 +331,9 @@ Attributes of these routines include:
 - If the variable is real, `OP1` = the value.
 - If the variable is complex, `OP1` = real part; `OP2` = imaginary part.
 
-Note: Since system errors can be generated by these routines, an error handler should be placed around calls to them.
+::: info Note
+Since system errors can be generated by these routines, an error handler should be placed around calls to them.
+:::
 
 The details on inputs and outputs for these routines can be found in the System Routine Documentation.
 
@@ -485,7 +462,9 @@ Applications can use the Flash archive area in the same way as users do during n
 
 More information on the uses of archiving can be found in the TI-83 Plus Graphing Calculator Guidebook.
 
-Note: Most system routines are not designed to work with variables stored in the Archive area, and many do not check for this condition. Be sure to check where variables are located, RAM or Archive, before using them as inputs to system routines.
+::: info Note
+Most system routines are not designed to work with variables stored in the Archive area, and many do not check for this condition. Be sure to check where variables are located, RAM or Archive, before using them as inputs to system routines.
+:::
 
 - What can be archived?
 
@@ -511,21 +490,21 @@ A battery check should be done before attempting to archive a variable. There is
 As an Archive example, archive the variable whose name is in `OP1`.
 
 ```asm
-                            B_CALL     Chk_Batt_Low ; check battery level
-                            RET        Z            ; ret if low batteries
-
-;                           B_CALL     ChkFindSym   ; return if variable does not exist
-                            RET        C            ; get archived status
-;                           LD         A,B          ; if non zero then it is archived
-;                           OR         A            ; already archived
-errorHand:                                          ; ret if archived
-                            RET        NZ           ; install error handler
-                            AppOnErr   errorHand
-
-                            B_CALL     Arc_Unarc    ; archives the variable
-
-                            AppOffErr               ; remove error handler
-
+                            B_CALL        Chk_Batt_Low     ; check battery level
+                            RET           Z                ; ret if low batteries
+            ;
+                            B_CALL        ChkFindSym
+                            RET           C                ; return if variable does not exist
+                            LD            A,B              ; get archived status
+                            OR            A                ; if non zero then it is archived
+                                                           ; already
+                            RET           NZ               ; ret if archived
+                            AppOnErr      errorHand        ; install error handler
+            ;
+                            B_CALL        Arc_Unarc        ; archives the variable
+            ;
+                            AppOffErr                      ; remove error handler
+            errorHand:
                             RET
 ```
 
@@ -537,3 +516,291 @@ Related Routines
 | `MemChk` | Returns the amount of free RAM available. |
 
 See the System Routine Documentation for further information.
+
+## Accessing Archived Variables without Unarchiving
+
+Variable data residing in the archive can be accessed without unarchiving the data to RAM. This is a read-only operation; an application cannot write data directly to the archive.
+
+- **Locating archived variables**
+
+  Archived variables will have an entry in the Symbol Table that contains information on where the data resides in the archive.
+
+  The Symbol Table search routines used to locate variables in RAM, `FindSym` and `ChkFindSym`, are also used to locate variables in the archive. See the Accessing User Variables Stored in RAM section for a detailed explanation of these routines.
+
+  If a variable is archived, the output from the Symbol Table search routine will return two key pieces of information:
+
+  - B register = ROM page of the start of the archived data.
+  - DE register = the offset on the ROM page to the start of the archived data.
+
+- **How is variable data stored in the archive?**
+
+  The actual data for a variable has the same structure as when it resides in RAM. See Variable Data Structures section for further information.
+
+  In addition to the variable’s data structure, a copy of the variable’s Symbol Table entry is also stored in the archive.
+
+  Archived data for a single variable can cross ROM page boundaries. System routines to read from the archive are provided to make this cross boundary situation transparent to applications.
+
+- **Reading bytes from the archive**
+
+  There are two methods provided for reading data from the archive — direct and cached.
+
+  **Direct**
+
+  This method involves an application reading either one or two bytes at a time from the archive — supplying both the ROM page and offset to the data to be read.
+
+  Inputs:
+
+  - B register = ROM page of byte(s) to copy
+  - HL register = offset on the ROM page to the byte(s) to copy
+
+  Routines:
+
+  - `LoadCIndPaged` — Copies a byte from the archive to C. C = byte from archive. B, HL = intact.
+  - `LoadDEIndPaged` — Copies two bytes from the archive to DE. E = first byte read, D = second. B, HL = location of the second byte (crossing ROM page boundary handled).
+
+  Recommended support routines (applications should include these):
+
+  ```asm
+  LoadCIndPaged_inc:
+              B_CALL      LoadCIndPaged     ; read byte from archive
+  ;
+  ; fall thru and INC pointer past byte read
+  ;
+  inc_BHL:
+              INC         HL                ; increment offset in page
+              BIT         7,h               ; cross page boundary?
+              RET         Z                 ; no, B, HL = ROM page and offset
+  ;
+              INC         B                 ; increase ROM page number
+              RES         7,H
+              SET         6,H               ; adjust offset to be in 4000h to 7FFFh
+              RET
+  ;
+  LoadDEIndPaged_inc:
+              B_CALL      LoadDEIndPaged    ; read 2 bytes from archive
+              JR          inc_BHL           ; move pointer to byte after 2 read
+  ```
+
+  **Cached**
+
+  This method provides management of the ROM page and offset of data in the archive while reading multiple bytes. These values are stored in predefined system RAM locations. A 16 byte RAM cache is used to queue up consecutive data from the archive. There are two routines used.
+
+  - `SetupPagedPtr` — Sets the initial value of the system RAM used to track the current read location and the current amount of data in the cache. This must be called before any data is actually read.
+
+    Inputs: B register = ROM page of first byte to copy.
+
+    HL register = offset on the ROM page to the first byte(s) to copy.
+
+  - `PagedGet` — This routine has two functions. First is to fill the 16 byte cache with more data from the archive, whenever it has been completely read. Second, is to return the next byte from the cache to the caller. The first byte returned is at the location input to SetupPagedPtr, followed by each consecutive byte that follows.
+
+    Inputs: Initial inputs are set by SetupPagedPtr, and are updated after each subsequent call to PagedGet.
+
+    Outputs: ACC = byte read. Cache pointers updated. Cache reloaded with next 16 bytes of archive if exhausted.
+
+  ::: info Note
+  Both of these methods, direct and cached, will force an application to read data from the archive sequentially. This can be very inefficient if the eightieth byte of an archived equation needed to be read. An application would have to read through the first 79 bytes one at a time.
+
+  In RAM, the solution would be to add 80 to the address of the start of the equation and then do one read. In the archive, it is not as simple. An application has to be wary of ROM page boundaries and offsets into a ROM page.
+  :::
+
+  Applications can use the following code to add a two byte value to a ROM page and offset archive address, so that page boundary crossing is adjusted for. This routine will work for adding values up to 4000h (16K) maximum.
+
+  ```asm
+  ;
+  ; Add DE to ROM page and offset: B, HL
+  ;
+  BHL_Plus_DE:
+                               ADD         HL,DE      ; add DE to the offset HL
+                               BIT         7,H        ; cross page boundary?
+                               RET         Z          ; no, B, HL = ROM page and offset
+  ;
+                               INC         B          ; increase ROM page number
+                               RES         7,H
+                               SET         6,H        ; adjust offset to be in 4000h
+                                                      ; to 7FFFh
+                               RET
+  ```
+
+  For example, look up archived AppVar MYAPPVAR, and read past its Symbol Table entry in the archive to reach the data. Then read the two size bytes of the AppVar.
+
+  ```asm
+                      Data        Size of Symbol       Size varies by the name         Size computed the same
+                      valid       entry + Data         size and data type              as variables in RAM
+
+                      Flag        LSB        MSB       Symbol Table entry               Variable Data Structure
+
+                          Increasing addresses -------->
+
+                                          Table 2.12: Format of Archive Stored Variables
+
+                                  LD           HL,MyAppVar
+                                  RST          rMov9ToOP1            ; OP1 = AppVar name
+                                  B_CALL       ChkFindSym            ; find Symbol Table entry,
+                                                                     ; and get pointers
+                  ;
+                  ; B = ROM page and DE = offset, to start of data in the archive
+                  ;
+                               EX          DE,HL               ; B, HL now points to the
+                                                               ; data of the variable
+                               CALL        LoadCIndPaged_inc   ; skip data valid flag
+                               CALL        LoadDEIndPaged_inc ; skip data length, B, HL
+                                                               ; at symbol entry
+                  ;
+                  ; now the size of the Symbol Table entry needs to be computed so that
+                  ; it can be skipped over to get to the AppVar’s data structure
+                  ;
+                               LD          DE,5                ; DE = offset to name
+                                                               ; length of AppVar
+                               CALL        BHL_plus_DE         ; add DE to B, HL:
+                                                               ; page, offset
+                  ;
+                               CALL        LoadCIndPaged_inc   ; C = name length, B, HL
+                                                               ; advanced
+                               LD          E,C                 ; DE = offset to start of
+                                                               ; AppVars data
+                  ;
+                               CALL        BHL_plus_DE         ; add DE to B, HL: page,
+                                                               ; offset
+                  ;
+                               CALL        LoadDEIndPaged_inc ; DE = size bytes of
+                                                               ; AppVar,
+                               RET
+
+                  MyAppVar:
+                                  .asciz       AppVarObj, ‘MYAPPVAR’
+
+                  BHL_Plus_DE:
+                                  ADD          HL,DE                 ; add DE to the offset HL
+                                  BIT          7,H                   ; cross page boundary?
+                                  RET          Z                     ; no, B, HL = ROM page and
+                                                                     ; offset
+                  ;
+                                  INC          B                     ; increase ROM page number
+                                  RES          7,H
+                                  SET          6,H                   ; adjust offset to be in
+                                                                     ; 4000h to 7FFFh
+                                  RET
+  ```
+
+  (See the source PDF page render for the exact visual layout of Table 2.11 and the diagram labeled Fig. 2.11 showing the archive variable format with Flag, Symbol Table entry, and Variable Data Structure.)
+
+  There is a similar layout in Table 2.12 for another variant of archived variable storage format.
+
+## Manipulation Routines
+
+### List Element Routines
+
+These routines are used for storing and recalling list element values and for changing the dimension of a list.
+
+- `AdrLEle` — Returns the RAM address of a list element.
+- `GetLToOP1` — Recalls an element of a list to OP1 if Real or OP1/OP2 if Cplx.
+- `PutToL` — Stores OP1 if Real or OP1/OP2 if Cplx, to an element of a list.
+- `IncLstSize` — Increments the size of an existing list by adding an element to the end of the list.
+- `InsertList` — Inserts one or more elements into an existing list.
+- `DelListEl` — Deletes one or more elements from an existing list.
+
+See the System Routine Documentation for details.
+
+### Matrix Element Routines
+
+These routines are used for storing and recalling matrix element values and for changing the dimension of a matrix.
+
+- `AdrMEle` — Returns the RAM address of a matrix element.
+- `GetMToOP1` — Recalls an element of a matrix to OP1.
+- `PutToMat` — Stores OP1 to an element of a matrix.
+- `RedimMat` — Redimensions an existing matrix in RAM.
+
+See the System Routine Documentation for details.
+
+## Resizing AppVar, Program, and Equation Variables
+
+These data types can be resized in place without having to make an additional copy of the variable. Following are the two routines, with examples, used to increase the data size and to decrease the data size.
+
+- **Increasing the data size.**
+
+  `InsertMem` — Increases the size of an existing variable by inserting space at a given address.
+
+  For example, insert 10 bytes at the beginning of an existing AppVar. If there is not enough free RAM, the AppVar does not exist, or if the AppVar is archived, CA = 1 is returned.
+
+  ```asm
+  Insert_10:
+              LD           HL,10             ; number bytes to insert
+              B_CALL       EnoughMem         ; check for free RAM
+              RET          C                 ; ret CA = 1 if not
+  ;
+              LD           HL,AppVarName
+              B_CALL       Mov9ToOP1         ; OP1 = name of AppVar
+              B_CALL       ChkFindSym        ; DE = pointer to data if exists
+              RET          C                 ; ret if not found
+              LD           A,B               ; archived status
+              ADD          0FFh              ; if archived then CA = 1
+              RET          C                 ; ret if archived
+  ;
+              PUSH         DE                ; save pointer to size bytes of data
+              INC          DE
+              INC          DE                ; move DE past size bytes
+  ;
+              LD           HL,10             ; number bytes to insert
+              B_CALL       InsertMem         ; insert the memory
+              POP          HL                ; HL = pointer to size bytes
+              PUSH         HL                ; save
+  ;
+              B_CALL       ldHLind           ; HL = old size of AppVar, number bytes
+              LD           BC,10
+              ADD          HL,BC             ; increase by 10, amount inserted
+              EX           DE,HL             ; DE = new size
+              POP          HL                ; pointer to size bytes location
+              LD           (HL),E
+              INC          HL
+              LD           (HL),D            ; write new size.
+              OR           A                 ; CA = 0
+              RET
+  AppVarName:
+              DB           AppVarObj,'AVAR',0
+  ```
+
+  See the System Routine Documentation for details on `InsertMem`.
+
+- **Decreasing the data size.**
+
+  `DelMem` — Decreases the size of an existing variable by deleting space at a given address.
+
+  For example, delete 10 bytes at the beginning of an existing AppVar. If the AppVar does not exist or if it is archived, CA = 1 is returned.
+
+  ```asm
+  Delete_10:
+              LD            HL,AppVarName
+              B_CALL        Mov9ToOP1        ; OP1 = name of AppVar
+              B_CALL        ChkFindSym       ; DE = pointer to data if exists
+              RET           C                ; ret if not found
+  ;
+              LD            A,B              ; archived status
+              ADD           0FFh             ; if archived then CA = 1
+              RET           C                ; ret if archived
+  ;
+              PUSH          DE               ; save pointer to size bytes of data
+              INC           DE
+              INC           DE               ; move DE past size bytes
+  ;
+              LD            HL,10            ; number bytes to delete
+              EX            DE,HL            ; HL = pointer to start of delete, DE = number bytes
+              B_CALL        DelMem           ; delete the memory
+              POP           HL               ; HL = pointer to size bytes
+              PUSH          HL               ; save
+  ;
+              B_CALL        ldHLind          ; HL = old size of AppVar, number bytes
+              LD            BC,10
+              OR            A
+              SBC           HL,BC            ; decrease by 10, amount deleted
+              EX            DE,HL            ; DE = new size
+              POP           HL               ; pointer to size bytes location
+              LD            (HL),E
+              INC           HL
+              LD            (HL),D           ; write new size.
+              OR            A                ; CA = 0
+              RET
+  AppVarName:
+              DB            AppVarObj,'AVAR',0
+  ```
+
+  See the System Routine Documentation for details on `DelMem`.
