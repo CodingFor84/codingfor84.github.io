@@ -36,7 +36,12 @@ B_CALL     PushRealO2    ; OP2 -> FPST, FPST -> FPS1
 
 RAM would look similar to this depending on fpBase value.
 
-(See the source for the address diagram with FPS1 and FPST entries.)
+```
+         Address
+         (fpBase)-----> 9C00 80h 10h 00 00 00 00 00 00 00 (1.00000000) FPS1
+                              9C09 80h 20h 00 00 00 00 00 00 00 (2.00000000) FPST
+         (FPS)---------> 9C12
+```
 
 ## General Use Rules
 

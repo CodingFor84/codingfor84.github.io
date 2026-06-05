@@ -8,3 +8,5 @@ content/tios-system/OLD BACKUPS/OLD BACKUPS.zip
 __pycache__/
 source-material/others/83psysroutines (*).txt
 .DS_Store
+tmp_*.py
+source-material/**/*converted using *.txt

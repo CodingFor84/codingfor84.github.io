@@ -99,10 +99,33 @@ size     | element number 1 — real part    | element number 1 — imaginary pa
 
 This data type consists of a two byte-size field with the number of columns and rows in the matrix, followed by a real number for each matrix element.
 
-Matrices are stored in row major order, that is, each element of a given row is stored in contiguous RAM. (See the source PDF page ~24 for the full byte example diagram.)
+Matrices are stored in row major order, that is, each element of a given row is stored in contiguous RAM. For example, given the following structure:
+
+```
+                  size bytes                row 1
+                                            .
+                                            .
+                                            .
+                                            row 2
+                                            .
+                                            .
+                                            .
+                                            row 3
+                                            .
+                                            .
+                                            .
+         matrix
+         size     | element
+         03 02 00 80 10 00 00 00 00 00 00             element (1,1)
+               00 80 20 00 00 00 00 00 00             element (1,2)
+               00 80 30 00 00 00 00 00 00             element (1,3)
+               00 80 40 00 00 00 00 00 00             element (2,1)
+               00 80 50 00 00 00 00 00 00             element (2,2)
+               00 80 60 00 00 00 00 00 00             element (2,3)
+```
+
+A row or column dimension cannot be 0, and it cannot be greater than 99. If an application creates a matrix with either of these illegal dimensions, the TI-83 Plus system may lock up.
 
 ## Variable Naming Conventions
-
-Variable Name Spellings and Predefined Variable Names are covered in the source after the data-structure description.
 
 See the separate page on Variable Naming Conventions for details on predefined names (A-Z, lists L1-L6, matrices, equations, strings, pictures, GDBs, Ans) and user-defined naming rules for lists, programs, and AppVars.

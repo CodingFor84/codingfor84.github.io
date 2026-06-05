@@ -623,7 +623,9 @@ Variable data residing in the archive can be accessed without unarchiving the da
 
   For example, look up archived AppVar MYAPPVAR, and read past its Symbol Table entry in the archive to reach the data. Then read the two size bytes of the AppVar.
 
-  ```asm
+The layout for the example (and archived variables in general) is:
+
+```
                       Data        Size of Symbol       Size varies by the name         Size computed the same
                       valid       entry + Data         size and data type              as variables in RAM
 
@@ -632,7 +634,9 @@ Variable data residing in the archive can be accessed without unarchiving the da
                           Increasing addresses -------->
 
                                           Table 2.12: Format of Archive Stored Variables
+```
 
+```asm
                                   LD           HL,MyAppVar
                                   RST          rMov9ToOP1            ; OP1 = AppVar name
                                   B_CALL       ChkFindSym            ; find Symbol Table entry,
@@ -680,11 +684,22 @@ Variable data residing in the archive can be accessed without unarchiving the da
                                   SET          6,H                   ; adjust offset to be in
                                                                      ; 4000h to 7FFFh
                                   RET
-  ```
+```
 
-  (See the source PDF page render for the exact visual layout of Table 2.11 and the diagram labeled Fig. 2.11 showing the archive variable format with Flag, Symbol Table entry, and Variable Data Structure.)
+The general format used for each variable stored in the archive (Table 2.11) is shown below. (The actual variable data structure is the same as the in-RAM version; see the Variable Data Structures section.)
 
-  There is a similar layout in Table 2.12 for another variant of archived variable storage format.
+```
+                 Data        Size of symbol   Size varies by the name      Size computed the same
+                 valid       entry + Data     size and data type           as variables in RAM
+
+                 Flag        LSB      MSB     Symbol Table Entry           Variable Data Structure
+
+                    Increasing addresses -------->
+
+                                     Table 2.11: Format of Archive Stored Variables
+```
+
+Archived data for a single variable can cross ROM page boundaries. System routines to read from the archive are provided to make this cross boundary situation transparent to applications.
 
 ## Manipulation Routines
 

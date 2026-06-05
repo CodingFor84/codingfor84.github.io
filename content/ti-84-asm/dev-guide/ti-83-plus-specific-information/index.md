@@ -37,3 +37,4 @@ The visible title omits the source chapter number, but the number remains in fro
 - The page split follows the TOC and the early chapter 2 hierarchy.
 - Figures and tables from the source are converted in grouped chunks.
 - Images for diagrams (e.g. Fig. 2.1 architecture pyramid, Fig. 2.4 RAM structure, Flash ROM charts) are pending extraction or recreation.
+- 2026 correction pass: restored full Tables 2.11/2.12 + archive example code (accessing-user-variables-stored-in-ram), full routine tables + address diagram (floating-point-stack), full math Tables 2.17-2.23 (math-utilities), Put Away Code example + prose (application-entry-and-exit), Language Table 2.25 (parse-...), fixed all "See the source" abbreviations and matrix byte example. Used pdf-find + pdf-extract + md-search for location/verification on every fix. All per AGENTS.md learnings.

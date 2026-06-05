@@ -102,6 +102,22 @@ When converting pages from source-material/others/sdk83pguide.pdf (188 pages) to
   - Clean names `fig-2-5-xxx.png`; see `images/README.md` for details + rationale (used on 2.1/2.5). Update README + this list for new figures.
 - Other: update sourcePages, indexes, and this learnings list after each batch. For Ch1 (short): single MD with conventions/purpose/structure from its 1-2 pages.
 
+**Abbreviation / "See the source" skips (user feedback round 2026-04)**
+- Never summarize tables (e.g. 2.11/2.12 archive formats, 2.17-2.23 math routines, 2.25 lang table), code examples, or multi-para sections with "(See the source PDF...)" or "see tables in the source". The goal is a complete MD conversion; users should not need the PDF for core info.
+- Root causes seen: long dense sections (math tables), diagram-heavy (app flows), or when writer fell back to high-level after initial extract. Always do targeted `pdf-find.sh "Table 2.11"` then `pdf-extract.sh -f <reader-p> -l <reader-p> --mode layout`, paste the full verbatim prose + reconstruct tables as | MD (or pre+caption for byte diagrams), and the exact asm after.
+- For math-utilities (dense Table 2.17+): converted all listed routines to clean MD tables with captions; kept "See the System Routine Documentation" only where the *original source* uses that phrase.
+- For app entry/exit (Put Away Code on reader ~130 despite TOC 120): use pdf-find to get real reader page for the body text; include the AppPutAway asm verbatim + notes.
+- Always run `./scripts/md-search.sh "See the source"` (and variants) + `./scripts/md-search.sh "Table 2\."` after a batch and before declaring done. Cross-check lengths vs PDF section.
+- Page/TOC drift: TOC "p102" for math may map to reader p112+ for actual body text; always verify with pdf-find + extract on the number that actually contains the string. Document the mapping in the page's sourcePages frontmatter comment if it helps future agents ("TOC 102 / reader body ~112").
+
+**Math / dense tables handling**
+- Prefer full MD tables (header | Routine | Function | ) for the "Table 2.xx: ..." lists even if long — they are scannable on web and match the PDF intent. Do not collapse to "including trig..." prose.
+- Preserve all bullets under the section intros (e.g. "All of the floating-point math routine arguments are input in OP1...").
+
+**Verification step (mandatory per instructions)**
+- After edits to a cluster: 1. scripts/md-search for bad phrases. 2. Spot re-extract 1-2 key pages and diff mentally vs MD. 3. Run the VitePress build for the section (see below) to catch render issues in tables/callouts. 4. Update the ti-83-plus-specific-information/index.md "Notes on Conversion" with any new caveats or script usage.
+- If a file still feels short vs its sourcePages range, re-run pdf-extract for the full declared range and compare section headings.
+
 ## Terminal Tools / Scripts for PDF-to-MD Conversion (sdk83pguide)
 
 A small suite of simple, commented shell scripts lives in `scripts/`. They wrap the verbose poppler + sips + rg commands that were used heavily during the conversion, making them reliable, discoverable, and less error-prone.

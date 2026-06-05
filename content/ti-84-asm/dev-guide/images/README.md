@@ -61,6 +61,6 @@ Initial `pdftoppm` calls produced complete pages (headers, body text, footers). 
 - Add a helper script in `scripts/extract-figures.sh` (or Python if Pillow/pymupdf added) that takes page + approximate crop rect or auto-trims whitespace.
 - For vector-heavy figures: `pdftocairo -svg -f N -l N ...` then inline or extract `<svg>` fragment (more complex but resolution-independent).
 - Track figures in a manifest (page + caption + MD location).
-- See main [AGENTS.md](../../../../../AGENTS.md) "PDF Conversion Learnings" section for more context, page numbering notes (reader vs embedded), and general conversion rules.
+- See main AGENTS.md (in repo root) "PDF Conversion Learnings" section for more context, page numbering notes (reader vs embedded), and general conversion rules.
 
 Update this README and AGENTS.md when the process evolves or new figures are added.
