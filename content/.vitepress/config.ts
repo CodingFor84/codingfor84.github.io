@@ -51,6 +51,7 @@ export default {
     }},
 
     nav: [
+      { text: 'Assembly', link: '/ti-84-asm/dev-guide/', activeMatch: '/ti-84-asm/dev-guide/' },
       { text: 'TIOS Routines', link: '/tios-system/', activeMatch: '/tios-system/' },
       // { text: 'Guide', link: '/what-is-powerpack' },
       // { text: 'Github', link: 'https://github.com/ti-powerpack/ti-powerpack.github.io' },
