@@ -1,3 +1,5 @@
+> **Superseded.** Ticket 01 locked the process; ticket 22 writes the files. For new conversion work use the **pdf-to-markdown-high-quality** skill and [`.agents/instructions/pdf-conversion.md`](../instructions/pdf-conversion.md). Do not follow this prompt.
+
 ## Plan: Convert SDK83P Guide
 
 Convert `source-material/others/sdk83pguide.pdf` into a structured set of Markdown pages under `content/ti-84-asm/dev-guide`, using subfolders for each major chapter. Preserve the guide’s chapter/section hierarchy, keep tables and diagrams usable, and split the content into subsection-sized pages rather than a single giant file. The best approach is a staged pipeline: use the best text extraction for structure, use OCR/layout cues only where needed, then manually review and patch the generated Markdown with special handling for wrapped tables, headerless tables, diagrams, and cross-links. Keep the source wording intact wherever possible; only reflow, lightly rephrase, or otherwise adjust text when it is required for web formatting, page structure, or to repair page-break artifacts.

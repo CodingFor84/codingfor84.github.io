@@ -1,0 +1,8 @@
+[permission]
+allow = [
+  "Bash(pdftotext *)",
+  "Bash(pdftohtml *)",
+  "Bash(pdftoppm *)",
+  "Bash(pdfinfo *)",
+  "Bash(mkdir *)",
+]

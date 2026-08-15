@@ -43,11 +43,9 @@ This repository aims to be a detailed, in-depth documentation website, built in 
 - Use `markdown-it-multimd-table` and the existing custom icon plugins where appropriate; do not replace them without confirming the effect on site rendering.
 - The `markdown-it-multimd-table` plugin is used for enhanced table formatting, such as headerless tables and cell merging with `||` syntax. Use this syntax for tables that require it.
 - Avoid changing the original `source-material/` files unless the user specifically asks to update reference text conversions.
-- For PDF-to-Markdown conversion work, preserve the source page order, indentation, list nesting, and note/callout structure from the PDF renderings; do not flatten those into generic prose during the first pass.
 - Keep fenced assembly/code examples raw. Do not add inline Markdown formatting inside a fenced code block.
 
-
-> See the dedicated PDF conversion guide in [.github/instructions/pdf-sdk83pguide-conversion.instructions.md](.github/instructions/pdf-sdk83pguide-conversion.instructions.md) for the sdk83pguide extraction, formatting, validation, and workflow rules.
+**PDF conversion / verbatim extract:** use the shared **pdf-to-markdown-high-quality** skill (`../.agents/skills/pdf-to-markdown-high-quality/SKILL.md`) and this repo’s [project-specific PDF conversion rules](.agents/instructions/pdf-conversion.md). Settings for `sdk83pguide.pdf` live at `source-material/verbatim-extracts/sdk83pguide/settings.md`.
 
 ## Agent skills
 

@@ -68,7 +68,7 @@ This repository is a VitePress documentation website for Texas Instruments TI-84
 
 ## Notes
 
-- There is no existing `.github/copilot-instructions.md`; this file is the primary source of AI guidance for this repository.
+- There is no existing `.agents/copilot-instructions.md`; this file is the primary source of AI guidance for this repository.
 - The site is configured for AU English (`lang: 'en-AU'`) and uses `dark` appearance by default.
 
 ## PDF Conversion (sdk83pguide.pdf) Learnings, Common Issues & Workarounds
