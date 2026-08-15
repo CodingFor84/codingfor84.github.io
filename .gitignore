@@ -4,9 +4,14 @@ cache
 
 # temporarily ignore the built site output, as it can be large and is not source content
 content/.vitepress/dist/
+
+# source material, temporary ignore until we have a better way to manage it
+source-material/**/*converted using *.txt
+source-material/others/sdk part */*.png
+
+# other stuff
 content/tios-system/OLD BACKUPS/OLD BACKUPS.zip
 __pycache__/
 source-material/others/83psysroutines (*).txt
 .DS_Store
 tmp_*.py
-source-material/**/*converted using *.txt

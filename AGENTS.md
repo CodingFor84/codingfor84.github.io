@@ -13,7 +13,10 @@ This repository aims to be a detailed, in-depth documentation website, built in 
   - Batch multiple questions together in a single call where possible, to reduce latency and round-trips, unless later questions depend on earlier answers
   - Try to provide a recommended answer for each question, based on your understanding of the spec, the codebase, and best-practices, highlighting it as the first option
   - Consider adding a "Explain the options in more detail" option. If the user selects it, it indicates they need more information to make a decision, so you should explain details and ramifications of each option and then present the question to the user again.
-- Be concise. When reporting information to me, be concise and sacrifice grammar for the sake of concision.
+- Write for a 16-year-old: clear, simple words, short sentences. Sound like a regular person, not a scientist or project planner. Brief — but not so brief the reader has to decode you.
+- Lead with the point. Use bullets for lists. Bold the start of a bullet when it helps scanning.
+- Glossary terms in [`.agents/CONTEXT.md`](.agents/CONTEXT.md) and real TI terms are fine. Explain a term the first time it appears.
+- Full writing rules: [`.agents/writing-style.md`](.agents/writing-style.md) and the **writing-plain-english** skill.
 - Additional agent skills are located in the parent folder at [`../.agents/skills`](../.agents/skills) - refer to these when relevant 
 
 ## OS
@@ -59,3 +62,7 @@ Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `
 ### Domain docs
 
 Single-context: `.agents/CONTEXT.md` + `.agents/adr/`. See `.agents/domain.md`.
+
+### Writing
+
+Human-facing writing (chat, issues, new site pages): [`.agents/writing-style.md`](.agents/writing-style.md). Shared skill: `writing-plain-english`.

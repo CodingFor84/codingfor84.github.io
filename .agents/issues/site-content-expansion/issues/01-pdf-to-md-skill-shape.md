@@ -1,4 +1,4 @@
-# Shape the PDF→Markdown skill
+# Decide what the PDF-to-Markdown skill should look like
 
 Type: grilling
 Status: open
@@ -6,14 +6,38 @@ Blocked by:
 
 ## Question
 
-What concrete shape should the robust PDF→Markdown “skill” take for this repo — so agents stop losing formatting and requiring heavy cleanup?
+Agents keep losing formatting when they convert PDFs. Then we spend a lot of time cleaning up.
 
-Decide at least:
+What should this skill be, so later sessions can convert pages without that mess?
 
-1. **Artifact form**: agent skill (`SKILL.md` procedure), expanded `.github/instructions`, thin skill wrapping stronger extract tooling, or all three.
-2. **Scope**: sdk83pguide-specific vs multi-PDF (sysroutines + future PDFs) with shared pipeline + per-doc profiles.
-3. **Verification**: golden page fixtures / eval cases, mandatory checklists, scripts only, or human visual gate.
-4. **Relationship to existing assets**: how to absorb `.github/instructions/pdf-sdk83pguide-conversion.instructions.md` and `scripts/pdf-*.sh` without forking two truths.
-5. **Success bar**: what “robust enough to run the official conversion stream” means before we schedule large conversion batches.
+Decide:
 
-Invoke `/grilling` and `/domain-modeling`. This is the **first executable mile** after wayfinding; its answer feeds the roadmap’s Phase 0/1.
+1. **What we build**
+   - A skill (`SKILL.md` with steps)
+   - More detail in `.agents/instructions`
+   - A thin skill that just calls better extract tools
+   - Or some mix of these
+
+2. **How wide it is**
+   - Only for `sdk83pguide`
+   - Or one shared process that can also handle other PDFs later (`83psysroutines`, and more), with a small settings file per PDF
+
+3. **How we check the result**
+   - Saved example pages we compare against
+   - A checklist every conversion must pass
+   - Scripts only
+   - Or a human looks at the page
+
+4. **What happens to the files we already have**
+   - `.github/instructions/pdf-sdk83pguide-conversion.instructions.md`
+   - `scripts/pdf-*.sh`
+   - We should not keep two copies of the same rules
+
+5. **When is it good enough?**
+   - What has to work before we convert large batches of pages?
+
+Use `/grilling` and `/domain-modeling`. This is the first real task after planning. The answer feeds Phase 0/1 of the roadmap.
+
+## Comments
+
+- Rewrote this ticket into plain English so it can be the sample for the writing-plain-english skill. The decisions above are the same as before.
