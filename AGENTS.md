@@ -16,7 +16,7 @@ This repository aims to be a detailed, in-depth documentation website, built in 
 - Write for a 16-year-old: clear, simple words, short sentences. Sound like a regular person, not a scientist or project planner. Brief — but not so brief the reader has to decode you.
 - Lead with the point. Use bullets for lists. Bold the start of a bullet when it helps scanning.
 - Glossary terms in [`.agents/CONTEXT.md`](.agents/CONTEXT.md) and real TI terms are fine. Explain a term the first time it appears.
-- Full writing rules: [`.agents/writing-style.md`](.agents/writing-style.md) and the **writing-plain-english** skill.
+- Full writing rules: [`.agents/writing-style.md`](.agents/writing-style.md) and the **write-plain-english** skill.
 - Additional agent skills are located in the parent folder at [`../.agents/skills`](../.agents/skills) - refer to these when relevant 
 
 ## OS
@@ -63,4 +63,4 @@ Single-context: `.agents/CONTEXT.md` + `.agents/adr/`. See `.agents/domain.md`.
 
 ### Writing
 
-Human-facing writing (chat, issues, new site pages): [`.agents/writing-style.md`](.agents/writing-style.md). Shared skill: `writing-plain-english`.
+Human-facing writing (chat, issues, new site pages): [`.agents/writing-style.md`](.agents/writing-style.md). Shared skill: `write-plain-english`.

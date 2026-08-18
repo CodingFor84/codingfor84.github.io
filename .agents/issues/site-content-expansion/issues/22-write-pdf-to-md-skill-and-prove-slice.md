@@ -99,3 +99,5 @@ Old instructions file is a one-line pointer. Proving-slice extracts are under `s
 - Notes → `::: info Note:`. Fences `asm`, 4-space opcodes.
 - Calculator keycap font extracts as `Œ` / `‘` → `<kbd>APPS</kbd>`, `<kbd>CLEAR</kbd>`, `<kbd>2</kbd>`.
 - Preview hook: `content/temp/index.md` + images only in `content/temp/images/` (not published `content/images/`).
+
+**Open next time:** Why not SVG for drawn diagrams (Fig. 2.6, 2.15)? Note is at the end of `source-material/verbatim-extracts/sdk83pguide/settings.md`. Embedded shots stay raster.

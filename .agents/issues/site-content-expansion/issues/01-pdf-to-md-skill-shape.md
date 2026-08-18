@@ -40,7 +40,7 @@ Use `/grilling` and `/domain-modeling`. This is the first real task after planni
 
 ## Comments
 
-- Rewrote this ticket into plain English so it can be the sample for the writing-plain-english skill. The decisions above are the same as before.
+- Rewrote this ticket into plain English so it can be the sample for the write-plain-english skill. The decisions above are the same as before.
 - Round 1: one maintained Markdown copy, under `source-material/`. General skill plus thin extra rules for this repo. Keep **faithful conversion** for the site gate; call the word-for-word work a **verbatim extract**.
 - Round 2: do not decide **publish** in this ticket (existing `content/` pages stay; two copies of SDK Ch1–2 until a later ticket). First version is good enough after a hard slice of `sdk83pguide`, not the whole official pile. General skill lives in the shared skills folder; this repo keeps a pointer.
 - Round 3: names are **project-specific PDF conversion rules** and **PDF-specific settings**. File set is the shared skill plus this repo’s extras; retire the old instructions (do not keep a second rulebook). Work by section, about 3–5 reader pages, and keep split lists/tables/boxes whole. Check is script → rigorous checklist → human review or tweaks → that chunk becomes the example for later work.

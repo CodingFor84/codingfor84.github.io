@@ -1,6 +1,6 @@
 # Writing in this repo
 
-Follow the shared skill **writing-plain-english** (`../.agents/skills/writing-plain-english/SKILL.md`).
+Follow the shared skill **write-plain-english** (`../.agents/skills/write-plain-english/SKILL.md`).
 
 This file is only what is special here.
 

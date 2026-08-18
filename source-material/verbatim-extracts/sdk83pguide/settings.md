@@ -221,3 +221,7 @@ One row per heading. After page coverage, start at the first row that is not `ac
 | `temporary-variables.md` | 120–122 | Continues after the proving slice on 123. | accepted |
 | `loading-the-application.md` | 142 | Tail only. Heading and steps 1–4 are on 141 (outside the proving slice). | accepted |
 | `debugging-the-application.md` | 143–146 | 146 until **Signing the Application**. | accepted |
+
+## Open next time
+
+**Why not SVG for drawn diagrams?** The skill says vector → SVG if you can. This slice used cropped PNGs instead (Fig. 2.6, Fig. 2.15). `pdftocairo -svg` was run; the output is a full letter page (headers, body text, and the diagram). Cropping that to the diagram only was not done. Embedded bitmaps (Fig. 2.7, debugger shots) stay raster. Resolve: crop SVG (viewBox / clip) for drawn figures, or keep PNG and say so in the skill.
