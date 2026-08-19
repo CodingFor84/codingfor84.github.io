@@ -2,7 +2,7 @@
 
 This repository aims to be a detailed, in-depth documentation website, built in VitePress, covering Texas Instruments TI-84+ calculator programming. While mostly focused on the monochrome TI-84+ (Z80 CPU), it may also include some information on the TI-84+ CE (eZ80 CPU) - but the differences should be clearly noted. Content is written in Markdown (under `content/`) and includes TI-BASIC, Z80 assembly, system OS routines, RAM and Flash memory layouts, hooks, and other TI-OS system behavior.
 
-## General guidelines
+## Guidelines for Agents
 
 - **KNOW YOUR LIMITATIONS**
     - If you are asked to do something that is outside your capabilities, explain why and suggest a workaround.

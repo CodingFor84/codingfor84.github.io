@@ -13,7 +13,7 @@ PDF pages 120–122 (printed 110–112). Section: **Temporary Variables**. Conti
 - [x] Bold / italic / monospace — **`CleanAll`**, **`EnoughMem`**, **`FixTempCnt`**, **`Ans`**
 - [x] Paragraph breaks match
 - [x] Boxes — none
-- [x] Figures cropped and linked — Fig. 2.15 drawn (no `pdfimages` hit); cropped PNG from PDF 121. Callout text is in the figure
+- [x] Figures cropped and linked — Fig. 2.15 drawn (no `pdfimages` hit); cropped SVG from PDF 121. Callout text and caption are in the figure; no markdown restatement
 - [x] Multi-column reading order — single column body (figure has side callouts, kept in the image)
 - [x] In-text page references left as-is and flagged
 - [x] No TOC, no back-of-book index
@@ -26,6 +26,6 @@ PDF pages 120–122 (printed 110–112). Section: **Temporary Variables**. Conti
 ## Flags for review
 
 1. Section continues on PDF 123 (**What should applications do?**), outside this proving-slice file.
-2. Fig. 2.15 crop — confirm Addr/8000h through FFFFh, both callouts, and caption.
+2. Fig. 2.15 crop — cropped SVG (`crop_figure.py`, white background). Confirm Addr/8000h through FFFFh, both callouts, and caption.
 3. Type list (`ListObj` … `EquObj`) is one line, not a drawn table.
 4. Preview: `content/temp/index.md` includes this file. Fig. 2.15 is in `content/temp/images/` only.

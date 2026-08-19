@@ -15,3 +15,10 @@ __pycache__/
 source-material/others/83psysroutines (*).txt
 .DS_Store
 tmp_*.py
+source-material/others/TI84_Plus_Guidebook (simple 2004).pdf
+source-material/others/TI 84 Plus Guidebook (detailed 2010).pdf
+
+source-material/others/sdk83pguide*
+source-material/others/sdk part *
+source-material/verbatim-extracts/**/_review/*.png
+source-material/verbatim-extracts/**/_review/*.xml

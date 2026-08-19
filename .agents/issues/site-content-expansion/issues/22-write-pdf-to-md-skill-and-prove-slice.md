@@ -77,7 +77,7 @@ For each section: script check → written checklist → stop for human review. 
 
 The three files exist and do not copy each other:
 
-- Shared skill: `../.agents/skills/pdf-to-markdown-high-quality/SKILL.md` (plus `scripts/check_extract.py` and `scripts/dump_table_grid.py`)
+- Shared skill: `../.agents/skills/pdf-to-markdown-high-quality/SKILL.md` (plus `scripts/check_extract.py`, `scripts/dump_table_grid.py`, and `scripts/crop_figure.py`)
 - Project extras: `.agents/instructions/pdf-conversion.md`
 - PDF settings: `source-material/verbatim-extracts/sdk83pguide/settings.md`
 
@@ -100,4 +100,7 @@ Old instructions file is a one-line pointer. Proving-slice extracts are under `s
 - Calculator keycap font extracts as `Œ` / `‘` → `<kbd>APPS</kbd>`, `<kbd>CLEAR</kbd>`, `<kbd>2</kbd>`.
 - Preview hook: `content/temp/index.md` + images only in `content/temp/images/` (not published `content/images/`).
 
-**Open next time:** Why not SVG for drawn diagrams (Fig. 2.6, 2.15)? Note is at the end of `source-material/verbatim-extracts/sdk83pguide/settings.md`. Embedded shots stay raster.
+**Figures, after the proving slice:**
+
+- Drawn diagrams are now cropped SVG (`scripts/crop_figure.py`). `pdftocairo -svg -x -y -W -H` still writes a letter-page canvas; the helper sets `-paperw/-paperh -nocenter` and paints a white rect so black ink works on a dark page.
+- Debugger shots on PDF 142–143 were 528 px wide in the original Word embeds (empty canvas on the right), not an extract bug. Trimmed in place. p144/p145 were already tight.

@@ -13,7 +13,7 @@ PDF pages 143–146 (printed 131–134). Section: **Debugging the Application**.
 - [x] Bold / italic / monospace — **`StartApp`**, addresses in backticks
 - [x] Paragraph breaks match
 - [x] Boxes are boxes — `::: info Note:`
-- [x] Figures cropped and linked — four embedded bitmaps extracted as-is (`pdfimages`); placed in page order after the text they follow
+- [x] Figures cropped and linked — four embedded bitmaps from `pdfimages`; 528-wide Word canvas trimmed flush on the Memory Map and Edit Breakpoints shots; p144/p145 were already tight
 - [x] Multi-column reading order — single column body
 - [x] In-text page references — none in this cut
 - [x] No TOC, no back-of-book index
@@ -26,5 +26,5 @@ PDF pages 143–146 (printed 131–134). Section: **Debugging the Application**.
 ## Flags for review
 
 1. Stopped at **Signing the Application** (PDF 146). That heading and **Downloading the Application** are outside this file.
-2. Two images on PDF 143: named memory-map (528×247) then edit-breakpoints (528×301) from `pdfimages` order. Confirm they match the windows on the page.
+2. Two images on PDF 143: named memory-map (trimmed flush 339×247) then edit-breakpoints (trimmed flush 327×301) from `pdfimages` order. Confirm they match the windows on the page.
 3. Preview: `content/temp/index.md` includes this file. Screenshots are in `content/temp/images/` only.

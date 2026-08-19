@@ -45,8 +45,9 @@ Strip these on body pages:
 
 - Untagged. Use `pdftotext -layout` + `pdftohtml -xml -i` + a `pdftoppm` render. See the research note.
 - TOC printed page can sit several pages away from the body heading. Search, then extract.
-- Early figures (2.1–2.6, 2.15) are often drawn, not embedded. `pdfimages -list` will be empty — SVG or cropped render.
-- Later figures and debugger screenshots are bitmaps. `pdfimages` on PDF 66, 142–145.
+- Early figures (2.1–2.6, 2.15) are often drawn, not embedded. `pdfimages -list` will be empty. Crop with `crop_figure.py` to SVG (white background). `--suggest` then check the box. Fig. 2.6 used `--bbox 101,165,440,348`. Fig. 2.15 used `--bbox 101,98,444,307`. The SVG crop includes the `Fig. N:` caption — do not restate it as a markdown line. Keep a useful `alt`.
+- Later figures and debugger screenshots are bitmaps. `pdfimages` on PDF 66, 142–145. Caption is page text, not in the bitmap — keep it as a markdown line (Fig. 2.7). Debugger shots have no figure caption.
+- Some debugger shots (PDF 142–143) were pasted onto a 528-pixel-wide white canvas. That padding is in the original embed. Trim flush with the chrome (`crop_figure.py --trim`, no extra pad). p144 and p145 are already tight.
 - Dense tables in `-layout` split words (`Tab le 2.18`). Rebuild from the render.
 - Byte-map tables (Table 2.11, 2.12, later symbol-table maps) look like extra rows in `pdftotext -layout` because the heading text wraps. Run the skill helper before writing them:
 
@@ -224,4 +225,4 @@ One row per heading. After page coverage, start at the first row that is not `ac
 
 ## Open next time
 
-**Why not SVG for drawn diagrams?** The skill says vector → SVG if you can. This slice used cropped PNGs instead (Fig. 2.6, Fig. 2.15). `pdftocairo -svg` was run; the output is a full letter page (headers, body text, and the diagram). Cropping that to the diagram only was not done. Embedded bitmaps (Fig. 2.7, debugger shots) stay raster. Resolve: crop SVG (viewBox / clip) for drawn figures, or keep PNG and say so in the skill.
+None from the proving slice. SVG crop is solved (`crop_figure.py`: `-paperw/-paperh -nocenter`, then a white rect). Screenshot canvas on PDF 142–143 is trimmed.

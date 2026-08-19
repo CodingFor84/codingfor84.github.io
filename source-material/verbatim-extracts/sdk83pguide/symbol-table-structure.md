@@ -19,9 +19,7 @@ possibleTypos:
 
 This structure contains an entry for each variable that is created. It contains information about a variable’s type, name, and location in RAM or in the archive. The Symbol Table begins in high memory at the end of the hardware stack and grows towards low memory (backwards).
 
-![Fig. 2.6: Symbol Table Structure](images/fig-2-6-symbol-table-structure.png)
-
-**Fig. 2.6: Symbol Table Structure**
+![Fig. 2.6: Symbol Table Structure](images/fig-2-6-symbol-table-structure.svg)
 
 The Symbol Table is divided into two sections by data type.
 

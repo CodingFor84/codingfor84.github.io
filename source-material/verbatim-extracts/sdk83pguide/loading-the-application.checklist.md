@@ -13,7 +13,7 @@ PDF page 142 (printed 130). Tail of **Loading the Application into the Simulator
 - [x] Bold / italic / monospace — **Hello**, **2**, path in backticks
 - [x] Paragraph breaks match
 - [x] Boxes — none
-- [x] Figures cropped and linked — embedded bitmap extracted as-is (528×531 PNG)
+- [x] Figures cropped and linked — embedded bitmap (528×531 Word canvas) trimmed flush to 244×531
 - [x] Multi-column reading order — single column body
 - [x] In-text page references — none
 - [x] No TOC, no back-of-book index

@@ -13,7 +13,7 @@ PDF pages 61–65 (printed 51–55). Section: **Symbol Table Structure**. Next h
 - [x] Bold / italic / monospace match the page — addresses and equates in backticks
 - [x] Paragraph breaks match, or are flagged — PAGE wrap is one sentence
 - [x] Boxes are boxes — NL `Note:` is `::: info Note:`
-- [x] Figures cropped and linked — Fig. 2.6 cropped from PDF 61 (`images/fig-2-6-symbol-table-structure.png`); `pdfimages` empty on 61–65 (drawn figure)
+- [x] Figures cropped and linked — Fig. 2.6 cropped SVG from PDF 61 (`images/fig-2-6-symbol-table-structure.svg`); `pdfimages` empty on 61–65 (drawn figure). Caption is in the SVG; no markdown restatement
 - [x] Multi-column reading order — single column body
 - [x] In-text page references left as-is and flagged — “See Naming Conventions”
 - [x] No TOC, no back-of-book index
@@ -25,7 +25,7 @@ PDF pages 61–65 (printed 51–55). Section: **Symbol Table Structure**. Next h
 
 ## Flags for review
 
-1. Fig. 2.6 is drawn, not an embedded bitmap. Cropped PNG from the page render. Confirm the crop (Addr / 8000h through FFFFh plus caption).
+1. Fig. 2.6 is drawn, not an embedded bitmap. Cropped SVG (`crop_figure.py`, white background). Confirm the crop (Addr / 8000h through FFFFh plus caption).
 2. “Start of Entry” is a label + brace on the right of each byte-map. Written as a line above each table; the brace is not drawn.
 3. `dump_table_grid.py` merged some heading numbers into one cell (they are one PDF text run). Row/column counts come from the SVG rules: 2.13 is 15+8, 2.14 is 14+10, 2.15 and 2.16 are 9+9.
 4. Program / Lists / Real headings are the large blue style. Used `###` so they stay under Symbol Table Structure.

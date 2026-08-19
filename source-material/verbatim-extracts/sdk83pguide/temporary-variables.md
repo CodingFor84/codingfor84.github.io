@@ -65,9 +65,7 @@ The `(pTempCnt)` counter is initialized to `0000h` and is incremented after each
 
 Fig. 2.15 illustrates the location in RAM the temporary information is stored.
 
-![Fig. 2.15: TI-83 Plus System RAM](images/fig-2-15-ti-83-plus-system-ram.png)
-
-**Fig. 2.15: TI-83 Plus System RAM**
+![Fig. 2.15: TI-83 Plus System RAM](images/fig-2-15-ti-83-plus-system-ram.svg)
 
 ### Using Temporary Variables
 
