@@ -32,6 +32,7 @@ This repository aims to be a detailed, in-depth documentation website, built in 
 - `content/.vitepress/config.ts` - VitePress site configuration.
 - `content/.vitepress/theme/` - theme customizations.
 - `content/ti-basic/`, `content/tios-system/`, `content/ti-84-asm/` - main topical sections for calculator programming.
+- `content/ti-84-asm/dev-guide/` — **dev guide**. Published verbatim extract of `sdk83pguide.pdf` (TI-83 Plus Developer Guide). If someone says “dev-guide”, “sdk83p”, or “the SDK guide”, they mean this section.
 - `source-material/` - converted reference text that can be used for source verification.
 
 ## Agent guidance

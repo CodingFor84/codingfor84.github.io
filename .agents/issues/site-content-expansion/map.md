@@ -12,7 +12,8 @@ A **sequenced content roadmap** at [roadmap.md](./roadmap.md) that locks order, 
 - **Site identity**: hybrid — official PDFs get **faithful conversion**; community sources are **archived offline first**, then **published** only when justified, with **curated rewrite** decided **case-by-case per source**.
 - **Hardware**: monochrome TI-83+/84+ primary; CE only when clearly labeled.
 - **Sequencing principle**: tooling first → in-flight official work → endangered archives → research-backed community streams.
-- **Official conversion stream**: both `83psysroutines.pdf` → `content/tios-system/` and `sdk83pguide.pdf` → `content/ti-84-asm/dev-guide/`, under one fidelity track.
+- **Official conversion stream**: both `83psysroutines.pdf` → `content/tios-system/` and `sdk83pguide.pdf` → `content/ti-84-asm/dev-guide/` (**dev guide**), under one fidelity track.
+- **Dev-guide sidebar** ([25](./issues/25-dev-guide-sidebar-nesting.md)): nest closer to the PDF TOC; drop the Chapter 2 heading and folder. Tree is in the ticket; human may tweak before implement.
 - **First executable mile after wayfinding**: PDF→Markdown skill shape is decided ([01](./issues/01-pdf-to-md-skill-shape.md)); write-up and proving slice are [22](./issues/22-write-pdf-to-md-skill-and-prove-slice.md).
 - **Archives path**: `source-material/archives/<source>/`.
 - **Roadmap output path**: `.agents/issues/site-content-expansion/roadmap.md`.

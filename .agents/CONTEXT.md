@@ -8,6 +8,10 @@ Domain language for the TI-84+ programming documentation site and its content-ex
 A Texas Instruments primary document (especially `sdk83pguide.pdf` and `83psysroutines.pdf`) treated as authoritative for faithful conversion.
 _Avoid_: vendor PDF, TI manual (when you mean these SDK/sysroutines docs specifically)
 
+**Dev guide**:
+The published site section at `/ti-84-asm/dev-guide/`. It is the verbatim extract of the official source `sdk83pguide.pdf` (TI-83 Plus Developer Guide).
+_Avoid_: SDK guide (as if it were a different book), assembly section (that is the whole `/ti-84-asm/` tree)
+
 **Community source**:
 Third-party wiki, forum, or developer write-up (e.g. tibasicdev, WikiTI, Cemetech, OmniMaga) used as input for archive and optional curated publish.
 _Avoid_: unofficial docs (too vague)

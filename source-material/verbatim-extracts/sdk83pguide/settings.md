@@ -104,8 +104,8 @@ Strip these on body pages:
   | `‘` | U+2018 | `<kbd>CLEAR</kbd>` |
   | `É` | U+00C9 | `<kbd>ON</kbd>` (font `JHDAOF+TT10B2o00`, Table 2.1 onInterrupt) |
   | `ƒ` | U+0192 | `<kbd>ALPHA</kbd>` (same keycap font; `ƒƒ` is two ALPHA keys) |
-  | `y` `}` `†` | U+0079, U+007D, U+2020 | **Unconfirmed** (font `JHDPFN+TT10DEo00`, PDF 91 contrast keys). Page picture looks like 2nd, ▲, ▼. Shipped as those names; confirm before treating as the map. |
-  | `Í` | U+00CD | **Unconfirmed** (font `JHDMCO+TT10C9o00`, PDF 79). Page picture looks like ENTER. Shipped as `<kbd>ENTER</kbd>`. |
+  | `y` `}` `†` | U+0079, U+007D, U+2020 | `<kbd>2nd</kbd>` `<kbd>▲</kbd>` `<kbd>▼</kbd>` (font `JHDPFN+TT10DEo00`, PDF 91 contrast keys; human confirmed 2026-08-20) |
+  | `Í` | U+00CD | `<kbd>ENTER</kbd>` (font `JHDMCO+TT10C9o00`, PDF 79; human confirmed 2026-08-20) |
 
   A real digit used as a key (Arial bold **2**) is also `<kbd>2</kbd>`. That is not this font.
 - **List indent** is the skill’s **text column** rule, not a fixed number. Find the column of this item’s first word. Children start there.
@@ -304,22 +304,22 @@ Source of truth for *pages*. A later session reads this before **progress**. An 
 | 19 | full | `flash-rom-structure.md` | accepted |
 | 20 | full | `flash-rom-structure.md` | accepted |
 | 21 | until System Development Environment | `flash-rom-structure.md` | accepted |
-| 21 | from System Development Environment | `system-development-environment.md` | written |
-| 22 | until System RAM Areas | `system-development-environment.md` | written |
-| 22 | from System RAM Areas | `system-flags.md` | written |
-| 23 | full | `system-flags.md` | written |
-| 24 | full | `system-flags.md` | written |
-| 25 | full | `system-flags.md` | written |
-| 26 | full | `system-flags.md` | written |
-| 27 | until OP1 through OP6 RAM Registers | `system-flags.md` | written |
-| 27 | from OP1 through OP6 RAM Registers | `op1-through-op6-ram-registers.md` | written |
-| 28 | until Safe RAM Locations for Application Use | `op1-through-op6-ram-registers.md` | written |
-| 28 | from Safe RAM Locations for Application Use | `safe-ram-locations.md` | written |
-| 29 | until System Variables Area | `safe-ram-locations.md` | written |
-| 29 | from System Variables Area | `system-variables-area.md` | written |
-| 30 | full | `system-variables-area.md` | written |
-| 31 | full | `system-variables-area.md` | written |
-| 32 | until User RAM | `system-variables-area.md` | written |
+| 21 | from System Development Environment | `system-development-environment.md` | accepted |
+| 22 | until System RAM Areas | `system-development-environment.md` | accepted |
+| 22 | from System RAM Areas | `system-flags.md` | accepted |
+| 23 | full | `system-flags.md` | accepted |
+| 24 | full | `system-flags.md` | accepted |
+| 25 | full | `system-flags.md` | accepted |
+| 26 | full | `system-flags.md` | accepted |
+| 27 | until OP1 through OP6 RAM Registers | `system-flags.md` | accepted |
+| 27 | from OP1 through OP6 RAM Registers | `op1-through-op6-ram-registers.md` | accepted |
+| 28 | until Safe RAM Locations for Application Use | `op1-through-op6-ram-registers.md` | accepted |
+| 28 | from Safe RAM Locations for Application Use | `safe-ram-locations.md` | accepted |
+| 29 | until System Variables Area | `safe-ram-locations.md` | accepted |
+| 29 | from System Variables Area | `system-variables-area.md` | accepted |
+| 30 | full | `system-variables-area.md` | accepted |
+| 31 | full | `system-variables-area.md` | accepted |
+| 32 | until User RAM | `system-variables-area.md` | accepted |
 | 32 | from User RAM | `user-ram.md` | written |
 | 33 | full | `user-ram.md` | written |
 | 34 | full | `user-ram.md` | written |
@@ -509,11 +509,11 @@ One row per heading. After page coverage, start at the first row that is not `ac
 | `hardware-layer.md` | 14–15 | 15 until **Z80 RAM Structure**. Combined PDF H2 Hardware Layer with H3 Z80 CPU and Memory. | accepted |
 | `z80-ram-structure.md` | 15–17 | 15 from **Z80 RAM Structure**. | accepted |
 | `flash-rom-structure.md` | 18–21 | 21 until **System Development Environment**. | accepted |
-| `system-development-environment.md` | 21–22 | 21 from **System Development Environment**. 22 until **System RAM Areas**. Combined H4 System Routines and RST Routines. | written |
-| `system-flags.md` | 22–27 | 22 from **System RAM Areas**. 27 until **OP1 through OP6 RAM Registers**. Includes H4 intro + H5 System Flags + Table 2.1. | written |
-| `op1-through-op6-ram-registers.md` | 27–28 | 27 from **OP1 through OP6 RAM Registers**. 28 until **Safe RAM Locations for Application Use**. | written |
-| `safe-ram-locations.md` | 28–29 | 28 from **Safe RAM Locations for Application Use**. 29 until **System Variables Area**. | written |
-| `system-variables-area.md` | 29–32 | 29 from **System Variables Area**. 32 until **User RAM**. | written |
+| `system-development-environment.md` | 21–22 | 21 from **System Development Environment**. 22 until **System RAM Areas**. Combined H4 System Routines and RST Routines. | accepted |
+| `system-flags.md` | 22–27 | 22 from **System RAM Areas**. 27 until **OP1 through OP6 RAM Registers**. Includes H4 intro + H5 System Flags + Table 2.1. | accepted |
+| `op1-through-op6-ram-registers.md` | 27–28 | 27 from **OP1 through OP6 RAM Registers**. 28 until **Safe RAM Locations for Application Use**. | accepted |
+| `safe-ram-locations.md` | 28–29 | 28 from **Safe RAM Locations for Application Use**. 29 until **System Variables Area**. | accepted |
+| `system-variables-area.md` | 29–32 | 29 from **System Variables Area**. 32 until **User RAM**. | accepted |
 | `user-ram.md` | 32–36 | 32 from **User RAM**. 36 until **Variable Naming Conventions**. | written |
 | `variable-naming-conventions.md` | 36–43 | 36 from **Variable Naming Conventions**. 43 until **Accessing User Variables Stored In RAM — (Unarchived)**. | accepted |
 | `accessing-user-variables.md` | 43–46 | 43 from **Accessing User Variables Stored In RAM — (Unarchived)**. 46 until **Creating Variables**. | written |
@@ -528,10 +528,10 @@ One row per heading. After page coverage, start at the first row that is not `ac
 | `floating-point-stack.md` | 66–68 | 68 until **FPS System Routines**. Includes H4 Naming Convention and green italic General Use Rules. | written |
 | `fps-system-routines.md` | 68–73 | 68 from **FPS System Routines**. 73 until **Drivers Layer**. | written |
 | `keyboard.md` | 73–77 | 73 from **Drivers Layer**. 77 until **GetKey**. | written |
-| `keyboard-getkey.md` | 77–80 | 77 from **GetKey** (filled-circle bullet, not a colored head). 80 until **Display**. `Í` shipped as ENTER — unconfirmed. | written |
+| `keyboard-getkey.md` | 77–80 | 77 from **GetKey** (filled-circle bullet, not a colored head). 80 until **Display**. `Í` = ENTER (confirmed). | written |
 | `display.md` | 80–85 | 80 from **Display**. 85 until **Formatting Numeric Values for Display**. | written |
 | `display-format-and-driver.md` | 85–89 | 85 from **Formatting Numeric Values for Display**. 89 until **Reading the Display Driver After Setting X or Y Coordinates**. | written |
-| `display-reading-and-contrast.md` | 89–93 | 89 from **Reading the Display Driver**. 93 until **Graphing and Drawing**. Contrast keys `y`/`}`/`†` named from PNG as 2nd/up/down — confirm before adding to key map. | written |
+| `display-reading-and-contrast.md` | 89–93 | 89 from **Reading the Display Driver**. 93 until **Graphing and Drawing**. Contrast keys `y`/`}`/`†` = 2nd/▲/▼ (confirmed). | written |
 | `graphing-and-drawing.md` | 93–98 | 93 from **Graphing and Drawing**. 98 until **Graphing Routine Specifics**. | written |
 | `graphing-routine-specifics.md` | 98–101 | 98 from **Graphing Routine Specifics**. 101 until **Run (Busy) Indicator**. | written |
 | `run-busy-indicator.md` | 101–102 | 101 from **Run (Busy) Indicator**. 102 until **APD**. FAIL 0.41 is leftover on 102, not missing body. | written |
@@ -571,8 +571,6 @@ One row per heading. After page coverage, start at the first row that is not `ac
 
 Standing conversion rule (human 2026-08-20): flag each section when the write is complete, then **keep converting**. Do not wait for approval between sections. Status stays `written` until the human accepts. Only stop if check_extract/checklist fails in a way that is not split leftover, or something odd needs a decision.
 
-1. Re-review SDE cluster after table/split tweaks (still not accepted): `system-development-environment.md`, `system-flags.md`, `op1-through-op6-ram-registers.md`, `safe-ram-locations.md`, `system-variables-area.md`.
-2. `variable-naming-conventions.md` accepted (PDF 36–43). User RAM through Recalling are **written**.
-3. Confirm key-map guesses: PDF 91 `y`/`}`/`†` = 2nd/▲/▼; PDF 79 `Í` = ENTER. Table 2.20 lives only in `floating-point-math.md` (the proving-slice duplicate is superseded).
-4. In-scope conversion (PDF 11–172, Chapters 1–4 + glossary) is **written**. `math-tables-tail.md` is superseded by `miscellaneous-math-functions.md` + `complex-math.md`. Fonts 173–187 are ticket 24.
-5. Character fonts (PDF 173–187) are ticket 24 — not this run. Nothing left in this run’s scope to convert. Status stays `written` until the human accepts each page.
+1. SDE cluster accepted (PDF 21–32 until User RAM). Key-map glyphs confirmed: PDF 91 `y`/`}`/`†` = 2nd/▲/▼; PDF 79 `Í` = ENTER.
+2. In-scope conversion (PDF 11–172) is written. Remaining human review is every progress row still `written`. Fonts 173–187 are ticket 24.
+3. Process notes: `.agents/instructions/pdf-conversion-improvements.md`. Do not fold into the skill until the human picks items.

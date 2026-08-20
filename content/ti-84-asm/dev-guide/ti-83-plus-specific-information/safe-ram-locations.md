@@ -24,6 +24,6 @@ If the amount of RAM an application needs is not too great, use safe pieces of R
 | **`tempSwapArea`**<br>`(82A5h)` | This is the start of 323 bytes used only during Flash ROM loading. If this area is used, avoid archiving variables. |
 
 
-::: warning WARNING:
+::: warning
 The RAM is safe to use only until the application exits. Data in any of these areas of RAM may be destroyed between successive executions of an application. Therefore, any data that must remain between executions cannot be kept in these areas. This RAM is only for the variables that can be discarded when the application exits.
 :::
