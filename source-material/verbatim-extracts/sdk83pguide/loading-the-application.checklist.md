@@ -1,30 +1,32 @@
 # Checklist — loading-the-application.md
 
-PDF page 142 (printed 130). Tail of **Loading the Application into the Simulator**. Heading and steps 1–4 are on PDF 141 (outside the proving slice). Next heading **Debugging the Application** is on PDF 143.
+PDF pages 141–142 (printed 129–130). Section: **Loading the Application into the Simulator**. Starts at that heading on 141. Stops before **Debugging the Application** on 143.
 
-- [x] Headings match the PDF — used `## Loading the Application into the Simulator` (heading text is on 141)
+- [x] Headings match the PDF (wording and level) — `# Loading the Application into the Simulator` (teal size-27 section head)
 - [x] Headers and footers are gone
-- [x] Lists still nested — two “Next:” numbered lists; wrap of step 1 in the second list kept in that item
-- [x] List children start at the item’s text column — the calculator screenshot sits under step 6 (that item’s text column)
+- [x] Lists still nested — first numbered list on 141; two “Next:” numbered lists on 142, each restarting at 1
+- [x] List children start at the item’s text column — wrap of the last “Next:” step 1 joined in that item; screenshots under steps 4 and 6 start at column 3
 - [x] Tables — none
 - [x] Consecutive Markdown tables — n/a
-- [x] Boxed tables: ran `dump_table_grid.py` on 142; none
+- [x] Boxed tables: ran `dump_table_grid.py` on 141–142; none (header/footer rules only)
 - [x] Code fences — none
-- [x] Bold / italic / monospace — **Hello**, **2**, path in backticks
-- [x] Paragraph breaks match
+- [x] Bold / italic / monospace — **Hello**, Arial bold **2** as a key, path in backticks
+- [x] Paragraph breaks match — “Next:” is prose; sentence wrap on “the screen.” joined
 - [x] Boxes — none
-- [x] Figures cropped and linked — embedded bitmap (528×531 Word canvas) trimmed flush to 244×531
+- [x] Figures cropped and linked — two `pdfimages` bitmaps; 528×531 Word canvas trimmed flush to 244×531; no Fig. N captions invented; short alts
 - [x] Multi-column reading order — single column body
 - [x] In-text page references — none
 - [x] No TOC, no back-of-book index
 - [x] No empty-outline headings
 - [x] Flags written
 - [x] Frontmatter YAML is valid
-- [x] Possible typos — none spotted
-- [x] Repo extra rules and this PDF’s `settings.md` were followed
+- [x] Possible typos listed (`Application three will be titled Hello`; screenshot shows Hello as item 2)
+- [x] Repo extra rules and this PDF’s `settings.md` were followed — keys are `<kbd>APPS</kbd>` / `<kbd>CLEAR</kbd>` / `<kbd>2</kbd>`
+- [x] Page coverage spans this file owns: 141 from **Loading the Application into the Simulator**; 142 full. 143 is **Debugging the Application** (other file)
 
 ## Flags for review
 
-1. This file is only the **tail** of Loading (PDF 142). Heading, steps 1–4, and the first screenshot live on PDF 141, outside the proving slice.
-2. Calculator keys from the keycap font are `<kbd>CLEAR</kbd>`, `<kbd>APPS</kbd>`, and `<kbd>2</kbd>` — not the extracted `‘` / `Œ` characters.
-3. Preview: `content/temp/index.md` includes this file. Screenshot is in `content/temp/images/` only.
+1. Redo from scratch: old proving slice was PDF 142 only. Heading, steps 1–4, and the first screenshot are on 141.
+2. Stopped at **Debugging the Application** (PDF 143). That file is accepted and was not edited.
+3. Calculator keys from the keycap font are `<kbd>CLEAR</kbd>` and `<kbd>APPS</kbd>`; Arial bold **2** is `<kbd>2</kbd>`.
+4. `settings.md` and `content/.vitepress/config.ts` were not updated (explicit instruction). Status should stay `written` until the parent sets it.

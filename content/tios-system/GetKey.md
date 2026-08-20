@@ -8,7 +8,7 @@ When called, this routine scans for keys until one is pressed, or an APD occurs,
 Category:            | Keyboard
 Inputs:              ||
     --- Registers:   | None
-    --- Flags:       | `indicOnly`, (`IY` + `indicFlags`) = MUST BE RESET, otherwise no key presses will be detected. <br> indicRun, (`IY` + `indicFlags`)  = 1 to show the run indicator while waiting for a key press. <br> `apdAble`, (`IY` + `apdFlags`)     = 1 if APD is enabled <br> = 0 if APD is disabled <br> `lwrCaseActive`, (`IY` + `appLwrCaseFlag`)  = 1 for the key sequence <br> `[alpha]` `[alpha]` to access lower case alpha key presses <br> = 0 for normal alpha key operation
+    --- Flags:       | `indicOnly`, (`IY` + `indicFlags`) = MUST BE RESET, otherwise no key presses will be detected. <br> indicRun, (`IY` + `indicFlags`)  = 1 to show the run indicator while waiting for a key press. <br> `apdAble`, (`IY` + `apdFlags`)     = 1 if APD is enabled <br> = 0 if APD is disabled <br> `lwrCaseActive`, (`IY` + `appLwrCaseFlag`)  = 1 for the key sequence <br> <kbd>ALPHA</kbd> <kbd>ALPHA</kbd> to access lower case alpha key presses <br> = 0 for normal alpha key operation
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | `ACC` = key code, 0 = ON key <br> See TI83plus.inc file.
