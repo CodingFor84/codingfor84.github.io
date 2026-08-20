@@ -51,7 +51,7 @@ export default {
     }},
 
     nav: [
-      { text: 'Assembly', link: '/ti-84-asm/dev-guide/', activeMatch: '/ti-84-asm/dev-guide/' },
+      { text: 'Assembly', link: '/ti-84-asm/dev-guide/introduction/', activeMatch: '/ti-84-asm/dev-guide/' },
       { text: 'TIOS Routines', link: '/tios-system/', activeMatch: '/tios-system/' },
       // { text: 'Guide', link: '/what-is-powerpack' },
       // { text: 'Github', link: 'https://github.com/ti-powerpack/ti-powerpack.github.io' },
@@ -71,21 +71,41 @@ export default {
     // sidebarMenuLabel: 'Guide Menu',
     sidebar: {
       '/ti-84-asm/dev-guide/': [
-        { text: 'Developer Guide Home', link: '/ti-84-asm/dev-guide/' },
-        { text: 'Introduction', link: '/ti-84-asm/dev-guide/introduction' },
+        { text: 'Introduction', link: '/ti-84-asm/dev-guide/introduction/' },
         {
-          text: 'TI-83 Plus Specific Information (Chapter 2)',
+          text: '2. TI-83 Plus Specific Information',
           collapsed: false,
           items: [
-            { text: 'Architecture and Hardware', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/architecture-and-hardware' },
+            { text: 'Architecture', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/architecture' },
+            { text: 'Hardware Layer', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/hardware-layer' },
+            { text: 'Z80 RAM Structure', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/z80-ram-structure' },
+            { text: 'Flash ROM Structure', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/flash-rom-structure' },
             { text: 'System Development Environment', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/system-development-environment' },
-            { text: 'System RAM and System Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/system-ram-and-system-variables' },
-            { text: 'User RAM and Variable Structures', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/user-ram-and-variable-structures' },
+            { text: 'System Flags', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/system-flags' },
+            { text: 'OP1 through OP6 RAM Registers', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/op1-through-op6-ram-registers' },
+            { text: 'Safe RAM Locations for Application Use', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/safe-ram-locations' },
+            { text: 'System Variables Area', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/system-variables-area' },
+            { text: 'User RAM', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/user-ram' },
             { text: 'Variable Naming Conventions', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/variable-naming-conventions' },
-            { text: 'Accessing User Variables Stored in RAM', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/accessing-user-variables-stored-in-ram' },
+            { text: 'Accessing User Variables Stored In RAM — (Unarchived)', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/accessing-user-variables' },
+            { text: 'Creating Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/creating-variables' },
+            { text: 'Storing to Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/storing-to-variables' },
+            { text: 'Recalling Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/recalling-variables' },
+            { text: 'Archiving and Unarchiving', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/archiving-and-unarchiving' },
+            { text: 'Manipulation Routines', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/manipulation-routines' },
+            { text: 'Resizing AppVar, Program, and Equation Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/resizing-appvar-program-equation' },
+            { text: 'Symbol Table Structure', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/symbol-table-structure' },
+            { text: 'Other Math Functions', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/other-math-functions' },
+            { text: 'Function Evaluation', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/function-evaluation' },
           ]
         },
-        // Additional chapters (e.g. Application Development Process, Development Tools) will be added here as they are converted.
+        {
+          text: '3. Application Development Process',
+          collapsed: false,
+          items: [
+            { text: 'Debugging the Application', link: '/ti-84-asm/dev-guide/application-development-process/debugging-the-application' },
+          ]
+        },
       ],
       '/tios-system/': [
             { text: 'All System Routines (A-Z)', link: '/tios-system/' },

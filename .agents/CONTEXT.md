@@ -21,8 +21,16 @@ A full preserved dump of a community source under `source-material/archives/<sou
 _Avoid_: backup, scrape (scrape is the act; archive is the result)
 
 **Publish**:
-Material that appears in VitePress `content/` and is reachable from site navigation.
+Anything a visitor can get from the live site: VitePress pages under `content/` and files we host (for example `/pdf/83psysroutines.pdf`). For `sdk83pguide.pdf`, a published page is the verbatim extract after it is moved — not a curated rewrite.
 _Avoid_: ship, go live (when you mean “on the docs site”)
+
+**Local-only**:
+An **offline archive** file that must not be committed to public git (gitignored or never added).
+_Avoid_: private copy (too vague)
+
+**Ok-to-commit**:
+An **offline archive** file whose license lets us copy it into public git. That is not the same as **publish**.
+_Avoid_: public dump
 
 **Curated rewrite**:
 Editorial rewrite of community material into site voice/structure with attribution — default shape is decided per source, not globally.
@@ -41,8 +49,16 @@ _Avoid_: LGTM, finished (without the gate)
 Only terms that are easy to mix up with the rest of this repo. Process words (document map, accepted example, the two file names) live in the PDF skill.
 
 **Verbatim extract**:
-The one maintained Markdown copy of an official source PDF. It copies the PDF’s words, structure, figures, and tables without rewriting. It lives under `source-material/`.
+The one maintained Markdown copy of an official source PDF. It copies the PDF’s words, structure, figures, and tables without rewriting. While a section is still being converted it lives in the **waiting room** under `source-material/`. After **publish**, the `content/` page is that copy.
 _Avoid_: faithful conversion (that is the published-site gate), dump, transcription
+
+**Waiting room**:
+The verbatim-extract folder used while converting a section. It is not the live site.
+_Avoid_: temp (the old `/temp` preview), staging
+
+**Markdown table**:
+The preferred table shape. Cells may use inline Markdown (`**bold**`, backticks) and tags such as `<br>` and `<kbd>`. A Markdown list (`- item`) does not render in a pipe-table cell — use `<br>` or `<ul><li>…`. Fall back to an HTML `<table>` for colspan/rowspan or a more complex list. Inside an HTML table, HTML tags only.
+_Avoid_: HTML table (unless you need those fallbacks)
 
 **PDF page number**:
 The page number shown by a PDF reader (1-based). This is the number we use to extract pages and to talk about them.

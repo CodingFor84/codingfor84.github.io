@@ -27,3 +27,8 @@ SrchVLstDn
 
 THETA
 VitePress menu highlighting
+
+sdk83p
+------
+
+- Curly quotes inside code blocks (replace with straight quotes)

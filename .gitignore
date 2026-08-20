@@ -20,5 +20,5 @@ source-material/others/TI 84 Plus Guidebook (detailed 2010).pdf
 
 source-material/others/sdk83pguide*
 source-material/others/sdk part *
-source-material/verbatim-extracts/**/_review/*.png
-source-material/verbatim-extracts/**/_review/*.xml
+source-material/verbatim-extracts/**/_review
+source-material/verbatim-extracts/sdk83pguide

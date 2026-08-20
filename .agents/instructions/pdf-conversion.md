@@ -8,18 +8,13 @@ This file is the extra rules for **this repo**. The process and the general rule
 
 ## Where files go
 
-- Verbatim extract: `source-material/verbatim-extracts/<pdf-stem>/`
+- **Waiting room** (while converting): `source-material/verbatim-extracts/<pdf-stem>/`
 - PDF-specific settings + document map: `source-material/verbatim-extracts/<pdf-stem>/settings.md`
-- Images: `source-material/verbatim-extracts/<pdf-stem>/images/`
+- Waiting-room images: `source-material/verbatim-extracts/<pdf-stem>/images/`
 - One Markdown file per section. No new dumps in `source-material/others/`.
-- Do not write live site pages under `content/` in this pass. How an extract becomes a published page is ticket 23.
-- After writing a section, point `content/temp/index.md` at that extract so it can be previewed at `http://localhost:5173/temp`:
-
-  ```
-  <!-- @include: ../../source-material/verbatim-extracts/<pdf-stem>/<file>.md -->
-  ```
-
-  Copy extract images into `content/temp/images/` only (local preview). Do not copy them into `content/images/` or other published folders.
+- **Publish (ticket 23):** waiting room, then move. After a section is accepted for the live site, the page lives under `content/` and that is the only maintained copy. For `sdk83pguide`, publish to `content/ti-84-asm/dev-guide/<chapter>/` with images in that chapter’s `images/` folder. Preview on the live VitePress route, not `content/temp/`.
+- **Sidebar:** every live page under `content/` needs a matching item in `content/.vitepress/config.ts` in the same write. Put it in PDF order under the right chapter group (`'/ti-84-asm/dev-guide/'`). A page with no sidebar link is missing from the menu and is easy to miss in preview. Do this even if an earlier slice said not to touch `config.ts` — that skip is only for `settings.md` when the human names that file. A new live page still needs the menu row. Do not add a sidebar link for a file that does not exist yet.
+- Do not keep a second rewritten book. Official SDK pages stay verbatim.
 
 For `sdk83pguide.pdf`, read `source-material/verbatim-extracts/sdk83pguide/settings.md` before you extract.
 
@@ -41,7 +36,8 @@ This repo’s `scripts/pdf-*.sh` wrappers are optional. Fate of those scripts is
 - **Drawn figures** (this guide’s RAM maps, and the same style in the Guidebooks) go to SVG with the skill’s `crop_figure.py`. Do not leave them as a full-page render. The helper already paints a white background — do not add a VitePress-only CSS rule for that. The SVG crop includes the `Fig. N:` caption. Link the image only; do not add a `**Fig. N:**` line under it.
 - **Debugger / calculator screenshots** from `pdfimages` may sit on a wide white Word canvas (this guide: 528 px on PDF 142–143). Trim flush with the window chrome (`crop_figure.py --trim`, no extra pad). That empty field is in the original embed.
 - **Code fences in a list** use two layers (see the skill). Backticks sit at the item’s text column. Inside the fence, labels stay in column 1 of the code and opcodes stay at 4 spaces. A flush-left fence ends the list.
-- **Byte-map tables** (archive format, symbol-table maps): run the skill’s `dump_table_grid.py` on that PDF page before you write the table. One HTML row per `Row N`. Soft-wrapped heading text is one string, joined with a space. Use `<br>` only for a hard line break the PDF is forcing (rare). Do not turn each `pdftotext` line into a table row.
+- **VitePress tables.** Do not put Markdown (`**bold**`, backticks, lists, fences) inside an HTML `<table>` — VitePress will not render it. Prefer a **Markdown table** when the grid is simple (no colspan/rowspan). HTML that VitePress already allows (`<br>`, `<kbd>`, `<code>`, `<pre>`) is fine inside Markdown table cells. Use `<br>` for a hard line break the PDF is forcing. If a cell needs a short listing, use `<pre><code>` in that cell. Use an HTML `<table>` only for true colspan/rowspan byte-maps; then format every cell with HTML (`<strong>`, `<code>`, `<br>`), never Markdown.
+- **Byte-map tables** (archive format, symbol-table maps): run the skill’s `dump_table_grid.py` on that PDF page before you write the table. One HTML row per `Row N`. Soft-wrapped heading text is one string, joined with a space. Use `<br>` only for a hard line break the PDF is forcing (rare). Do not turn each `pdftotext` line into a table row. Inside those HTML tables, HTML tags only.
 - **Hanging name|meaning lists:** do not leave these as loose paragraphs. Write a short headerless table so the labels line up. One table per function when the block is a function plus its Inputs/Outputs. A shared Inputs (or similar) block that applies to more than one function is its own table. Two blank lines between consecutive tables — VitePress joins them if you leave only one. Several values under one label: one cell, `<br>` between items. Stacked result lines in the meaning column: one cell with `<br>` too.
 - Write the whole section. Do not replace a table, listing, or multi-paragraph block with “see the source PDF” or “see tables in the source”.
 - Frontmatter on each section file:

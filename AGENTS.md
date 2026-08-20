@@ -39,7 +39,7 @@ This repository aims to be a detailed, in-depth documentation website, built in 
 - If any instruction is unclear, conflicting, confusing, or there multiple ways to interpret something, ask for clarification before proceeding. If possible, use the `askQuestions` tool to do this.
 - Focus on editing Markdown content and VitePress configuration, not on building a separate application.
 - Preserve the existing site structure and navigation conventions in `content/.vitepress/config.ts`.
-- When adding new pages, keep them under the appropriate section directory and update sidebar/navigation items if needed.
+- When adding new pages, keep them under the appropriate section directory and add a sidebar item in `content/.vitepress/config.ts` in the same write (PDF order, matching chapter group). A live page with no sidebar row is missing from the menu.
 - Use `markdown-it-multimd-table` and the existing custom icon plugins where appropriate; do not replace them without confirming the effect on site rendering.
 - The `markdown-it-multimd-table` plugin is used for enhanced table formatting, such as headerless tables and cell merging with `||` syntax. Use this syntax for tables that require it.
 - Avoid changing the original `source-material/` files unless the user specifically asks to update reference text conversions.
