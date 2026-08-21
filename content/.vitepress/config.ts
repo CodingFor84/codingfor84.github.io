@@ -52,8 +52,8 @@ export default {
     }},
 
     nav: [
-      { text: 'Assembly', link: '/ti-84-asm/dev-guide/introduction/', activeMatch: '/ti-84-asm/dev-guide/' },
-      { text: 'TIOS Routines', link: '/tios-system/', activeMatch: '/tios-system/' },
+      { text: 'Assembly Guide', link: '/ti-84-asm/dev-guide/introduction/', activeMatch: '/ti-84-asm/dev-guide/' },
+      { text: 'TI OS Routines', link: '/tios-system/', activeMatch: '/tios-system/' },
       // { text: 'Guide', link: '/what-is-powerpack' },
       // { text: 'Github', link: 'https://github.com/ti-powerpack/ti-powerpack.github.io' },
 
@@ -195,7 +195,7 @@ export default {
             {
               text: 'TI Software Simulator and Debugger',
               link: '/ti-84-asm/dev-guide/development-tools/ti-software-simulator-and-debugger',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { text: 'Getting Started', link: '/ti-84-asm/dev-guide/development-tools/getting-started' },
                 { text: 'Breakpoints', link: '/ti-84-asm/dev-guide/development-tools/breakpoints' },
@@ -860,6 +860,8 @@ export default {
     ]},
 
     ]},
+
+    outline: [2,3],
 
     // footer: {
     //   message: 'Released under the Apache 2.0 License. <br> Powerpack is not affiliated with Texas Instruments.', //<br> This software enhances the functionality of TI’s existing tools.',

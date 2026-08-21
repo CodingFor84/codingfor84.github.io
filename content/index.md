@@ -9,7 +9,12 @@ hero:
   #   src: /rocket.png
   #   alt: TI Basic PowerPack
   actions:
+    - text: Writing Assembly Programs
+      theme: alt
+      icon: vpi-arrow-down
+      link: /ti-84-asm/dev-guide/introduction/
     - text: TIOS System Routines
+      theme: alt
       icon: vpi-arrow-down
       link: /tios-system/
   #   - theme: brand

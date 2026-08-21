@@ -31,6 +31,27 @@ The TI-83 Plus Developer Guide is one of a set of documents supporting the TI-83
 
 To access these guides visit our web site.
 
+
+## Purpose of this Guide
+
+The types of programs that can be created on the TI-83 Plus calculator include:
+
+- RAM-based TI-BASIC programs
+- RAM-based assembly programs
+- Flash ROM-based applications
+
+This guide addresses RAM-based assembly programs and Flash ROM-based application development.
+
+## Structure of this Guide
+
+- Chapter 2 provides an in-depth view of the TI-83 Plus physical and logical memory
+  structures, and the various drivers, tools, and utilities available to the developer.
+- Chapter 3 presents several processes including the application development
+  process, the signature process, the testing process, and the release/distribution
+  process.
+- Chapter 4 provides a view of the various development tools.
+
+
 ## Conventions Used in this Guide
 
 The following conventions were adopted for this guide to help make the material easier to read.
@@ -72,16 +93,3 @@ ThisIsALabel:
     JR      NZ,ThisIsALabel
     RET
 ```
-
-## Purpose of this Guide
-
-The types of programs that can be created on the TI-83 Plus calculator include RAM-based TI-BASIC programs, RAM-based assembly programs, and Flash ROM-based applications. This guide addresses Flash ROM-based application development and RAM-based assembly programs.
-
-## Structure of this Guide
-
-- Chapter 2 provides an in-depth view of the TI-83 Plus physical and logical memory
-  structures, and the various drivers, tools, and utilities available to the developer.
-- Chapter 3 presents several processes including the application development
-  process, the signature process, the testing process, and the release/distribution
-  process.
-- Chapter 4 provides a view of the various development tools.

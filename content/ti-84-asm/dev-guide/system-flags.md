@@ -109,7 +109,7 @@ The values for these symbols are located in the include file, `TI83plus.inc`.
 | **`asm_Flag3_6`** | `asm_Flag3` | available for ASM programming | See Comment 2 below. |
 | **`asm_Flag3_7`** | `asm_Flag3` | available for ASM programming | See Comment 2 below. |
 
-**Table 2.1: System Flags**
+[Table 2.1: System Flags]
 
 **Comment 1:** Controls the mode setting: REAL a + bi re^θi located on the mode screen.
 

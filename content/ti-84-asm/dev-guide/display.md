@@ -72,7 +72,7 @@ The display is made up of 64 rows of 96 pixels. The TI-83 Plus has two sets of r
 
   ![Fig. 2.9: Home Screen Display Mapping](images/fig-2-9-home-screen-display-mapping.png)
 
-  **Fig. 2.9:** Home Screen Display Mapping
+  **Fig. 2.9:** Home Screen Display Mapping {.caption}
 
   - **Two bytes of RAM are used to position text written:**
     - `(curRow)` = row coordinate (0 – 7)
