@@ -9,7 +9,7 @@ printedPages: "137-141"
 section: Getting Started
 pageCoverage: "148 from heading Getting Started; 149-151 full; 152 until heading Breakpoints"
 flags:
-  - "PDF 148 leftover above this file is Installation (belongs to development-tools.md). PDF 152 leftover from Breakpoints onward is not in this file."
+  - "PDF 148 leftover above this file is debugger Installation (belongs to ti-software-simulator-and-debugger.md). PDF 152 leftover from Breakpoints onward is not in this file."
   - "Stopped at Breakpoints on PDF 152. Address Watch Points is also on 152 and is not in this file. Page 152 has no Getting Started body before that heading."
   - "dump_table_grid found no boxed tables on 148-152 (header/footer rules only). Menu trees shipped as nested Markdown lists, not tables."
   - "Home-screen View/Help items sit at XML left 270 (same column as File's dialog names); File items sit at 216. Nested as the same menu-item level."

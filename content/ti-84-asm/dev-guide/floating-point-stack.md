@@ -62,8 +62,8 @@ RAM would look similar to this depending on `fpBase` value.
 
 ```text
 Address
-(fpBase)-----> 9C00  80h 10h 00 00 00 00 00 00 00  (1.00000000)  FPS1
-               9C09  80h 20h 00 00 00 00 00 00 00  (2.00000000)  FPST
+(fpBase)------> 9C00  80h 10h 00 00 00 00 00 00 00  (1.00000000)  FPS1
+                9C09  80h 20h 00 00 00 00 00 00 00  (2.00000000)  FPST
 (FPS)---------> 9C12
 ```
 

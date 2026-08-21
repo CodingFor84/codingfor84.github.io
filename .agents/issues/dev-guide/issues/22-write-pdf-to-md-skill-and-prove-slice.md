@@ -6,7 +6,7 @@ Blocked by:
 
 ## Question
 
-Turn the [ticket 01](./01-pdf-to-md-skill-shape.md) answer into files, then convert a hard slice of `sdk83pguide.pdf` so we know the process works.
+Turn the [ticket 01](../../site-content-expansion/issues/01-pdf-to-md-skill-shape.md) answer into files, then convert a hard slice of `sdk83pguide.pdf` so we know the process works.
 
 Do not invent a second copy of the conversion rules. Follow the 01 answer — especially **Conversion rules (input to ticket 22)** — and the glossary in [`.agents/CONTEXT.md`](../../../CONTEXT.md). Every item on that list must land in the shared skill or in this repo’s project-specific PDF conversion rules. Do not drop a rule because the short summary is shorter.
 

@@ -61,7 +61,7 @@ A **general PDF-to-Markdown skill** plus thin extras in this repo. Later session
 - **PDF-specific settings** for each PDF: path, output folder, document map (page count, tagged or not, TOC, PDF page number ↔ PDF printed page number), default code language, known oddities. The **shared skill must describe this file** — what fields it has, who writes them (the document-map pass), and when the agent must read them. The sdk83pguide `settings.md` is one instance, not the only place that knowledge lives.
 - A pointer in `Agents.md`. No second copy of the rules.
 
-Scripts (`scripts/pdf-*.sh`) stay ticket [21](./21-leftover-sdk-conversion-scripts.md). The skill can say “use project wrappers if they exist.”
+Scripts (`scripts/pdf-*.sh`) stay ticket [21](../../dev-guide/issues/21-leftover-sdk-conversion-scripts.md). The skill can say “use project wrappers if they exist.”
 
 ### How wide
 
@@ -73,7 +73,7 @@ Scripts (`scripts/pdf-*.sh`) stay ticket [21](./21-leftover-sdk-conversion-scrip
 - Verbatim extract: `source-material/verbatim-extracts/sdk83pguide/` (images beside it). One Markdown file per section.
 - PDF-specific settings: `source-material/verbatim-extracts/sdk83pguide/settings.md`.
 - Do not dump new work into `source-material/others/`.
-- **Publish** (how an extract becomes a `content/` site page) is not decided here. Existing `content/ti-84-asm/dev-guide/` pages stay as they are. That means two copies of SDK Ch1–2 until ticket [23](./23-verbatim-extract-publish-path.md).
+- **Publish** (how an extract becomes a `content/` site page) is not decided here. Existing `content/ti-84-asm/dev-guide/` pages stay as they are. That means two copies of SDK Ch1–2 until ticket [23](../../dev-guide/issues/23-verbatim-extract-publish-path.md).
 
 ### How we convert
 
@@ -92,7 +92,7 @@ Human looks at every section until 2–3 different accepted examples exist, then
 
 ### Conversion rules (input to ticket 22)
 
-These are the grilling notes, filed here so they are not only in a prompt. Ticket [22](./22-write-pdf-to-md-skill-and-prove-slice.md) must implement this list. Do not drop an item because the short “rule split” above was shorter.
+These are the grilling notes, filed here so they are not only in a prompt. Ticket [22](../../dev-guide/issues/22-write-pdf-to-md-skill-and-prove-slice.md) must implement this list. Do not drop an item because the short “rule split” above was shorter.
 
 “PDF page numbers” here means **PDF page number** in the glossary (the reader number), not **PDF printed page number**.
 
@@ -147,4 +147,4 @@ Process words (document map, accepted example, those two file names) live in the
 
 Write the files above, then prove them on `sdk83pguide.pdf` at **PDF page numbers 51–66, 114–122, and 142–146** (tables, code, bullets, diagrams). Split those ranges into 3–5 page sections. Do not convert the rest of the book on that ticket.
 
-Follow-up: [22](./22-write-pdf-to-md-skill-and-prove-slice.md).
+Follow-up: [22](../../dev-guide/issues/22-write-pdf-to-md-skill-and-prove-slice.md).

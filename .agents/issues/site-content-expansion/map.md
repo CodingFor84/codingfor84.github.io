@@ -13,8 +13,9 @@ A **sequenced content roadmap** at [roadmap.md](./roadmap.md) that locks order, 
 - **Hardware**: monochrome TI-83+/84+ primary; CE only when clearly labeled.
 - **Sequencing principle**: tooling first → in-flight official work → endangered archives → research-backed community streams.
 - **Official conversion stream**: both `83psysroutines.pdf` → `content/tios-system/` and `sdk83pguide.pdf` → `content/ti-84-asm/dev-guide/` (**dev guide**), under one fidelity track.
-- **Dev-guide sidebar** ([25](./issues/25-dev-guide-sidebar-nesting.md)): nest closer to the PDF TOC; drop the Chapter 2 heading and folder. Tree is in the ticket; human may tweak before implement.
-- **First executable mile after wayfinding**: PDF→Markdown skill shape is decided ([01](./issues/01-pdf-to-md-skill-shape.md)); write-up and proving slice are [22](./issues/22-write-pdf-to-md-skill-and-prove-slice.md).
+- **Dev-guide sidebar** ([25](../dev-guide/issues/25-dev-guide-sidebar-nesting.md)): nest closer to the PDF TOC; drop the Chapter 2 heading and folder. Implemented.
+- **First executable mile after wayfinding**: PDF→Markdown skill shape is decided ([01](./issues/01-pdf-to-md-skill-shape.md)); write-up and proving slice are [22](../dev-guide/issues/22-write-pdf-to-md-skill-and-prove-slice.md).
+- **Dev-guide tickets** 21–25 moved to [dev-guide](../dev-guide/map.md).
 - **Archives path**: `source-material/archives/<source>/`.
 - **Roadmap output path**: `.agents/issues/site-content-expansion/roadmap.md`.
 - **Skills**: `/grilling`, `/domain-modeling`, `/research`; existing PDF learnings in `.agents/instructions/pdf-sdk83pguide-conversion.instructions.md` and `scripts/pdf-*.sh`.
@@ -32,8 +33,8 @@ A **sequenced content roadmap** at [roadmap.md](./roadmap.md) that locks order, 
 - [Research tibasicdev.wikidot archive surface](./issues/03-tibasicdev-archive-surface.md) — ~3.1k pages + assets; CC BY-NC 2.5; research suggested GitHub dump clone — **human override: prefer full original-site archive (wget2 path); GitHub dump secondary** (see parking-lot + ticket 15)
 - [Official conversion gap inventory](./issues/06-official-conversion-gap-inventory.md) — sysroutines coverage complete (533/533); short pages mostly real; SDK Ch2 still has stubs + 14 missing figs; nothing after Ch2 is on the site yet
 - [PDF-to-Markdown skill shape](./issues/01-pdf-to-md-skill-shape.md) — general shared skill + project-specific PDF conversion rules + PDF-specific settings; verbatim extract under `source-material/verbatim-extracts/`; no skeleton pass; prove on sdk83pguide PDF pages 51–66, 114–122, 142–146
-- [Write the PDF-to-Markdown skill and prove it](./issues/22-write-pdf-to-md-skill-and-prove-slice.md) — skill + extras + settings exist; slice 51–66, 114–122, 142–146 accepted. What broke: text-column list indent (including figures), SVG table grids, two blank lines between tables, fence-in-list indent, YAML quotes. Later: drawn figures are cropped SVG (`crop_figure.py`, white fill); 528-wide screenshot canvas is in the original embed and gets `--trim`. Project-only: hanging `-|-`, VitePress notes, `asm`/4-space, `<kbd>` keys. `/temp` preview retired after ticket 23.
-- [How a verbatim extract becomes a site page](./issues/23-verbatim-extract-publish-path.md) — **waiting room, then move**. Live SDK pages are the verbatim extract under `content/ti-84-asm/dev-guide/<chapter>/`. Old early conversion deleted. Fonts deferred ([24](./issues/24-sdk83pguide-character-fonts.md)).
+- [Write the PDF-to-Markdown skill and prove it](../dev-guide/issues/22-write-pdf-to-md-skill-and-prove-slice.md) — skill + extras + settings exist; slice 51–66, 114–122, 142–146 accepted. What broke: text-column list indent (including figures), SVG table grids, two blank lines between tables, fence-in-list indent, YAML quotes. Later: drawn figures are cropped SVG (`crop_figure.py`, white fill); 528-wide screenshot canvas is in the original embed and gets `--trim`. Project-only: hanging `-|-`, VitePress notes, `asm`/4-space, `<kbd>` keys. `/temp` preview retired after ticket 23.
+- [How a verbatim extract becomes a site page](../dev-guide/issues/23-verbatim-extract-publish-path.md) — **waiting room, then move**. Live SDK pages are the verbatim extract under `content/ti-84-asm/dev-guide/<chapter>/`. Old early conversion deleted. Fonts deferred ([24](../dev-guide/issues/24-sdk83pguide-character-fonts.md)).
 - [Licensing and attribution playbook](./issues/07-licensing-attribution-playbook.md) — NC site; host both TI PDFs with credit; facts vs rewrite; ask living authors; no third-party programs on the site; ToS/robots not a bar; commit only if the content license allows, except stricter-license files stay local-only and go in `flagged.md`
 
 ## Not yet specified
@@ -46,8 +47,8 @@ A **sequenced content roadmap** at [roadmap.md](./roadmap.md) that locks order, 
 - Correction intake channel (email form vs issues vs both) (→ ticket 20)
 - Whether Axe docs are in monochrome scope (gated by Omni/Cemetech research)
 - Doors CS SDK permission path before any publish (see ticket 05 research)
-- Whether/how to publish sdk83pguide character-font appendices (→ ticket 24)
-- Fate of leftover `scripts/pdf-*.sh` helpers after the skill exists (→ ticket 21; unblocked now that 01 is resolved)
+- Whether/how to publish sdk83pguide character-font appendices (→ [dev-guide 24](../dev-guide/issues/24-sdk83pguide-character-fonts.md))
+- Fate of leftover `scripts/pdf-*.sh` helpers after the skill exists (→ [dev-guide 21](../dev-guide/issues/21-leftover-sdk-conversion-scripts.md); unblocked now that 01 is resolved)
 - CE labeling convention detail (banner? path prefix? frontmatter?)
 - How to handle multi-author wiki history and orphan pages in archives
 - Diagram/image pipeline unification across official PDFs and wiki assets

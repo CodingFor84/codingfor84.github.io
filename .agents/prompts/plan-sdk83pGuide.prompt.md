@@ -1,4 +1,4 @@
-> **Superseded.** Ticket 01 locked the process; ticket 22 writes the files. For new conversion work use the **pdf-to-markdown-high-quality** skill and [`.agents/instructions/pdf-conversion.md`](../instructions/pdf-conversion.md). Do not follow this prompt.
+> **Superseded.** [Ticket 01](../issues/site-content-expansion/issues/01-pdf-to-md-skill-shape.md) locked the process; [ticket 22](../issues/dev-guide/issues/22-write-pdf-to-md-skill-and-prove-slice.md) writes the files. For new conversion work use the **pdf-to-markdown-high-quality** skill and [`.agents/instructions/pdf-conversion.md`](../instructions/pdf-conversion.md). Do not follow this prompt.
 
 ## Plan: Convert SDK83P Guide
 

@@ -35,7 +35,11 @@ The state monitor passes control to the TI-83 Plus application loader which sets
 
 ![Fig. 2.16: Control Flow](images/fig-2-16-control-flow.svg)
 
-The application now has three choices in which type of environment it will run in – Stand-alone, Stand-alone with Put Away notification, and Monitor driven (not covered in this release )
+The application now has three choices in which type of environment it will run in:
+
+1. Stand-alone
+2. Stand-alone with Put Away notification
+3. Monitor driven (not covered in this release)
 
 ## Stand-alone
 

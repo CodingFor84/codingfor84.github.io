@@ -7,8 +7,8 @@ Document map for `sdk83pguide.pdf`. Written in the map pass. Read this before ev
 - **pdf:** `source-material/others/sdk83pguide.pdf`
 - **output (waiting room):** `source-material/verbatim-extracts/sdk83pguide/`
 - **images (waiting room):** `source-material/verbatim-extracts/sdk83pguide/images/`
-- **publish:** `content/ti-84-asm/dev-guide/<chapter>/` — after a section is accepted for the live site, this is the only maintained copy
-- **publish images:** `content/ti-84-asm/dev-guide/<chapter>/images/`
+- **publish:** Chapter 2 pages at `content/ti-84-asm/dev-guide/`; Chapters 1, 3, 4 at `content/ti-84-asm/dev-guide/<chapter>/` — after a section is accepted for the live site, this is the only maintained copy
+- **publish images:** Chapter 2 at `content/ti-84-asm/dev-guide/images/`; Chapters 3–4 at `content/ti-84-asm/dev-guide/<chapter>/images/`
 - **preview:** live VitePress pages (not `content/temp/`)
 
 Chapter folders:
@@ -16,7 +16,7 @@ Chapter folders:
 | PDF part | Folder |
 | --- | --- |
 | Chapter 1 | `content/ti-84-asm/dev-guide/introduction/` |
-| Chapter 2 | `content/ti-84-asm/dev-guide/ti-83-plus-specific-information/` |
+| Chapter 2 | `content/ti-84-asm/dev-guide/` (pages sit next to Introduction, not in a chapter folder) |
 | Chapter 3 | `content/ti-84-asm/dev-guide/application-development-process/` |
 | Chapter 4 | `content/ti-84-asm/dev-guide/development-tools/` |
 | Glossary | `content/ti-84-asm/dev-guide/glossary.md` |
@@ -46,8 +46,8 @@ Always extract the PDF page to confirm. Do not trust a TOC printed number alone.
 | Chapter 4 title | 147 | none on the title page (TOC printed 136) |
 | Chapter 4 body | 148–167 | 137–156. Printed *N* is PDF *N* − 11 |
 | Glossary | 168–172 | 151–155. Restarts numbering; printed 151 also appears on Ch4 PDF 162. TOC “Glossary 151” is this restart, not Ch4 |
-| Appendix A large fonts | 173–179 | 157–162. **Out of scope** (ticket 24) |
-| Appendix B small fonts | 180–187 | 163–170. **Out of scope** (ticket 24) |
+| Appendix A large fonts | 173–179 | 157–162. **Out of scope** ([ticket 24](../../../.agents/issues/dev-guide/issues/24-sdk83pguide-character-fonts.md)) |
+| Appendix B small fonts | 180–187 | 163–170. **Out of scope** ([ticket 24](../../../.agents/issues/dev-guide/issues/24-sdk83pguide-character-fonts.md)) |
 | Back addresses | 188 | none |
 
 Always extract the PDF page to confirm. Do not trust a TOC printed number alone. In-text “See page 14…” uses printed numbers. Leave them as-is on the first pass and flag them.
@@ -120,7 +120,7 @@ Strip these on body pages:
   Extra spaces past that column become a code block. “Always 2 spaces” and “always 3 spaces” are wrong. “Nested, so indent more than 4” is also wrong. A figure under a list item uses that same text column.
 
 - **Code fences** use two layers. Backticks sit at the item’s text column (2 under a top-level `- `, 4 under `  - **Direct**`). Inside the fence, labels stay in column 1 of the code and opcodes stay at 4 spaces. `B_CALL` is not on the backticks. A flush-left fence ends the list.
-- Proving slice (ticket 22): PDF **51–66**, **114–122**, **142–146** — accepted as extracts. Live-site publish is a later move (see **Publish queue**).
+- Proving slice ([ticket 22](../../../.agents/issues/dev-guide/issues/22-write-pdf-to-md-skill-and-prove-slice.md)): PDF **51–66**, **114–122**, **142–146** — accepted as extracts. Live-site publish is a later move (see **Publish queue**).
 - TOC printed page for Glossary (151) and the font appendices (156 / 163) does not match the body. Glossary is PDF **168–172**. Fonts are PDF **173–187** (out of scope).
 - Pillow (`PIL`) is needed for `crop_figure.py --trim` on debugger screenshots. Not required to move already-cropped extracts.
 
@@ -272,12 +272,12 @@ Waiting room → live `content/` page. After accept, `content/` is the only main
 
 | Waiting-room file | Publish path | Status |
 | --- | --- | --- |
-| `archiving-and-unarchiving.md` | `content/ti-84-asm/dev-guide/ti-83-plus-specific-information/archiving-and-unarchiving.md` | accepted |
-| `manipulation-routines.md` | `…/ti-83-plus-specific-information/manipulation-routines.md` | accepted |
-| `resizing-appvar-program-equation.md` | `…/ti-83-plus-specific-information/resizing-appvar-program-equation.md` | accepted |
-| `symbol-table-structure.md` | `…/ti-83-plus-specific-information/symbol-table-structure.md` | accepted |
-| `other-math-functions.md` | `…/ti-83-plus-specific-information/other-math-functions.md` | accepted |
-| `function-evaluation.md` | `…/ti-83-plus-specific-information/function-evaluation.md` | accepted |
+| `archiving-and-unarchiving.md` | `content/ti-84-asm/dev-guide/archiving-and-unarchiving.md` | accepted |
+| `manipulation-routines.md` | `content/ti-84-asm/dev-guide/manipulation-routines.md` | accepted |
+| `resizing-appvar-program-equation.md` | `content/ti-84-asm/dev-guide/resizing-appvar-program-equation.md` | accepted |
+| `symbol-table-structure.md` | `content/ti-84-asm/dev-guide/symbol-table-structure.md` | accepted |
+| `other-math-functions.md` | `content/ti-84-asm/dev-guide/other-math-functions.md` | accepted |
+| `function-evaluation.md` | `content/ti-84-asm/dev-guide/function-evaluation.md` | accepted |
 | `debugging-the-application.md` | `…/application-development-process/debugging-the-application.md` | accepted |
 
 **Redo from scratch** (truncated proving-slice headings): `temporary-variables.md` and `loading-the-application.md` were redone (`written`). `deleting-variables.md` and `floating-point-stack.md` were redone (`written`). `math-tables-tail.md` was superseded by `miscellaneous-math-functions.md` + `complex-math.md` (`written`; Table 2.20 stays in `floating-point-math.md`).
@@ -320,11 +320,11 @@ Source of truth for *pages*. A later session reads this before **progress**. An 
 | 30 | full | `system-variables-area.md` | accepted |
 | 31 | full | `system-variables-area.md` | accepted |
 | 32 | until User RAM | `system-variables-area.md` | accepted |
-| 32 | from User RAM | `user-ram.md` | written |
-| 33 | full | `user-ram.md` | written |
-| 34 | full | `user-ram.md` | written |
-| 35 | full | `user-ram.md` | written |
-| 36 | until Variable Naming Conventions | `user-ram.md` | written |
+| 32 | from User RAM | `user-ram.md` | accepted |
+| 33 | full | `user-ram.md` | accepted |
+| 34 | full | `user-ram.md` | accepted |
+| 35 | full | `user-ram.md` | accepted |
+| 36 | until Variable Naming Conventions | `user-ram.md` | accepted |
 | 36 | from Variable Naming Conventions | `variable-naming-conventions.md` | accepted |
 | 37 | full | `variable-naming-conventions.md` | accepted |
 | 38 | full | `variable-naming-conventions.md` | accepted |
@@ -333,20 +333,20 @@ Source of truth for *pages*. A later session reads this before **progress**. An 
 | 41 | full | `variable-naming-conventions.md` | accepted |
 | 42 | full | `variable-naming-conventions.md` | accepted |
 | 43 | until Accessing User Variables Stored In RAM — (Unarchived) | `variable-naming-conventions.md` | accepted |
-| 43 | from Accessing User Variables Stored In RAM — (Unarchived) | `accessing-user-variables.md` | written |
-| 44 | full | `accessing-user-variables.md` | written |
-| 45 | full | `accessing-user-variables.md` | written |
-| 46 | until Creating Variables | `accessing-user-variables.md` | written |
-| 46 | from Creating Variables | `creating-variables.md` | written |
-| 47 | full | `creating-variables.md` | written |
-| 48 | until Storing to Variables | `creating-variables.md` | written |
-| 48 | from Storing to Variables | `storing-to-variables.md` | written |
-| 49 | until Recalling Variables | `storing-to-variables.md` | written |
-| 49 | from Recalling Variables | `recalling-variables.md` | written |
-| 50 | until Deleting Variables | `recalling-variables.md` | written |
-| 50 | from Deleting Variables | `deleting-variables.md` | written |
-| 51 | full | `deleting-variables.md` | written |
-| 52 | until Archiving and Unarchiving | `deleting-variables.md` | written |
+| 43 | from Accessing User Variables Stored In RAM — (Unarchived) | `accessing-user-variables.md` | accepted |
+| 44 | full | `accessing-user-variables.md` | accepted |
+| 45 | full | `accessing-user-variables.md` | accepted |
+| 46 | until Creating Variables | `accessing-user-variables.md` | accepted |
+| 46 | from Creating Variables | `creating-variables.md` | accepted |
+| 47 | full | `creating-variables.md` | accepted |
+| 48 | until Storing to Variables | `creating-variables.md` | accepted |
+| 48 | from Storing to Variables | `storing-to-variables.md` | accepted |
+| 49 | until Recalling Variables | `storing-to-variables.md` | accepted |
+| 49 | from Recalling Variables | `recalling-variables.md` | accepted |
+| 50 | until Deleting Variables | `recalling-variables.md` | accepted |
+| 50 | from Deleting Variables | `deleting-variables.md` | accepted |
+| 51 | full | `deleting-variables.md` | accepted |
+| 52 | until Archiving and Unarchiving | `deleting-variables.md` | accepted |
 | 52 | from Archiving and Unarchiving | `archiving-and-unarchiving.md` | accepted |
 | 53 | full | `archiving-and-unarchiving.md` | accepted |
 | 54 | full | `archiving-and-unarchiving.md` | accepted |
@@ -362,139 +362,141 @@ Source of truth for *pages*. A later session reads this before **progress**. An 
 | 63 | full | `symbol-table-structure.md` | accepted |
 | 64 | full | `symbol-table-structure.md` | accepted |
 | 65 | full | `symbol-table-structure.md` | accepted |
-| 66 | full | `floating-point-stack.md` | written |
-| 67 | full | `floating-point-stack.md` | written |
-| 68 | until FPS System Routines | `floating-point-stack.md` | written |
-| 68 | from FPS System Routines | `fps-system-routines.md` | written |
-| 69 | full | `fps-system-routines.md` | written |
-| 70 | full | `fps-system-routines.md` | written |
-| 71 | full | `fps-system-routines.md` | written |
-| 72 | full | `fps-system-routines.md` | written |
-| 73 | until Drivers Layer | `fps-system-routines.md` | written |
-| 73 | from Drivers Layer | `keyboard.md` | written |
-| 74 | full | `keyboard.md` | written |
-| 75 | full | `keyboard.md` | written |
-| 76 | full | `keyboard.md` | written |
-| 77 | until Use the system key read routine, GetKey | `keyboard.md` | written |
-| 77 | from Use the system key read routine, GetKey | `keyboard-getkey.md` | written |
-| 78 | full | `keyboard-getkey.md` | written |
-| 79 | full | `keyboard-getkey.md` | written |
-| 80 | until Display | `keyboard-getkey.md` | written |
-| 80 | from Display | `display.md` | written |
-| 81 | full | `display.md` | written |
-| 82 | full | `display.md` | written |
-| 83 | full | `display.md` | written |
-| 84 | full | `display.md` | written |
-| 85 | until Formatting Numeric Values for Display | `display.md` | written |
-| 85 | from Formatting Numeric Values for Display | `display-format-and-driver.md` | written |
-| 86 | full | `display-format-and-driver.md` | written |
-| 87 | full | `display-format-and-driver.md` | written |
-| 88 | full | `display-format-and-driver.md` | written |
-| 89 | until Reading the Display Driver After Setting X or Y Coordinates | `display-format-and-driver.md` | written |
-| 89 | from Reading the Display Driver After Setting X or Y Coordinates | `display-reading-and-contrast.md` | written |
-| 90 | full | `display-reading-and-contrast.md` | written |
-| 91 | full | `display-reading-and-contrast.md` | written |
-| 92 | full | `display-reading-and-contrast.md` | written |
-| 93 | until Graphing and Drawing — What’s the difference? | `display-reading-and-contrast.md` | written |
-| 93 | from Graphing and Drawing — What’s the difference? | `graphing-and-drawing.md` | written |
-| 94 | full | `graphing-and-drawing.md` | written |
-| 95 | full | `graphing-and-drawing.md` | written |
-| 96 | full | `graphing-and-drawing.md` | written |
-| 97 | full | `graphing-and-drawing.md` | written |
-| 98 | until Graphing Routine Specifics | `graphing-and-drawing.md` | written |
-| 98 | from Graphing Routine Specifics | `graphing-routine-specifics.md` | written |
-| 99 | full | `graphing-routine-specifics.md` | written |
-| 100 | full | `graphing-routine-specifics.md` | written |
-| 101 | until Run (Busy) Indicator | `graphing-routine-specifics.md` | written |
-| 101 | from Run (Busy) Indicator | `run-busy-indicator.md` | written |
-| 102 | until APD (Automatic Power Down) | `run-busy-indicator.md` | written |
-| 102 | from APD (Automatic Power Down) | `apd-automatic-power-down.md` | written |
-| 103 | until Link Port | `apd-automatic-power-down.md` | written |
-| 103 | from Link Port | `link-port.md` | written |
-| 104 | full | `link-port.md` | written |
-| 105 | full | `link-port.md` | written |
-| 106 | full | `link-port.md` | written |
-| 107 | full | `link-port.md` | written |
-| 108 | full | `link-port.md` | written |
-| 109 | until Tools and Utilities Layer | `link-port.md` | written |
-| 109 | from Tools and Utilities Layer | `error-handlers.md` | written |
-| 110 | full | `error-handlers.md` | written |
-| 111 | until Nested Error Handlers | `error-handlers.md` | written |
-| 111 | from Nested Error Handlers | `nested-error-handlers.md` | written |
-| 112 | until Utility Routines | `nested-error-handlers.md` | written |
-| 112 | from Utility Routines | `floating-point-math.md` | written |
-| 113 | full | `floating-point-math.md` | written |
-| 114 | until Miscellaneous Math Functions | `floating-point-math.md` | written |
-| 114 | from Miscellaneous Math Functions | `miscellaneous-math-functions.md` | written |
-| 115 | until Complex Math | `miscellaneous-math-functions.md` | written |
-| 115 | from Complex Math | `complex-math.md` | written |
-| 116 | full | `complex-math.md` | written |
+| 66 | full | `floating-point-stack.md` | accepted |
+| 67 | full | `floating-point-stack.md` | accepted |
+| 68 | until FPS System Routines | `floating-point-stack.md` | accepted |
+| 68 | from FPS System Routines | `fps-system-routines.md` | accepted |
+| 69 | full | `fps-system-routines.md` | accepted |
+| 70 | full | `fps-system-routines.md` | accepted |
+| 71 | full | `fps-system-routines.md` | accepted |
+| 72 | full | `fps-system-routines.md` | accepted |
+| 73 | until Drivers Layer | `fps-system-routines.md` | accepted |
+| 73 | from Drivers Layer | `keyboard.md` | accepted |
+| 74 | full | `keyboard.md` | accepted |
+| 75 | full | `keyboard.md` | accepted |
+| 76 | full | `keyboard.md` | accepted |
+| 77 | until Use the system key read routine, GetKey | `keyboard.md` | accepted |
+| 77 | from Use the system key read routine, GetKey | `keyboard-getkey.md` | accepted |
+| 78 | full | `keyboard-getkey.md` | accepted |
+| 79 | full | `keyboard-getkey.md` | accepted |
+| 80 | until Display | `keyboard-getkey.md` | accepted |
+| 80 | from Display | `display.md` | accepted |
+| 81 | full | `display.md` | accepted |
+| 82 | full | `display.md` | accepted |
+| 83 | full | `display.md` | accepted |
+| 84 | full | `display.md` | accepted |
+| 85 | until Formatting Numeric Values for Display | `display.md` | accepted |
+| 85 | from Formatting Numeric Values for Display | `display-format-and-driver.md` | accepted |
+| 86 | full | `display-format-and-driver.md` | accepted |
+| 87 | full | `display-format-and-driver.md` | accepted |
+| 88 | full | `display-format-and-driver.md` | accepted |
+| 89 | until Reading the Display Driver After Setting X or Y Coordinates | `display-format-and-driver.md` | accepted |
+| 89 | from Reading the Display Driver After Setting X or Y Coordinates | `display-reading-and-contrast.md` | accepted |
+| 90 | full | `display-reading-and-contrast.md` | accepted |
+| 91 | full | `display-reading-and-contrast.md` | accepted |
+| 92 | full | `display-reading-and-contrast.md` | accepted |
+| 93 | until Graphing and Drawing — What’s the difference? | `display-reading-and-contrast.md` | accepted |
+| 93 | from Graphing and Drawing — What’s the difference? | `graphing-and-drawing.md` | accepted |
+| 94 | full | `graphing-and-drawing.md` | accepted |
+| 95 | full | `graphing-and-drawing.md` | accepted |
+| 96 | full | `graphing-and-drawing.md` | accepted |
+| 97 | full | `graphing-and-drawing.md` | accepted |
+| 98 | until Graphing Routine Specifics | `graphing-and-drawing.md` | accepted |
+| 98 | from Graphing Routine Specifics | `graphing-routine-specifics.md` | accepted |
+| 99 | full | `graphing-routine-specifics.md` | accepted |
+| 100 | full | `graphing-routine-specifics.md` | accepted |
+| 101 | until Run (Busy) Indicator | `graphing-routine-specifics.md` | accepted |
+| 101 | from Run (Busy) Indicator | `run-busy-indicator.md` | accepted |
+| 102 | until APD (Automatic Power Down) | `run-busy-indicator.md` | accepted |
+| 102 | from APD (Automatic Power Down) | `apd-automatic-power-down.md` | accepted |
+| 103 | until Link Port | `apd-automatic-power-down.md` | accepted |
+| 103 | from Link Port | `link-port.md` | accepted |
+| 104 | full | `link-port.md` | accepted |
+| 105 | full | `link-port.md` | accepted |
+| 106 | full | `link-port.md` | accepted |
+| 107 | full | `link-port.md` | accepted |
+| 108 | full | `link-port.md` | accepted |
+| 109 | until Tools and Utilities Layer | `link-port.md` | accepted |
+| 109 | from Tools and Utilities Layer | `error-handlers.md` | accepted |
+| 110 | full | `error-handlers.md` | accepted |
+| 111 | until Nested Error Handlers | `error-handlers.md` | accepted |
+| 111 | from Nested Error Handlers | `nested-error-handlers.md` | accepted |
+| 112 | until Utility Routines | `nested-error-handlers.md` | accepted |
+| 112 | from Utility Routines | `floating-point-math.md` | accepted |
+| 113 | full | `floating-point-math.md` | accepted |
+| 114 | until Miscellaneous Math Functions | `floating-point-math.md` | accepted |
+| 114 | from Miscellaneous Math Functions | `miscellaneous-math-functions.md` | accepted |
+| 115 | until Complex Math | `miscellaneous-math-functions.md` | accepted |
+| 115 | from Complex Math | `complex-math.md` | accepted |
+| 116 | full | `complex-math.md` | accepted |
 | 117 | full | `other-math-functions.md` | accepted |
 | 118 | full | `function-evaluation.md` | accepted |
 | 119 | full | `function-evaluation.md` | accepted |
-| 120 | full | `temporary-variables.md` | written |
-| 121 | full | `temporary-variables.md` | written |
-| 122 | full | `temporary-variables.md` | written |
-| 123 | full | `temporary-variables.md` | written |
-| 124 | full | `language-localization.md` | written |
-| 125 | full | `entering-and-exiting.md` | written |
-| 126 | full | `entering-and-exiting.md` | written |
-| 127 | full | `entering-and-exiting.md` | written |
-| 128 | full | `entering-and-exiting.md` | written |
-| 129 | full | `entering-and-exiting.md` | written |
-| 130 | full | `entering-and-exiting.md` | written |
-| 131 | full | `programming-layer.md` | written |
-| 132 | full | `programming-layer.md` | written |
-| 133 | full | `programming-layer.md` | written |
-| 134 | until Creating an Application for Debugging — One-Page and Multi-Page Apps | `programming-layer.md` | written |
-| 134 | from Creating an Application for Debugging — One-Page and Multi-Page Apps | `hello-application.md` | written |
-| 135 | full | `hello-application.md` | written |
-| 136 | full | `hello-application.md` | written |
-| 137 | until Creating a Multiple Page Application | `hello-application.md` | written |
-| 137 | from Creating a Multiple Page Application | `creating-multiple-page-application.md` | written |
-| 138 | full | `creating-multiple-page-application.md` | written |
-| 139 | full | `creating-multiple-page-application.md` | written |
-| 140 | full | `creating-multiple-page-application.md` | written |
-| 141 | until Loading the Application into the Simulator | `creating-multiple-page-application.md` | written |
-| 141 | from Loading the Application into the Simulator | `loading-the-application.md` | written |
-| 142 | full | `loading-the-application.md` | written |
+| 120 | full | `temporary-variables.md` | accepted |
+| 121 | full | `temporary-variables.md` | accepted |
+| 122 | full | `temporary-variables.md` | accepted |
+| 123 | full | `temporary-variables.md` | accepted |
+| 124 | full | `language-localization.md` | accepted |
+| 125 | full | `entering-and-exiting.md` | accepted |
+| 126 | full | `entering-and-exiting.md` | accepted |
+| 127 | full | `entering-and-exiting.md` | accepted |
+| 128 | full | `entering-and-exiting.md` | accepted |
+| 129 | full | `entering-and-exiting.md` | accepted |
+| 130 | full | `entering-and-exiting.md` | accepted |
+| 131 | full | `programming-layer.md` | accepted |
+| 132 | full | `programming-layer.md` | accepted |
+| 133 | full | `programming-layer.md` | accepted |
+| 134 | until Creating an Application for Debugging — One-Page and Multi-Page Apps | `programming-layer.md` | accepted |
+| 134 | from Creating an Application for Debugging — One-Page and Multi-Page Apps | `hello-application.md` | accepted |
+| 135 | full | `hello-application.md` | accepted |
+| 136 | full | `hello-application.md` | accepted |
+| 137 | until Creating a Multiple Page Application | `hello-application.md` | accepted |
+| 137 | from Creating a Multiple Page Application | `creating-multiple-page-application.md` | accepted |
+| 138 | full | `creating-multiple-page-application.md` | accepted |
+| 139 | until Creating a Zilog Developer Studio Project | `creating-multiple-page-application.md` | accepted |
+| 139 | from Creating a Zilog Developer Studio Project | `creating-zilog-developer-studio-project.md` | accepted |
+| 140 | full | `creating-zilog-developer-studio-project.md` | accepted |
+| 141 | until Loading the Application into the Simulator | `creating-zilog-developer-studio-project.md` | accepted |
+| 141 | from Loading the Application into the Simulator | `loading-the-application.md` | accepted |
+| 142 | full | `loading-the-application.md` | accepted |
 | 143 | full | `debugging-the-application.md` | accepted |
 | 144 | full | `debugging-the-application.md` | accepted |
 | 145 | full | `debugging-the-application.md` | accepted |
 | 146 | until Signing the Application | `debugging-the-application.md` | accepted |
-| 146 | from Signing the Application | `signing-and-downloading.md` | written |
-| 147 | full | `development-tools.md` | written |
-| 148 | until Getting Started | `development-tools.md` | written |
-| 148 | from Getting Started | `getting-started.md` | written |
-| 149 | full | `getting-started.md` | written |
-| 150 | full | `getting-started.md` | written |
-| 151 | full | `getting-started.md` | written |
-| 152 | until Breakpoints | `getting-started.md` | written |
-| 152 | from Breakpoints | `breakpoints.md` | written |
-| 153 | full | `breakpoints.md` | written |
-| 154 | full | `cpu-view-window.md` | written |
-| 155 | until Disassembly View Window | `cpu-view-window.md` | written |
-| 155 | from Disassembly View Window | `disassembly-and-flash.md` | written |
-| 156 | full | `disassembly-and-flash.md` | written |
-| 157 | until RAM View Window | `disassembly-and-flash.md` | written |
-| 157 | from RAM View Window | `ram-view-and-monitor.md` | written |
-| 158 | full | `ram-view-and-monitor.md` | written |
-| 159 | full | `memory-map-and-calculator.md` | written |
-| 160 | full | `memory-map-and-calculator.md` | written |
-| 161 | until Symbol Table | `memory-map-and-calculator.md` | written |
-| 161 | from Symbol Table | `symbol-table-and-trace-log.md` | written |
-| 162 | full | `symbol-table-and-trace-log.md` | written |
-| 163 | until IO Buffer Window | `symbol-table-and-trace-log.md` | written |
-| 163 | from IO Buffer Window | `io-buffer-and-op-table.md` | written |
-| 164 | full | `loading-apps-and-link.md` | written |
-| 165 | full | `loading-apps-and-link.md` | written |
-| 166 | full | `keypress-and-support.md` | written |
-| 167 | full | `keypress-and-support.md` | written |
-| 168 | full | `glossary.md` | written |
-| 169 | full | `glossary.md` | written |
-| 170 | full | `glossary.md` | written |
-| 171 | full | `glossary.md` | written |
-| 172 | full | `glossary.md` | written |
+| 146 | from Signing the Application | `signing-and-downloading.md` | accepted |
+| 147 | until TI Software Simulator and Debugger | `development-tools.md` | accepted |
+| 147 | from TI Software Simulator and Debugger | `ti-software-simulator-and-debugger.md` | accepted |
+| 148 | until Getting Started | `ti-software-simulator-and-debugger.md` | accepted |
+| 148 | from Getting Started | `getting-started.md` | accepted |
+| 149 | full | `getting-started.md` | accepted |
+| 150 | full | `getting-started.md` | accepted |
+| 151 | full | `getting-started.md` | accepted |
+| 152 | until Breakpoints | `getting-started.md` | accepted |
+| 152 | from Breakpoints | `breakpoints.md` | accepted |
+| 153 | full | `breakpoints.md` | accepted |
+| 154 | full | `cpu-view-window.md` | accepted |
+| 155 | until Disassembly View Window | `cpu-view-window.md` | accepted |
+| 155 | from Disassembly View Window | `disassembly-and-flash.md` | accepted |
+| 156 | full | `disassembly-and-flash.md` | accepted |
+| 157 | until RAM View Window | `disassembly-and-flash.md` | accepted |
+| 157 | from RAM View Window | `ram-view-and-monitor.md` | accepted |
+| 158 | full | `ram-view-and-monitor.md` | accepted |
+| 159 | full | `memory-map-and-calculator.md` | accepted |
+| 160 | full | `memory-map-and-calculator.md` | accepted |
+| 161 | until Symbol Table | `memory-map-and-calculator.md` | accepted |
+| 161 | from Symbol Table | `symbol-table-and-trace-log.md` | accepted |
+| 162 | full | `symbol-table-and-trace-log.md` | accepted |
+| 163 | until IO Buffer Window | `symbol-table-and-trace-log.md` | accepted |
+| 163 | from IO Buffer Window | `io-buffer-and-op-table.md` | accepted |
+| 164 | full | `loading-apps-and-link.md` | accepted |
+| 165 | full | `loading-apps-and-link.md` | accepted |
+| 166 | full | `keypress-and-support.md` | accepted |
+| 167 | full | `keypress-and-support.md` | accepted |
+| 168 | full | `glossary.md` | accepted |
+| 169 | full | `glossary.md` | accepted |
+| 170 | full | `glossary.md` | accepted |
+| 171 | full | `glossary.md` | accepted |
+| 172 | full | `glossary.md` | accepted |
 
 ## Progress
 
@@ -514,63 +516,65 @@ One row per heading. After page coverage, start at the first row that is not `ac
 | `op1-through-op6-ram-registers.md` | 27–28 | 27 from **OP1 through OP6 RAM Registers**. 28 until **Safe RAM Locations for Application Use**. | accepted |
 | `safe-ram-locations.md` | 28–29 | 28 from **Safe RAM Locations for Application Use**. 29 until **System Variables Area**. | accepted |
 | `system-variables-area.md` | 29–32 | 29 from **System Variables Area**. 32 until **User RAM**. | accepted |
-| `user-ram.md` | 32–36 | 32 from **User RAM**. 36 until **Variable Naming Conventions**. | written |
+| `user-ram.md` | 32–36 | 32 from **User RAM**. 36 until **Variable Naming Conventions**. | accepted |
 | `variable-naming-conventions.md` | 36–43 | 36 from **Variable Naming Conventions**. 43 until **Accessing User Variables Stored In RAM — (Unarchived)**. | accepted |
-| `accessing-user-variables.md` | 43–46 | 43 from **Accessing User Variables Stored In RAM — (Unarchived)**. 46 until **Creating Variables**. | written |
-| `creating-variables.md` | 46–48 | 46 from **Creating Variables**. 48 until **Storing to Variables**. | written |
-| `storing-to-variables.md` | 48–49 | 48 from **Storing to Variables**. 49 until **Recalling Variables**. | written |
-| `recalling-variables.md` | 49–50 | 49 from **Recalling Variables**. 50 until **Deleting Variables**. | written |
-| `deleting-variables.md` | 50–52 | 50 from **Deleting Variables**. 52 until **Archiving and Unarchiving**. Redone from scratch (old proving slice started at 51). | written |
+| `accessing-user-variables.md` | 43–46 | 43 from **Accessing User Variables Stored In RAM — (Unarchived)**. 46 until **Creating Variables**. | accepted |
+| `creating-variables.md` | 46–48 | 46 from **Creating Variables**. 48 until **Storing to Variables**. | accepted |
+| `storing-to-variables.md` | 48–49 | 48 from **Storing to Variables**. 49 until **Recalling Variables**. | accepted |
+| `recalling-variables.md` | 49–50 | 49 from **Recalling Variables**. 50 until **Deleting Variables**. | accepted |
+| `deleting-variables.md` | 50–52 | 50 from **Deleting Variables**. 52 until **Archiving and Unarchiving**. Redone from scratch (old proving slice started at 51). | accepted |
 | `archiving-and-unarchiving.md` | 52–57 | 52 from **Archiving and Unarchiving**. 57 until **Manipulation Routines**. | accepted |
 | `manipulation-routines.md` | 57–58 | 57 from **Manipulation Routines**. Stops before **Resizing AppVar, Program, and Equation Variables** on 59. | accepted |
 | `resizing-appvar-program-equation.md` | 59–60 | | accepted |
 | `symbol-table-structure.md` | 61–65 | | accepted |
-| `floating-point-stack.md` | 66–68 | 68 until **FPS System Routines**. Includes H4 Naming Convention and green italic General Use Rules. | written |
-| `fps-system-routines.md` | 68–73 | 68 from **FPS System Routines**. 73 until **Drivers Layer**. | written |
-| `keyboard.md` | 73–77 | 73 from **Drivers Layer**. 77 until **GetKey**. | written |
-| `keyboard-getkey.md` | 77–80 | 77 from **GetKey** (filled-circle bullet, not a colored head). 80 until **Display**. `Í` = ENTER (confirmed). | written |
-| `display.md` | 80–85 | 80 from **Display**. 85 until **Formatting Numeric Values for Display**. | written |
-| `display-format-and-driver.md` | 85–89 | 85 from **Formatting Numeric Values for Display**. 89 until **Reading the Display Driver After Setting X or Y Coordinates**. | written |
-| `display-reading-and-contrast.md` | 89–93 | 89 from **Reading the Display Driver**. 93 until **Graphing and Drawing**. Contrast keys `y`/`}`/`†` = 2nd/▲/▼ (confirmed). | written |
-| `graphing-and-drawing.md` | 93–98 | 93 from **Graphing and Drawing**. 98 until **Graphing Routine Specifics**. | written |
-| `graphing-routine-specifics.md` | 98–101 | 98 from **Graphing Routine Specifics**. 101 until **Run (Busy) Indicator**. | written |
-| `run-busy-indicator.md` | 101–102 | 101 from **Run (Busy) Indicator**. 102 until **APD**. FAIL 0.41 is leftover on 102, not missing body. | written |
-| `apd-automatic-power-down.md` | 102–103 | 102 from **APD**. 103 until **Link Port**. | written |
-| `link-port.md` | 103–109 | 103 from **Link Port**. 109 until **Tools and Utilities Layer**. | written |
-| `error-handlers.md` | 109–111 | 109 from **Tools and Utilities Layer**. 111 until **Nested Error Handlers**. | written |
-| `nested-error-handlers.md` | 111–112 | 111 from **Nested Error Handlers**. 112 until **Utility Routines**. FAIL 0.29 leftover + SVG labels. | written |
-| `floating-point-math.md` | 112–114 | 112 from **Utility Routines**. 114 until **Miscellaneous Math Functions**. Owns Table 2.20. | written |
-| `miscellaneous-math-functions.md` | 114–115 | 114 from **Miscellaneous Math Functions**. 115 until **Complex Math**. Table 2.20 not included. | written |
-| `complex-math.md` | 115–116 | 115 from **Complex Math**. 116 full. Tables 2.21–2.23. PDF 117 is Other Math Functions only. | written |
+| `floating-point-stack.md` | 66–68 | 68 until **FPS System Routines**. Includes H4 Naming Convention and green italic General Use Rules. | accepted |
+| `fps-system-routines.md` | 68–73 | 68 from **FPS System Routines**. 73 until **Drivers Layer**. | accepted |
+| `keyboard.md` | 73–77 | 73 from **Drivers Layer**. 77 until **GetKey**. | accepted |
+| `keyboard-getkey.md` | 77–80 | 77 from **GetKey** (filled-circle bullet, not a colored head). 80 until **Display**. `Í` = ENTER (confirmed). | accepted |
+| `display.md` | 80–85 | 80 from **Display**. 85 until **Formatting Numeric Values for Display**. | accepted |
+| `display-format-and-driver.md` | 85–89 | 85 from **Formatting Numeric Values for Display**. 89 until **Reading the Display Driver After Setting X or Y Coordinates**. | accepted |
+| `display-reading-and-contrast.md` | 89–93 | 89 from **Reading the Display Driver**. 93 until **Graphing and Drawing**. Contrast keys `y`/`}`/`†` = 2nd/▲/▼ (confirmed). | accepted |
+| `graphing-and-drawing.md` | 93–98 | 93 from **Graphing and Drawing**. 98 until **Graphing Routine Specifics**. | accepted |
+| `graphing-routine-specifics.md` | 98–101 | 98 from **Graphing Routine Specifics**. 101 until **Run (Busy) Indicator**. | accepted |
+| `run-busy-indicator.md` | 101–102 | 101 from **Run (Busy) Indicator**. 102 until **APD**. FAIL 0.41 is leftover on 102, not missing body. | accepted |
+| `apd-automatic-power-down.md` | 102–103 | 102 from **APD**. 103 until **Link Port**. | accepted |
+| `link-port.md` | 103–109 | 103 from **Link Port**. 109 until **Tools and Utilities Layer**. | accepted |
+| `error-handlers.md` | 109–111 | 109 from **Tools and Utilities Layer**. 111 until **Nested Error Handlers**. | accepted |
+| `nested-error-handlers.md` | 111–112 | 111 from **Nested Error Handlers**. 112 until **Utility Routines**. FAIL 0.29 leftover + SVG labels. | accepted |
+| `floating-point-math.md` | 112–114 | 112 from **Utility Routines**. 114 until **Miscellaneous Math Functions**. Owns Table 2.20. | accepted |
+| `miscellaneous-math-functions.md` | 114–115 | 114 from **Miscellaneous Math Functions**. 115 until **Complex Math**. Table 2.20 not included. | accepted |
+| `complex-math.md` | 115–116 | 115 from **Complex Math**. 116 full. Tables 2.21–2.23. PDF 117 is Other Math Functions only. | accepted |
 | `math-tables-tail.md` | 114–116 | Truncated proving slice. **Superseded** by the two rows above. Do not maintain. | superseded |
 | `other-math-functions.md` | 117 | | accepted |
 | `function-evaluation.md` | 118–119 | | accepted |
-| `temporary-variables.md` | 120–123 | Redone from scratch (old proving slice ended at 122). | written |
-| `language-localization.md` | 124 | | written |
-| `entering-and-exiting.md` | 125–130 | Six pages kept as one file. | written |
-| `programming-layer.md` | 131–134 | 134 until **Creating an Application for Debugging**. Fig. 3.1 `--bbox 90,225,400,467`. | written |
-| `hello-application.md` | 134–137 | 134 from **Creating an Application for Debugging**. 137 until **Creating a Multiple Page Application**. | written |
-| `creating-multiple-page-application.md` | 137–141 | 137 from **Creating a Multiple Page Application**. 141 until **Loading the Application into the Simulator**. | written |
-| `loading-the-application.md` | 141–142 | Redone from scratch. 141 from **Loading the Application into the Simulator**. 142 full. | written |
+| `temporary-variables.md` | 120–123 | Redone from scratch (old proving slice ended at 122). | accepted |
+| `language-localization.md` | 124 | | accepted |
+| `entering-and-exiting.md` | 125–130 | Six pages kept as one file. | accepted |
+| `programming-layer.md` | 131–134 | 134 until **Creating an Application for Debugging**. Fig. 3.1 `--bbox 90,225,400,467`. | accepted |
+| `hello-application.md` | 134–137 | 134 from **Creating an Application for Debugging**. 137 until **Creating a Multiple Page Application**. | accepted |
+| `creating-multiple-page-application.md` | 137–139 | 137 from **Creating a Multiple Page Application**. 139 until **Creating a Zilog Developer Studio Project**. | accepted |
+| `creating-zilog-developer-studio-project.md` | 139–141 | 139 from **Creating a Zilog Developer Studio Project**. Includes **Building the Application**. 141 until **Loading the Application into the Simulator**. | accepted |
+| `loading-the-application.md` | 141–142 | Redone from scratch. 141 from **Loading the Application into the Simulator**. 142 full. | accepted |
 | `debugging-the-application.md` | 143–146 | 146 until **Signing the Application**. | accepted |
-| `signing-and-downloading.md` | 146 | 146 from **Signing the Application**. Includes **Downloading the Application**. check_extract 0.21 is Debugging leftover. | written |
-| `development-tools.md` | 147–148 | 147 full (Ch4 title). 148 until **Getting Started**. Two **Installation** headings (ZDS H2, debugger H3). | written |
-| `getting-started.md` | 148–152 | 148 from **Getting Started**. 152 until **Breakpoints**. Menu trees as nested lists. | written |
-| `breakpoints.md` | 152–153 | 152 from **Breakpoints**. 153 full (CPU View heading is on 154; Trace Options lead-in is here). | written |
-| `cpu-view-window.md` | 154–155 | 154 full. 155 until **Disassembly View Window**. One headerless register table. | written |
-| `disassembly-and-flash.md` | 155–157 | 155 from **Disassembly View Window**. 157 until **RAM View Window**. | written |
-| `ram-view-and-monitor.md` | 157–158 | 157 from **RAM View Window**. 158 full. | written |
-| `memory-map-and-calculator.md` | 159–161 | 159 full. 161 until **Symbol Table**. | written |
-| `symbol-table-and-trace-log.md` | 161–163 | 161 from **Symbol Table**. 163 until **IO Buffer Window** (TOC says IO Log). | written |
-| `io-buffer-and-op-table.md` | 163 | 163 from **IO Buffer Window**. Body heading kept (TOC says IO Log). | written |
-| `loading-apps-and-link.md` | 164–165 | 164 full. 165 full. Stops before **Key Press Recording and Playback**. | written |
-| `keypress-and-support.md` | 166–167 | End of Chapter 4. Includes Save/Display, Terminating, Support. | written |
-| `glossary.md` | 168–172 | Full glossary. Headerless name\|meaning table. No `chapterNumber` on the live page. | written |
+| `signing-and-downloading.md` | 146 | 146 from **Signing the Application**. Includes **Downloading the Application**. check_extract 0.21 is Debugging leftover. | accepted |
+| `development-tools.md` | 147 | 147 until **TI Software Simulator and Debugger**. ZDS Installation stays here. | accepted |
+| `ti-software-simulator-and-debugger.md` | 147–148 | 147 from **TI Software Simulator and Debugger**. 148 until **Getting Started**. Debugger Installation is on this page. | accepted |
+| `getting-started.md` | 148–152 | 148 from **Getting Started**. 152 until **Breakpoints**. Menu trees as nested lists. | accepted |
+| `breakpoints.md` | 152–153 | 152 from **Breakpoints**. 153 full (CPU View heading is on 154; Trace Options lead-in is here). | accepted |
+| `cpu-view-window.md` | 154–155 | 154 full. 155 until **Disassembly View Window**. One headerless register table. | accepted |
+| `disassembly-and-flash.md` | 155–157 | 155 from **Disassembly View Window**. 157 until **RAM View Window**. | accepted |
+| `ram-view-and-monitor.md` | 157–158 | 157 from **RAM View Window**. 158 full. | accepted |
+| `memory-map-and-calculator.md` | 159–161 | 159 full. 161 until **Symbol Table**. | accepted |
+| `symbol-table-and-trace-log.md` | 161–163 | 161 from **Symbol Table**. 163 until **IO Buffer Window** (TOC says IO Log). | accepted |
+| `io-buffer-and-op-table.md` | 163 | 163 from **IO Buffer Window**. Body heading kept (TOC says IO Log). | accepted |
+| `loading-apps-and-link.md` | 164–165 | 164 full. 165 full. Stops before **Key Press Recording and Playback**. | accepted |
+| `keypress-and-support.md` | 166–167 | End of Chapter 4. Includes Save/Display, Terminating, Support. | accepted |
+| `glossary.md` | 168–172 | Full glossary. Headerless name\|meaning table. No `chapterNumber` on the live page. | accepted |
 
 ## Open next time
 
 Standing conversion rule (human 2026-08-20): flag each section when the write is complete, then **keep converting**. Do not wait for approval between sections. Status stays `written` until the human accepts. Only stop if check_extract/checklist fails in a way that is not split leftover, or something odd needs a decision.
 
 1. SDE cluster accepted (PDF 21–32 until User RAM). Key-map glyphs confirmed: PDF 91 `y`/`}`/`†` = 2nd/▲/▼; PDF 79 `Í` = ENTER.
-2. In-scope conversion (PDF 11–172) is written. Remaining human review is every progress row still `written`. Fonts 173–187 are ticket 24.
+2. In-scope conversion (PDF 11–172) is **accepted**. Zilog project and TI Software Simulator were split to their own pages. Fonts 173–187 are [ticket 24](../../../.agents/issues/dev-guide/issues/24-sdk83pguide-character-fonts.md).
 3. Process notes: `.agents/instructions/pdf-conversion-improvements.md`. Do not fold into the skill until the human picks items.

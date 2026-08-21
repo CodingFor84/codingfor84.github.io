@@ -214,7 +214,7 @@ That is the other ~58 pages of the 188-page PDF. Chapter 4 documents 2002-era TI
 
 **No.** Use the PDF (via `scripts/pdf-*.sh`) for every remaining SDK page.
 
-`source-material/others/sdk83pguide (converted using pdftotext - layout mode).txt` is fine for TOC search. Conversion notes already say it mangles code, continued tables, and figures. Extra HTML/MD experiments under `source-material/others/` (`sdk part 1/`, `sdk part 2/`, CloudConvert, Mistral, and so on) are leftovers. Their fate is [What to do with the leftover SDK conversion scripts](../issues/21-leftover-sdk-conversion-scripts.md), which waits on the PDF-to-Markdown skill.
+`source-material/others/sdk83pguide (converted using pdftotext - layout mode).txt` is fine for TOC search. Conversion notes already say it mangles code, continued tables, and figures. Extra HTML/MD experiments under `source-material/others/` (`sdk part 1/`, `sdk part 2/`, CloudConvert, Mistral, and so on) are leftovers. Their fate is [What to do with the leftover SDK conversion scripts](../../dev-guide/issues/21-leftover-sdk-conversion-scripts.md), which waits on the PDF-to-Markdown skill.
 
 ---
 

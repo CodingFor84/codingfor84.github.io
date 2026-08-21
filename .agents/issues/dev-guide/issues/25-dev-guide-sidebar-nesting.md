@@ -1,7 +1,7 @@
 # Nest the dev-guide sidebar to the PDF TOC
 
 Type: task
-Status: open
+Status: resolved
 Blocked by:
 
 ## Question
@@ -103,6 +103,14 @@ Do not split combined files (for example Disassembly + Flash stay one row). Nest
 - Rewriting page bodies or splitting/merging markdown
 - Matching every PDF TOC indent (no “Utility Routines” group — that heading has no page)
 - Character-font appendices (ticket [24](./24-sdk83pguide-character-fonts.md))
+
+## Answer
+
+Implemented 2026-08-21.
+
+- Chapter 2 pages and `images/` now live at `content/ti-84-asm/dev-guide/`. The `ti-83-plus-specific-information/` folder is gone.
+- Sidebar in `content/.vitepress/config.ts` matches the tree above (including Drivers Layer → `keyboard` and Tools and Utilities Layer → `error-handlers`).
+- `settings.md` chapter-folder table and Agents.md sidebar rule updated. No redirects.
 
 ## Comments
 

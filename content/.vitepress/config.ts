@@ -30,6 +30,7 @@ export default {
       md.use(groupIconMdPlugin);
       md.use(multimd_table_plugin, {
         headerless: true,
+        multiline: true,
       });
     },
 
@@ -40,7 +41,7 @@ export default {
   },
 
   themeConfig: {
-    logo: '/favicon-96x96.png',
+    // logo: '/favicon-96x96.png',
 
     // Last updated date in footer, formatted as "3 Jan 2026"
     lastUpdated: { formatOptions: {
@@ -72,81 +73,142 @@ export default {
     sidebar: {
       '/ti-84-asm/dev-guide/': [
         { text: 'Introduction', link: '/ti-84-asm/dev-guide/introduction/' },
+        { text: 'Architecture', link: '/ti-84-asm/dev-guide/architecture' },
         {
-          text: '2. TI-83 Plus Specific Information',
+          text: 'Hardware Layer',
+          link: '/ti-84-asm/dev-guide/hardware-layer',
           collapsed: false,
           items: [
-            { text: 'Architecture', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/architecture' },
-            { text: 'Hardware Layer', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/hardware-layer' },
-            { text: 'Z80 RAM Structure', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/z80-ram-structure' },
-            { text: 'Flash ROM Structure', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/flash-rom-structure' },
-            { text: 'System Development Environment', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/system-development-environment' },
-            { text: 'System Flags', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/system-flags' },
-            { text: 'OP1 through OP6 RAM Registers', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/op1-through-op6-ram-registers' },
-            { text: 'Safe RAM Locations for Application Use', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/safe-ram-locations' },
-            { text: 'System Variables Area', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/system-variables-area' },
-            { text: 'User RAM', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/user-ram' },
-            { text: 'Variable Naming Conventions', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/variable-naming-conventions' },
-            { text: 'Accessing User Variables Stored In RAM — (Unarchived)', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/accessing-user-variables' },
-            { text: 'Creating Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/creating-variables' },
-            { text: 'Storing to Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/storing-to-variables' },
-            { text: 'Recalling Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/recalling-variables' },
-            { text: 'Deleting Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/deleting-variables' },
-            { text: 'Archiving and Unarchiving', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/archiving-and-unarchiving' },
-            { text: 'Manipulation Routines', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/manipulation-routines' },
-            { text: 'Resizing AppVar, Program, and Equation Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/resizing-appvar-program-equation' },
-            { text: 'Symbol Table Structure', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/symbol-table-structure' },
-            { text: 'Floating Point Stack (FPS)', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/floating-point-stack' },
-            { text: 'FPS System Routines', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/fps-system-routines' },
-            { text: 'Keyboard', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/keyboard' },
-            { text: 'Use the system key read routine, GetKey', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/keyboard-getkey' },
-            { text: 'Display', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/display' },
-            { text: 'Formatting Numeric Values for Display', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/display-format-and-driver' },
-            { text: 'Reading the Display Driver After Setting X or Y Coordinates', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/display-reading-and-contrast' },
-            { text: 'Graphing and Drawing — What’s the difference?', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/graphing-and-drawing' },
-            { text: 'Graphing Routine Specifics', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/graphing-routine-specifics' },
-            { text: 'Run (Busy) Indicator', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/run-busy-indicator' },
-            { text: 'APD (Automatic Power Down)', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/apd-automatic-power-down' },
-            { text: 'Link Port', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/link-port' },
-            { text: 'Error Handlers', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/error-handlers' },
-            { text: 'Nested Error Handlers', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/nested-error-handlers' },
-            { text: 'Floating-Point Math', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/floating-point-math' },
-            { text: 'Miscellaneous Math Functions', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/miscellaneous-math-functions' },
-            { text: 'Complex Math', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/complex-math' },
-            { text: 'Other Math Functions', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/other-math-functions' },
-            { text: 'Function Evaluation', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/function-evaluation' },
-            { text: 'Temporary Variables', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/temporary-variables' },
-            { text: 'Working with TI Language Localization Applications', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/language-localization' },
-            { text: 'Entering and Exiting an Application Properly', link: '/ti-84-asm/dev-guide/ti-83-plus-specific-information/entering-and-exiting' },
+            { text: 'Z80 RAM Structure', link: '/ti-84-asm/dev-guide/z80-ram-structure' },
+            { text: 'Flash ROM Structure', link: '/ti-84-asm/dev-guide/flash-rom-structure' },
+            {
+              text: 'System Development Environment',
+              link: '/ti-84-asm/dev-guide/system-development-environment',
+              collapsed: true,
+              items: [
+                {
+                  text: 'System RAM Areas',
+                  link: '/ti-84-asm/dev-guide/system-flags',
+                  collapsed: true,
+                  items: [
+                    { text: 'OP1 through OP6 RAM Registers', link: '/ti-84-asm/dev-guide/op1-through-op6-ram-registers' },
+                    { text: 'Safe RAM Locations for Application Use', link: '/ti-84-asm/dev-guide/safe-ram-locations' },
+                  ]
+                },
+                { text: 'System Variables Area', link: '/ti-84-asm/dev-guide/system-variables-area' },
+                {
+                  text: 'User RAM',
+                  link: '/ti-84-asm/dev-guide/user-ram',
+                  collapsed: true,
+                  items: [
+                    { text: 'Variable Data Structures', link: '/ti-84-asm/dev-guide/user-ram' },
+                    { text: 'Variable Naming Conventions', link: '/ti-84-asm/dev-guide/variable-naming-conventions' },
+                    { text: 'Accessing User Variables Stored In RAM — (Unarchived)', link: '/ti-84-asm/dev-guide/accessing-user-variables' },
+                    { text: 'Creating Variables', link: '/ti-84-asm/dev-guide/creating-variables' },
+                    { text: 'Storing to Variables', link: '/ti-84-asm/dev-guide/storing-to-variables' },
+                    { text: 'Recalling Variables', link: '/ti-84-asm/dev-guide/recalling-variables' },
+                    { text: 'Deleting Variables', link: '/ti-84-asm/dev-guide/deleting-variables' },
+                    { text: 'Archiving and Unarchiving', link: '/ti-84-asm/dev-guide/archiving-and-unarchiving' },
+                    { text: 'Manipulation Routines', link: '/ti-84-asm/dev-guide/manipulation-routines' },
+                    { text: 'Resizing AppVar, Program, and Equation Variables', link: '/ti-84-asm/dev-guide/resizing-appvar-program-equation' },
+                  ]
+                },
+                { text: 'Symbol Table Structure', link: '/ti-84-asm/dev-guide/symbol-table-structure' },
+                {
+                  text: 'Floating Point Stack (FPS)',
+                  link: '/ti-84-asm/dev-guide/floating-point-stack',
+                  collapsed: true,
+                  items: [
+                    { text: 'FPS System Routines', link: '/ti-84-asm/dev-guide/fps-system-routines' },
+                  ]
+                },
+              ]
+            },
           ]
         },
         {
-          text: '3. Application Development Process',
+          text: 'Drivers Layer',
+        //   link: '/ti-84-asm/dev-guide/keyboard',
           collapsed: false,
           items: [
-            { text: 'Application Development Process', link: '/ti-84-asm/dev-guide/application-development-process/programming-layer' },
+            {
+              text: 'Keyboard',
+              link: '/ti-84-asm/dev-guide/keyboard',
+            },
+            {
+              text: 'Display',
+              link: '/ti-84-asm/dev-guide/display',
+              collapsed: true,
+              items: [
+                { text: 'Formatting Numeric Values for Display', link: '/ti-84-asm/dev-guide/display-format-and-driver' },
+                { text: 'Reading the Display Driver After Setting X or Y Coordinates', link: '/ti-84-asm/dev-guide/display-reading-and-contrast' },
+              ]
+            },
+            {
+              text: 'Graphing and Drawing — What’s the difference?',
+              link: '/ti-84-asm/dev-guide/graphing-and-drawing',
+              collapsed: true,
+              items: [
+                { text: 'Graphing Routine Specifics', link: '/ti-84-asm/dev-guide/graphing-routine-specifics' },
+              ]
+            },
+            { text: 'Run (Busy) Indicator', link: '/ti-84-asm/dev-guide/run-busy-indicator' },
+            { text: 'APD (Automatic Power Down)', link: '/ti-84-asm/dev-guide/apd-automatic-power-down' },
+            { text: 'Link Port', link: '/ti-84-asm/dev-guide/link-port' },
+          ]
+        },
+        {
+          text: 'Tools and Utilities Layer',
+          link: '/ti-84-asm/dev-guide/error-handlers',
+          collapsed: false,
+          items: [
+            { text: 'Error Handlers', link: '/ti-84-asm/dev-guide/error-handlers' },
+            { text: 'Nested Error Handlers', link: '/ti-84-asm/dev-guide/nested-error-handlers' },
+            { text: 'Floating-Point Math', link: '/ti-84-asm/dev-guide/floating-point-math' },
+            { text: 'Miscellaneous Math Functions', link: '/ti-84-asm/dev-guide/miscellaneous-math-functions' },
+            { text: 'Complex Math', link: '/ti-84-asm/dev-guide/complex-math' },
+            { text: 'Other Math Functions', link: '/ti-84-asm/dev-guide/other-math-functions' },
+            { text: 'Function Evaluation', link: '/ti-84-asm/dev-guide/function-evaluation' },
+            { text: 'Temporary Variables', link: '/ti-84-asm/dev-guide/temporary-variables' },
+            { text: 'Working with TI Language Localization Applications', link: '/ti-84-asm/dev-guide/language-localization' },
+            { text: 'Entering and Exiting an Application Properly', link: '/ti-84-asm/dev-guide/entering-and-exiting' },
+          ]
+        },
+        {
+          text: 'Application Development Process',
+          link: '/ti-84-asm/dev-guide/application-development-process/programming-layer',
+          collapsed: false,
+          items: [
             { text: 'Creating an Application for Debugging — One-Page and Multi-Page Apps', link: '/ti-84-asm/dev-guide/application-development-process/hello-application' },
             { text: 'Creating a Multiple Page Application', link: '/ti-84-asm/dev-guide/application-development-process/creating-multiple-page-application' },
+            { text: 'Creating a Zilog Developer Studio Project', link: '/ti-84-asm/dev-guide/application-development-process/creating-zilog-developer-studio-project' },
             { text: 'Loading the Application into the Simulator', link: '/ti-84-asm/dev-guide/application-development-process/loading-the-application' },
             { text: 'Debugging the Application', link: '/ti-84-asm/dev-guide/application-development-process/debugging-the-application' },
             { text: 'Signing the Application', link: '/ti-84-asm/dev-guide/application-development-process/signing-and-downloading' },
           ]
         },
         {
-          text: '4. Development Tools',
+          text: 'Development Tools',
+          link: '/ti-84-asm/dev-guide/development-tools/development-tools',
           collapsed: false,
           items: [
-            { text: 'Development Tools', link: '/ti-84-asm/dev-guide/development-tools/development-tools' },
-            { text: 'Getting Started', link: '/ti-84-asm/dev-guide/development-tools/getting-started' },
-            { text: 'Breakpoints', link: '/ti-84-asm/dev-guide/development-tools/breakpoints' },
-            { text: 'CPU View Window', link: '/ti-84-asm/dev-guide/development-tools/cpu-view-window' },
-            { text: 'Disassembly View Window', link: '/ti-84-asm/dev-guide/development-tools/disassembly-and-flash' },
-            { text: 'RAM View Window', link: '/ti-84-asm/dev-guide/development-tools/ram-view-and-monitor' },
-            { text: 'Memory Map Window', link: '/ti-84-asm/dev-guide/development-tools/memory-map-and-calculator' },
-            { text: 'Symbol Table', link: '/ti-84-asm/dev-guide/development-tools/symbol-table-and-trace-log' },
-            { text: 'IO Buffer Window', link: '/ti-84-asm/dev-guide/development-tools/io-buffer-and-op-table' },
-            { text: 'Loading Applications and RAM Files', link: '/ti-84-asm/dev-guide/development-tools/loading-apps-and-link' },
-            { text: 'Key Press Recording and Playback', link: '/ti-84-asm/dev-guide/development-tools/keypress-and-support' },
+            {
+              text: 'TI Software Simulator and Debugger',
+              link: '/ti-84-asm/dev-guide/development-tools/ti-software-simulator-and-debugger',
+              collapsed: false,
+              items: [
+                { text: 'Getting Started', link: '/ti-84-asm/dev-guide/development-tools/getting-started' },
+                { text: 'Breakpoints', link: '/ti-84-asm/dev-guide/development-tools/breakpoints' },
+                { text: 'CPU View Window', link: '/ti-84-asm/dev-guide/development-tools/cpu-view-window' },
+                { text: 'Disassembly View Window', link: '/ti-84-asm/dev-guide/development-tools/disassembly-and-flash' },
+                { text: 'RAM View Window', link: '/ti-84-asm/dev-guide/development-tools/ram-view-and-monitor' },
+                { text: 'Memory Map Window', link: '/ti-84-asm/dev-guide/development-tools/memory-map-and-calculator' },
+                { text: 'Symbol Table', link: '/ti-84-asm/dev-guide/development-tools/symbol-table-and-trace-log' },
+                { text: 'IO Buffer Window', link: '/ti-84-asm/dev-guide/development-tools/io-buffer-and-op-table' },
+                { text: 'Loading Applications and RAM Files', link: '/ti-84-asm/dev-guide/development-tools/loading-apps-and-link' },
+                { text: 'Key Press Recording and Playback', link: '/ti-84-asm/dev-guide/development-tools/keypress-and-support' },
+              ]
+            },
           ]
         },
         { text: 'Glossary', link: '/ti-84-asm/dev-guide/glossary' },

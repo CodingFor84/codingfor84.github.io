@@ -29,17 +29,16 @@ possibleTypos:
 
 There are system routines that can be used to store to the entire contents of a variable’s data structure.
 
-These routines store a real or complex variable to `N`, `X`, `Y`, `R`, `T`, `θ`.
-
-|-|
-| **`StoN`** |
-| **`StoX`** |
-| **`StoY`** |
-| **`StoR`** |
-| **`StoT`** |
-| **`StoTheta`** |
-| **`StoAns`** stores any numeric, equation or string to `Ans` |
-| **`StoOther`** stores to any numeric, equation or string variable |
+| Routine | Description |
+|-|-|
+| **`StoN`** | Stores real/complex variable to `N` |
+| **`StoX`** | Stores real/complex variable to `X` |
+| **`StoY`** | Stores real/complex variable to `Y` |
+| **`StoR`** | Stores real/complex variable to `R` |
+| **`StoT`** | Stores real/complex variable to `T` |
+| **`StoTheta`** | Stores real/complex variable to `θ` |
+| **`StoAns`** | Stores any numeric, equation or string to `Ans` |
+| **`StoOther`** | Stores to any numeric, equation or string variable |
 
 Attributes of these routines include:
 

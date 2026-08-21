@@ -32,7 +32,7 @@ User RAM (see Fig. 2.4) is used to store the data structures of variables that a
 
 The following sections contain an overall description of TI-83 Plus variable naming conventions, data structures, creation, and accessing.
 
-## Variable Data Structures
+# Variable Data Structures
 
 ## Numeric Based Data Types
 

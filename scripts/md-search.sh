@@ -22,7 +22,7 @@
 #   ./scripts/md-search.sh "Free RAM"
 #
 #   # With context, in a specific file or subtree
-#   ./scripts/md-search.sh -C 3 "Table 2.1" content/ti-84-asm/dev-guide/ti-83-plus-specific-information/
+#   ./scripts/md-search.sh -C 3 "Table 2.1" content/ti-84-asm/dev-guide/
 #
 #   # Case sensitive, only in .md files under content/
 #   ./scripts/md-search.sh -s "architecture" content/

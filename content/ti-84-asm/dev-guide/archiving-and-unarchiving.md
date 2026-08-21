@@ -149,9 +149,6 @@ Variable data residing in the archive can be accessed without unarchiving the da
     |-|-|
     | **`LoadCIndPaged`** | Copies a byte from the archive to `C` |
     | | `C` = byte from archive <br> `B`, `HL` = intact |
-
-
-    |-|-|
     | **`LoadDEIndPaged`** | Copies two bytes from the archive to `DE` |
     | | `E` = first byte read <br> `D` = second byte read <br> `B`, `HL` = location of the second byte, crossing a ROM page boundary is handled |
 

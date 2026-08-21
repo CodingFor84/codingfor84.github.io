@@ -53,9 +53,17 @@ const pageName = computed(() =>
           </main>
           <VPDocFooter>
             <template #doc-footer-before>
+
+                <!-- TIOS Source Ref -->
                 <div class="source" v-if="useRoute().path.startsWith('/tios-system/')">
-                    Source: <a href="/pdf/83psysroutines.pdf">TI−83 Plus Developer Guide: System Routines</a> <small>(v3 Jan 2002)</small>
+                    Source: <a href="/pdf/83psysroutines.pdf">TI−83 Plus Developer Guide: System Routines</a> <small>(v3, Jan 2002)</small>
                 </div>
+
+                <!-- SDK83p Source Ref -->
+                <div class="source" v-if="useRoute().path.startsWith('/ti-84-asm/dev-guide')">
+                    Source: <a href="/pdf/sdk83p.pdf">Texas Instruments TI−83 Plus Developer Guide v3</a> <small>(May 2002)</small>
+                </div>
+
                 <slot name="doc-footer-before" />
             </template>
           </VPDocFooter>

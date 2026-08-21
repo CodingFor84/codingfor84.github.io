@@ -4,26 +4,19 @@ chapterNumber: 3
 breadcrumb:
   - "TI83+ Assembly"
 source: sdk83pguide.pdf
-pdfPages: "137-141"
-printedPages: "125-129"
+pdfPages: "137-139"
+printedPages: "125-127"
 section: Creating a Multiple Page Application
-pageCoverage: "137 from heading Creating a Multiple Page Application; 138-140 full; 141 until heading Loading the Application into the Simulator"
+pageCoverage: "137 from heading Creating a Multiple Page Application; 138 full; 139 until heading Creating a Zilog Developer Studio Project"
 flags:
   - "PDF 137 leftover Reading a Key Press and Exiting an Application omitted (Hello application)"
-  - "PDF 141 leftover Loading the Application into the Simulator omitted (truncated proving-slice heading; not converted here)"
+  - "PDF 139 leftover Creating a Zilog Developer Studio Project omitted (own page)"
   - "dump_table_grid found no boxed tables on 136-141 (header/footer rules only)"
-  - "pdfimages -list empty on 137-140; page 141 bitmap is the Loading screenshot, not this file"
+  - "pdfimages -list empty on 137-139"
   - "DW / DB entry form is Arial hanging name|meaning (not Courier); shipped as a headerless two-column Markdown table"
-  - "Zilog heading is small-caps in the PDF; shipped in title case"
-  - "Creating the Project is teal (same face as Building the Application); Adding Files / Project Settings are indented gold under it"
-  - "Field assignment lines and the Rebuild All output are Arial, not Courier; shipped as list-item continuations, not asm fences"
-  - "Stray bold spaces after New Project and before the step-5 period dropped (Distiller)"
-  - "settings.md progress / page-coverage were not updated (explicit instruction)"
-  - "content/.vitepress/config.ts sidebar not updated (explicit instruction)"
 possibleTypos:
   - "Texas Instruments has provide"
   - "the call must be made as follow"
-  - "<install directory\\Demo"
 ---
 
 # Creating a Multiple Page Application
@@ -87,46 +80,3 @@ will not work at all.
 When an on-page call, a call to a routine that exists on the same application page as the point of the call, is made, the normal call opcode should be used. `B_CALL` and `B_JUMP` should not be used in this case.
 
 Texas Instruments has provide the AppHeader utility to aid in the creation of multiple page applications. You can download the AppHeader utility and User’s Guide from http://education.ti.com/developers.
-
-## Creating a Zilog Developer Studio Project
-
-Let us go through the use of the Zilog Developer Studio software to build the Hello application presented earlier in this chapter.
-
-### Creating the Project
-
-1. Copy the files from `<install directory\Demo` to `C:\mydemo` directory
-2. Start Zilog Developer Studio
-3. Select File, and then New Project
-4. In the New Project dialog box, set the following fields to the specified values:
-   Selection by = Family
-   Master = Z180
-   Project Target = Z80180
-   Project Name = `C:\mydemo\mydemo.zws`
-
-#### Adding Files to the Project
-
-1. Select Project, then Add to project, and then Files…
-2. In the Insert files into project dialog box double click on `hello.asm`.
-
-#### Project Settings
-
-1. Select Project, then Settings, and then Linker.
-2. In the Linker Options dialog box select the Ranges tab.
-3. Click on the New… button.
-4. In the New Section Range dialog box set the following fields to the specified values:
-   Bounds = Length
-   Radix = Hexadecimal
-   Section Name = `.text`
-   Start Address = `4000`
-   Length = `4000`
-5. Click OK then click Apply then click OK.
-
-## Building the Application
-
-1. Select Build, and then Rebuild All.
-2. The following text should appear in the output window:
-   Building…
-   hello.asm
-   hello.o — 0 error(s), 0 warning(s)
-   Linking…
-   mydemo.ld — 0 error(s), 0 warning(s)

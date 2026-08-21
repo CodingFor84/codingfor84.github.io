@@ -72,9 +72,6 @@ This section addresses the first method, and the following section deals with th
 
   |-|-|
   | Inputs: | `OP1` = variable name to create. <br> `HL` = Number of bytes, number of elements or a dimension for some. <br> See the System Routine Documentation for exact inputs for each routine. |
-
-
-  |-|-|
   | Outputs: | Possible memory error, see above. <br> `OP4` = variable name created with its sign byte set to the correct data type <br> `OP1` = random <br> `DE` = pointer to data structure <br> `HL` = pointer to Symbol Table entry |
 
   For example, create a real list `CAT` with one element and initialize that element to a value of five. Return `CA` = 0 if the variable is created, else `CA` = 1 if there is not enough memory.

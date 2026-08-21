@@ -34,13 +34,12 @@ See the Error Handling section in this chapter for further information.
 
 |-|-|
 | **`ParseInp`** | executes an equation or program stored in a variable. |
-
-- Inputs: `OP1` equals the name of equation to parse
-- Outputs: `OP1` equals the result if no error was reported. The output can be any numeric data type including strings. If the result returned from the parser is:
-  - `RealObj` then `OP1` equals the result — a floating-point number.
-  - `CplxObj` then `OP1`/`OP2` equals the result — two floating-points numbers.
-  - `ListObj`, `CListObj`, `MatObj`, or `StrngObj` then the name of a variable that contains the result data is returned in `OP1`, a temporary system variable. Use of temporary variables returned by the parser will be explained later in this section.
-- The parser can create temporary variables even if a temporary variable is not returned as the result.
+| Inputs: | `OP1` equals the name of equation to parse
+| Outputs: | `OP1` equals the result if no error was reported. The output can be any numeric data type including strings. If the result returned from the parser is: \
+| | - `RealObj` then `OP1` equals the result — a floating-point number. | \
+| | - `CplxObj` then `OP1`/`OP2` equals the result — two floating-points numbers. \
+| | - `ListObj`, `CListObj`, `MatObj`, or `StrngObj` then the name of a variable that contains the result data is returned in `OP1`, a temporary system variable. Use of temporary variables returned by the parser will be explained later in this section. \
+| | - The parser can create temporary variables even if a temporary variable is not returned as the result.
 
 For example, parse the graph equation `Y1` and store the answer in `Y`. Install an error handler around the parsing and the storing routine to catch any errors. RET `CA` = 0 if OK, else ret `CA` = 1.
 

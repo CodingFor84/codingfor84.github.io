@@ -12,13 +12,13 @@ This file is the extra rules for **this repo**. The process and the general rule
 - PDF-specific settings + document map: `source-material/verbatim-extracts/<pdf-stem>/settings.md`
 - Waiting-room images: `source-material/verbatim-extracts/<pdf-stem>/images/`
 - One Markdown file per section. No new dumps in `source-material/others/`.
-- **Publish (ticket 23):** waiting room, then move. After a section is accepted for the live site, the page lives under `content/` and that is the only maintained copy. For `sdk83pguide`, publish to `content/ti-84-asm/dev-guide/<chapter>/` with images in that chapter’s `images/` folder. Preview on the live VitePress route, not `content/temp/`.
+- **Publish ([ticket 23](../issues/dev-guide/issues/23-verbatim-extract-publish-path.md)):** waiting room, then move. After a section is accepted for the live site, the page lives under `content/` and that is the only maintained copy. For `sdk83pguide`, publish to `content/ti-84-asm/dev-guide/<chapter>/` with images in that chapter’s `images/` folder. Preview on the live VitePress route, not `content/temp/`.
 - **Sidebar:** every live page under `content/` needs a matching item in `content/.vitepress/config.ts` in the same write. Put it in PDF order under the right chapter group (`'/ti-84-asm/dev-guide/'`). A page with no sidebar link is missing from the menu and is easy to miss in preview. Do this even if an earlier slice said not to touch `config.ts` — that skip is only for `settings.md` when the human names that file. A new live page still needs the menu row. Do not add a sidebar link for a file that does not exist yet.
 - Do not keep a second rewritten book. Official SDK pages stay verbatim.
 
 For `sdk83pguide.pdf`, read `source-material/verbatim-extracts/sdk83pguide/settings.md` before you extract.
 
-This repo’s `scripts/pdf-*.sh` wrappers are optional. Fate of those scripts is ticket 21.
+This repo’s `scripts/pdf-*.sh` wrappers are optional. Fate of those scripts is [ticket 21](../issues/dev-guide/issues/21-leftover-sdk-conversion-scripts.md).
 
 ## This repo’s extra rules
 
