@@ -81,9 +81,8 @@ Start of Entry
 <td>T</td>
 </tr>
 </tbody>
+<caption>Table 2.13: Program, AppVar, Group</caption>
 </table>
-
-**Table 2.13: Program, AppVar, Group**
 
 ### Lists
 
@@ -122,9 +121,8 @@ Start of Entry
 <td>T</td>
 </tr>
 </tbody>
+<caption>Table 2.14: Lists</caption>
 </table>
-
-**Table 2.14: Lists**
 
 ### Real, Cplx, Mat, EQU, GDB, Pict
 
@@ -157,9 +155,8 @@ Start of Entry
 <td>T</td>
 </tr>
 </tbody>
+<caption>Table 2.15: Real, Cplx, Mat, EQU, GDB, Pict</caption>
 </table>
-
-**Table 2.15: Real, Cplx, Mat, EQU, GDB, Pict**
 
 - T = object type where:
 
@@ -237,9 +234,8 @@ Start of Entry
     <td>EquObj</td>
     </tr>
     </tbody>
+    <caption>Table 2.16: Formula Example</caption>
     </table>
-
-    **Table 2.16: Formula Example**
 
 - Variable names — See Naming Conventions.
 

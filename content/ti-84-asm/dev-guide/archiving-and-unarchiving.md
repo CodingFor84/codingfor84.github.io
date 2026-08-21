@@ -127,9 +127,8 @@ Variable data residing in the archive can be accessed without unarchiving the da
   <td colspan="5">Increasing addresses --------&gt;</td>
   </tr>
   </tbody>
+  <caption>Table 2.11: Format of Archive Stored Variables</caption>
   </table>
-
-  **Table 2.11: Format of Archive Stored Variables**
 
   Archived data for a single variable can cross ROM page boundaries. System routines to read from the archive are provided to make this cross boundary situation transparent to applications.
 
@@ -240,9 +239,8 @@ Variable data residing in the archive can be accessed without unarchiving the da
     <td colspan="5">Increasing addresses --------&gt;</td>
     </tr>
     </tbody>
+    <caption>Table 2.12: Format of Archive Stored Variables</caption>
     </table>
-
-    **Table 2.12: Format of Archive Stored Variables**
 
     ```asm
         LD      HL,MyAppVar

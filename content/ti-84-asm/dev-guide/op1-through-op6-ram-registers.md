@@ -37,7 +37,7 @@ Each of these OP registers is 11 bytes in length; they are allocated in contiguo
 | `OP5` | 11 bytes |
 | `OP6` | 11 bytes |
 
-**Table 2.2: OP Registers**
+[Table 2.2: OP Registers]
 
 The size of these registers was determined by the size of the TI-83 Plus floating-point number format and by the maximum size (nine bytes) of a variable name. The 10th and 11th bytes in each register are used by the floating-point math routines for extra precision.
 
@@ -50,14 +50,14 @@ Below are the Utility routines that manipulate the OP registers. See the System 
 | `OP1ToOP5` | `OP2ToOP5` | `OP3ToOP5` | `OP4ToOP5` | `OP5ToOP4` |  |
 | `OP1ToOP6` | `OP2ToOP6` |  | `OP4ToOP6` | `OP5ToOP6` |  |
 
-**Table 2.3: Transfer one OP register to another (11 byte operation)**
+[Table 2.3: Transfer one OP register to another (11 byte operation)]
 
 
 |-|-|-|-|-|
 | `OP1ExOP2` | `OP1ExOP3` | `OP1ExOP4` | `OP1ExOP5` | `OP1ExOP6` |
 | `OP2ExOP4` | `OP2ExOP5` | `OP2ExOP6` | `OP5ExOP6` |  |
 
-**Table 2.4: Exchange one OP register with another (11 byte operation)**
+[Table 2.4: Exchange one OP register with another (11 byte operation)]
 
 
 |-|-|-|-|-|
@@ -67,7 +67,7 @@ Below are the Utility routines that manipulate the OP registers. See the System 
 | `OP1Set3` | `OP2Set2` | `OP2Set60` | `OP3Set1` | `OP5Set0` |
 | `SetXXOP1` | `SetXXOP2` | `SetXXXXOP2` |  |  |
 
-**Table 2.5: Load a floating-point value into an OP register (9 byte operation)**
+[Table 2.5: Load a floating-point value into an OP register (9 byte operation)]
 
 
 |-|-|-|-|-|
@@ -75,12 +75,12 @@ Below are the Utility routines that manipulate the OP registers. See the System 
 | `CkOP2FPO` | `CkOP2Pos` | `CkOP2Real` | `ClrOP1S` | `ClrOP2S` |
 | `InvOP1S` | `InvOP2S` | `CpOP1OP2` | `ConvOP1` |  |
 
-**Table 2.6: Miscellaneous floating-point utility routines in OP registers**
+[Table 2.6: Miscellaneous floating-point utility routines in OP registers]
 
 
 |-|-|-|-|
 | `ZeroOP1` | `ZeroOP2` | `ZeroOP3` | `ZeroOP` |
 
-**Table 2.7: Set an OP register to all zeros (11 byte operation)**
+[Table 2.7: Set an OP register to all zeros (11 byte operation)]
 
 The OP registers are also used as inputs and outputs for floating-point and complex number math. See Floating Point and Complex Math sections.

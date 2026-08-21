@@ -39,7 +39,7 @@ Many of the TI-83 Plus system routines will use the `FPS` for argument passing a
 
 ![Fig. 2.7: TI-83 Plus System RAM](images/fig-2-7-ti-83-plus-system-ram.png)
 
-**Fig. 2.7: TI-83 Plus System RAM**
+**Fig. 2.7:** TI-83 Plus System RAM {.caption}
 
 ## Naming Convention
 

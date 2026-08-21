@@ -52,7 +52,7 @@ The following is information on the floating-point, complex number, and other ma
 | `AbsO1PAbsO2` | <code>&#124;OP1&#124;</code> plus <code>&#124;OP2&#124;</code> |
 | `Factorial` | (`OP1`)! |
 
-**Table 2.17: Floating-Point Basic Math Functions**
+[Table 2.17: Floating-Point Basic Math Functions]
 
 
 | Routine | Function |
@@ -76,7 +76,7 @@ The following is information on the floating-point, complex number, and other ma
 | `ACosH` | inv CosH(`OP1`) |
 | `ATanH` | inv TanH(`OP1`) |
 
-**Table 2.18: Trigonometric and Hyperbolic Functions**
+[Table 2.18: Trigonometric and Hyperbolic Functions]
 
 
 | Routine | Function |
@@ -89,7 +89,7 @@ The following is information on the floating-point, complex number, and other ma
 | `LnX` | ln(`OP1`) |
 | `LogX` | log(`OP1`) |
 
-**Table 2.19: Floating-Point Power and Logarithmic Math Functions**
+[Table 2.19: Floating-Point Power and Logarithmic Math Functions]
 
 
 | Routine | Function |
@@ -108,4 +108,4 @@ The following is information on the floating-point, complex number, and other ma
 | `Random` | generate random floating-point number |
 | `RandInt` | Generate a random integer between `OP1` and `OP2` |
 
-**Table 2.20: Floating-Point Miscellaneous Math Functions**
+[Table 2.20: Floating-Point Miscellaneous Math Functions]

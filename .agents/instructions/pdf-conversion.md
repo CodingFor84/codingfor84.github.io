@@ -33,7 +33,29 @@ This repo’s `scripts/pdf-*.sh` wrappers are optional. Fate of those scripts is
 ```
 - Headerless two-column lists (name | meaning) use the multimd headerless form (`-|-`). Use this whenever the PDF hangs a short label next to a longer meaning — routine names, `Inputs:` / `Outputs:`, `B` register = …, type lists — even if there are no drawn rules. Ask if a header would invent a column the PDF does not have.
 - **List indent** follows the skill’s **text column** rule. Find the column of this item’s first word. A top-level `- Item` is column 2. A nested `  - Item` is column 4. A top-level `1. Item` is column 3. A nested numbered item is further in. Prose, tables, notes, fences, and figures under an item start at **that item’s** text column. Extra spaces past that column become a code block.
-- **Drawn figures** (this guide’s RAM maps, and the same style in the Guidebooks) go to SVG with the skill’s `crop_figure.py`. Do not leave them as a full-page render. The helper already paints a white background — do not add a VitePress-only CSS rule for that. The SVG crop includes the `Fig. N:` caption. Link the image only; do not add a `**Fig. N:**` line under it.
+- **Drawn figures** (this guide’s RAM maps, and the same style in the Guidebooks) go to SVG with the skill’s `crop_figure.py`. Do not leave them as a full-page render. The helper already paints a white background — do not add a VitePress-only CSS rule for that.
+- **Table captions.** Keep the same indent as the table.
+
+  **Markdown tables** use the `markdown-it-multimd-table` form: square brackets on their own line immediately after the table.
+
+  ```
+  [Table 2.1: System Flags]
+  ```
+
+  **HTML `<table>`** captions sit just before the closing `</table>` tag. Use `<caption>…</caption>`. Do not use the square-bracket form.
+
+  ```
+    <caption>Table 2.11: Format of Archive Stored Variables</caption>
+    </table>
+  ```
+
+- **Figure captions.** When the caption is page text (not already in the image), put it on a separate paragraph directly below the figure. Keep the same indent as the image. `Fig. N:`, then the title, then `{.caption}` at the end of that same line.
+
+  ```
+  Fig. 2.9: Home Screen Display Mapping {.caption}
+  ```
+
+  If an already-shipped crop still includes the `Fig. N:` line, do not add a second markdown caption. Debugger screenshots with no `Fig. N` caption stay without one.
 - **Debugger / calculator screenshots** from `pdfimages` may sit on a wide white Word canvas (this guide: 528 px on PDF 142–143). Trim flush with the window chrome (`crop_figure.py --trim`, no extra pad). That empty field is in the original embed.
 - **Code fences in a list** use two layers (see the skill). Backticks sit at the item’s text column. Inside the fence, labels stay in column 1 of the code and opcodes stay at 4 spaces. A flush-left fence ends the list.
 - **VitePress tables.** Do not put Markdown (`**bold**`, backticks, lists, fences) inside an HTML `<table>` — VitePress will not render it. Prefer a **Markdown table** when the grid is simple (no colspan/rowspan). HTML that VitePress already allows (`<br>`, `<kbd>`, `<code>`, `<pre>`) is fine inside Markdown table cells. Use `<br>` for a hard line break the PDF is forcing. If a cell needs a short listing, use `<pre><code>` in that cell. Use an HTML `<table>` only for true colspan/rowspan byte-maps; then format every cell with HTML (`<strong>`, `<code>`, `<br>`), never Markdown.

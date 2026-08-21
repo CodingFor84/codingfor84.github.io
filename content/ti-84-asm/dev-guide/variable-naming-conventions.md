@@ -55,9 +55,9 @@ The general format of variable names is illustrated here using `OP1`.
 <td colspan="8">Variable Name</td>
 </tr>
 </tbody>
+<caption>Table 2.10: Variable Name Format</caption>
 </table>
 
-**Table 2.10: Variable Name Format**
 
 `T` = object type where:
 

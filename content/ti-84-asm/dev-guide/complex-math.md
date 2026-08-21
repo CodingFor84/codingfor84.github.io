@@ -43,7 +43,7 @@ possibleTypos: []
 | `CMltByReal` | `OP1`/`OP2` times `OP3` |
 | `CDivByReal` | `OP1`/`OP2` divided by `OP3` |
 
-**Table 2.21: Complex Math Basic Math Functions**
+[Table 2.21: Complex Math Basic Math Functions]
 
 
 | Routine | Function |
@@ -55,7 +55,7 @@ possibleTypos: []
 | `CLN` | LN(`OP1`/`OP2`) |
 | `CLog` | log(`OP1`/`OP2`) |
 
-**Table 2.22: Complex Math Power and Logarithmic Math Functions**
+[Table 2.22: Complex Math Power and Logarithmic Math Functions]
 
 
 | Routine | Function |
@@ -71,4 +71,4 @@ possibleTypos: []
 | `ATan2` | `OP1` — ATan2(`OP1`/`OP2`) where `OP1` = imaginary part, `OP2` = real part of complex |
 | `ATan2Rad` | Same as `ATan2` except force results to radian mode |
 
-**Table 2.23: Complex Math Miscellaneous Math Functions**
+[Table 2.23: Complex Math Miscellaneous Math Functions]

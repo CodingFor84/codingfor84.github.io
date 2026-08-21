@@ -42,7 +42,7 @@ This repository aims to be a detailed, in-depth documentation website, built in 
 - Preserve the existing site structure and navigation conventions in `content/.vitepress/config.ts`.
 - When adding new pages, keep them under the appropriate section directory and add a sidebar item in `content/.vitepress/config.ts` in the same write (PDF order, matching the nested **dev guide** sidebar). A live page with no sidebar row is missing from the menu.
 - Use `markdown-it-multimd-table` and the existing custom icon plugins where appropriate; do not replace them without confirming the effect on site rendering.
-- The `markdown-it-multimd-table` plugin is used for enhanced table formatting, such as headerless tables and cell merging with `||` syntax. Use this syntax for tables that require it.
+- The `markdown-it-multimd-table` plugin is used for enhanced table formatting, such as headerless tables and cell merging with `||` syntax. Use this syntax for tables that require it. (Perhaps we should have a guide for this.)
 - Avoid changing the original `source-material/` files unless the user specifically asks to update reference text conversions.
 - Keep fenced assembly/code examples raw. Do not add inline Markdown formatting inside a fenced code block.
 

@@ -49,7 +49,7 @@ Temporary variables are assigned unique names at the time that they are created.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `ListObj`<br>`01h` | `$`<br>`24h` | <br>`04h` | <br>`00h` | ? | ? | ? | ? | ? |
 
-**Table 2.24: Temporary Variables Example**
+[Table 2.24: Temporary Variables Example]
 
 `(pTempCnt)` is a two-byte counter in RAM that the system uses to generate the next temporary variable. This allows for up to 64K unique temporary variables.
 

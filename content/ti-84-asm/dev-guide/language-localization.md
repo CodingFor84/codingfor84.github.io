@@ -44,7 +44,7 @@ The values are store in RAM locations `localLanguage` and `localLanguage+1`.
 | Spanish | `LANG_SPANISH` | `SUBLANG_SPANISH` |
 | Swedish | `LANG_SWEDISH` | `SUBLANG_NEUTRAL` |
 
-**Table 2.25: Language Table**
+[Table 2.25: Language Table]
 
 For example, check if the current language is Spanish:
 

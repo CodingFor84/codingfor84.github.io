@@ -101,7 +101,7 @@ Table 2.8 lists each system variable, its RAM address equate, and the token valu
 | `C/Y` | `fin_CY` | `FINCYt` |
 | `P/Y` | `fin_PY` | `FINPYt` |
 
-**Table 2.8: Variable Name, RAM Equate, and SysTok Value**
+[Table 2.8: Variable Name, RAM Equate, and SysTok Value]
 
 ## System Variables that Are Output Only
 
