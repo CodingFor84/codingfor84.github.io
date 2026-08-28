@@ -5,12 +5,10 @@
     "build": "vitepress build content",
     "serve": "vitepress serve content",
     "build-and-serve": "vitepress build content && vitepress serve content",
-    "list-issues": "node .agents/issues/list-issues.mjs",
+    "list-issues": "list-issues",
     "postinstall": "patch-package"
   },
   "devDependencies": {
-    "commander": "^15.0.0",
-    "console-table-printer": "^2.16.1",
     "rfs": "^10.0.0",
     "sass-embedded": "^1.97.3",
     "unplugin-vue-components": "^31.0.0",

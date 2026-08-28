@@ -2,6 +2,11 @@
 
 Issues and specs for this repo live as markdown files under `.agents/issues/`.
 
+For an overview of open issues, run the terminal command `list-issues --format md` from any folder in this repo.
+- `list-issues --format md --feature <feature-slug>` lists only issues for a single feature
+- `list-issues --format md --resolved` includes `resolved` and `wontfix` issues
+- `npm run list-issues` is the same command, but defaults to console table output, better for humans
+
 Planning material stays under `.agents/` so it stays separate from VitePress site content in `content/`.
 
 ## Conventions
