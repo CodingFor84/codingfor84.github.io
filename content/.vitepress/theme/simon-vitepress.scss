@@ -1,0 +1,264 @@
+// This file contains tweaks that are probably relevant for ALL VitePress sites I make.
+// Site-specific tweaks should NOT go here.
+
+
+//-------------- MIXINS -------------
+// Responsive font-size, taken from https://github.com/twbs/rfs
+// NOT actually accurate, there's a bit of a jump when hitting 1200px. I think this formula needs refining.
+// Better to use RFS instead. See my Vitepress doc
+@mixin font-size($baseSize) {
+	font-size: calc(($baseSize * 0.38125) + 3.3vw);
+	@media (min-width: 1200px) {
+		font-size: $baseSize;
+	}
+}
+
+//-------------- HOMEPAGE -------------
+
+// Primary heading
+.VPHero .name {
+	// Need to keep line-height tight, for those times
+	// when title wraps to a second line.
+	line-height: 1;
+	letter-spacing: -1px;	
+	// Padding bottom is necessary because with a tight line-height, sometimes the bottom of letters like "y" get chopped off. This helps fix this.
+	padding-bottom: 10px;
+	// margin-bottom: 0.2em;
+	// font-size: 380%;
+	@include font-size(4rem);
+}
+
+// Secondary heading
+.VPHero .text {
+	line-height: 1.13;
+	margin-bottom: 0.2em;
+	@include font-size(2rem);
+}
+
+.VPHomeFeatures {
+	margin-bottom: 64px;
+}
+
+.VPHome {
+	margin-bottom: 96px !important;
+}
+
+/* Bugfix for image overlapping text at some screen sizes */
+@media (min-width: 960px) {
+    .image-container[data-v-72cc4481] {
+        transform: translate(-16px, -32px);
+    }
+}
+
+//-------------- TOP MENU -------------
+.VPNavBarMenuLink.active {
+    border-bottom: 1px solid var(--vp-c-brand-1, --vp-c-brand);
+}
+
+//-------------- SIDEBAR -------------
+.VPSidebar {
+	// Better, more consistent vertical spacing
+	.group {
+		padding-top: 12px !important;
+	}
+	.VPSidebarItem.level-0 {
+		padding-bottom: 12px;
+	}
+}
+
+//---------- "On This Page" Dropdown --------
+// Fixes a weird quirk/bug in Vitepress CSS where the dropdown was too narrow and chopped off text
+@media (min-width: 960px) {
+    .VPLocalNavOutlineDropdown > .items {
+        width: auto;	
+    }
+}
+
+//-------------- DOCUMENTATION -------------
+.vp-doc {
+	h1 {
+		line-height: 1.1;
+	}
+    h1:not(:first-child) {
+        margin-top: 48px;
+    }
+    h1 + h2 {
+        margin-top: 12px;
+    }
+	h2, h3, h4, h5, h6 {
+		line-height: 1.25;
+	}
+	hr {
+		margin: 48px 0;
+		// border: none;
+		// border-top: 1px solid var(--vp-c-divider);
+	}
+	.VPButton {
+		text-decoration: none;
+		margin-right: 12px;
+	}
+	// Fix for inconsistent line-heights
+	p, li {
+		line-height: 1.75;
+	}
+	// Remove underline from links
+	.undecorated {
+		text-decoration: none;
+	}
+	// Icons following a link, similar to features blocks
+	.undecorated span, .link-text-icon {
+		display: inline-block;
+		vertical-align: -0.1em;
+	}
+	td {
+		vertical-align: top;
+	}
+    .caption, table > caption {
+        font-size: 85%;
+        color: var(--vp-c-text-3);
+        line-height: 1.35;
+    }
+    table > caption {
+        caption-side: bottom;
+        text-align: left;
+        padding-top: 8px;
+    }
+}
+
+//-------------- FOOTER -------------
+.copyright {
+	opacity: 0.35;
+	font-size: 70% !important;
+}
+// Last updated text (it's too big by default)
+.VPLastUpdated.VPLastUpdated {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+}
+
+
+//-------------- COMPONENTS -------------
+
+// Components *inside* a document/page 
+.vp-doc {
+
+    // Buttons need vertical space
+	.VPButton {
+		margin-top: 16px;
+	}
+
+	// Previously was only applying margin following a heading. But might be useful for ALL buttons, especially one after another.
+	/* h1, h2, h3, h4, h5, h6 {
+		& + .VPButton {
+			margin-top: 16px;
+		}
+	} */
+
+	// Features INSIDE a page (not on home page)
+	.VPFeatures {
+		padding-left: 0;
+		padding-right: 0;
+		margin-top: 32px;
+
+		// The following pieces undo the styling
+		// applied to markdown pages
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+		h2 {
+			// Undo the styling for <h2> inside an article
+			margin: 0;
+			border-top: 0;
+			padding-top: 0;
+		}
+		p {
+			margin: 0;
+		}
+
+		// 3-4 cols is a bit much inside some page
+		// (especially with a sidebar) so the
+		// following classes can be applied to the
+		// VPFeatures component to override this.
+		// Below 768, it's always a single col anyway.
+		&.max-cols-1 .item {
+			width: 100%;
+		}
+		@media (min-width: 768px) {
+			&.max-cols-2 .item:is(.grid-3, .grid-4, .grid-6) {
+				width: 50%;
+			}
+		}
+	}
+}
+
+//-------------- UTILS -------------
+html .small {
+	font-size: 85%;
+	line-height: 1.5;
+}
+.muted {
+	opacity: 0.6;
+}
+
+.responsive-iframe {
+	padding: 56.25% 0px 0px; position: relative;
+	margin-bottom: 1.666em; // should match standard paragraph bottom margin
+
+	border: 1px solid var(--vp-c-divider);
+	border-radius: 12px;
+	overflow: hidden;
+
+	iframe {
+		position: absolute; top: 0px; left: 0px; width: 100%; height: 100%;
+	}
+
+	h2 + &, h3 + &, h4 + & {
+		margin-top: 1.666em;
+	}
+}
+
+.VPDoc kbd {
+	border: #666 solid 1px;
+    // border-top-color: var(--_pr-kbd-btc, var(--_pr-kbd-bc));
+    box-shadow: rgba(12, 13, 14, 0.15) 0px 1px 1px 0px;
+    background-color: #555;
+    border-radius: 4px;
+    color: #fff;
+    // display: inline-block;
+    // font-family: var(--ff-sans);
+    // font-size: var(--fs-fine);
+	font-size: 90%;
+	font-family: inherit;
+	font-weight: 600;
+    // line-height: var(--_pr-lh);
+    margin: 0 .1em;
+    overflow-wrap: break-word;
+    padding: .15em .4em;
+    // text-shadow: 0 var(--su-static1) 0 var(--white);
+}
+
+html .vp-doc code {
+	font-family: inherit;
+	color: inherit;
+	font-size: 95%;
+	font-weight: 600;
+}
+
+
+//--------- PRINT STYLES ---------
+@media print {
+    // Hide nav
+    .VPNav .content-body,   // Top nav
+    .VPLocalNav,            // Secondary horizontal nav buttons
+    .VPSidebar,             // Sidebar
+    .footer nav
+    {
+        display: none;
+    }
+
+    body {
+        width: 50rem;
+    }
+}

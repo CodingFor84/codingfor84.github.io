@@ -1,22 +1,36 @@
 # Overseer Goals — codingfor84.github.io
 
-*Initialized: 2026-12-29 (pinned to `codingfor84.github.io@5c55666`)*
+*Updated: 2026-12-29 (pinned to `codingfor84.github.io@8fc1ac0`)*
 
-## Core Purpose
+## Core Purpose & Audience Hierarchy (CEO Clarified 2026-12-29)
 
-Build and maintain a detailed, in-depth VitePress documentation website (`codingfor84.github.io`) for **Texas Instruments TI-84+ (monochrome Z80)** calculator programming — covering TI-BASIC, Z80 assembly, TI-OS system routines, RAM/Flash memory layouts, hooks, and system behavior — designed to work equally well for **both human developers and AI agents**.
+1. **Primary / Immediate Goal (Agent-First Coding Reference)**: Build a single, thorough, grep-friendly reference repository enabling **AI agents** to code accurately in **Z80 assembly, C, and TI-BASIC** targeting the **monochrome TI-84+** calculator specifically.
+2. **Secondary Goal (Human-Friendly Reference Site)**: Turn all of that collated reference material into a clean, well-structured **VitePress documentation website** (`codingfor84.github.io`) with fast live search for human developers.
 
-## Strategic Goals
+## Core Reference Pillars (Monochrome TI-84+ Focus)
 
-1. **Faithful Official Source Conversions**: Maintain complete, high-fidelity Markdown conversions of authoritative Texas Instruments primary documents (`sdk83pguide.pdf` → `content/ti-84-asm/dev-guide/`, `83psysroutines.pdf` → `content/tios-system/`, and future official references) that meet the coverage + fidelity gate.
-2. **Offline-First Archiving & Selective Community Publishing**: Preserve endangered community resources (such as `tibasicdev`, WikiTI hooks, and selected OmniMaga/Cemetech material) in `source-material/archives/<source>/`, publishing curated rewrites or integrations only when justified and compliant with licensing/attribution rules.
-3. **Clear, Sequenced Content Roadmap**: Complete the `site-content-expansion` roadmap (`.agents/tracks/site-content-expansion/roadmap.md`) so content streams, site information architecture, and priorities are locked before large conversion/publishing waves.
-4. **Dual Human + Agent Usability**: Keep pages scannable, written in clear everyday language (per `.agents/writing-style.md`, `.agents/GLOSSARY.md`, and `write-plain-english`), accurately structured in VitePress navigation (`content/.vitepress/sidebar.js`), and cleanly organized in git so both readers and local coding agents can navigate them effortlessly.
+To enable safe, accurate Z80 / C / TI-BASIC development, the reference repo must cover:
+
+1. **CPU instructions & registers** (Z80 instruction set, flags, registers, timing)
+2. **RAM locations** (system RAM areas, safe RAM, flags, memory map)
+3. **System OS routines** (officially documented `83psysroutines` + any undocumented routines encountered)
+4. **System hooks** (typically undocumented in official sources; WikiTI primary)
+5. **RAM vs Flash assembly programs** (structural differences, execution model, and limitations of each)
+6. **Assembly tools** (assemblers, linkers, signing/packaging, build workflows)
+7. **C compilation tools targeting Z80** (toolchains, setup, examples, caveats)
+8. **TI-BASIC & standard calculator functions** (callable via calculator UI, TI-BASIC programs, or assembly)
+9. **Emulators for testing** (running and verifying programs; potentially forking/customizing WabbitEmu to be agent-friendly)
+10. **eZ80 compatibility notes** (not primary focus, but note key differences—especially ensuring Z80 programs run accurately / port cleanly with eZ80 differences in mind)
+
+## Strategic Approach
+
+- **Collate scattered web & official sources into one repo**: Faithful conversions of official TI PDFs (`sdk83pguide.pdf`, `83psysroutines.pdf`, `z80_cpu_user_manual.pdf`) plus offline-first archives and selective curated rewrites of high-value community resources (`tibasicdev`, WikiTI, OmniMaga/Cemetech).
+- **Preempt agent-coding friction early**: Design file layout, naming, indexes, and quick-reference tables so agents can `rg` / grep accurately without hallucinating addresses, flags, or tool invocations; harden additional friction as agent coding begins.
 
 ## Explicit Non-Goals
 
 - Building a separate web application outside VitePress content and theme configuration.
-- Treating TI-84+ CE (eZ80) documentation as equal first-class scope alongside monochrome TI-83+/84+ (CE differences may be included only when clearly labeled).
+- Treating TI-84+ CE (eZ80) documentation as equal first-class scope alongside monochrome TI-83+/84+.
 - Bulk-mirroring community forums or hosting third-party calculator programs on the live site.
 - Mutating original reference dumps under `source-material/` unless deliberately requested (new archives go under `source-material/archives/<source>/`).
 - Treating the `tibasicdev` GitHub HTML mirror as the primary archival source (full original-site archive is primary; GitHub mirror is secondary/gap-fill only).
@@ -28,9 +42,3 @@ Build and maintain a detailed, in-depth VitePress documentation website (`coding
 - **Licensing Posture**: Non-commercial site; host official TI PDFs with credit; commit community archives only where license permits (stricter-license files stay local-only and logged in `flagged.md`).
 - **Git Push Policy (2026-12-29)**: `Review: auto` and `Review: batch` verified work merges and pushes to `main`; `Review: gate` work stays on `agent/<slug>` branches until explicit CEO `"Approved"`. Never force-push `main`.
 - **Issue Tracker**: Local Markdown tracks under `.agents/tracks/` (run `list-issues --format md` as the single source of truth).
-
-## What Success Looks Like
-
-- Every official TI reference section on the site passes the coverage + fidelity gate with zero stub placeholders or missing diagrams.
-- Key community knowledge is safely archived offline and selectively published with clean attribution and coherent site navigation.
-- `npm run build` passes cleanly with zero broken internal links or unindexed live pages.

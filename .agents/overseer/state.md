@@ -2,23 +2,25 @@
 
 - **Budget mode**: `plenty` *(set 2026-12-29: everything in `ample` + up to 2 rollback-safe proactive bonus steps)*
 - **Budget telemetry command**: `none`
-- **Last updated**: `2026-12-29` (baseline commit `codingfor84.github.io@5c55666`)
+- **Last updated**: `2026-12-29`
 
 ## Current Strategic Focus & Active Tracks
 
-- **Status**: Initial Overseer bootstrap complete; paused awaiting CEO direction on first work wave.
+- **Focus (updated 2026-12-29)**: Agent-first coding reference for Z80 assembly, C, and TI-BASIC on monochrome TI-84+ (human-friendly VitePress site secondary).
 - **Active tracks** *(run `list-issues --format md` for live ticket statuses — do not duplicate statuses here)*:
-  - `dev-guide` (`.agents/tracks/dev-guide/map.md`): `sdk83pguide.pdf` conversion committed at `4395737`, sidebar split into `content/.vitepress/sidebar.js` and Z80 CPU PDF added at `5771cf0`; open follow-ups tracked in `list-issues`.
-  - `site-content-expansion` (`.agents/tracks/site-content-expansion/map.md`): research tickets complete; open grilling/decision tickets lead to assembling `roadmap.md`.
+  - `general`: Ticket 26 (GitHub Pages workflow fix) resolved; Ticket 27 (fix 886 dead links in `content/tios-system/`) logged as open follow-up.
+  - `dev-guide` (`.agents/tracks/dev-guide/map.md`): Phase 5/6 near completion (`sdk83pguide.pdf` converted; 2 open follow-ups: leftover scripts `#21`, character fonts `#24`).
+  - `site-content-expansion` (`.agents/tracks/site-content-expansion/map.md`): Phase 2 (Decision Resolution) — all 7 research/inventory/licensing tickets resolved; 13 open tickets remain (mostly `grilling` decisions leading to `roadmap.md`).
 
 ## Active Request Queue
 
-- `#1 [Task]` `[x]` Initial `/overseer` setup for `codingfor84.github.io` (`goals.md`, `state.md`, `friction.md`, Git push policy in `AGENTS.md`, `npm ci`) — completed `2026-12-29`.
-- `#2 [Task]` `[x]` Pull latest repo layout changes (`5c55666`) and align Overseer files — completed `2026-12-29`.
+- `#1 [Task]` `[x]` Fix obsolete GitHub Pages workflow (Ticket 26) — verified `PASS`, resolved, and pushed `2026-12-29`.
+- `#2 [Task]` `[x]` Update `.agents/overseer/goals.md` with CEO's agent-first hierarchy and 10 technical pillars — completed `2026-12-29`.
+- `#3 [Q]` `[x]` Provide `/wayfinder2` status overview mapped against the 10 technical pillars and preempt agent-coding friction — delivered `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
-- None yet. Awaiting CEO's pick for the first active work stream (e.g., `site-content-expansion` roadmap grilling, `dev-guide` loose ends, or Z80 CPU PDF conversion).
+- **Next priorities**: Waiting on CEO to flag which wayfinding frontier tickets or missing reference pillars (RAM locations, RAM vs. Flash assembly, modern assembly tools, WabbitEmu emulator testing) to tackle next.
 
 ## Deferred Cleanup Queue
 
@@ -26,4 +28,4 @@
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: Cloned `CodingFor84/codingfor84.github.io` and pulled latest layout refactor (`5c55666`: `.agents/tracks/`, `.agents/GLOSSARY.md`), synced `$HOME/work/.agents`, verified per-org PAT auth (`gh-agent-token-codingfor84.txt`), recorded Git push policy in `AGENTS.md` (`Review: auto`/`batch` merge & push to `main`; `Review: gate` stays on `agent/<slug>` until approved), installed `npm` dependencies, and created `.agents/overseer/{goals,state,friction}.md`. Paused per CEO instruction; ready to start on the next directive.
+- **2026-12-29**: Completed and verified Ticket 26 (path-filtered VitePress GitHub Pages workflow on `main`, vendored `simon-vitepress.scss`, excluded retired `content/temp/`, logged Ticket 27 for `tios-system` dead links) and updated `goals.md` with CEO's agent-first mission and 10 technical pillars. Ready for CEO's next priority picks.

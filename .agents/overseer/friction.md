@@ -1,10 +1,11 @@
 # Overseer Friction & Efficiency Backlog — codingfor84.github.io
 
-*Initialized: 2026-12-29 (pinned to `codingfor84.github.io@5c55666`)*
+*Updated: 2026-12-29 (pinned to `codingfor84.github.io@8fc1ac0`)*
 
 ## Tooling / Scripts / MCPs
 
-- **2026-12-29** (`codingfor84.github.io@5c55666`): `.github/workflows/static.yml` triggers on `branches: ["master"]` and uploads `website/content/.vitepress/dist`, while the repo's default branch is `main` and the VitePress root is `content/`. Verify how live GitHub Pages deployment currently runs before relying on that workflow.
+- **2026-12-29**: *(Resolved in Ticket 26)* `.github/workflows/static.yml` updated to build VitePress on `main` with `paths:` filtering and vendored `simon-vitepress.scss`.
+- **2026-12-29**: 886 pre-existing dead links inside `content/tios-system/*.md` required temporary `ignoreDeadLinks: true` in `content/.vitepress/config.ts` — tracked in Ticket 27 (`.agents/tracks/general/27-fix-tios-system-dead-links.md`).
 
 ## Skills / Docs / `AGENTS.md`
 
