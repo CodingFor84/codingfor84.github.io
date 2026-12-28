@@ -1,6 +1,6 @@
 # 32 - Core agent Z80 reference docs, AGENT-INDEX, AGENTS.md sidebar fix, and Milestone 1 spec
 
-Status: claimed
+Status: resolved
 Type: task
 Review: auto
 Blocked by: none
@@ -19,11 +19,11 @@ Track: agent-z80-toolchain
 
 ## Acceptance Criteria
 
-- [ ] `content/AGENT-INDEX.md` exists and links cleanly to real repo paths with 0 dead links.
-- [ ] `content/ti-84-asm/ram-vs-flash.md` and `content/ti-84-asm/ram-map-quick-ref.md` exist, follow repo writing style (`.agents/writing-style.md` — clear, simple, factual, grounded in existing SDK docs, no hallucinated addresses), and are added to `content/.vitepress/sidebar.js`.
-- [ ] `AGENTS.md` accurately points sidebar row edits to `content/.vitepress/sidebar.js`.
-- [ ] `.agents/tracks/agent-z80-toolchain/milestone-1-spec.md` defines a concrete, self-contained, testable basic Z80 assembly task (inputs, expected 16×8 screen output + key press interaction + register/RAM checks + pass criteria).
-- [ ] `npm run build` succeeds with exit code `0` and `0` dead links.
+- [x] `content/AGENT-INDEX.md` exists and links cleanly to real repo paths with 0 dead links.
+- [x] `content/ti-84-asm/ram-vs-flash.md` and `content/ti-84-asm/ram-map-quick-ref.md` exist, follow repo writing style (`.agents/writing-style.md` — clear, simple, factual, grounded in existing SDK docs, no hallucinated addresses), and are added to `content/.vitepress/sidebar.js`.
+- [x] `AGENTS.md` accurately points sidebar row edits to `content/.vitepress/sidebar.js`.
+- [x] `.agents/tracks/agent-z80-toolchain/milestone-1-spec.md` defines a concrete, self-contained, testable basic Z80 assembly task (inputs, expected 16×8 screen output + key press interaction + register/RAM checks + pass criteria).
+- [x] `npm run build` succeeds with exit code `0` and `0` dead links.
 
 ## Steps to verify
 
@@ -51,7 +51,9 @@ Track: agent-z80-toolchain
 
 ## Verification brake
 
-- *(handed back to parent Overseer for fresh `/verify-simon` subagent)*
+- **2026-12-29 — Fresh `/verify-simon` Subagent ID `c_f914229f344317af` (`Model: unknown`) — Verdict: `PASS`**
+  - Audited `1d2c4cbc574993183ff783e98c835633ad399fdf..0682069`.
+  - Verified all TI-84+ hex addresses and byte counts (`textShadow` `$8508`–`$8587`, `userMem` `$9D95`, safe RAM areas, `IY` system flags, Flash App exit sequence), `AGENTS.md` `sidebar.js` fix, `sidebar.js` longest-prefix routing, `milestone-1-spec.md`, and clean `npm run build` (`26.12s`, `0` dead links).
 
 ## Code improvement opportunities
 
@@ -60,6 +62,6 @@ Track: agent-z80-toolchain
 
 ## Completion checklist (do not skip)
 
-- [ ] All Acceptance Criteria verified and checked off individually
-- [ ] Fresh `/verify-simon` subagent returned `PASS`
-- [ ] Ticket status updated and committed
+- [x] All Acceptance Criteria verified and checked off individually
+- [x] Fresh `/verify-simon` subagent returned `PASS`
+- [x] Ticket status updated and committed
