@@ -1,6 +1,6 @@
 # Equ_or_NewEqu
 
-Sees if A = [EquObj](EquObj) or [NewEquObj](NewEquObj) type.
+Sees if A = `EquObj` or `NewEquObj` type.
 
 --|--
 Category:            | Utility
@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | `A` = type with flags reset
-    --- Flags:       | `Z` set if A = [EquObj](EquObj) or [NewEquObj](NewEquObj) type
+    --- Flags:       | `Z` set if A = `EquObj` or `NewEquObj` type
     --- Others:      | None
 Registers destroyed: | None
 

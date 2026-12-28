@@ -7,7 +7,7 @@ Category:            | List
 Inputs:              ||
     --- Registers:   | `HL` = element number to store to <br> There is no check to see if this element is valid for the list. <br> `DE` = pointer to the start of the list's data area, output of [FindSym](FindSym)
     --- Flags:       | None
-    --- Others:      | None <br> `OP1` = floating-point number set to [RealObj](RealObj) to store to a real list <br> `OP1`/`OP2` = floating-point numbers representing a complex number to store to <br> a complex list <br> There are no checks made that the correct data type is being stored to the <br> correct type of list (real/complex).
+    --- Others:      | None <br> `OP1` = floating-point number set to `RealObj` to store to a real list <br> `OP1`/`OP2` = floating-point numbers representing a complex number to store to <br> a complex list <br> There are no checks made that the correct data type is being stored to the <br> correct type of list (real/complex).
 Outputs:             ||
     --- Registers:   | `DE` = pointer to next element in the list
     --- Flags:       | None

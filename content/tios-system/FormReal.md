@@ -1,6 +1,6 @@
 # FormReal
 
-Converts a [RealObj](RealObj) (single floating-point number) in `OP1` into a displayable string.
+Converts a `RealObj` (single floating-point number) in `OP1` into a displayable string.
 
 Specify the maximum width allowed for the string generated.
 
