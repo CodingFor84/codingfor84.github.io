@@ -1,16 +1,16 @@
 # Milestone 1 Spec: Interactive Counter `.8xp` (End-to-End Agent Z80 Verification)
 
-Status: draft
+Status: verified (2026-12-29 — Ticket 33, live TI-84+ OS 2.55MP via Silent Link)
 Track: agent-z80-toolchain
-Depends on: Ticket 30 (`tools/z80-toolchain/`), Ticket 31 (`tools/ti84emu/`), user-supplied TI-84+ OS v2.55MP `.rom`
+Depends on: Ticket 30 (`tools/z80-toolchain/`), Ticket 31 (`tools/ti84emu/`), Ticket 33 (`verify-milestone-1.sh`), user-supplied TI-84+ OS v2.55MP `.rom`
 
 ## Executive Summary + Action Steps
 
 - **Goal**: Prove an AI agent can autonomously write, assemble, load, drive with hardware keys, inspect, and verify a real monochrome TI-84+ Z80 assembly RAM program (`.8xp`) end to end on Linux using `spasm` and `ti84emu`.
 - **Program**: `COUNTER` (`counter.asm` -> `counter.8xp`) — a tiny interactive 16×8 homescreen counter that prints a greeting and a single-digit count (`0`–`9`), responds to key presses, updates a RAM byte, and exits cleanly with `ret`.
 - **Action Steps**:
-  1. Write `counter.asm` using minimal numeric equates (no vendored `ti83plus.inc`) with `.org $9D93` (`userMem - 2`) and `.db $BB, $6D` header prefix so code starts at `$9D95`.
-  2. Assemble with `spasm -T counter.asm counter.8xp` and verify header (`**TI83F*`), `BB 6D` prefix, checksum, and listing address (`$9D95` for first instruction).
+  1. Write `counter.asm` using `tools/z80-toolchain/inc/ti83plus.inc` (updated from earlier numeric-equates draft per Ticket 33) with `.org userMem - 2` (`$9D93`) and `.db t2ByteTok, tasmCmp` (`$BB, $6D`) header prefix so code starts at `$9D95`.
+  2. Assemble with `spasm -I tools/z80-toolchain/inc -T counter.asm counter.8xp` and verify header (`**TI83F*`), `BB 6D` prefix, checksum, and listing address (`$9D95` for first instruction).
   3. Boot TI-84+ OS v2.55MP ROM in `ti84emu`, load `counter.8xp`, and launch `Asm(prgmCOUNTER)`.
   4. Verify initial screen (`textShadow` `$8508`–`$8587` and 96×64 LCD image), drive key presses (`UP`, `DOWN`, `CLEAR`), inspect the counter RAM byte via `--mem`, and confirm clean exit to the homescreen.
 

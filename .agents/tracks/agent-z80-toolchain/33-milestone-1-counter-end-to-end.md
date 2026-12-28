@@ -1,6 +1,6 @@
 # 33 - Milestone 1: End-to-end Z80 assembly COUNTER.8xp on live TI-84+ OS 2.55MP
 
-Status: ready
+Status: claimed
 Type: feature
 Review: auto
 Blocked by: none
@@ -30,9 +30,19 @@ Track: agent-z80-toolchain
 2. Run `shellcheck tools/z80-toolchain/verify-milestone-1.sh`.
 3. Run `export PATH="$HOME/.local/node22/bin:$HOME/.local/bin:$PATH" && bash "$PWD/tools/z80-toolchain/verify-milestone-1.sh"` and confirm all 4 live TI-OS `2.55MP` checkpoints pass.
 
-## Changes made
+## Changes made 2026-12-29
 
-- *(to be filled during implementation)*
+- **Model:** unknown
+- **Why:** Achieve Milestone 1 by transferring `COUNTER.8xp` over real TI-83+/84+ Silent Link into live TI-84+ OS `2.55MP`, launching via hardware keys (`Asm(prgmCOUNTER)`), verifying screen/RAM/key interaction, and exiting cleanly back to TI-OS.
+- **Special things to note:**
+  - TI-84+ OS `2.55MP` sends `CTS` (`0x09`) with an echoed length (`0x000D`) in bytes 2–3 and **no trailing payload or checksum**, and exits its Silent-Link receive loop immediately upon receiving `EOT` (`0x92`) without sending a trailing `ACK` (`0x56`). Both quirks are handled cleanly in `link_recv_packet` and `link_send_8xp`.
+  - Cold-booting TI-84+ OS `2.55MP` requires `--run-ms 1000 --key ON --run-ms 2500 --key CLEAR --run-ms 1000` so `IY=89F0` and TI-OS homescreen are fully initialized before Silent-Link transfer.
+  - `counter.asm` uses `tools/z80-toolchain/inc/ti83plus.inc` (`tasmCmp` lowercase `a` as defined in the include file) per Ticket 33; `milestone-1-spec.md` was updated to reflect this and marked `Status: verified`.
+- **Change outline:**
+  - `tools/ti84emu/src/ti8xp.c`: Added `Ti83fEntry`, `link_send_byte`, `link_recv_byte`, `link_send_bytes`, `link_send_packet`, `link_recv_packet`, `link_expect_ack`, and `link_send_8xp` for TI-83+/84+ Silent-Link `.8xp` transfer (`--load-mode link`). Kept `--load-mode ram` and `.8xk` path intact.
+  - `tools/z80-toolchain/examples/counter.asm`: Interactive 16×8 homescreen counter (`$9D93` `BB 6D`, `$9D95` entry, `appBackUpScreen` `$9872` counter, `UP`/`DOWN` wrap `0..9`, `CLEAR`/`ENTER` clean `ret`).
+  - `tools/z80-toolchain/verify-milestone-1.sh`: End-to-end verification script (`spasm` assembly + header/checksum/listing checks + all 4 live TI-OS `2.55MP` checkpoints via JSON output and non-blank 96×64 PNG check).
+  - `.agents/tracks/agent-z80-toolchain/milestone-1-spec.md`: Updated status from `draft` to `verified` with date and `ti83plus.inc` note.
 
 ## Verification brake
 
@@ -40,7 +50,8 @@ Track: agent-z80-toolchain
 
 ## Code improvement opportunities
 
-- *(to be filled if applicable)*
+- `tools/ti84emu/src/ti8xp.c`: Remove the now-unused `queue_graylink_bytes` helper for `.8xp` once `.8xk` flash app Silent-Link transfer is implemented.
+- `tools/z80-toolchain/verify-milestone-1.sh`: Optionally add a wrap-around test (`9 -> 0`, `0 -> 9`) and `ENTER` exit check in a future Milestone 2 / regression script.
 
 ## Completion checklist (do not skip)
 
