@@ -8,7 +8,7 @@ Blocked by:
 
 How should a **C programming for TI calculators** section enter the site (tutorials + example code)?
 
-Parking details: [parking-lot.md](../parking-lot.md#c-programming-for-ti-calculators).
+Parking details: [parking-lot.md](./parking-lot.md#c-programming-for-ti-calculators).
 
 Decide later (do not block Phase 0 PDF skill / official conversion):
 

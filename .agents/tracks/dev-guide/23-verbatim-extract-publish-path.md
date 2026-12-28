@@ -6,7 +6,7 @@ Blocked by:
 
 ## Question
 
-Ticket [01](../../site-content-expansion/issues/01-pdf-to-md-skill-shape.md) put the only maintained Markdown copy of an official source PDF under `source-material/verbatim-extracts/`. **Publish** is still defined as: it appears in `content/` and shows up in the site nav.
+Ticket [01](../site-content-expansion/01-pdf-to-md-skill-shape.md) put the only maintained Markdown copy of an official source PDF under `source-material/verbatim-extracts/`. **Publish** is still defined as: it appears in `content/` and shows up in the site nav.
 
 SDK Ch1–2 already live in `content/ti-84-asm/dev-guide/`. Until we pick a path, those pages are a second copy.
 
@@ -39,4 +39,4 @@ Also locked with this ticket (2026-08-20 grilling):
 
 ## Comments
 
-- Glossary: **waiting room**, **publish**, **verbatim extract** — see [`.agents/CONTEXT.md`](../../../CONTEXT.md).
+- Glossary: **waiting room**, **publish**, **verbatim extract** — see [`.agents/GLOSSARY.md`](../../GLOSSARY.md).

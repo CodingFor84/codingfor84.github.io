@@ -24,13 +24,13 @@ Produce a factual inventory of gaps in the **official conversion stream** (both 
 
 ### Output
 
-Write `.agents/issues/site-content-expansion/research/official-conversion-gap-inventory.md` with tables/lists an agent can use. Resolve this ticket by pointing at that file and stating the top 5 gap clusters by severity.
+Write `.agents/tracks/site-content-expansion/research/official-conversion-gap-inventory.md` with tables/lists an agent can use. Resolve this ticket by pointing at that file and stating the top 5 gap clusters by severity.
 
 This is **inventory only** — do not fill content gaps here.
 
 ## Answer
 
-Inventory is at [research/official-conversion-gap-inventory.md](../research/official-conversion-gap-inventory.md).
+Inventory is at [research/official-conversion-gap-inventory.md](./research/official-conversion-gap-inventory.md).
 
 **Top 5 gap clusters by severity**
 

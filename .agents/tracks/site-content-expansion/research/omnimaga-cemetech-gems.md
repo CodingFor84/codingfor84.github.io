@@ -1,6 +1,6 @@
 # OmniMaga / Cemetech gem candidates (monochrome TI-83+/84+)
 
-Research for [issues/05-omnimaga-cemetech-gems.md](../issues/05-omnimaga-cemetech-gems.md).  
+Research for [issues/05-omnimaga-cemetech-gems.md](../05-omnimaga-cemetech-gems.md).  
 Scope: durable tutorials, reference tables, hook write-ups, memory maps, guides worth **planning** as publish candidates — **not** a full forum mirror.  
 Out of scope: implementing site content; bulk scrape of forum threads.
 

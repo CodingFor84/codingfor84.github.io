@@ -8,7 +8,7 @@ Blocked by:
 
 What goes in the VitePress **footer** (links to other relevant resources), and what belongs in an on-site **“where to find additional info”** section for topics not covered here?
 
-Parking details: [parking-lot.md](../parking-lot.md#site-chrome--discoverability).
+Parking details: [parking-lot.md](./parking-lot.md#site-chrome--discoverability).
 
 Decide later:
 

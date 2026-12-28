@@ -1,6 +1,6 @@
 # PDF-to-Markdown tool facts
 
-Notes for [Write the PDF-to-Markdown skill and prove it](../../dev-guide/issues/22-write-pdf-to-md-skill-and-prove-slice.md). Tool facts only. No pages were converted.
+Notes for [Write the PDF-to-Markdown skill and prove it](../../dev-guide/22-write-pdf-to-md-skill-and-prove-slice.md). Tool facts only. No pages were converted.
 
 Checked 2026-08-16 against poppler 26.04.0 on this machine, `sdk83pguide.pdf`, the old conversion instructions, and the two existing PDF skills.
 

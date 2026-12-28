@@ -17,7 +17,7 @@ This file is only what is special here.
 
 ## Glossary
 
-When you name a concept this project already named, use the word in [`.agents/CONTEXT.md`](CONTEXT.md).
+When you name a concept this project already named, use the word in [`.agents/GLOSSARY.md`](GLOSSARY.md).
 
 Examples: **official source**, **faithful conversion**, **offline archive**, **publish**, **curated rewrite**.
 

@@ -1,6 +1,6 @@
 # Official conversion gap inventory
 
-Inventory for [Official conversion gap inventory](../issues/06-official-conversion-gap-inventory.md).  
+Inventory for [Official conversion gap inventory](../06-official-conversion-gap-inventory.md).  
 Counted 2026-08-15 from the repo and the two official PDFs. **Inventory only** — no content was filled.
 
 The two streams are in different states. **Sysroutines has almost every page.** The leftover work is cleanup and a few dropped tails. **The SDK guide is unfinished.** Chapter 2 still has outline pages, most figures are missing, and everything after Chapter 2 has no Markdown yet.
@@ -17,7 +17,7 @@ The two streams are in different states. **Sysroutines has almost every page.** 
 | 4 | **Sysroutines dropped tails** | A stray `-----` in the source split `TwoVarSet` in half. Outputs, OS-version warning, and the example never reached raw or the site. Two other source fragments also failed to parse. | 1 known incomplete page + 2 orphan source blocks |
 | 5 | **Sysroutines leftover cleanup** | Coverage is complete. What remains is the `TODO.md` hyperlink pass, a few mashed tables, and `Bit_VertSplit` missing from the raw export. Short pages are usually real, not stubs. | 533/533 pages present; polish, not missing routines |
 
-**For [Official conversion stream sequencing](../issues/09-official-conversion-sequencing.md):** do not treat “325 sysroutines pages under 25 lines” as 325 stubs. Most of those cards are short in the official PDF too. The SDK stubs and the missing later chapters are the large unfinished work.
+**For [Official conversion stream sequencing](../09-official-conversion-sequencing.md):** do not treat “325 sysroutines pages under 25 lines” as 325 stubs. Most of those cards are short in the official PDF too. The SDK stubs and the missing later chapters are the large unfinished work.
 
 ---
 
@@ -214,13 +214,13 @@ That is the other ~58 pages of the 188-page PDF. Chapter 4 documents 2002-era TI
 
 **No.** Use the PDF (via `scripts/pdf-*.sh`) for every remaining SDK page.
 
-`source-material/others/sdk83pguide (converted using pdftotext - layout mode).txt` is fine for TOC search. Conversion notes already say it mangles code, continued tables, and figures. Extra HTML/MD experiments under `source-material/others/` (`sdk part 1/`, `sdk part 2/`, CloudConvert, Mistral, and so on) are leftovers. Their fate is [What to do with the leftover SDK conversion scripts](../../dev-guide/issues/21-leftover-sdk-conversion-scripts.md), which waits on the PDF-to-Markdown skill.
+`source-material/others/sdk83pguide (converted using pdftotext - layout mode).txt` is fine for TOC search. Conversion notes already say it mangles code, continued tables, and figures. Extra HTML/MD experiments under `source-material/others/` (`sdk part 1/`, `sdk part 2/`, CloudConvert, Mistral, and so on) are leftovers. Their fate is [What to do with the leftover SDK conversion scripts](../../dev-guide/21-leftover-sdk-conversion-scripts.md), which waits on the PDF-to-Markdown skill.
 
 ---
 
 ## 3. What this does *not* decide
 
-- Order of sysroutines cleanup vs SDK stub fill vs later chapters — that is [Official conversion stream sequencing](../issues/09-official-conversion-sequencing.md).
-- Shape of the PDF-to-Markdown skill — [Decide what the PDF-to-Markdown skill should look like](../issues/01-pdf-to-md-skill-shape.md).
+- Order of sysroutines cleanup vs SDK stub fill vs later chapters — that is [Official conversion stream sequencing](../09-official-conversion-sequencing.md).
+- Shape of the PDF-to-Markdown skill — [Decide what the PDF-to-Markdown skill should look like](../01-pdf-to-md-skill-shape.md).
 - Whether Chapter 4’s old toolchain pages stay in scope as **faithful conversion**.
 - Filling any of the gaps above.

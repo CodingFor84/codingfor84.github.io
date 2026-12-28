@@ -1,6 +1,6 @@
 # Z80 assembly reference candidates (TI-83+/84+ monochrome)
 
-Research for [issues/02-z80-reference-candidates.md](../issues/02-z80-reference-candidates.md).  
+Research for [issues/02-z80-reference-candidates.md](../02-z80-reference-candidates.md).  
 Scope: high-quality sources for **Z80 opcodes / instruction set** suitable for a monochrome TI-83+/84+ docs site; integrate vs link-out trade-offs.  
 Not in scope: implementing site pages (see grilling ticket 12).
 

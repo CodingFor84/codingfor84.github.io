@@ -1,6 +1,6 @@
 # WikiTI OS-hooks & undocumented system landscape (TI-83+/84+ monochrome)
 
-Research for [issues/04-wikiti-hooks-landscape.md](../issues/04-wikiti-hooks-landscape.md).  
+Research for [issues/04-wikiti-hooks-landscape.md](../04-wikiti-hooks-landscape.md).  
 Scope: high-value **OS hooks** and adjacent community-discovered system material on [WikiTI](https://wikiti.brandonw.net/) for **monochrome TI-83+/84+ (Z80)**. CE noted only when it appears.  
 Not in scope: implementing site pages (see grilling tickets 11 / 13).
 

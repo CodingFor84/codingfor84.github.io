@@ -8,7 +8,7 @@ Blocked by:
 
 How can readers **submit corrections or updates** per page without needing Git/GitHub fluency, while still keeping a workable maintainer workflow?
 
-Parking details: [parking-lot.md](../parking-lot.md#per-page-corrections--updates).
+Parking details: [parking-lot.md](./parking-lot.md#per-page-corrections--updates).
 
 Ideas on file (not decided):
 

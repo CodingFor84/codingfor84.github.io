@@ -16,11 +16,11 @@ Capture:
 4. Overlap vs contradiction risk with `sdk83pguide` / `83psysroutines` official conversion
 5. Suggested grouping for a future site section (names only — no IA decision yet)
 
-Write findings to `.agents/issues/site-content-expansion/research/wikiti-hooks-landscape.md` with citations. Resolve with a prioritized shortlist of hook topics worth planning as a content stream.
+Write findings to `.agents/tracks/site-content-expansion/research/wikiti-hooks-landscape.md` with citations. Resolve with a prioritized shortlist of hook topics worth planning as a content stream.
 
 ## Answer
 
-Full write-up: [research/wikiti-hooks-landscape.md](../research/wikiti-hooks-landscape.md).
+Full write-up: [research/wikiti-hooks-landscape.md](./research/wikiti-hooks-landscape.md).
 
 **Organization:** WikiTI 83+ family is address-keyed (`83Plus:Hooks:9Bxx`, same for BCALLs/Flags/Ports/RAM). Hooks: **24** complete monochrome pages + [OS:Hooks](https://wikiti.brandonw.net/index.php?title=83Plus:OS:Hooks) primer + Catalog combo; adjacent: Interrupts (no OS IRQ hooks → IM2), ~37 hook BCALLs, `sysHookFlg*`, ~80 ports, ~28 OS-info pages, ~454 BCALLs mixed official/undoc.
 

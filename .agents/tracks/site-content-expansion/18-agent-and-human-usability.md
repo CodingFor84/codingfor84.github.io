@@ -8,7 +8,7 @@ Blocked by:
 
 What concrete standards make the site (and a **local repo copy**) easy for **both humans and agents**?
 
-Parking details: [parking-lot.md](../parking-lot.md#dual-audience-humans--agents).
+Parking details: [parking-lot.md](./parking-lot.md#dual-audience-humans--agents).
 
 Standing preference already on the map Notes. This ticket locks implementable rules later, e.g.:
 

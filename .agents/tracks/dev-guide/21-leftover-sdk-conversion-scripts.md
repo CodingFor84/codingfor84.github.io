@@ -16,7 +16,7 @@ They are:
 - `scripts/pdf-crop-diagram.sh` — crop a full-page render down to the diagram
 - `scripts/md-search.sh` — search the converted Markdown
 
-The conversion notes still treat these as the way to work ([`.agents/instructions/pdf-sdk83pguide-conversion.instructions.md`](../../../instructions/pdf-sdk83pguide-conversion.instructions.md)). Ticket [01](../../site-content-expansion/issues/01-pdf-to-md-skill-shape.md) already asks whether they should live next to the PDF→Markdown skill. This ticket is only about the scripts themselves.
+The conversion notes still treat these as the way to work ([`.agents/instructions/pdf-sdk83pguide-conversion.instructions.md`](../../instructions/pdf-sdk83pguide-conversion.instructions.md)). Ticket [01](../site-content-expansion/01-pdf-to-md-skill-shape.md) already asks whether they should live next to the PDF→Markdown skill. This ticket is only about the scripts themselves.
 
 What should we do with them?
 

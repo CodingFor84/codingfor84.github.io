@@ -46,7 +46,7 @@ Use `/grilling` and `/domain-modeling`. This is the first real task after planni
 - Round 3: names are **project-specific PDF conversion rules** and **PDF-specific settings**. File set is the shared skill plus this repo’s extras; retire the old instructions (do not keep a second rulebook). Work by section, about 3–5 reader pages, and keep split lists/tables/boxes whole. Check is script → rigorous checklist → human review or tweaks → that chunk becomes the example for later work.
 - Round 4: ticket 01 ends when the decisions are written; a follow-up task writes the files and proves the hard slice. Extracts + settings live at `source-material/verbatim-extracts/sdk83pguide/`; project-specific rules replace the old instructions file. Human looks at every section until 2–3 different examples exist, then only on flags. Rule split accepted (general skill / project-specific rules / PDF-specific settings).
 - Round 5: one document map per PDF, then one real write per section. No whole-book headings pass. No skeleton files.
-- Glossary: most PDF process words stay in the skill. CONTEXT.md gets a small **PDF conversion** subsection only for terms that are easy to mix up. File-name terms removed from the glossary. **Document map** and **accepted example** stay in the skill. Subsection terms: **verbatim extract**, **PDF page number**, **PDF printed page number**.
+- Glossary: most PDF process words stay in the skill. GLOSSARY.md gets a small **PDF conversion** subsection only for terms that are easy to mix up. File-name terms removed from the glossary. **Document map** and **accepted example** stay in the skill. Subsection terms: **verbatim extract**, **PDF page number**, **PDF printed page number**.
 - Proving slice (`sdk83pguide.pdf`, PDF page numbers): 51–66, 114–122, and 142–146. Mix of tables, code, bullets, and diagrams. Work as several 3–5 page sections, not one sitting.
 - The full conversion-rules list from the grilling notes is now in the Answer (it was not stored anywhere after the prompt file moved to `temp/`). Ticket 22 must implement that list.
 
@@ -57,11 +57,11 @@ A **general PDF-to-Markdown skill** plus thin extras in this repo. Later session
 ### What we build
 
 - A shared `SKILL.md` (steps + the general rules). It must work for other projects and other models. It names common tools (poppler: `pdftotext`, `pdfinfo`, `pdftoppm`, `pdfimages`). It does not require this repo’s wrappers.
-- **Project-specific PDF conversion rules** in this repo: VitePress `:::note` / `:::warning`, TI names in backticks, never “see the source PDF”, this repo’s folders. These replace [`.agents/instructions/pdf-sdk83pguide-conversion.instructions.md`](../../../instructions/pdf-sdk83pguide-conversion.instructions.md). Do not keep both.
+- **Project-specific PDF conversion rules** in this repo: VitePress `:::note` / `:::warning`, TI names in backticks, never “see the source PDF”, this repo’s folders. These replace [`.agents/instructions/pdf-sdk83pguide-conversion.instructions.md`](../../instructions/pdf-sdk83pguide-conversion.instructions.md). Do not keep both.
 - **PDF-specific settings** for each PDF: path, output folder, document map (page count, tagged or not, TOC, PDF page number ↔ PDF printed page number), default code language, known oddities. The **shared skill must describe this file** — what fields it has, who writes them (the document-map pass), and when the agent must read them. The sdk83pguide `settings.md` is one instance, not the only place that knowledge lives.
 - A pointer in `Agents.md`. No second copy of the rules.
 
-Scripts (`scripts/pdf-*.sh`) stay ticket [21](../../dev-guide/issues/21-leftover-sdk-conversion-scripts.md). The skill can say “use project wrappers if they exist.”
+Scripts (`scripts/pdf-*.sh`) stay ticket [21](../dev-guide/21-leftover-sdk-conversion-scripts.md). The skill can say “use project wrappers if they exist.”
 
 ### How wide
 
@@ -73,7 +73,7 @@ Scripts (`scripts/pdf-*.sh`) stay ticket [21](../../dev-guide/issues/21-leftover
 - Verbatim extract: `source-material/verbatim-extracts/sdk83pguide/` (images beside it). One Markdown file per section.
 - PDF-specific settings: `source-material/verbatim-extracts/sdk83pguide/settings.md`.
 - Do not dump new work into `source-material/others/`.
-- **Publish** (how an extract becomes a `content/` site page) is not decided here. Existing `content/ti-84-asm/dev-guide/` pages stay as they are. That means two copies of SDK Ch1–2 until ticket [23](../../dev-guide/issues/23-verbatim-extract-publish-path.md).
+- **Publish** (how an extract becomes a `content/` site page) is not decided here. Existing `content/ti-84-asm/dev-guide/` pages stay as they are. That means two copies of SDK Ch1–2 until ticket [23](../dev-guide/23-verbatim-extract-publish-path.md).
 
 ### How we convert
 
@@ -92,7 +92,7 @@ Human looks at every section until 2–3 different accepted examples exist, then
 
 ### Conversion rules (input to ticket 22)
 
-These are the grilling notes, filed here so they are not only in a prompt. Ticket [22](../../dev-guide/issues/22-write-pdf-to-md-skill-and-prove-slice.md) must implement this list. Do not drop an item because the short “rule split” above was shorter.
+These are the grilling notes, filed here so they are not only in a prompt. Ticket [22](../dev-guide/22-write-pdf-to-md-skill-and-prove-slice.md) must implement this list. Do not drop an item because the short “rule split” above was shorter.
 
 “PDF page numbers” here means **PDF page number** in the glossary (the reader number), not **PDF printed page number**.
 
@@ -141,10 +141,10 @@ These are the grilling notes, filed here so they are not only in a prompt. Ticke
 - Path to the PDF, output folder, document map, tagged or not, default code language, known oddities.
 - The skill itself must include a description of this file (fields + when to write/read it). Do not leave that only in this ticket or only in the sdk83pguide instance.
 
-Process words (document map, accepted example, those two file names) live in the skill. The site glossary only keeps the PDF terms that are easy to mix up: **verbatim extract**, **PDF page number**, **PDF printed page number**. See [`.agents/CONTEXT.md`](../../../CONTEXT.md).
+Process words (document map, accepted example, those two file names) live in the skill. The site glossary only keeps the PDF terms that are easy to mix up: **verbatim extract**, **PDF page number**, **PDF printed page number**. See [`.agents/GLOSSARY.md`](../../GLOSSARY.md).
 
 ### When it is good enough
 
 Write the files above, then prove them on `sdk83pguide.pdf` at **PDF page numbers 51–66, 114–122, and 142–146** (tables, code, bullets, diagrams). Split those ranges into 3–5 page sections. Do not convert the rest of the book on that ticket.
 
-Follow-up: [22](../../dev-guide/issues/22-write-pdf-to-md-skill-and-prove-slice.md).
+Follow-up: [22](../dev-guide/22-write-pdf-to-md-skill-and-prove-slice.md).

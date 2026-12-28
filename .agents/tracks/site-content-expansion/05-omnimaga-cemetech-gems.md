@@ -15,7 +15,7 @@ Prefer tutorials, reference tables, hook write-ups, memory maps, and durable gui
 - Effort class to archive vs curate
 - Recommendation: ignore / archive-only / consider publish
 
-Write findings to `.agents/issues/site-content-expansion/research/omnimaga-cemetech-gems.md` with citations. Resolve with a short yes/no-and-what list for the roadmap’s research track (bulk import remains out of scope).
+Write findings to `.agents/tracks/site-content-expansion/research/omnimaga-cemetech-gems.md` with citations. Resolve with a short yes/no-and-what list for the roadmap’s research track (bulk import remains out of scope).
 
 ## Answer
 
@@ -26,4 +26,4 @@ Write findings to `.agents/issues/site-content-expansion/research/omnimaga-cemet
 3. **Archive-only:** Omni Hot Dog ASM lessons; Omni library-doc attachments; Learn@Cemetech snapshot (mostly TIBD/z80 Heaven mirrors with NC + multi-page restrictions).
 4. **Ignore for publish:** Bulk forums; Manning books; hooks/memory-map Q&A (prefer WikiTI); tools (SourceCoder). ASMin28Days is GFDL and community-classic but **not** Omni/Cemetech-owned — link-out/archive under Z80 track.
 
-Full write-up: [research/omnimaga-cemetech-gems.md](../research/omnimaga-cemetech-gems.md).
+Full write-up: [research/omnimaga-cemetech-gems.md](./research/omnimaga-cemetech-gems.md).

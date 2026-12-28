@@ -6,7 +6,7 @@ Blocked by:
 
 ## Question
 
-How should [roadmap.md](../roadmap.md) be structured so it is executable by future sessions?
+How should [roadmap.md](./roadmap.md) be structured so it is executable by future sessions?
 
 Decide:
 

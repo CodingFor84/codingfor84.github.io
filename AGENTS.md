@@ -1,5 +1,9 @@
 # AI Agent Instructions
 
+Read before you write. Other users or agents may be making changes in the project folder. Whenever you touch a file that you haven't looked at in the immediate step, always re-read the relevant portion. Never assume the file on disk matches what was in memory earlier.
+
+> If user invokes a skill, this is a rigorous workflow you must follow, it's not optional. Skill workflows MUST survive compaction and remain intact *verbatim*, not condensed. Do not work from a compacted summary. **Post-Compaction Rule**: Whenever `<CONTEXT_SUMMARY>` is present in your context (meaning compaction has occurred) and you are instructed to use or continue a skill or slash-command workflow, your **first action** MUST be to call `read_file` on that skill's `SKILL.md` (and any related tickets or work-in-progress files) to restore the full instructions before taking any other step. Never rely on the summarized bullets of a skill in `<CONTEXT_SUMMARY>`.
+
 This repository aims to be a detailed, in-depth documentation website, built in VitePress, covering Texas Instruments TI-84+ calculator programming. While mostly focused on the monochrome TI-84+ (Z80 CPU), it may also include some information on the TI-84+ CE (eZ80 CPU) - but the differences should be clearly noted. Content is written in Markdown (under `content/`) and includes TI-BASIC, Z80 assembly, system OS routines, RAM and Flash memory layouts, hooks, and other TI-OS system behavior.
 
 ## Guidelines for Agents
@@ -9,15 +13,18 @@ This repository aims to be a detailed, in-depth documentation website, built in 
     - If you cannot read or view something the way a human would (e.g. a PDF page, webpage, image, video, interactive element, complex table etc.), explain the limitations and suggest how to proceed (e.g. ask for text extraction, a description of the image, or a simplified table).
     - If you are unsure about something, ask for clarification before proceeding.
 - *Ask multiple clarifying questions* rather than making assumptions
-  - If you have access to an 'ask questions' tool, use that, especially for multiple-choice questions - it greatly reduces keystrokes for me
+  - Use the `ask_question` tool (or similar) for all multiple-choice questions - it greatly reduces keystrokes for me
+  - Do NOT follow the text-based question format in the `grilling` skill, use `ask_question` (or similar) instead
+  - If your question necessitates an explanation or context greater than 1-2 sentences, output this *immediately prior* to triggering the question tool, so that I have enough info/context to answer. Explain clearly.
   - Batch multiple questions together in a single call where possible, to reduce latency and round-trips, unless later questions depend on earlier answers
   - Try to provide a recommended answer for each question, based on your understanding of the spec, the codebase, and best-practices, highlighting it as the first option
   - Consider adding a "Explain the options in more detail" option. If the user selects it, it indicates they need more information to make a decision, so you should explain details and ramifications of each option and then present the question to the user again.
 - Write for a 16-year-old: clear, simple words, short sentences. Sound like a regular person, not a scientist or project planner. Brief — but not so brief the reader has to decode you.
 - Lead with the point. Use bullets for lists. Bold the start of a bullet when it helps scanning.
-- Glossary terms in [`.agents/CONTEXT.md`](.agents/CONTEXT.md) and real TI terms are fine. Explain a term the first time it appears.
+- Glossary terms in [`.agents/GLOSSARY.md`](.agents/GLOSSARY.md) and real TI terms are fine. Explain a term the first time it appears.
 - Full writing rules: [`.agents/writing-style.md`](.agents/writing-style.md) and the **write-plain-english** skill.
-- Additional agent skills are located in the parent folder at [`../.agents/skills`](../.agents/skills) - refer to these when relevant 
+- It's OK to disagree. If you think I'm taking a suboptimal path that I might regret later, speak up. Flag it. Explain why.
+- Additional agent skills are located in the parent folder at [`../.agents/skills`](../.agents/skills) - refer to these when relevant.
 
 ## OS
 
@@ -37,7 +44,7 @@ This repository aims to be a detailed, in-depth documentation website, built in 
 
 ## Agent guidance
 
-- If any instruction is unclear, conflicting, confusing, or there multiple ways to interpret something, ask for clarification before proceeding. If possible, use the `askQuestions` tool to do this.
+- If any instruction is unclear, conflicting, confusing, or there multiple ways to interpret something, ask for clarification before proceeding. If possible, use the `ask_question` tool (or similar) to do this.
 - Focus on editing Markdown content and VitePress configuration, not on building a separate application.
 - Preserve the existing site structure and navigation conventions in `content/.vitepress/config.ts`.
 - When adding new pages, keep them under the appropriate section directory and add a sidebar item in `content/.vitepress/config.ts` in the same write (PDF order, matching the nested **dev guide** sidebar). A live page with no sidebar row is missing from the menu.
@@ -50,18 +57,30 @@ This repository aims to be a detailed, in-depth documentation website, built in 
 
 ## Agent skills
 
-### Issue tracker
+### Issue tracking & tracks
 
-Issues live as local markdown under `.agents/issues/<feature>/`. See `.agents/issue-tracker.md`.
-
-### Triage labels
-
-Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `.agents/triage-labels.md`.
+Read [issue-tracker.md](../.agents/issue-tracker.md) for the full issue tracker conventions, ticket statuses (`Status:`), and review tiers (`Review:`). See also [`.agents/issue-tracker.md`](.agents/issue-tracker.md) for repo-local details.
+- **Location & Layout**: `.agents/tracks/` in a flat layout (`.agents/tracks/<track-slug>/<NN>-<slug>.md`, `map.md`, `spec.md`; standalone tasks in `.agents/tracks/general/`).
+- **Ticket IDs**: Ticket numbers are unique across the entire workspace. Always run `list-issues --next-id` to allocate the next ticket number.
 
 ### Domain docs
 
-Single-context: `.agents/CONTEXT.md` + `.agents/adr/`. See `.agents/domain.md`.
+Single-context: `.agents/GLOSSARY.md` + `.agents/adr/`. See `.agents/domain.md`.
 
 ### Writing
 
 Human-facing writing (chat, issues, new site pages): [`.agents/writing-style.md`](.agents/writing-style.md). Shared skill: `write-plain-english`.
+
+### Coding style
+
+Read [coding-style.md](../.agents/coding-style.md) before writing any code.
+
+### Code search & edit tools (optional)
+
+- **`rg` (ripgrep):** Default for fast text search across source code and Markdown docs.
+- **`ast-grep` (`sg`):** Available for structural JS searches (like multi-line call sites) and bulk JS refactors. Pass `-l js` when searching mixed folders so Markdown files aren't matched. Not applicable to `.md` or other unsupported files.
+- **`edit-file` (cloud VMs without a built-in patch tool):** Installed at `$HOME/.local/bin/edit-file` (from `../.agents/scripts/edit-file.py`). Prefer `edit-file` (`edit-file --help`) over ad-hoc Python/`sed` scripts for safe, atomic, exact-match file edits.
+
+### Writing tests
+
+You MUST review [testing.md](../.agents/testing.md) when writing new tests.

@@ -6,7 +6,7 @@ Blocked by: 01, 05, 08, 09, 10, 11, 12, 13
 
 ## Question
 
-Write `.agents/issues/site-content-expansion/roadmap.md` — the map’s **destination artifact**.
+Write `.agents/tracks/site-content-expansion/roadmap.md` — the map’s **destination artifact**.
 
 It must:
 

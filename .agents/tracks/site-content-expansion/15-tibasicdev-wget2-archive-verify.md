@@ -17,7 +17,7 @@ Locate the existing **wget2** scrape of `tibasicdev.wikidot.com`, verify whether
 ### Done when
 
 1. Path to the scrape (or “not found in workspace”) is recorded
-2. Completeness report written to `.agents/issues/site-content-expansion/research/tibasicdev-wget2-verify.md` (page counts vs sitemap, asset sample, failure modes)
+2. Completeness report written to `.agents/tracks/site-content-expansion/research/tibasicdev-wget2-verify.md` (page counts vs sitemap, asset sample, failure modes)
 3. Concrete next scrape/tweak steps listed for ticket 10
 
 Does **not** decide first publish slice (ticket 10) or licensing playbook (ticket 07).

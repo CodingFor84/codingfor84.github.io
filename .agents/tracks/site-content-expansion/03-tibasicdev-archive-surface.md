@@ -17,7 +17,7 @@ Capture:
 5. Overlap with content we already plan from official PDFs (so publish can stay selective)
 6. Urgency indicators (shutdown notices, backup projects already extant)
 
-Write findings to `.agents/issues/site-content-expansion/research/tibasicdev-archive-surface.md` with citations. Resolve with size/complexity estimate and recommended archive approach sketch (decision on method still blocked for a grilling ticket).
+Write findings to `.agents/tracks/site-content-expansion/research/tibasicdev-archive-surface.md` with citations. Resolve with size/complexity estimate and recommended archive approach sketch (decision on method still blocked for a grilling ticket).
 
 ## Answer
 
@@ -31,7 +31,7 @@ Write findings to `.agents/issues/site-content-expansion/research/tibasicdev-arc
 
 **Archive sketch (method → ticket 10):** Prefer **git clone** of community dump into `source-material/archives/tibasicdev/`; do not bulk-scrape Wikidot; gap-fill via Wayback only if needed; selective publish later under NC + attribution (exclude bulk 68k/forums/binaries until license review).
 
-Findings: [research/tibasicdev-archive-surface.md](../research/tibasicdev-archive-surface.md)
+Findings: [research/tibasicdev-archive-surface.md](./research/tibasicdev-archive-surface.md)
 
 ## Amendment (human, 2026-08-12)
 

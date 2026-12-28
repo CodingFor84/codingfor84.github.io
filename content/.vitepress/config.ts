@@ -114,6 +114,7 @@ export default {
     ],
     server: {
       host: true,  // listen on all interfaces, to allow mobile access
+      port: 5174,  // avoid colliding with another VitePress server on [::1]:5173 (macOS allows both :: and ::1)
     },
     css: {
       preprocessorOptions: {

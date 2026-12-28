@@ -6,14 +6,14 @@ Blocked by:
 
 ## Question
 
-Turn the [ticket 01](../../site-content-expansion/issues/01-pdf-to-md-skill-shape.md) answer into files, then convert a hard slice of `sdk83pguide.pdf` so we know the process works.
+Turn the [ticket 01](../site-content-expansion/01-pdf-to-md-skill-shape.md) answer into files, then convert a hard slice of `sdk83pguide.pdf` so we know the process works.
 
-Do not invent a second copy of the conversion rules. Follow the 01 answer — especially **Conversion rules (input to ticket 22)** — and the glossary in [`.agents/CONTEXT.md`](../../../CONTEXT.md). Every item on that list must land in the shared skill or in this repo’s project-specific PDF conversion rules. Do not drop a rule because the short summary is shorter.
+Do not invent a second copy of the conversion rules. Follow the 01 answer — especially **Conversion rules (input to ticket 22)** — and the glossary in [`.agents/GLOSSARY.md`](../../GLOSSARY.md). Every item on that list must land in the shared skill or in this repo’s project-specific PDF conversion rules. Do not drop a rule because the short summary is shorter.
 
 ### Write these files
 
 1. **Shared skill** in the parent skills folder (next to grilling / domain-modeling), named so other projects and other models can use it. Steps + general rules only. Name poppler tools. Do not require this repo’s `scripts/pdf-*.sh`. The skill must **describe PDF-specific settings**: required fields, who writes them (the document-map pass), and when later steps must read them.
-2. **Project-specific PDF conversion rules** in this repo. Fold in the useful bits from [`.agents/instructions/pdf-sdk83pguide-conversion.instructions.md`](../../../instructions/pdf-sdk83pguide-conversion.instructions.md), then retire that file. Pointer from `Agents.md`. Mark [`.agents/prompts/plan-sdk83pGuide.prompt.md`](../../../prompts/plan-sdk83pGuide.prompt.md) superseded.
+2. **Project-specific PDF conversion rules** in this repo. Fold in the useful bits from [`.agents/instructions/pdf-sdk83pguide-conversion.instructions.md`](../../instructions/pdf-sdk83pguide-conversion.instructions.md), then retire that file. Pointer from `Agents.md`. Mark [`.agents/prompts/plan-sdk83pGuide.prompt.md`](../../prompts/plan-sdk83pGuide.prompt.md) superseded.
 3. **PDF-specific settings** + document map at `source-material/verbatim-extracts/sdk83pguide/settings.md` (one instance of the file the skill describes).
 
 Use **PDF page number** and **PDF printed page number** (not “reader page”).
@@ -24,7 +24,7 @@ Do **not** re-grill ticket 01. The spine is already locked: document map once �
 
 Work in three phases. Grill only if a phase turns up a real fork (for example which extract is primary: tagged structure vs `pdftotext -layout`).
 
-1. **Research (short).** Tool facts (poppler modes, tagged PDFs, image/SVG extract). Fold known hiccups from the old sdk83pguide instructions into a handling list. Skim existing PDF→MD skills for ideas, not as the process. Write notes under `.agents/issues/site-content-expansion/research/` so the skill has something to cite. Do not convert pages in this phase.
+1. **Research (short).** Tool facts (poppler modes, tagged PDFs, image/SVG extract). Fold known hiccups from the old sdk83pguide instructions into a handling list. Skim existing PDF→MD skills for ideas, not as the process. Write notes under `.agents/tracks/site-content-expansion/research/` so the skill has something to cite. Do not convert pages in this phase.
 2. **Thin skill.** Write the shared skill (steps + general rules + a description of PDF-specific settings), this repo’s project-specific PDF conversion rules, and the sdk83pguide settings file (document map). Keep the skill short enough to follow. Do not convert the whole proving slice yet.
 3. **Iterate on the first section.** Convert the first 3–5 PDF pages of the proving slice. Stop for human review. Fix the skill (and the extras file) from what broke. Then continue section by section through 51–66, 114–122, and 142–146.
 
@@ -32,7 +32,7 @@ Work in three phases. Grill only if a phase turns up a real fork (for example wh
 
 - Approach locked (after 01): research → thin skill → iterate on the first proving section. Grill only on real tool/process forks, not a second full grilling ticket.
 - Skill name: **pdf-to-markdown-high-quality** (not `pdf-to-markdown` — that name is already used by many other skills).
-- Research notes: `.agents/issues/site-content-expansion/research/pdf-to-markdown-tools.md`. `sdk83pguide.pdf` is untagged, so no tagged-vs-layout fork.
+- Research notes: `.agents/tracks/site-content-expansion/research/pdf-to-markdown-tools.md`. `sdk83pguide.pdf` is untagged, so no tagged-vs-layout fork.
 - First proving file ready for review: `source-material/verbatim-extracts/sdk83pguide/deleting-variables.md` (PDF 51–52). Checklist beside it. Script: `PASS` (381 markdown words vs 524 layout words, ratio 0.73). Do not start Archiving until this file is accepted.
 - Skill edits after first write: dropped every this-repo pointer; check script now lives in the skill folder (`scripts/check_extract.py`); no “published site page” assumption; after each section the agent prints a short summary and asks accept/change (use `ask_user_question` when that tool exists).
 - Progress lives in `settings.md` (file, PDF pages, split-page cut, status). That is how a later session knows where to resume, including pages that hold two headings.
