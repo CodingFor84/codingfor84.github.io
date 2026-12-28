@@ -1,6 +1,6 @@
 # 30 - Install and smoke-test Linux Z80 assembly toolchain (spasm-ng + rabbitsign)
 
-Status: claimed
+Status: resolved
 Type: task
 Review: auto
 Blocked by: none
@@ -17,12 +17,12 @@ Track: agent-z80-toolchain
 
 ## Acceptance Criteria
 
-- [ ] `$HOME/.local/bin/spasm` exists, is executable, and assembles Z80 `.asm` into `.8xp` on this Linux VM.
-- [ ] `rabbitsign` is installed and verified (`rabbitsign --version` succeeds).
-- [ ] `tools/z80-toolchain/examples/hello.asm` assembles cleanly with `spasm` without requiring any vendored TI-copyrighted include file.
-- [ ] `tools/z80-toolchain/smoke-test.sh` passes `shellcheck` and exits `0`, validating the generated `.8xp` magic bytes (`**TI83F*`), `BB 6D` asm prefix, and 16-bit checksum.
-- [ ] `tools/z80-toolchain/README.md` documents installation, `ti83plus.inc` licensing/fetch instructions, and smoke-test usage clearly.
-- [ ] No build artifacts (`.8xp` outputs) or TI-copyrighted files are committed to the repo (add `.gitignore` rules if needed).
+- [x] `$HOME/.local/bin/spasm` exists, is executable, and assembles Z80 `.asm` into `.8xp` on this Linux VM.
+- [x] `rabbitsign` is installed and verified (`rabbitsign --version` succeeds).
+- [x] `tools/z80-toolchain/examples/hello.asm` assembles cleanly with `spasm` without requiring any vendored TI-copyrighted include file.
+- [x] `tools/z80-toolchain/smoke-test.sh` passes `shellcheck` and exits `0`, validating the generated `.8xp` magic bytes (`**TI83F*`), `BB 6D` asm prefix, and 16-bit checksum.
+- [x] `tools/z80-toolchain/README.md` documents installation, `ti83plus.inc` licensing/fetch instructions, and smoke-test usage clearly.
+- [x] No build artifacts (`.8xp` outputs) or TI-copyrighted files are committed to the repo (add `.gitignore` rules if needed).
 
 ## Steps to verify
 
@@ -47,15 +47,18 @@ Track: agent-z80-toolchain
 
 ## Verification brake
 
-- *(to be filled by fresh `/verify-simon` subagent)*
+- **2026-12-29 — Fresh `/verify-simon` Subagent ID `c_990437019c507dc8` (`Model: unknown`) — Verdict: `PASS`**
+  - Audited `1d2c4cbc574993183ff783e98c835633ad399fdf..409cd93d20b35dac98a08c7c04cf0f7e808f1710`.
+  - Verified `$HOME/.local/bin/spasm -H` (`v0.5-beta.3`), `rabbitsign --version` (`RabbitSign 2.1`), `shellcheck` (`0` warnings/errors), `smoke-test.sh` (`exit 0`, `109` bytes, `BB6D`, checksum `0x0EA4`), byte-for-byte assembled Z80 payload, and zero tracked `.8xp`/TI-copyrighted files.
 
 ## Code improvement opportunities
 
 - Once Ticket 31 (`ti84emu` CLI) lands, consider adding an optional emulator execution step to `smoke-test.sh` that loads the assembled `hello.8xp` and verifies `"Hello, TI-84+!"` renders on the homescreen.
 - Consider adding a `spasm -T` listing assertion in `smoke-test.sh` checking that `message:` resolves to `$9DA5` (catching `.org userMem` vs `.org userMem - 2` regressions automatically).
+- Optionally assert `dup_var_data_len == var_data_len` and `entry_hdr_len in (0x000B, 0x000D)` in `smoke-test.sh` (non-blocking note from `/verify-simon`).
 
 ## Completion checklist (do not skip)
 
-- [ ] All Acceptance Criteria verified and checked off individually
-- [ ] Fresh `/verify-simon` subagent returned `PASS`
-- [ ] Ticket status updated and committed
+- [x] All Acceptance Criteria verified and checked off individually
+- [x] Fresh `/verify-simon` subagent returned `PASS`
+- [x] Ticket status updated and committed
