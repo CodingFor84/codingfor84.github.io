@@ -58,6 +58,10 @@ Track: agent-z80-toolchain
   - Fixed invalid trailing-comma JSON on action errors in `src/main.c` using `emitted_count` + `JSON_SEP()` / `JSON_ERR()` so `--json` always emits valid parseable JSON with `"ok":false`.
   - Added input hardening: reject leading `-`/whitespace in `parse_u32`, cap `--mem` length to `65536`, reject empty `--search ""`, and eliminated both `-Wformat-truncation` warnings in `src/ti8xp.c` via `copy_var_name`.
   - Added step `[8/8]` regression tests in `tests/run-tests.sh` covering missing `.8xp`/`.8xk`, invalid `--break ZZZ` after `--run-cycles 100`, empty `--search ""`, negative `--run-cycles -5`, and oversized `--mem 0:20000`.
+- **Fix pass 2 (post `/verify-simon` Pass 2)**:
+  - Removed `libtifiles2` entirely (fixing Debian `libtifiles2` 1.1.8 double-free/heap-corruption on malformed files and dropping `libtifiles2`/`libticonv`/`libglib-2.0`/`libarchive` runtime deps; `ldd` now shows only `libpng16`, `libz`, `libm`, `libc`).
+  - Replaced `src/ti8xp.c` with pure-C bounds-checked parsers: `open(O_RDONLY | O_NONBLOCK)` + `fstat()` regular-file check (`S_ISREG`) with 4 MiB cap; strict TI-83F `.8xp` validation (11-byte magic, `fsize >= 74`, `0x0B`/`0x0D` entry header offset, subtraction-based bounds checks, 16-bit LE checksum); strict TIFL `.8xk` validation (8-byte magic `**TIFL**`, `fsize >= 78`, app name at `17..24`, 32-bit LE `data_length` at `74..77`).
+  - Updated `Makefile`, `README.md` (deps, `--load`, `8 tests`), and `tests/run-tests.sh` (`[1/8]`..`[8/8]` labels + 0-byte, 120-byte garbage, truncated-header, and directory regressions for both `.8xp` and `.8xk`).
 
 ## Verification brake
 
