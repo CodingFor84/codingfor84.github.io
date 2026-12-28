@@ -1,0 +1,49 @@
+# 33 - Milestone 1: End-to-end Z80 assembly COUNTER.8xp on live TI-84+ OS 2.55MP
+
+Status: ready
+Type: feature
+Review: auto
+Blocked by: none
+Track: agent-z80-toolchain
+
+## Executive Summary + Action Steps
+
+- **Goal**: Achieve the **First Major Milestone** — an AI agent autonomously writes, assembles (`spasm`), transfers over virtual Silent Link to live TI-84+ OS `2.55MP` (`ti84emu`), launches via hardware keys (`Asm(prgmCOUNTER)`), drives with `UP`/`DOWN`/`CLEAR` buttons, inspects 16×8 `textShadow` (`$8508`), 96×64 monochrome LCD image, RAM (`$9872`), and Z80 registers, and verifies clean `ret` exit end to end.
+- **Action Steps**:
+  1. Upgrade `--load-mode link` in `tools/ti84emu/src/ti8xp.c` to implement the real TI-83+/84+ **Silent-Link** variable transfer protocol (`0x23` machine ID: `RTS 0xC9` -> `ACK 0x56`/`CTS 0x09` -> `ACK 0x56` + `DATA 0x15` -> `ACK 0x56` -> `EOT 0x92` -> `ACK 0x56`) using TilEm2's `tilem_linkport_graylink_send_byte` / `tilem_linkport_graylink_get_byte` so any `.8xp` sent while TI-OS is idle on the homescreen is natively installed into the TI-OS VAT. Keep `--load-mode ram` and all 8 existing tests passing.
+  2. Write `tools/z80-toolchain/examples/counter.asm` matching `.agents/tracks/agent-z80-toolchain/milestone-1-spec.md` (using `tools/z80-toolchain/inc/ti83plus.inc`, `.org userMem - 2`, `.db $BB, $6D`, counter byte at `appBackUpScreen` `$9872`, `set appTextSave, (iy+appFlags)`, `_ClrLCDFull` + `_ClrTxtShd`, `HI TI-84+` / `COUNT: N` / `UP/DN CLEAR`, `UP`/`DOWN` increment/decrement with wrap `0..9`, `CLEAR`/`ENTER` clean `ret` with balanced `SP` and untouched `IY`).
+  3. Write `tools/z80-toolchain/verify-milestone-1.sh` (`shellcheck`-clean) that:
+     - Assembles `counter.asm` with `spasm -I tools/z80-toolchain/inc -T` and validates `.8xp` header, `BB 6D` prefix, checksum, and `$9D95` entry point.
+     - Boots `$TI84_ROM` (default `$HOME/.local/share/ti84emu/ti84plus.rom`), sends `counter.8xp` via `--load-mode link`, launches `Asm(prgmCOUNTER)` via hardware keys, and asserts all 4 checkpoints from `milestone-1-spec.md` (initial `COUNT: 0` + `$9872 == 0x00` + non-blank 96×64 PNG; `UP`, `UP` -> `COUNT: 2` + `$9872 == 0x02`; `DOWN` -> `COUNT: 1` + `$9872 == 0x01`; `CLEAR` -> clean return to TI-OS homescreen with no `ERR:`).
+  4. Rebuild & install `$HOME/.local/bin/ti84emu`, verify `make -C tools/ti84emu test` (0 compiler warnings, all 8 tests pass), verify `tools/z80-toolchain/smoke-test.sh` and `tools/z80-toolchain/verify-milestone-1.sh` both pass cleanly on live TI-OS `2.55MP`, and update `milestone-1-spec.md` status from `draft` to `verified`.
+
+## Acceptance Criteria
+
+- [ ] `tools/ti84emu` builds with 0 warnings, passes all 8 existing synthetic-ROM/malformed-input tests, and `--load-mode link` successfully installs `.8xp` programs into live TI-84+ OS `2.55MP` VAT via Silent Link.
+- [ ] `tools/z80-toolchain/examples/counter.asm` assembles cleanly with `spasm -I tools/z80-toolchain/inc -T` with first instruction at `$9D95` and `BB 6D` prefix.
+- [ ] `tools/z80-toolchain/verify-milestone-1.sh` passes `shellcheck` (0 warnings/errors) and exits `0` against `$HOME/.local/share/ti84emu/ti84plus.rom`, verifying all 4 Milestone 1 checkpoints (`COUNT: 0` / `$9872=0x00` + 96×64 PNG; `UP, UP` -> `COUNT: 2` / `$9872=0x02`; `DOWN` -> `COUNT: 1` / `$9872=0x01`; `CLEAR` -> clean `ret` to TI-OS with no `ERR:`).
+- [ ] No `.rom`, `.8xp`, `.lst`, `.pbm`, or `.png` artifacts are committed to Git.
+
+## Steps to verify
+
+1. Run `env -u BASH_ENV make -C tools/ti84emu clean && env -u BASH_ENV make -C tools/ti84emu && env -u BASH_ENV make -C tools/ti84emu install && env -u BASH_ENV make -C tools/ti84emu test`.
+2. Run `shellcheck tools/z80-toolchain/verify-milestone-1.sh`.
+3. Run `export PATH="$HOME/.local/node22/bin:$HOME/.local/bin:$PATH" && bash "$PWD/tools/z80-toolchain/verify-milestone-1.sh"` and confirm all 4 live TI-OS `2.55MP` checkpoints pass.
+
+## Changes made
+
+- *(to be filled during implementation)*
+
+## Verification brake
+
+- *(to be filled by fresh `/verify-simon` subagent)*
+
+## Code improvement opportunities
+
+- *(to be filled if applicable)*
+
+## Completion checklist (do not skip)
+
+- [ ] All Acceptance Criteria verified and checked off individually
+- [ ] Fresh `/verify-simon` subagent returned `PASS`
+- [ ] Ticket status updated and committed
