@@ -22,12 +22,13 @@ An AI agent can autonomously write, assemble, run, inspect (16×8 text screen, 9
 ## Decisions so far
 - [28 - Research Linux TI-84+ emulators for headless agent testing](./28-linux-ti84-emulator-research.md): Build a thin headless Linux C CLI wrapper around TilEm2's `libtilemcore` (LGPL-2.1+, GTK-free); WabbitEmu C core (MIT, with BootFree) as fallback. `textShadow` is at `$8508`.
 - [29 - Research Linux Z80 assembly toolchain and canonical ti83plus.inc](./29-linux-z80-assembler-toolchain-research.md): Use `spasm-ng` (`make NO_APPSIGN=1`) for native `.8xp` assembly + `rabbitsign` (`apt-get`) for `.8xk` signing; fetch `ti83plus.inc` externally rather than vendoring TI-copyrighted file.
+- [30 - Install and smoke-test Linux Z80 assembly toolchain](./30-install-spasm-rabbitsign-toolchain.md): Installed `spasm` (`$HOME/.local/bin/spasm`, `v0.5-beta.3`) + `rabbitsign` (`2.1`) with verified `tools/z80-toolchain/smoke-test.sh` and `examples/hello.asm`.
+- [31 - Build headless Linux TI-84+ emulator CLI](./31-build-ti84emu-headless-cli.md): Built self-contained `tools/ti84emu/` (`$HOME/.local/bin/ti84emu`) around TilEm2 `libtilemcore` with pure-C `.8xp`/`.8xk` parsers, zero GTK/X11/`libtifiles2` deps, and 8/8 passing synthetic-ROM & malformed-input tests.
+- [32 - Core agent Z80 reference docs and Milestone 1 spec](./32-core-agent-reference-docs-and-milestone.md): Published `content/AGENT-INDEX.md`, `content/ti-84-asm/ram-vs-flash.md`, `content/ti-84-asm/ram-map-quick-ref.md`, fixed `AGENTS.md` `sidebar.js` path, and drafted [`milestone-1-spec.md`](./milestone-1-spec.md).
 
 ## Not yet specified
-- Exact emulator architecture (native Linux emulator vs. custom headless CLI wrapper around `libtilemcore` / WabbitEmu core / JS core) — waiting on [28 - Research Linux TI-84+ emulators for headless agent testing](./28-linux-ti84-emulator-research.md)
-- Exact Z80 assembler + include files + signing pipeline on Linux — waiting on [29 - Research Linux Z80 assembly toolchain and canonical ti83plus.inc](./29-linux-z80-assembler-toolchain-research.md)
-- Missing reference guides needed before the first coding milestone: RAM locations / safe RAM map, RAM vs. Flash assembly programs (8 KB limit, headers, trade-offs), and agent-facing index (`content/AGENT-INDEX.md`)
-- Exact specification of the first basic Z80 assembly milestone task
+- Executing Milestone 1 (`milestone-1-spec.md`) end to end against a real TI-84+ OS v2.55MP `.rom` image (or BootFree + `.8xu`) once supplied by CEO
+- Next core reference guides: hardware I/O ports quick reference, system hooks guide, and C compilation toolchain (`z88dk` / `sdcc`) targeting monochrome Z80
 
 ## Out of scope
 - TI-84+ CE (eZ80) emulator or primary toolchain (note key compatibility differences only)
