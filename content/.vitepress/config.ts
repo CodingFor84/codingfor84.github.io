@@ -11,8 +11,6 @@ export default {
   description: 'A reference guide for the world’s most programmable calculator: the Texas TI-84+',
   cleanUrls: true,
   srcExclude: ['temp/**'],
-  // Temporarily ignore pre-existing dead links in content/tios-system/ (tracked in ticket 27)
-  ignoreDeadLinks: true,
   lang: 'en-AU', // Use AU date format
   appearance: { initialValue: 'dark' },
   // lastUpdated: true,
