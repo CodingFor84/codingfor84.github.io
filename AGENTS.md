@@ -84,3 +84,9 @@ Read [coding-style.md](../.agents/coding-style.md) before writing any code.
 ### Writing tests
 
 You MUST review [testing.md](../.agents/testing.md) when writing new tests.
+
+## Git & Branch Push Policy
+
+- **`Review: auto` and `Review: batch` tickets**: After verification passes, merge into `main` and push to `origin` (one batched `git push` per round).
+- **`Review: gate` tickets (or irreversible changes)**: Keep on an `agent/<slug>` branch and push that branch for review; merge into `main` and push only after explicit CEO approval.
+- **Never force-push `main`** unless a gnarly git issue has no other resolution and the user specifically authorizes it.
