@@ -1,6 +1,6 @@
 # 31 - Build headless Linux TI-84+ emulator CLI (tools/ti84emu) using TilEm2 libtilemcore
 
-Status: ready
+Status: claimed
 Type: feature
 Review: auto
 Blocked by: none
@@ -27,21 +27,31 @@ Track: agent-z80-toolchain
 
 ## Acceptance Criteria
 
-- [ ] `make -C tools/ti84emu` builds `ti84emu` cleanly on Linux with zero errors and no GTK/X11 dependency.
-- [ ] `ti84emu` supports all 6 CEO-required capabilities: ROM loading, program loading, 16×8 `textShadow` (`$8508`) ASCII + 96×64 monochrome image capture, Z80 register & RAM dumps, Flash/RAM byte/string search, and programmatic hardware button press/release (single + simultaneous/held keys).
-- [ ] `make -C tools/ti84emu test` (or `tools/ti84emu/tests/run-tests.sh`) runs an automated synthetic-ROM test suite and exits `0`, proving real execution, register/RAM inspection, `$8508` text capture, 96×64 image capture, keypad port `$01` input, breakpoint stop, and Flash/RAM search.
-- [ ] `tools/ti84emu/README.md` clearly documents usage, licensing (`libtilemcore` LGPL-2.1+), and reference links (BootFree, WabbitEmu, N84, `siraben/ti84p-re`).
-- [ ] No compiled binaries, `.o` object files, or proprietary TI ROMs are committed to Git.
+- [x] `make -C tools/ti84emu` builds `ti84emu` cleanly on Linux with zero errors and no GTK/X11 dependency.
+- [x] `ti84emu` supports all 6 CEO-required capabilities: ROM loading, program loading, 16×8 `textShadow` (`$8508`) ASCII + 96×64 monochrome image capture, Z80 register & RAM dumps, Flash/RAM byte/string search, and programmatic hardware button press/release (single + simultaneous/held keys).
+- [x] `make -C tools/ti84emu test` (or `tools/ti84emu/tests/run-tests.sh`) runs an automated synthetic-ROM test suite and exits `0`, proving real execution, register/RAM inspection, `$8508` text capture, 96×64 image capture, keypad port `$01` input, breakpoint stop, and Flash/RAM search.
+- [x] `tools/ti84emu/README.md` clearly documents usage, licensing (`libtilemcore` LGPL-2.1+), and reference links (BootFree, WabbitEmu, N84, `siraben/ti84p-re`).
+- [x] No compiled binaries, `.o` object files, or proprietary TI ROMs are committed to Git.
 
 ## Steps to verify
 
-1. Run `make -C tools/ti84emu clean && make -C tools/ti84emu` and confirm clean build.
-2. Run `make -C tools/ti84emu test` and confirm all automated tests pass.
-3. Run `$HOME/.local/bin/ti84emu --help` and confirm clean CLI help output.
+1. Run `make -C tools/ti84emu clean && make -C tools/ti84emu` and confirm clean build with zero GTK/X11 dependencies (`ldd tools/ti84emu/build/ti84emu`).
+2. Run `make -C tools/ti84emu test` and confirm all 7 automated synthetic-ROM tests pass.
+3. Run `$HOME/.local/bin/ti84emu --help` and `$HOME/.local/bin/ti84emu --list-keys --json` and confirm clean CLI output.
 
-## Changes made
+## Changes made [2026-12-29]
 
-- *(to be filled during implementation)*
+- **Model**: unknown
+- **Why**: Provide a self-contained, GTK-free headless Linux TI-84+ (Z80) emulator CLI (`tools/ti84emu`) backed by TilEm2's `libtilemcore` so AI agents and CI can run, drive, inspect, and capture TI-84+ programs without GUI or proprietary ROMs in Git.
+- **Special things to note**:
+  - `src/config.h` explicitly uses `#undef WORDS_BIGENDIAN` (not `#define WORDS_BIGENDIAN 0`) per the Ticket 28 `tilem.h` `#ifdef WORDS_BIGENDIAN` catch.
+  - `Makefile`'s `test` target invokes `env -u BASH_ENV ./tests/run-tests.sh` because the VM's `BASH_ENV=/home/spark/.bashrc` contains `cd /working_dir`.
+  - `.8xp` loading uses `libtifiles2` (with raw TI-83F fallback) and supports both `--load-mode ram` (default direct-RAM injection to `$9D95` `userMem`) and `--load-mode link` (virtual GrayLink queue).
+- **Change outline**:
+  - `tools/ti84emu/third_party/tilem-emu/`: Vendored GTK-free TilEm2 `emu/` core (LGPL-2.1+) + `COPYING` from Debian `tilem_2.0.orig.tar.bz2`.
+  - `tools/ti84emu/src/{config.h,keys.h,keys.c,screen.h,screen.c,ti8xp.h,ti8xp.c,main.c}`: Headless CLI with ordered repeatable actions, `--json` output, allocator/log hooks, 50-key hardware matrix table, `textShadow` `$8508` 16×8 ASCII reader, 96×64 PBM (`P4`) & PNG writers, `.8xp`/`.8xk` loader, breakpoint execution, register/memory dumps, and Flash/RAM page search.
+  - `tools/ti84emu/tests/{gen_test_roms.py,run-tests.sh}`: Synthetic open-source 1 MiB TI-84+ Z80 test ROMs (with boot trampoline on Flash page `0x3F`) and `.8xp` generator + 7-step end-to-end test suite.
+  - `tools/ti84emu/{Makefile,.gitignore,README.md}`: Self-contained build/install/test rules, artifact ignores, docs, LGPL-2.1+ attribution, and Fallback & Reference Projects section.
 
 ## Verification brake
 
@@ -49,10 +59,11 @@ Track: agent-z80-toolchain
 
 ## Code improvement opportunities
 
-- *(to be filled if applicable)*
+- Eliminate the two harmless `-Wformat-truncation` warnings in `src/ti8xp.c` (`snprintf` copying `fc->name`/`ve->name` into 16-byte `var_name`) by copying with `memcpy` + explicit NUL termination or widening `var_name`.
+- Add save-state output (`--save-state <path>`) and persistent interactive stdin/stdout REPL mode if future agent test harnesses need faster multi-turn boot reuse.
 
 ## Completion checklist (do not skip)
 
-- [ ] All Acceptance Criteria verified and checked off individually
+- [x] All Acceptance Criteria verified and checked off individually
 - [ ] Fresh `/verify-simon` subagent returned `PASS`
 - [ ] Ticket status updated and committed
