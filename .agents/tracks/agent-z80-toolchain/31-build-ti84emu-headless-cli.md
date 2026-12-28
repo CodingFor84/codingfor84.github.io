@@ -53,13 +53,18 @@ Track: agent-z80-toolchain
   - `tools/ti84emu/tests/{gen_test_roms.py,run-tests.sh}`: Synthetic open-source 1 MiB TI-84+ Z80 test ROMs (with boot trampoline on Flash page `0x3F`) and `.8xp` generator + 7-step end-to-end test suite.
   - `tools/ti84emu/{Makefile,.gitignore,README.md}`: Self-contained build/install/test rules, artifact ignores, docs, LGPL-2.1+ attribution, and Fallback & Reference Projects section.
 
+- **Fix pass (post `/verify-simon` Pass 1)**:
+  - Fixed `SIGABRT` double-free crash on missing `.8xp`/`.8xk` files in `src/ti8xp.c` by probing readability (`fopen`) before calling `libtifiles2` and adding explicit `ti84_loader_init()` / `ti84_loader_exit()` (`tifiles_library_init` / `tifiles_library_exit`) lifecycle calls.
+  - Fixed invalid trailing-comma JSON on action errors in `src/main.c` using `emitted_count` + `JSON_SEP()` / `JSON_ERR()` so `--json` always emits valid parseable JSON with `"ok":false`.
+  - Added input hardening: reject leading `-`/whitespace in `parse_u32`, cap `--mem` length to `65536`, reject empty `--search ""`, and eliminated both `-Wformat-truncation` warnings in `src/ti8xp.c` via `copy_var_name`.
+  - Added step `[8/8]` regression tests in `tests/run-tests.sh` covering missing `.8xp`/`.8xk`, invalid `--break ZZZ` after `--run-cycles 100`, empty `--search ""`, negative `--run-cycles -5`, and oversized `--mem 0:20000`.
+
 ## Verification brake
 
 - *(to be filled by fresh `/verify-simon` subagent)*
 
 ## Code improvement opportunities
 
-- Eliminate the two harmless `-Wformat-truncation` warnings in `src/ti8xp.c` (`snprintf` copying `fc->name`/`ve->name` into 16-byte `var_name`) by copying with `memcpy` + explicit NUL termination or widening `var_name`.
 - Add save-state output (`--save-state <path>`) and persistent interactive stdin/stdout REPL mode if future agent test harnesses need faster multi-turn boot reuse.
 
 ## Completion checklist (do not skip)
