@@ -3,6 +3,25 @@
  */
 export default {
 
+  // TI-84 Assembly quick references (longest prefix /ti-84-asm/dev-guide/ still takes precedence)
+  '/ti-84-asm/': [
+    {
+      text: 'Quick References',
+      items: [
+        { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
+        { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
+        { text: 'Agent Reference Index', link: '/AGENT-INDEX' },
+      ],
+    },
+    {
+      text: 'Full References',
+      items: [
+        { text: 'Assembly Dev Guide', link: '/ti-84-asm/dev-guide/introduction/' },
+        { text: 'TI-OS System Routines', link: '/tios-system/' },
+      ],
+    },
+  ],
+
   // TI-84 Assembly Dev Guide sidebar menu
   '/ti-84-asm/dev-guide/': [
 
