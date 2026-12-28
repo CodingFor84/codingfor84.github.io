@@ -6,26 +6,27 @@
 
 ## Current Strategic Focus & Active Tracks
 
-- **Focus (updated 2026-12-29)**: Agent-first coding reference for Z80 assembly, C, and TI-BASIC on monochrome TI-84+ (human-friendly VitePress site secondary).
+- **Focus (2026-12-29)**: Reach **First Major Milestone** — an AI agent autonomously writes, assembles, runs in a Linux TI-84+ emulator, inspects output/RAM/registers, and verifies a basic Z80 assembly program end to end.
 - **Active tracks** *(run `list-issues --format md` for live ticket statuses — do not duplicate statuses here)*:
-  - `general`: Ticket 26 (GitHub Pages workflow fix) resolved; Ticket 27 (fix 886 dead links in `content/tios-system/`) logged as open follow-up.
-  - `dev-guide` (`.agents/tracks/dev-guide/map.md`): Phase 5/6 near completion (`sdk83pguide.pdf` converted; 2 open follow-ups: leftover scripts `#21`, character fonts `#24`).
-  - `site-content-expansion` (`.agents/tracks/site-content-expansion/map.md`): Phase 2 (Decision Resolution) — all 7 research/inventory/licensing tickets resolved; 13 open tickets remain (mostly `grilling` decisions leading to `roadmap.md`).
+  - `agent-z80-toolchain` (`.agents/tracks/agent-z80-toolchain/map.md`): Phase 2 research complete — Tickets 28 (Linux TI-84+ emulators) and 29 (Linux Z80 assembly toolchain) resolved with full reports. Ready for CEO sign-off on emulator build path (`libtilemcore` CLI wrapper) + TI-84+ OS v2.55MP ROM supply.
+  - `general`: Tickets 26 and 27 resolved (GitHub Pages workflow fixed; 886 `tios-system` dead links repaired; strict VitePress dead-link checks re-enabled).
+  - `dev-guide` & `site-content-expansion`: secondary while driving the agent Z80 coding milestone.
 
 ## Active Request Queue
 
-- `#1 [Task]` `[x]` Fix obsolete GitHub Pages workflow (Ticket 26) — verified `PASS`, resolved, and pushed `2026-12-29`.
-- `#2 [Task]` `[x]` Update `.agents/overseer/goals.md` with CEO's agent-first hierarchy and 10 technical pillars — completed `2026-12-29`.
-- `#3 [Q]` `[x]` Provide `/wayfinder2` status overview mapped against the 10 technical pillars and preempt agent-coding friction — delivered `2026-12-29`.
+- `#1 [Task]` `[x]` Research Linux TI-84+ emulators & headless agent harness incl. hardware button simulation (Ticket 28) — completed `2026-12-29` (`research/linux-ti84-emulators.md`).
+- `#2 [Task]` `[x]` Fix 886 dead links in `content/tios-system/` & re-enable strict VitePress dead-link checks (Ticket 27) — verified `PASS`, merged to `main`, and pushed `2026-12-29`.
+- `#3 [Task]` `[x]` Research Linux Z80 assembly toolchain & canonical `ti83plus.inc` (Ticket 29) — completed `2026-12-29` (`research/linux-z80-toolchain.md`).
 
 ## Pending CEO Decisions / Awaiting Review
 
-- **Next priorities**: Waiting on CEO to flag which wayfinding frontier tickets or missing reference pillars (RAM locations, RAM vs. Flash assembly, modern assembly tools, WabbitEmu emulator testing) to tackle next.
+- **Emulator build direction (Ticket 28)**: Confirm whether to proceed with building the thin headless Linux C CLI wrapper around **TilEm2's `libtilemcore`** (recommended) vs. WabbitEmu's C core, and whether you have a full TI-84+ `.rom` dump or a `.8xu` v2.55MP OS file (which needs BootFree).
+- **Next autonomous wave**: Confirm green-light to install/verify `spasm-ng` + `rabbitsign` on the VM, prototype the `libtilemcore` headless CLI, and draft the first end-to-end Z80 assembly milestone task + missing core agent reference docs (RAM map, RAM vs. Flash guide, agent index).
 
 ## Deferred Cleanup Queue
 
-- *(empty)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t27-230145 && git branch -d agent/fix-tios-system-dead-links` *(merged into `main` on `2026-12-29`)*
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: Completed and verified Ticket 26 (path-filtered VitePress GitHub Pages workflow on `main`, vendored `simon-vitepress.scss`, excluded retired `content/temp/`, logged Ticket 27 for `tios-system` dead links) and updated `goals.md` with CEO's agent-first mission and 10 technical pillars. Ready for CEO's next priority picks.
+- **2026-12-29**: Completed Tickets 27 (886 dead links fixed, `npm run build` green with strict checks), 28 (Linux TI-84+ emulator research — recommends `libtilemcore` headless CLI wrapper), and 29 (Linux Z80 toolchain research — recommends `spasm-ng` + `rabbitsign`). All merged and pushed to `main`. Ready to start building the headless emulator CLI + `spasm-ng` pipeline and first Z80 coding milestone once CEO confirms.
