@@ -22,3 +22,10 @@ source-material/others/sdk83pguide*
 source-material/others/sdk part *
 source-material/verbatim-extracts/**/_review
 source-material/verbatim-extracts/sdk83pguide
+
+# Z80 toolchain build outputs & non-redistributable TI include files
+tools/z80-toolchain/**/*.8xp
+tools/z80-toolchain/**/*.8xv
+tools/z80-toolchain/**/*.8xk
+tools/z80-toolchain/**/*.lst
+tools/z80-toolchain/inc/ti83plus.inc

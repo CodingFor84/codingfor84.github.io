@@ -1,6 +1,6 @@
 # 30 - Install and smoke-test Linux Z80 assembly toolchain (spasm-ng + rabbitsign)
 
-Status: ready
+Status: claimed
 Type: task
 Review: auto
 Blocked by: none
@@ -30,9 +30,20 @@ Track: agent-z80-toolchain
 2. Run `shellcheck tools/z80-toolchain/smoke-test.sh` and confirm `0` warnings/errors.
 3. Run `rabbitsign --version` and confirm clean output.
 
-## Changes made
+## Changes made [2026-12-29]
 
-- *(to be filled during implementation)*
+- **Model**: `unknown`
+- **Why**: Install a working Linux Z80 assembler (`spasm-ng`), verify `rabbitsign`, and add a reproducible `.8xp` build and validation smoke test without committing TI-copyrighted include files or build artifacts.
+- **Special things to note**:
+  - `spasm-ng` was cloned to `$HOME/work/build-spasm-ng`, built with `make NO_APPSIGN=1 -j"$(nproc)"` (avoiding OpenSSL/GMP deps), and installed to `$HOME/.local/bin/spasm` (`Version v0.5-beta.3`, stripped 241 KB binary).
+  - `make version` failed with `/bin/bash: ./version.sh: No such file or directory` (harmless; `version.h` is already committed in `spasm-ng`).
+  - `smoke-test.sh` parses the TI-83+/84+ 2-byte program body size word (`0x0021`) preceding the `BB 6D` asm token header, verifying `**TI83F*`, `1a0a00`, data length, variable type (`0x06`), `BB 6D`, and 16-bit LE checksum (`0x0EA4`).
+  - No `ti83plus.inc` or `.8xp` artifacts are committed; `.gitignore` ignores generated outputs under `tools/z80-toolchain/`.
+- **Change outline**:
+  - `tools/z80-toolchain/examples/hello.asm` — minimal TI-84+ homescreen Hello World using numeric equates only (`_ClrLCDFull`, `_HomeUp`, `_PutS`, `_NewLine`, `userMem = $9D95`, `.org userMem - 2`, `.db $BB, $6D`).
+  - `tools/z80-toolchain/smoke-test.sh` — executable Bash script (`shellcheck`-clean) that runs `rabbitsign --version`, assembles `hello.asm` via `spasm -N -T`, and validates the `.8xp` binary layout and checksum.
+  - `tools/z80-toolchain/README.md` — fresh-VM install steps, external `ti83plus.inc` licensing/fetch guidance (referencing Ticket 29), and usage commands for `spasm` and `rabbitsign`.
+  - `.gitignore` — ignore `tools/z80-toolchain/**/*.{8xp,8xv,8xk,lst}` and `tools/z80-toolchain/inc/ti83plus.inc`.
 
 ## Verification brake
 
@@ -40,7 +51,8 @@ Track: agent-z80-toolchain
 
 ## Code improvement opportunities
 
-- *(to be filled if applicable)*
+- Once Ticket 31 (`ti84emu` CLI) lands, consider adding an optional emulator execution step to `smoke-test.sh` that loads the assembled `hello.8xp` and verifies `"Hello, TI-84+!"` renders on the homescreen.
+- Consider adding a `spasm -T` listing assertion in `smoke-test.sh` checking that `message:` resolves to `$9DA5` (catching `.org userMem` vs `.org userMem - 2` regressions automatically).
 
 ## Completion checklist (do not skip)
 
