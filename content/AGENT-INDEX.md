@@ -1,0 +1,37 @@
+---
+title: Agent Reference Index (Monochrome TI-84+)
+---
+
+# Agent Reference Index
+
+Fast, grep-friendly map from the 10 monochrome TI-84+ (Z80) reference pillars to exact repo files. Use this page first to jump straight to verified docs before writing Z80 assembly, running `spasm`, or testing in `ti84emu`.
+
+> **Primary target:** Monochrome TI-84+ / TI-83+ (Z80 CPU, TI-OS v2.55MP). TI-84+ CE (eZ80) differences are noted briefly only where they prevent mistakes.
+
+## Status Key
+
+- **Available** — published in this repo under `content/` (or `content/public/pdf/`).
+- **Planned** — tracked in `.agents/tracks/agent-z80-toolchain/` and not yet present in this worktree.
+
+## The 10 Reference Pillars
+
+| # | Pillar | Status | Exact Repo Path(s) | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Z80 CPU instruction set & timing | Available (PDF) | `content/public/pdf/z80_cpu_user_manual.pdf` | Official Zilog manual (PDF only; no Markdown extract yet). |
+| 2 | Hardware ports & I/O (keypad, LCD, link, APD, busy indicator) | Available | [Keyboard](/ti-84-asm/dev-guide/keyboard), [GetKey](/ti-84-asm/dev-guide/keyboard-getkey), [Display](/ti-84-asm/dev-guide/display), [Run (Busy) Indicator](/ti-84-asm/dev-guide/run-busy-indicator), [APD](/ti-84-asm/dev-guide/apd-automatic-power-down), [Link Port](/ti-84-asm/dev-guide/link-port) | Covers OS driver layer. Direct port quick-ref table is not yet written. |
+| 3 | Memory map, RAM structure & safe RAM | Available | [RAM Map Quick Reference](/ti-84-asm/ram-map-quick-ref), [Z80 RAM Structure](/ti-84-asm/dev-guide/z80-ram-structure), [Safe RAM Locations](/ti-84-asm/dev-guide/safe-ram-locations) | `textShadow` is at **`$8508`–`$8587`** (128 bytes, 16×8), **not** `$86E8`. |
+| 4 | Flash ROM layout, 16 KB pages & archiving | Available | [Flash ROM Structure](/ti-84-asm/dev-guide/flash-rom-structure), [Archiving and Unarchiving](/ti-84-asm/dev-guide/archiving-and-unarchiving) | TI-83+ (512 KB, 32 pages) and Silver Edition (2 MB, 128 pages). |
+| 5 | TI-OS system routines (`B_CALL` / `bcall`, `RST`, `B_JUMP`) | Available | [TI-OS System Routines (A–Z)](/tios-system/), [System Development Environment](/ti-84-asm/dev-guide/system-development-environment), `content/public/pdf/83psysroutines.pdf` | Full per-routine pages under `content/tios-system/<Routine>.md`. |
+| 6 | System flags (`IY` offsets), `OP1`–`OP6` & system variables | Available | [System Flags](/ti-84-asm/dev-guide/system-flags), [OP1–OP6 RAM Registers](/ti-84-asm/dev-guide/op1-through-op6-ram-registers), [System Variables Area](/ti-84-asm/dev-guide/system-variables-area) | Quick-grep subset also in [RAM Map Quick Reference](/ti-84-asm/ram-map-quick-ref). |
+| 7 | Display, fonts, buffers (`textShadow`, `plotSScreen`) & graphing | Available | [Display](/ti-84-asm/dev-guide/display), [Display Format & Driver](/ti-84-asm/dev-guide/display-format-and-driver), [Graphing and Drawing](/ti-84-asm/dev-guide/graphing-and-drawing), [ClrTxtShd](/tios-system/ClrTxtShd), [PutS](/tios-system/PutS), [SaveDisp](/tios-system/SaveDisp) | Homescreen is 16×8 text; LCD is 96×64 monochrome (768 bytes). |
+| 8 | User variables, Symbol Table (VAT), AppVars & FPS | Available | [User RAM](/ti-84-asm/dev-guide/user-ram), [Variable Naming Conventions](/ti-84-asm/dev-guide/variable-naming-conventions), [Accessing User Variables](/ti-84-asm/dev-guide/accessing-user-variables), [Creating Variables](/ti-84-asm/dev-guide/creating-variables), [Symbol Table Structure](/ti-84-asm/dev-guide/symbol-table-structure), [Floating Point Stack](/ti-84-asm/dev-guide/floating-point-stack) | Includes resizing, storing, recalling, and deleting variables. |
+| 9 | Program formats (`.8xp` vs. `.8xk`), headers, signing & exiting | Available | [RAM vs. Flash Programs](/ti-84-asm/ram-vs-flash), [Entering and Exiting](/ti-84-asm/dev-guide/entering-and-exiting), [Hello Application](/ti-84-asm/dev-guide/application-development-process/hello-application), [Signing and Downloading](/ti-84-asm/dev-guide/application-development-process/signing-and-downloading) | `.8xp` runs at `$9D95` (~8,811 B limit); `.8xk` runs at `$4000` (16 KB pages). |
+| 10 | Linux build, signing & headless emulation toolchain | Planned | `tools/z80-toolchain/` (Ticket 30), `tools/ti84emu/` (Ticket 31), `.agents/tracks/agent-z80-toolchain/milestone-1-spec.md` | `spasm-ng` + `rabbitsign` + TilEm2 `libtilemcore` CLI wrapper; `ti83plus.inc` fetched externally (not vendored). |
+
+## Source PDFs & Planning Docs
+
+- **SDK Developer Guide (verbatim extract):** `content/ti-84-asm/dev-guide/` from `content/public/pdf/sdk83pguide.pdf`
+- **System Routines PDF:** `content/public/pdf/83psysroutines.pdf`
+- **Z80 CPU User Manual PDF:** `content/public/pdf/z80_cpu_user_manual.pdf`
+- **Track & Milestone Specs:** `.agents/tracks/agent-z80-toolchain/map.md` and `.agents/tracks/agent-z80-toolchain/milestone-1-spec.md`
+- **Repo agent instructions:** `AGENTS.md` and `.agents/writing-style.md`

@@ -1,0 +1,67 @@
+---
+title: RAM Assembly Programs vs. Flash Applications
+---
+
+# RAM Assembly Programs vs. Flash Applications
+
+On the monochrome TI-84+ (and TI-83+), machine-code programs run in one of two formats: a **RAM assembly program** (`.8xp`) or a **Flash Application** (`.8xk`). Pick the right format up front because their start addresses, size limits, write rules, and exit calls are different.
+
+## Quick Comparison
+
+| Property | RAM Assembly Program (`.8xp`) | Flash Application (`.8xk`) |
+| --- | --- | --- |
+| **Where code runs** | User RAM, copied to `userMem` (`$9D95`) | Flash ROM bank mapped at `$4000`–`$7FFF` |
+| **Logical origin (`.org`)** | `.org userMem - 2` (`$9D93`) before the `BB 6D` token, so code starts at **`$9D95`** | **`$4000`** (entry code typically at `$4080` after the header) |
+| **Header / prefix** | 2-byte TI-OS token `BB 6D` (`t2ByteTok`, `tAsmCmp`) inside a `**TI83F*` `.8xp` file | TI Flash App header (name, page count, key ID, signature) in a `.8xk` file |
+| **Code size limit** | **~8,811 bytes** execution limit via `Asm(prgm...)` (without a shell) | **16 KB per Flash page**; up to 10 pages (160 KB) in the SDK guide model |
+| **Storage granularity** | Exact program byte size in User RAM | Always allocated in **whole 16 KB pages** (a 40-byte app still uses 16 KB) |
+| **Self-modifying code / write-back** | **Allowed.** RAM is read/write. Changes stay until OS overwrites or clears RAM (unless archived). | **Not allowed.** Flash ROM is read-only during execution. Put mutable data in RAM or an AppVar. |
+| **Cryptographic signing** | None needed | Required for real hardware / OS load (sign with **`rabbitsign`** on Linux) |
+| **Multi-page calls** | Not applicable (flat RAM) | Needs a **branch table** right after the header on page 0 |
+| **How to exit** | **`ret`** (if the hardware stack `SP` matches entry) | **`B_JUMP JForceCmdNoChar`** (after resetting flags and `ReloadAppEntryVecs`) |
+| **Launch command** | `Asm(prgmNAME)` from the homescreen (or via a shell) | `APPS` menu |
+
+## RAM Assembly Programs (`.8xp`)
+
+A RAM assembly program is a TI-83+/84+ program variable whose first two data bytes are `$BB, $6D` (`t2ByteTok`, `tAsmCmp`). When you run `Asm(prgmNAME)`, TI-OS copies the executable code to `userMem` (`$9D95`) and calls it.
+
+- **Watch the 2-byte offset with `spasm-ng`:** Use `.org $9D93` (`userMem - 2`), emit `.db $BB, $6D`, and check your listing file (`-T`) to confirm the first instruction lands at **`$9D95`**. If you put `.org $9D95` before `.db $BB, $6D`, every label in your program will be off by 2 bytes.
+- **Mind the ~8,811-byte limit:** Stock TI-OS blocks `Asm(prgm...)` from running code larger than roughly 8,811 bytes directly from RAM (`ERR:INVALID`). Larger programs need a shell, code splitting, or a Flash App.
+- **Exit cleanly:** Leave the hardware stack (`SP`) balanced and finish with `ret`. If you used safe RAM or modified system flags (`IY`), restore any flags TI-OS expects before returning.
+
+## Flash Applications (`.8xk`)
+
+A Flash App lives permanently in Flash ROM and maps one 16 KB page at a time into Z80 address space `$4000`–`$7FFF`. See the verbatim SDK guide pages for details:
+
+- [Flash ROM Structure](/ti-84-asm/dev-guide/flash-rom-structure) — 16 KB page layout on TI-83+ (512 KB, 32 pages) and Silver Edition (2 MB, 128 pages).
+- [Creating an Application — One-Page and Multi-Page](/ti-84-asm/dev-guide/application-development-process/hello-application) — why apps always take whole 16 KB pages and up to 10 pages (160 KB) shared with archived variables.
+- [Creating a Multiple Page Application](/ti-84-asm/dev-guide/application-development-process/creating-multiple-page-application) — the 3-byte branch table on the first app page.
+- [Signing and Downloading](/ti-84-asm/dev-guide/application-development-process/signing-and-downloading) — signing basics (on Linux, use `rabbitsign` instead of the legacy Windows tools).
+- [Entering and Exiting an Application Properly](/ti-84-asm/dev-guide/entering-and-exiting) — exact exit sequence:
+
+```asm
+ExitCode:
+    LD      (IY+textFlags),0    ; reset text flags
+    B_CALL  SetTblGraphDraw     ; only if you used the Graph Backup Buffer
+    B_CALL  ReloadAppEntryVecs  ; make sure Application Loader is set
+    B_JUMP  JForceCmdNoChar     ; force back to the home screen
+```
+
+::: warning Do not write to Flash code addresses
+Writes to `$4000`–`$7FFF` while running a Flash App do **not** update your variables. Keep runtime state in [safe RAM](/ti-84-asm/ram-map-quick-ref) for temporary scratch data, or in an AppVar / User RAM variable if it must survive after exit.
+:::
+
+## TI-84+ CE (eZ80) Differences
+
+This page is for the **monochrome TI-84+ (Z80)**. The colour **TI-84+ CE (eZ80)** is different:
+
+- **24-bit ADL mode:** The eZ80 uses a 24-bit address space instead of 16-bit Z80 paging.
+- **Much larger RAM:** Programs run in RAM at `$D00000`-area addresses without the classic ~8,811-byte Z80 `Asm(` limit.
+- **Different toolchain:** CE programs use the CE C/C++ toolchain (`cedev` / `fasmg`) rather than `spasm-ng` + `rabbitsign`.
+
+## Related Pages
+
+- [Agent Reference Index](/AGENT-INDEX)
+- [RAM Map Quick Reference](/ti-84-asm/ram-map-quick-ref)
+- [Z80 RAM Structure](/ti-84-asm/dev-guide/z80-ram-structure)
+- [TI-OS System Routines](/tios-system/)
