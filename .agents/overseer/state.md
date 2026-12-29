@@ -6,7 +6,7 @@
 
 ## Current Strategic Focus & Active Tracks
 
-- **Focus (2026-12-29)**: Converting `content/public/pdf/z80_cpu_user_manual.pdf` to verbatim Markdown under `source-material/verbatim-extracts/z80_cpu_user_manual/` so AI agents never have to dig through PDFs. Pilot (Ticket 34) approved & merged; `markdown-it-bracketed-spans` + `.overline` wired in VitePress; Tickets 35–36 (PDF 21–52, 32 pages, 28 figures) now in flight.
+- **Focus (2026-12-29)**: Converting `content/public/pdf/z80_cpu_user_manual.pdf` to verbatim Markdown under `source-material/verbatim-extracts/z80_cpu_user_manual/` so AI agents never have to dig through PDFs. PDF 15–84 (Tickets 34–41: Architectural Overview, Pin Functions, Timing, Interrupts, HW/SW, Addressing Modes, Op Codes Tables 4–20, Assembly Language & Status Flags Tables 21–23, Figures 1–41) are all independently verified (`PASS`) and merged. Next: the 139 individual instruction cards (PDF 85–329) under `instructions/` + grouped index page.
 - **Active tracks** *(run `list-issues --format md` for live ticket statuses — do not duplicate statuses here)*:
   - `agent-z80-toolchain` (`.agents/tracks/agent-z80-toolchain/map.md`): Milestone 1 (`COUNTER.8xp` assembled with `spasm`, transferred via Silent Link into live TI-84+ OS `2.55MP` in `ti84emu`, driven with hardware keys, verified across 4 checkpoints) complete, independently verified (`PASS`), and merged on `main` (Tickets 28–33 resolved).
   - `general`: Tickets 26 and 27 resolved (GitHub Pages workflow fixed; 886 `tios-system` dead links repaired; strict VitePress dead-link checks re-enabled).
@@ -28,13 +28,14 @@
 - `#12 [Task]` `[x]` Record mandatory `vitepress-docs` skill rule in `./AGENTS.md` + `.agents/overseer/rules.md`, update global `vitepress-docs` (`1f1c293`) and `pdf-to-markdown-high-quality` (`41bbe81`), and wire `markdown-it-bracketed-spans` + `.overline` CSS in VitePress `2026-12-29`.
 - `#13 [Task]` `[x]` Convert Z80 CPU User Manual larger chunk (PDF 21–52, 32 pages, Figures 4–31, Tables 1–3) — Tickets 35 & 36 both verified `PASS` & merged `2026-12-29`.
 - `#14 [Task]` `[x]` Add VitePress `features:` cards to `content/index.md` linking to key site sections (`npm run build` green) `2026-12-29`.
-- `#15 [Task]` `[/]` Convert Z80 CPU User Manual Op Codes & Notation (PDF 53–78, Tables 4–20, Figures 32–41) split cleanly into 4 table-focused tickets (Tickets 37–40) running in parallel `2026-12-29`.
+- `#15 [Task]` `[x]` Convert Z80 CPU User Manual Op Codes & Notation (PDF 53–78, Tables 4–20, Figures 32–41) split cleanly into 4 table-focused tickets (Tickets 37–40) — all 4 verified `PASS` & merged `2026-12-29`.
 - `#16 [Task]` `[x]` Add GitHub navbar link (`socialLinks`) and `Edit this page on GitHub` (`editLink`) to `content/.vitepress/config.ts` (`npm run build` green) `2026-12-29`.
 - `#17 [Q/Plan]` `[x]` Confirmed Z80 Instruction Set layout (PDF 85–329): 1 Markdown file per instruction (139 files in `instructions/`) + grouped index page, with 8-bit opcode bit-boxes converted to compact Markdown tables `2026-12-29`.
+- `#18 [Task]` `[x]` Convert Z80 CPU User Manual Assembly Language & Status Indicator Flags (PDF 79–84, Tables 21–23, Ticket 41) — verified `PASS` & merged `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
-- *(none — Tickets 35 & 36 in flight)*
+- *(none — ready to kick off the 139 individual Z80 instruction pages, PDF 85–329)*
 
 ## Deferred Cleanup Queue
 
@@ -49,7 +50,9 @@
 - `git worktree remove /home/spark/work/codingfor84.github.io-t38-010459 && git branch -d agent/t38-z80-opcodes-block-arithmetic` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t40-010459 && git branch -d agent/t40-z80-opcodes-jump-io-control` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t41-011907 && git branch -d agent/t41-z80-status-flags` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t37-010459 && git branch -d agent/t37-z80-opcodes-load-exchange` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t39-010459 && git branch -d agent/t39-z80-opcodes-rotate-bit` *(merged into `main` on `2026-12-29`)*
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: Ticket 34 (Z80 CPU User Manual pilot) approved & merged to `main` with `Pin Description` moved into `pin-functions.md` and `[SIGNAL]{.overline}` spans. Installed `markdown-it-bracketed-spans`, added `.overline` CSS in `content/.vitepress/theme/custom.scss`, and verified `npm run build` green. Dispatched Tickets 35 (`timing.md` + `interrupt-response.md`, PDF 21–34) and 36 (`hardware-and-software-implementation.md` + `instruction-types-and-addressing-modes.md`, PDF 35–52) in parallel worktrees. Next: verify & merge Tickets 35–36 on completion, then continue to Op Codes (PDF 53–78) and Instruction Set (PDF 79–329).
+- **2026-12-29**: Tickets 37–41 (Z80 CPU User Manual PDF 53–84: Op Codes Tables 4–20, Figures 32–41, Assembly Language & Status Flags Tables 21–23) all passed independent `/verify-simon` audits and merged cleanly into `main`. Consolidated `settings.md` for PDF 15–84. Next: convert the remaining 139 individual Z80 instruction pages (PDF 85–329) under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` + grouped index page.

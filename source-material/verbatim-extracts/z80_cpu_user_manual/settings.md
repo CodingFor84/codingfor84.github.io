@@ -82,6 +82,11 @@ Strip these on body pages:
   - PDF 48–50, Figures 25/26/28/29: Extra `Op Code` box labels in Figs 25, 26, and 28; Fig 29 third row reads `high-order Address to low-order Operand`.
   - PDF 50, Extended Addressing: `The parentheses always indicates` (subject-verb mismatch).
   - PDF 51, Register Addressing: `load the data in Register 6 into Register C` (OCR artifact for `Register B`).
+  - PDF 53–61 (Ticket 37): Prose `contains no operand`, `18-bit`, `LID E, (IX + 8)`, `LID A, (6F 32h)`; Table 6 header `F` (for `H`) and stray `.` in row `(nn)`; Fig 35 stray `One or Two Bytes`; Table 7 `P1` (for `F1`), `F6/C6/D6/E6/DD E6/FD E6` PUSH opcodes (for `*5`), stray `.`; Fig 37 wrong `E6/07` diagram; Table 8 duplicate `DE` row (`D9`).
+  - PDF 61–66 (Ticket 38): Table 9 reversed `(DE) → (HL)`, `LDIR, –`, `LDD` `Inc HL and DE`, prose `1024 bits`; Table 10 `CPRI.`, `Repeat until)`, `WD` (for `CPD`), prose `CPl`; Table 11 headers `F` and `(lY+d)`, `ADD (HL)` `88` (for `86`), prose `effect`; Table 12 missing `)`; PDF 66 prose `Table 12` (for `Table 13`); Table 13 `DEC BC` `DB` (for `0B`).
+  - PDF 67–72 (Ticket 39): Fig 39 headers `F`/`lY+d`, `RCL` (for `RLC`), `RRC` col `E` `CB 06` (`CB 0B`), `RCL` col `(HL)` `0E` (`06`); Table 14 (3-page merged) header `8` (for `B`), `C8`/`CS`/`C6`/`08` (for `CB`), `Rest Bit RES`, and 13 OCR hex typo clusters (incl. `DD` for `FD` on `(IY+d)` BIT 7 / RES 7).
+  - PDF 72–78 (Ticket 40): Table 15 `Reg B¹0`, `JP C` `D8` (`DA`), `JP (HL)` `EB` (`E9`), `RE` (`RET`); PDF 74 `return instruction`, `nested interrupt.`; PDF 75 `IN A` missing `, (n)`; Table 18 `Register Indirect) (c)`, `IN A, (C)` `ED 7B` (`ED 78`), `INP`, `input & Inc Dec HL`; Table 19 printed caption literally `Table 19. 8-Bit Arithmetic and Logic` (Zilog copy-paste error for Output Group) + `11OUT*` prefixes; PDF 77 `six` (7 rows); Table 20 `Disable INT (EI)` (`DI`), `B bits from INTER device`.
+  - PDF 79–84 (Ticket 41): PDF 79 abrupt `defined in`; Table 22 `N | Add/Subtract` omits `Flag`; PDF 80 `RLS, and RRS`, `Compliment`; PDF 81 `Decimal Adjust Accumulator Flag` repeats `N` flag, stray divider above `SUM`, `alike signs` before `+127`/`–64`; PDF 82 `set to1.`, italic `Bit b, r`; PDF 83 `twos-complement` vs `twos complement`, unmatched `)` in `T states).`, missing `is`; PDF 84 `LD r,n` and `LD I,A` spacing.
 
 ## Table of Contents
 
@@ -171,6 +176,11 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | `interrupt-response.md` | 31–34 | written |
 | `hardware-and-software-implementation.md` | 35–45 | written |
 | `instruction-types-and-addressing-modes.md` | 46–52 | written |
+| `opcodes-notation-and-load-exchange.md` | 53–61 | written |
+| `opcodes-block-and-arithmetic.md` | 61–66 | written |
+| `opcodes-rotate-shift-and-bit.md` | 67–72 | written |
+| `opcodes-jump-io-and-control.md` | 72–78 | written |
+| `status-flags.md` | 79–84 | written |
 
 ## Page coverage
 
@@ -217,3 +227,37 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | 50 | full | `instruction-types-and-addressing-modes.md` | written |
 | 51 | full | `instruction-types-and-addressing-modes.md` | written |
 | 52 | full | `instruction-types-and-addressing-modes.md` | written |
+| 53 | full | `opcodes-notation-and-load-exchange.md` | written |
+| 54 | full | `opcodes-notation-and-load-exchange.md` | written |
+| 55 | full | `opcodes-notation-and-load-exchange.md` | written |
+| 56 | full | `opcodes-notation-and-load-exchange.md` | written |
+| 57 | full | `opcodes-notation-and-load-exchange.md` | written |
+| 58 | full | `opcodes-notation-and-load-exchange.md` | written |
+| 59 | full | `opcodes-notation-and-load-exchange.md` | written |
+| 60 | full | `opcodes-notation-and-load-exchange.md` | written |
+| 61 | until Block Transfer and Search | `opcodes-notation-and-load-exchange.md` | written |
+| 61 | from Block Transfer and Search | `opcodes-block-and-arithmetic.md` | written |
+| 62 | full | `opcodes-block-and-arithmetic.md` | written |
+| 63 | full | `opcodes-block-and-arithmetic.md` | written |
+| 64 | full | `opcodes-block-and-arithmetic.md` | written |
+| 65 | full | `opcodes-block-and-arithmetic.md` | written |
+| 66 | full | `opcodes-block-and-arithmetic.md` | written |
+| 67 | full | `opcodes-rotate-shift-and-bit.md` | written |
+| 68 | full | `opcodes-rotate-shift-and-bit.md` | written |
+| 69 | full | `opcodes-rotate-shift-and-bit.md` | written |
+| 70 | full | `opcodes-rotate-shift-and-bit.md` | written |
+| 71 | full | `opcodes-rotate-shift-and-bit.md` | written |
+| 72 | until Jump, Call, and Return | `opcodes-rotate-shift-and-bit.md` | written |
+| 72 | from Jump, Call, and Return | `opcodes-jump-io-and-control.md` | written |
+| 73 | full | `opcodes-jump-io-and-control.md` | written |
+| 74 | full | `opcodes-jump-io-and-control.md` | written |
+| 75 | full | `opcodes-jump-io-and-control.md` | written |
+| 76 | full | `opcodes-jump-io-and-control.md` | written |
+| 77 | full | `opcodes-jump-io-and-control.md` | written |
+| 78 | full | `opcodes-jump-io-and-control.md` | written |
+| 79 | full | `status-flags.md` | written |
+| 80 | full | `status-flags.md` | written |
+| 81 | full | `status-flags.md` | written |
+| 82 | full | `status-flags.md` | written |
+| 83 | full | `status-flags.md` | written |
+| 84 | full | `status-flags.md` | written |
