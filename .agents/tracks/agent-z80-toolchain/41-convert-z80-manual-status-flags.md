@@ -1,6 +1,6 @@
 # 41 - Convert Z80 CPU User Manual: Assembly Language & Status Indicator Flags (PDF 79–84)
 
-Status: claimed
+Status: resolved
 Type: feature
 Review: batch
 Blocked by: none
@@ -59,7 +59,7 @@ Track: agent-z80-toolchain
 
 ## Verification brake
 
-- Handoff: `invoke_subagent` is unavailable in this subagent session. Per the Verification Handoff Rule, stopping after Step 7 and committing locally on `agent/t41-z80-status-flags` with `Status: claimed` for parent Overseer to spawn a fresh `/verify-simon` verifier.
+- **PASS [2026-12-29]** — Independent fresh `/verify-simon` subagent (`c_99030821bb369e86`, Model: `unknown`) verified `26a02ce..4b192e4`: `check_extract.py` PASS (`1982` vs `1913` words, ratio `1.04`), cell-by-cell visual audit of Tables 21–23, unnumbered timing table, binary arithmetic examples, and PDF 84 8-Bit Load Group list against rendered PDF 79–84 PNGs (all 13 source typos preserved verbatim and logged in `possibleTypos`, zero vector figures, zero overbars).
 
 ## Code improvement opportunities
 
@@ -68,5 +68,5 @@ Track: agent-z80-toolchain
 ## Completion checklist (do not skip)
 
 - [x] All Acceptance Criteria verified and checked off individually
-- [ ] Fresh `/verify-simon` subagent returned `PASS`
-- [ ] Ticket status updated and committed
+- [x] Fresh `/verify-simon` subagent returned `PASS`
+- [x] Ticket status updated and committed
