@@ -38,10 +38,14 @@
 - `#22 [Task]` `[x]` Log deferred content tickets requested by CEO: Ticket 52 (Getting Started with TI-84+ Assembly guide) and Ticket 53 (Incorporate & modernize *Learn TI-83 Plus Assembly In 28 Days*, checking v3.0 license first) `2026-12-29`.
 - `#23 [Task]` `[x]` Convert Z80 Manual Wave 3 (Tickets 54–56, PDF 275–330: final 30 cards + `reti-daisy-chain.svg`) — all 3 verified `PASS`, merged `--no-ff`, consolidated into `instructions/index.md` (150 total cards, 0 errors) and `settings.md`, completing 100% of PDF 15–330 `2026-12-29`.
 - `#24 [Task]` `[x]` Log deferred UX Ticket 57 (`57-z80-register-table-newcomer-explanations.md`) for newcomer-friendly Z80 register/opcode table explanations (`<!--@include: ...-->` `::: details` box and/or short link to explainer article) `2026-12-29`.
+- `#25 [Task]` `[x]` Run `/codebase-cleanup` — removed all 25 merged worktrees & local `agent/*` branches cleanly (`5fd65d0`) `2026-12-29`.
+- `#26 [Task]` `[x]` Implement & independently verify (`PASS`, Pass 2 `c_e1905fbf1ea263dc`) Tickets 47 & 57 + 3 Rotate/Shift PNG→SVG replacements on `agent/t47-t57-publish-z80-manual` (`a9d741e`) `2026-12-29`.
+- `#27 [Q]` `[x]` Diagnosed `https://codingfor84.github.io/` 404 (GitHub Pages Settings → Source still set to "Deploy from a branch" instead of "GitHub Actions", letting legacy branch deploy overwrite VitePress site) `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
-- *(none — Z80 CPU User Manual 100% converted, verified, merged, and pushed; ready for CEO to pick next priority: Ticket 47 publish/cross-links sweep, Ticket 57 register-table newcomer explanations, or Tickets 52–53)*
+- **Tickets 47 & 57 + 3 PNG→SVG replacements** (`agent/t47-t57-publish-z80-manual` @ `a9d741e`): `Status: ready-for-review` (`Review: gate` via Ticket 47). Awaiting CEO `"Approved"` to merge `--no-ff` into `main` and publish live.
+- **GitHub Pages Source setting**: Needs 2 clicks from CEO in GitHub repo **Settings → Pages → Source → GitHub Actions** (and optional manual re-run of **Deploy VitePress site to Pages**).
 
 ## Deferred Cleanup Queue
 
@@ -49,4 +53,4 @@
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: **100% of `z80_cpu_user_manual.pdf` (PDF 15–330 / printed 1–316)** is now converted, independently verified (`PASS`), merged `--no-ff` onto `main`, consolidated (`instructions/index.md` = 150 cards across all 11 groups, `check_instruction_cards.py --check-index` = 0 errors), and pushed. Deferred Ticket 57 (newcomer register-table explanations) committed and pushed alongside Tickets 52–53 and Ticket 47.
+- **2026-12-29**: Tickets 47 & 57 + 3 Rotate/Shift PNG→SVG replacements (`op-rla`, `op-rrc-m`, `op-rr-m`) are built and independently verified `PASS` (Pass 2 `c_e1905fbf1ea263dc`) on `agent/t47-t57-publish-z80-manual` (`a9d741e`). Ready for CEO `"Approved"` to merge into `main`. Once merged (and once GitHub Pages Source is switched to **GitHub Actions**), the full Z80 manual will go live on `codingfor84.github.io`.
