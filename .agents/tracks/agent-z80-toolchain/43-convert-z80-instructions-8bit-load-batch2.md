@@ -1,6 +1,6 @@
 # Ticket 43: Convert Z80 Instruction Set — 8-Bit Load Group Batch 2 (PDF 97–111)
 
-- **Status:** claimed
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -41,11 +41,11 @@ Convert the remaining 14 instructions in the **8-Bit Load Group** of `content/pu
 
 ## Acceptance Criteria
 
-- [ ] All 14 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 97–111 completely with zero dropped content.
-- [ ] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 14 new files.
-- [ ] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 14 new files.
-- [ ] Visual PNG inspection completed on all pages (PDF 97–111) to verify bit-box tables, timing tables, flags, and overbars.
-- [ ] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
+- [x] All 14 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 97–111 completely with zero dropped content.
+- [x] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 14 new files.
+- [x] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 14 new files.
+- [x] Visual PNG inspection completed on all pages (PDF 97–111) to verify bit-box tables, timing tables, flags, and overbars.
+- [x] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
 
 ## Changes made (2026-12-29)
 
@@ -142,14 +142,14 @@ Page coverage:
 
 ## Verification brake
 
-*(To be filled by fresh `/verify-simon` subagent.)*
+- PASS (2026-12-29) — Independent fresh-context `/verify-simon` audit (`Subagent ID: c_04841817d3fdedde`, diff `5c79775..b23b70b`). All 14 cards passed `check_instruction_cards.py` (0 errors, 4 expected absent-Example warnings confirmed against PDF 108–111) and `check_extract.py` (14/14 PASS, ratios 1.49–2.07), with visual PNG spot-check across 8 spotlight cards.
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- Minor inline backtick variations in examples match PDF font switches; can be standardized in a later polish pass (Ticket 47).
 
 ## Completion checklist (do not skip)
 
-- [ ] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] All acceptance criteria met and checked off individually
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
