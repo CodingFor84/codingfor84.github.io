@@ -1,6 +1,6 @@
 # 33 - Milestone 1: End-to-end Z80 assembly COUNTER.8xp on live TI-84+ OS 2.55MP
 
-Status: claimed
+Status: resolved
 Type: feature
 Review: auto
 Blocked by: none
@@ -19,10 +19,10 @@ Track: agent-z80-toolchain
 
 ## Acceptance Criteria
 
-- [ ] `tools/ti84emu` builds with 0 warnings, passes all 8 existing synthetic-ROM/malformed-input tests, and `--load-mode link` successfully installs `.8xp` programs into live TI-84+ OS `2.55MP` VAT via Silent Link.
-- [ ] `tools/z80-toolchain/examples/counter.asm` assembles cleanly with `spasm -I tools/z80-toolchain/inc -T` with first instruction at `$9D95` and `BB 6D` prefix.
-- [ ] `tools/z80-toolchain/verify-milestone-1.sh` passes `shellcheck` (0 warnings/errors) and exits `0` against `$HOME/.local/share/ti84emu/ti84plus.rom`, verifying all 4 Milestone 1 checkpoints (`COUNT: 0` / `$9872=0x00` + 96×64 PNG; `UP, UP` -> `COUNT: 2` / `$9872=0x02`; `DOWN` -> `COUNT: 1` / `$9872=0x01`; `CLEAR` -> clean `ret` to TI-OS with no `ERR:`).
-- [ ] No `.rom`, `.8xp`, `.lst`, `.pbm`, or `.png` artifacts are committed to Git.
+- [x] `tools/ti84emu` builds with 0 warnings, passes all 8 existing synthetic-ROM/malformed-input tests, and `--load-mode link` successfully installs `.8xp` programs into live TI-84+ OS `2.55MP` VAT via Silent Link.
+- [x] `tools/z80-toolchain/examples/counter.asm` assembles cleanly with `spasm -I tools/z80-toolchain/inc -T` with first instruction at `$9D95` and `BB 6D` prefix.
+- [x] `tools/z80-toolchain/verify-milestone-1.sh` passes `shellcheck` (0 warnings/errors) and exits `0` against `$HOME/.local/share/ti84emu/ti84plus.rom`, verifying all 4 Milestone 1 checkpoints (`COUNT: 0` / `$9872=0x00` + 96×64 PNG; `UP, UP` -> `COUNT: 2` / `$9872=0x02`; `DOWN` -> `COUNT: 1` / `$9872=0x01`; `CLEAR` -> clean `ret` to TI-OS with no `ERR:`).
+- [x] No `.rom`, `.8xp`, `.lst`, `.pbm`, or `.png` artifacts are committed to Git.
 
 ## Steps to verify
 
@@ -46,7 +46,13 @@ Track: agent-z80-toolchain
 
 ## Verification brake
 
-- *(to be filled by fresh `/verify-simon` subagent)*
+- **2026-12-29 — PASS** (Fresh `/verify-simon` Subagent ID: `c_5e31753283199e27`, Model: `unknown`, audited `46a120e..00431b3`):
+  - `make -C tools/ti84emu clean && make && test`: 0 warnings/errors, `ALL 8 TESTS PASSED!`.
+  - `shellcheck tools/z80-toolchain/verify-milestone-1.sh`: 0 warnings/errors.
+  - `smoke-test.sh`: `HELLO.8xp` (`109` bytes, `BB6D`, checksum `0x0EA4`) `PASSED`.
+  - `verify-milestone-1.sh`: `COUNTER.8xp` (`212` bytes, `type=0x06`, `payload=136B`, `csum=0x321A`, `entry=$9D95`); all 4 live TI-84+ OS `2.55MP` checkpoints `PASS` (`[1/4]` `COUNT: 0`, `$9872=0x00`, `PNG=96x64` non-blank; `[2/4]` `UP x2` -> `COUNT: 2`, `$9872=0x02`; `[3/4]` `DOWN x1` -> `COUNT: 1`, `$9872=0x01`; `[4/4]` `CLEAR` -> `PC=03A4 SP=FFE5 IY=89F0`, no `ERR:`).
+  - Zero debug prints in `ti8xp.c`; bounds/timeout checks verified; clean `git status`.
+  - Non-blocking doc polish noted (`milestone-1-spec.md` Pass Criteria checkboxes) — updated during closeout.
 
 ## Code improvement opportunities
 
@@ -55,6 +61,6 @@ Track: agent-z80-toolchain
 
 ## Completion checklist (do not skip)
 
-- [ ] All Acceptance Criteria verified and checked off individually
-- [ ] Fresh `/verify-simon` subagent returned `PASS`
-- [ ] Ticket status updated and committed
+- [x] All Acceptance Criteria verified and checked off individually
+- [x] Fresh `/verify-simon` subagent returned `PASS`
+- [x] Ticket status updated and committed

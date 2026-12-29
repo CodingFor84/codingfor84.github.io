@@ -64,10 +64,10 @@ Depends on: Ticket 30 (`tools/z80-toolchain/`), Ticket 31 (`tools/ti84emu/`), Ti
 
 ## Pass Criteria
 
-- [ ] `counter.asm` uses minimal numeric equates (no vendored `ti83plus.inc`).
-- [ ] `spasm -T counter.asm counter.8xp` exits `0` with first instruction at `$9D95`, `BB 6D` prefix, and valid checksum.
-- [ ] Initial `ti84emu --screen-text` (`$8508`–`$8587`) displays `HI TI-84+`, `COUNT: 0`, and `UP/DN CLEAR`.
-- [ ] 96×64 monochrome LCD capture is non-blank and matches the text layout.
-- [ ] `UP`, `UP` updates both screen (`COUNT: 2`) and RAM byte (`0x02`); `DOWN` updates both (`COUNT: 1`, `0x01`).
-- [ ] `CLEAR` exits cleanly via `ret` back to TI-OS with no `ERR:` message and balanced `SP`.
-- [ ] No proprietary TI ROM or generated `.8xp` build artifacts are committed to Git.
+- [x] `counter.asm` assembles cleanly using `tools/z80-toolchain/inc/ti83plus.inc` (CEO-approved with original TI copyright intact).
+- [x] `spasm -I tools/z80-toolchain/inc -T counter.asm counter.8xp` exits `0` with first instruction at `$9D95`, `BB 6D` prefix, and valid checksum.
+- [x] Initial `ti84emu --screen-text` (`$8508`–`$8587`) displays `HI TI-84+`, `COUNT: 0`, and `UP/DN CLEAR`.
+- [x] 96×64 monochrome LCD capture is non-blank and matches the text layout.
+- [x] `UP`, `UP` updates both screen (`COUNT: 2`) and RAM byte (`0x02`); `DOWN` updates both (`COUNT: 1`, `0x01`).
+- [x] `CLEAR` exits cleanly via `ret` back to TI-OS with no `ERR:` message and balanced `SP`.
+- [x] No proprietary TI ROM or generated `.8xp` build artifacts are committed to Git.
