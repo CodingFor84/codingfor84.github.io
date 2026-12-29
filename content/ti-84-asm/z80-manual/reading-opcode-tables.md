@@ -46,7 +46,7 @@ Instead of printing a separate page for `LD A, B`, `LD A, C`, `LD B, C`, and all
 
 ### 8-Bit Registers: `r` and `r'` (3 bits)
 
-`r` is usually the destination register and `r'` is the source register. Notice that code `110` is skipped here because `110` stands for memory location `(HL)`.
+`r` is usually the destination register and `r'` is the source register. Code `110` isn't a real register — it stands for memory location `(HL)`.
 
 | Register | Bits (`r` / `r'`) |
 | :-: | :-: |

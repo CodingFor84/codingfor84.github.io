@@ -22,7 +22,7 @@ spasm -N -T -I tools/z80-toolchain/inc myprog.asm myprog.8xp
 rabbitsign -g myapp.hex   # verify with: rabbitsign -c myapp.8xk
 
 # 3. Load and run headlessly in ti84emu (requires a TI-84+ .rom image)
-ti84emu --rom ti84p.rom --load myprog.8xp --run-ms 500 --text-shadow --screen-png out.png
+ti84emu --rom ti84p.rom --load myprog.8xp --run-ms 500 --screen-text --screen-png out.png
 ```
 
 **Top 3 monochrome TI-84+ gotchas:**

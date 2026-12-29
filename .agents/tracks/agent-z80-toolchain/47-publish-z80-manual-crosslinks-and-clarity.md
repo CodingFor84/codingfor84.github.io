@@ -48,6 +48,10 @@ After all 332 pages of `z80_cpu_user_manual.pdf` are converted verbatim under `s
 3. Open `/ti-84-asm/z80-manual/`, `/ti-84-asm/z80-manual/instructions/rla`, `/ti-84-asm/z80-manual/instructions/rrc-m`, and `/ti-84-asm/z80-manual/instructions/rr-m` to confirm crisp SVG rendering and working internal links/sidebar.
 4. Check `/AGENT-INDEX` to confirm Pillar 1 links to the published manual and the Quickstart commands match `tools/z80-toolchain/` and `tools/ti84emu/`.
 
+## Verification brake
+
+- **Pass 1 (`2026-12-29`, Subagent `c_d5a952d1944b89dd`, Model: `unknown`) — `FAIL`**: Caught non-existent CLI flag `--text-shadow` in `content/AGENT-INDEX.md:25` (real flag is `--screen-text`). Fixed `--text-shadow` → `--screen-text` and tightened `reading-opcode-tables.md:49` wording; dispatching Pass 2 fresh `/verify-simon`.
+
 ## Code improvement opportunities
 
 - Pre-existing Zilog source typos noted in `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/rrc-m.md` (`OE` vs `0E`) and `rr-m.md` (row `00001 r*` vs `00011 r*`) remain verbatim; a curated errata note or callout in `content/` could help readers.
