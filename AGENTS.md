@@ -70,6 +70,7 @@ Single-context: `.agents/GLOSSARY.md` + `.agents/adr/`. See `.agents/domain.md`.
 ### Writing & VitePress Docs
 
 - **VitePress docs (mandatory):** Whenever creating or modifying docs, navigation, or theme config under `content/`, ALWAYS read and follow `../.agents/skills/vitepress-docs/SKILL.md` (and `../.agents/skills/perfect-docs-simon/SKILL.md` for curated/evolving site pages).
+- **No internal notes on the published site (`content/`):** Never include production/conversion commentary (such as *"verbatim extract"*, *"printed page cross-references replaced with live links"*, *"rebuilt as vector SVGs"*, *"independently verified"*, *"tracked in `.agents/tracks/`"*, or *"worktree"*), internal document statuses (`written`, `accepted`), PDF/printed page columns, or redundant `File` columns on published pages under `content/`. Link titles or instruction names directly, and keep all conversion metadata in `source-material/` and `.agents/`.
 - **Human-facing writing (chat, issues, new site pages):** [`.agents/writing-style.md`](.agents/writing-style.md). Shared skill: `write-plain-english`.
 
 ### Coding style

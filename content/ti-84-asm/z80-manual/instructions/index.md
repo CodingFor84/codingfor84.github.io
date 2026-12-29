@@ -1,210 +1,212 @@
-# Z80 Instruction Set — Index
+---
+title: Z80 Instruction Set
+---
 
-Verbatim instruction reference cards extracted from `z80_cpu_user_manual.pdf` (Zilog UM008011-0816, Aug 2016), grouped by Z80 instruction group.
+# Z80 Instruction Set
 
-## 8-Bit Load Group
+Complete reference for all 150 Z80 CPU instructions. New to the bit-box diagrams? See [How to Read Z80 Opcode & Register Tables](../reading-opcode-tables).
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `LD r, r'` | 85 | 71 | [ld-r-r-prime.md](ld-r-r-prime.md) | written |
-| `LD r,n` | 86–87 | 72–73 | [ld-r-n.md](ld-r-n.md) | written |
-| `LD r, (HL)` | 88 | 74 | [ld-r-hl-ind.md](ld-r-hl-ind.md) | written |
-| `LD r, (IX+d)` | 89–90 | 75–76 | [ld-r-ix-d.md](ld-r-ix-d.md) | written |
-| `LD r, (IY+d)` | 91–92 | 77–78 | [ld-r-iy-d.md](ld-r-iy-d.md) | written |
-| `LD (HL), r` | 93–94 | 79–80 | [ld-hl-ind-r.md](ld-hl-ind-r.md) | written |
-| `LD (IX+d), r` | 95–96 | 81–82 | [ld-ix-d-r.md](ld-ix-d-r.md) | written |
-| `LD (IY+d), r` | 97–98 | 83–84 | [ld-iy-d-r.md](ld-iy-d-r.md) | written |
-| `LD (HL), n` | 99 | 85 | [ld-hl-ind-n.md](ld-hl-ind-n.md) | written |
-| `LD (IX+d), n` | 100 | 86 | [ld-ix-d-n.md](ld-ix-d-n.md) | written |
-| `LD (IY+d), n` | 101 | 87 | [ld-iy-d-n.md](ld-iy-d-n.md) | written |
-| `LD A, (BC)` | 102 | 88 | [ld-a-bc-ind.md](ld-a-bc-ind.md) | written |
-| `LD A, (DE)` | 103 | 89 | [ld-a-de-ind.md](ld-a-de-ind.md) | written |
-| `LD A, (nn)` | 104 | 90 | [ld-a-nn-ind.md](ld-a-nn-ind.md) | written |
-| `LD (BC), A` | 105 | 91 | [ld-bc-ind-a.md](ld-bc-ind-a.md) | written |
-| `LD (DE), A` | 106 | 92 | [ld-de-ind-a.md](ld-de-ind-a.md) | written |
-| `LD (nn), A` | 107 | 93 | [ld-nn-ind-a.md](ld-nn-ind-a.md) | written |
-| `LD A, I` | 108 | 94 | [ld-a-i.md](ld-a-i.md) | written |
-| `LD A, R` | 109 | 95 | [ld-a-r.md](ld-a-r.md) | written |
-| `LD I,A` | 110 | 96 | [ld-i-a.md](ld-i-a.md) | written |
-| `LD R, A` | 111 | 97 | [ld-r-a.md](ld-r-a.md) | written |
+## 8-Bit Load
 
-## 16-Bit Load Group
+| Instruction | Operation |
+| --- | --- |
+| [`LD r, r'`](ld-r-r-prime) | r ← r′ |
+| [`LD r, n`](ld-r-n) | r ← n |
+| [`LD r, (HL)`](ld-r-hl-ind) | r ← (HL) |
+| [`LD r, (IX+d)`](ld-r-ix-d) | r ← (IX+d) |
+| [`LD r, (IY+d)`](ld-r-iy-d) | r ← (IY+d) |
+| [`LD (HL), r`](ld-hl-ind-r) | (HL) ← r |
+| [`LD (IX+d), r`](ld-ix-d-r) | (IX+d) ← r |
+| [`LD (IY+d), r`](ld-iy-d-r) | (IY+d) ← r |
+| [`LD (HL), n`](ld-hl-ind-n) | (HL) ← n |
+| [`LD (IX+d), n`](ld-ix-d-n) | (IX+d) ← n |
+| [`LD (IY+d), n`](ld-iy-d-n) | (IY+d) ← n |
+| [`LD A, (BC)`](ld-a-bc-ind) | A ← (BC) |
+| [`LD A, (DE)`](ld-a-de-ind) | A ← (DE) |
+| [`LD A, (nn)`](ld-a-nn-ind) | A ← (nn) |
+| [`LD (BC), A`](ld-bc-ind-a) | (BC) ← A |
+| [`LD (DE), A`](ld-de-ind-a) | (DE) ← A |
+| [`LD (nn), A`](ld-nn-ind-a) | (nn) ← A |
+| [`LD A, I`](ld-a-i) | A ← I |
+| [`LD A, R`](ld-a-r) | A ← R |
+| [`LD I, A`](ld-i-a) | I ← A |
+| [`LD R, A`](ld-r-a) | R ← A |
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `LD dd, nn` | 113 | 99 | [ld-dd-nn.md](ld-dd-nn.md) | written |
-| `LD IX, nn` | 114 | 100 | [ld-ix-nn.md](ld-ix-nn.md) | written |
-| `LD IY, nn` | 115 | 101 | [ld-iy-nn.md](ld-iy-nn.md) | written |
-| `LD HL, (nn)` | 116 | 102 | [ld-hl-nn-ind.md](ld-hl-nn-ind.md) | written |
-| `LD dd, (nn)` | 117–118 | 103–104 | [ld-dd-nn-ind.md](ld-dd-nn-ind.md) | written |
-| `LD IX, (nn)` | 119 | 105 | [ld-ix-nn-ind.md](ld-ix-nn-ind.md) | written |
-| `LD IY, (nn)` | 120 | 106 | [ld-iy-nn-ind.md](ld-iy-nn-ind.md) | written |
-| `LD (nn), HL` | 121 | 107 | [ld-nn-ind-hl.md](ld-nn-ind-hl.md) | written |
-| `LD (nn), dd` | 122–123 | 108–109 | [ld-nn-ind-dd.md](ld-nn-ind-dd.md) | written |
-| `LD (nn), IX` | 124 | 110 | [ld-nn-ind-ix.md](ld-nn-ind-ix.md) | written |
-| `LD (nn), IY` | 125 | 111 | [ld-nn-ind-iy.md](ld-nn-ind-iy.md) | written |
-| `LD SP, HL` | 126 | 112 | [ld-sp-hl.md](ld-sp-hl.md) | written |
-| `LD SP, IX` | 127 | 113 | [ld-sp-ix.md](ld-sp-ix.md) | written |
-| `LD SP, IY` | 128 | 114 | [ld-sp-iy.md](ld-sp-iy.md) | written |
-| `PUSH qq` | 129–130 | 115–116 | [push-qq.md](push-qq.md) | written |
-| `PUSH IX` | 131 | 117 | [push-ix.md](push-ix.md) | written |
-| `PUSH IY` | 132 | 118 | [push-iy.md](push-iy.md) | written |
-| `POP qq` | 133–134 | 119–120 | [pop-qq.md](pop-qq.md) | written |
-| `POP IX` | 135 | 121 | [pop-ix.md](pop-ix.md) | written |
-| `POP IY` | 136 | 122 | [pop-iy.md](pop-iy.md) | written |
+## 16-Bit Load
 
-## Exchange, Block Transfer, and Search Group
+| Instruction | Operation |
+| --- | --- |
+| [`LD dd, nn`](ld-dd-nn) | dd ← nn |
+| [`LD IX, nn`](ld-ix-nn) | IX ← nn |
+| [`LD IY, nn`](ld-iy-nn) | IY ← nn |
+| [`LD HL, (nn)`](ld-hl-nn-ind) | H ← (nn+1), L ← (nn) |
+| [`LD dd, (nn)`](ld-dd-nn-ind) | ddh ← (nn+1) ddl ← (nn) |
+| [`LD IX, (nn)`](ld-ix-nn-ind) | IXh ← (nn+1), IXl ← (nn) |
+| [`LD IY, (nn)`](ld-iy-nn-ind) | IYh ← (nn+1), IYl ← nn) |
+| [`LD (nn), HL`](ld-nn-ind-hl) | (nn+1) ← H, (nn) ← L |
+| [`LD (nn), dd`](ld-nn-ind-dd) | (nn+1) ← ddh, (nn) ← ddl |
+| [`LD (nn), IX`](ld-nn-ind-ix) | (nn+1) ← IXh, (nn) ← IXl |
+| [`LD (nn), IY`](ld-nn-ind-iy) | (nn+1) ← IYh, (nn) ← IYl |
+| [`LD SP, HL`](ld-sp-hl) | SP ← HL |
+| [`LD SP, IX`](ld-sp-ix) | SP ← IX |
+| [`LD SP, IY`](ld-sp-iy) | SP ← IY |
+| [`PUSH qq`](push-qq) | (SP – 2) ← qqL, (SP – 1) ← qqH |
+| [`PUSH IX`](push-ix) | (SP – 2) ← IXL, (SP – 1) ← IXH |
+| [`PUSH IY`](push-iy) | (SP – 2) ← IYL, (SP – 1) ← IYH |
+| [`POP qq`](pop-qq) | qqH ← (SP+1), qqL ← (SP) |
+| [`POP IX`](pop-ix) | IXH ← (SP+1), IXL ← (SP) |
+| [`POP IY`](pop-iy) | IYH ← (SP – X1), IYL ← (SP) |
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `EX DE, HL` | 138 | 124 | [ex-de-hl.md](ex-de-hl.md) | written |
-| `EX AF, AF'` | 139 | 125 | [ex-af-af-prime.md](ex-af-af-prime.md) | written |
-| `EXX` | 140 | 126 | [exx.md](exx.md) | written |
-| `EX (SP), HL` | 141 | 127 | [ex-sp-ind-hl.md](ex-sp-ind-hl.md) | written |
-| `EX (SP), IX` | 142 | 128 | [ex-sp-ind-ix.md](ex-sp-ind-ix.md) | written |
-| `EX (SP), IY` | 143 | 129 | [ex-sp-ind-iy.md](ex-sp-ind-iy.md) | written |
-| `LDI` | 144–145 | 130–131 | [ldi.md](ldi.md) | written |
-| `LDIR` | 146–147 | 132–133 | [ldir.md](ldir.md) | written |
-| `LDD` | 148–149 | 134–135 | [ldd.md](ldd.md) | written |
-| `LDDR` | 150–151 | 136–137 | [lddr.md](lddr.md) | written |
-| `CPI` | 152 | 138 | [cpi.md](cpi.md) | written |
-| `CPIR` | 153–154 | 139–140 | [cpir.md](cpir.md) | written |
-| `CPD` | 155 | 141 | [cpd.md](cpd.md) | written |
-| `CPDR` | 156–157 | 142–143 | [cpdr.md](cpdr.md) | written |
+## Exchange, Block Transfer, and Search
 
-## 8-Bit Arithmetic Group
+| Instruction | Operation |
+| --- | --- |
+| [`EX DE, HL`](ex-de-hl) | DE ↔ HL |
+| [`EX AF, AF'`](ex-af-af-prime) | AF ↔ AF' |
+| [`EXX`](exx) | (BC) ↔ (BC′), (DE) ↔ (DE′), (HL) ↔ (HL′) |
+| [`EX (SP), HL`](ex-sp-ind-hl) | H ↔ (SP+1), L ↔ (SP) |
+| [`EX (SP), IX`](ex-sp-ind-ix) | IXH ↔ (SP+1), IXL ↔ (SP) |
+| [`EX (SP), IY`](ex-sp-ind-iy) | IYH ↔ (SP+1), IYL ↔ (SP) |
+| [`LDI`](ldi) | (DE) ← (HL), DE ← DE + 1, HL ← HL + 1, BC ← BC − 1 |
+| [`LDIR`](ldir) | repeat {(DE) ← (HL), DE ← DE + 1, HL ← HL + 1, BC ← BC − 1} while (BC ≠ 0) |
+| [`LDD`](ldd) | (DE) ← (HL), DE ← DE − 1, HL ← HL− 1, BC ← BC− 1 |
+| [`LDDR`](lddr) | (DE) ← (HL), DE ← DE − 1, HL ← HL − 1, BC ← BC − 1 |
+| [`CPI`](cpi) | A − (HL), HL ← HL +1, BC ← BC − 1 |
+| [`CPIR`](cpir) | A − (HL), HL ← HL+1, BC ← BC − 1 |
+| [`CPD`](cpd) | A − (HL), HL ← HL − 1, BC ← BC − 1 |
+| [`CPDR`](cpdr) | A − (HL), HL ← HL − 1, BC ← BC − 1 |
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `ADD A, r` | 159–160 | 145–146 | [add-a-r.md](add-a-r.md) | written |
-| `ADD A, n` | 161 | 147 | [add-a-n.md](add-a-n.md) | written |
-| `ADD A, (HL)` | 162 | 148 | [add-a-hl-ind.md](add-a-hl-ind.md) | written |
-| `ADD A, (IX + d)` | 163 | 149 | [add-a-ix-d.md](add-a-ix-d.md) | written |
-| `ADD A, (IY + d)` | 164 | 150 | [add-a-iy-d.md](add-a-iy-d.md) | written |
-| `ADC A, s` | 165–166 | 151–152 | [adc-a-s.md](adc-a-s.md) | written |
-| `SUB s` | 167–168 | 153–154 | [sub-s.md](sub-s.md) | written |
-| `SBC A, s` | 169–170 | 155–156 | [sbc-a-s.md](sbc-a-s.md) | written |
-| `AND s` | 171–172 | 157–158 | [and-s.md](and-s.md) | written |
-| `OR s` | 173–174 | 159–160 | [or-s.md](or-s.md) | written |
-| `XOR s` | 175–176 | 161–162 | [xor-s.md](xor-s.md) | written |
-| `CP s` | 177–178 | 163–164 | [cp-s.md](cp-s.md) | written |
-| `INC r` | 179–180 | 165–166 | [inc-r.md](inc-r.md) | written |
-| `INC (HL)` | 181 | 167 | [inc-hl-ind.md](inc-hl-ind.md) | written |
-| `INC (IX+d)` | 182 | 168 | [inc-ix-d.md](inc-ix-d.md) | written |
-| `INC (IY+d)` | 183 | 169 | [inc-iy-d.md](inc-iy-d.md) | written |
-| `DEC m` | 184–185 | 170–171 | [dec-m.md](dec-m.md) | written |
+## 8-Bit Arithmetic
 
-## General-Purpose Arithmetic and CPU Control Groups
+| Instruction | Operation |
+| --- | --- |
+| [`ADD A, r`](add-a-r) | A ← A + r |
+| [`ADD A, n`](add-a-n) | A ← A + n |
+| [`ADD A, (HL)`](add-a-hl-ind) | A ← A + (HL) |
+| [`ADD A, (IX + d)`](add-a-ix-d) | A ← A + (IX+d) |
+| [`ADD A, (IY + d)`](add-a-iy-d) | A ← A + (IY+d) |
+| [`ADC A, s`](adc-a-s) | A ← A + s + CY |
+| [`SUB s`](sub-s) | A ← A – s |
+| [`SBC A, s`](sbc-a-s) | A ← A – s – CY |
+| [`AND s`](and-s) | A ← A ∧ s |
+| [`OR s`](or-s) | A ← A ∨ s |
+| [`XOR s`](xor-s) | A ← A ⊕ s |
+| [`CP s`](cp-s) | A – s |
+| [`INC r`](inc-r) | r ← r + 1 |
+| [`INC (HL)`](inc-hl-ind) | (HL) ← (HL) + 1 |
+| [`INC (IX+d)`](inc-ix-d) | (IX+d) ← (IX+d) + 1 |
+| [`INC (IY+d)`](inc-iy-d) | (lY+d) ← (lY+d) + 1 |
+| [`DEC m`](dec-m) | m ← m – 1 |
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `DAA` | 187–188 | 173–174 | [daa.md](daa.md) | written |
-| `CPL` | 189 | 175 | [cpl.md](cpl.md) | written |
-| `NEG` | 190–191 | 176–177 | [neg.md](neg.md) | written |
-| `CCF` | 192 | 178 | [ccf.md](ccf.md) | written |
-| `SCF` | 193 | 179 | [scf.md](scf.md) | written |
-| `NOP` | 194 | 180 | [nop.md](nop.md) | written |
-| `HALT` | 195 | 181 | [halt.md](halt.md) | written |
-| `DI` | 196 | 182 | [di.md](di.md) | written |
-| `EI` | 197 | 183 | [ei.md](ei.md) | written |
-| `IM 0` | 198 | 184 | [im-0.md](im-0.md) | written |
-| `IM 1` | 199 | 185 | [im-1.md](im-1.md) | written |
-| `IM 2` | 200 | 186 | [im-2.md](im-2.md) | written |
+## General-Purpose Arithmetic and CPU Control
 
-## 16-Bit Arithmetic Group
+| Instruction | Operation |
+| --- | --- |
+| [`DAA`](daa) | @ |
+| [`CPL`](cpl) | A ← [A]{.overline} |
+| [`NEG`](neg) | A ← 0 – A |
+| [`CCF`](ccf) | CY ← [CY]{.overline} |
+| [`SCF`](scf) | CY ← 1 |
+| [`NOP`](nop) | — |
+| [`HALT`](halt) | — |
+| [`DI`](di) | IFF ← 0 |
+| [`EI`](ei) | IFF ← 1 |
+| [`IM 0`](im-0) | Set Interrupt Mode 0 |
+| [`IM 1`](im-1) | Set Interrupt Mode 1 |
+| [`IM 2`](im-2) | Set Interrupt Mode 2 |
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `ADD HL, ss` | 202–203 | 188–189 | [add-hl-ss.md](add-hl-ss.md) | written |
-| `ADC HL, ss` | 204–205 | 190–191 | [adc-hl-ss.md](adc-hl-ss.md) | written |
-| `SBC HL, ss` | 206–207 | 192–193 | [sbc-hl-ss.md](sbc-hl-ss.md) | written |
-| `ADD IX, pp` | 208–209 | 194–195 | [add-ix-pp.md](add-ix-pp.md) | written |
-| `ADD IY, rr` | 210–211 | 196–197 | [add-iy-rr.md](add-iy-rr.md) | written |
-| `INC ss` | 212 | 198 | [inc-ss.md](inc-ss.md) | written |
-| `INC IX` | 213 | 199 | [inc-ix.md](inc-ix.md) | written |
-| `INC IY` | 214 | 200 | [inc-iy.md](inc-iy.md) | written |
-| `DEC ss` | 215 | 201 | [dec-ss.md](dec-ss.md) | written |
-| `DEC IX` | 216 | 202 | [dec-ix.md](dec-ix.md) | written |
-| `DEC IY` | 217 | 203 | [dec-iy.md](dec-iy.md) | written |
+## 16-Bit Arithmetic
 
-## Rotate and Shift Group
+| Instruction | Operation |
+| --- | --- |
+| [`ADD HL, ss`](add-hl-ss) | HL ← HL + ss |
+| [`ADC HL, ss`](adc-hl-ss) | HL ← HL + ss + CY |
+| [`SBC HL, ss`](sbc-hl-ss) | HL ← HL – ss – CY |
+| [`ADD IX, pp`](add-ix-pp) | IX ← IX + pp |
+| [`ADD IY, rr`](add-iy-rr) | IY ← IY + rr |
+| [`INC ss`](inc-ss) | ss ← ss + 1 |
+| [`INC IX`](inc-ix) | IX ← IX + 1 |
+| [`INC IY`](inc-iy) | IY ← IY + 1 |
+| [`DEC ss`](dec-ss) | ss ← ss – 1 |
+| [`DEC IX`](dec-ix) | IX ← IX – 1 |
+| [`DEC IY`](dec-iy) | IY ← IY– 1 |
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `RLCA` | 219–220 | 205–206 | [rlca.md](rlca.md) | written |
-| `RLA` | 221–222 | 207–208 | [rla.md](rla.md) | written |
-| `RRCA` | 223–224 | 209–210 | [rrca.md](rrca.md) | written |
-| `RRA` | 225–226 | 211–212 | [rra.md](rra.md) | written |
-| `RLC r` | 227–228 | 213–214 | [rlc-r.md](rlc-r.md) | written |
-| `RLC (HL)` | 229–230 | 215–216 | [rlc-hl-ind.md](rlc-hl-ind.md) | written |
-| `RLC (IX+d)` | 231–232 | 217–218 | [rlc-ix-d.md](rlc-ix-d.md) | written |
-| `RLC (IY+d)` | 233–234 | 219–220 | [rlc-iy-d.md](rlc-iy-d.md) | written |
-| `RL m` | 235–237 | 221–223 | [rl-m.md](rl-m.md) | written |
-| `RRC m` | 238–240 | 224–226 | [rrc-m.md](rrc-m.md) | written |
-| `RR m` | 241–243 | 227–229 | [rr-m.md](rr-m.md) | written |
-| `SLA m` | 244–246 | 230–232 | [sla-m.md](sla-m.md) | written |
-| `SRA m` | 247–249 | 233–235 | [sra-m.md](sra-m.md) | written |
-| `SRL m` | 250–251 | 236–237 | [srl-m.md](srl-m.md) | written |
-| `RLD` | 252–253 | 238–239 | [rld.md](rld.md) | written |
-| `RRD` | 254–255 | 240–241 | [rrd.md](rrd.md) | written |
+## Rotate and Shift
 
-## Bit Set, Reset, and Test Group
+| Instruction | Operation |
+| --- | --- |
+| [`RLCA`](rlca) | ![RLCA bit-flow diagram: bit 7 of Accumulator A rotates to CY and wraps to bit 0](../images/op-rlca.svg) |
+| [`RLA`](rla) | ![RLA bit-flow diagram: Accumulator A rotates left through CY](../images/op-rla.svg) |
+| [`RRCA`](rrca) | ![RRCA bit-flow diagram: bit 0 of Accumulator A rotates to CY and wraps to bit 7](../images/op-rrca.svg) |
+| [`RRA`](rra) | ![RRA bit-flow diagram: Accumulator A rotates right through CY](../images/op-rra.svg) |
+| [`RLC r`](rlc-r) | ![RLC r bit-flow diagram: bit 7 of register r rotates to CY and wraps to bit 0](../images/op-rlc-r.svg) |
+| [`RLC (HL)`](rlc-hl-ind) | ![RLC (HL) bit-flow diagram: bit 7 of (HL) rotates to CY and wraps to bit 0](../images/op-rlc-hl-ind.svg) |
+| [`RLC (IX+d)`](rlc-ix-d) | ![RLC (IX+d) bit-flow diagram: bit 7 of (IX+d) rotates to CY and wraps to bit 0](../images/op-rlc-ix-d.svg) |
+| [`RLC (IY+d)`](rlc-iy-d) | ![RLC (IY+d) bit-flow diagram: bit 7 of (IY+d) rotates to CY and wraps to bit 0](../images/op-rlc-iy-d.svg) |
+| [`RL m`](rl-m) | ![RL m bit-flow diagram: operand m rotates left through CY](../images/op-rl-m.svg) |
+| [`RRC m`](rrc-m) | ![RRC m bit-flow diagram: bit 0 of operand m rotates to CY and wraps to bit 7](../images/op-rrc-m.svg) |
+| [`RR m`](rr-m) | ![RR m bit-flow diagram: operand m rotates right through CY](../images/op-rr-m.svg) |
+| [`SLA m`](sla-m) | ![SLA m bit-flow diagram: 0 shifts into bit 0 of operand m and bit 7 shifts to CY](../images/op-sla-m.svg) |
+| [`SRA m`](sra-m) | ![SRA m bit-flow diagram: bit 7 of operand m preserves sign while shifting right into bit 0 and CY](../images/op-sra-m.svg) |
+| [`SRL m`](srl-m) | ![SRL m bit-flow diagram: 0 shifts into bit 7 of operand m and bit 0 shifts to CY](../images/op-srl-m.svg) |
+| [`RLD`](rld) | ![RLD bit-flow diagram: BCD nibble rotate left between A(3..0) and (HL)](../images/op-rld.svg) |
+| [`RRD`](rrd) | ![RRD bit-flow diagram: BCD nibble rotate right between A(3..0) and (HL)](../images/op-rrd.svg) |
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `BIT b, r` | 257–258 | 243–244 | [bit-b-r.md](bit-b-r.md) | written |
-| `BIT b, (HL)` | 259–260 | 245–246 | [bit-b-hl-ind.md](bit-b-hl-ind.md) | written |
-| `BIT b, (IX+d)` | 261–262 | 247–248 | [bit-b-ix-d.md](bit-b-ix-d.md) | written |
-| `BIT b, (IY+d)` | 263–264 | 249–250 | [bit-b-iy-d.md](bit-b-iy-d.md) | written |
-| `SET b, r` | 265–266 | 251–252 | [set-b-r.md](set-b-r.md) | written |
-| `SET b, (HL)` | 267–268 | 253–254 | [set-b-hl-ind.md](set-b-hl-ind.md) | written |
-| `SET b, (IX+d)` | 269–270 | 255–256 | [set-b-ix-d.md](set-b-ix-d.md) | written |
-| `SET b, (IY+d)` | 271–272 | 257–258 | [set-b-iy-d.md](set-b-iy-d.md) | written |
-| `RES b, m` | 273–274 | 259–260 | [res-b-m.md](res-b-m.md) | written |
+## Bit Set, Reset, and Test
 
-## Jump Group
+| Instruction | Operation |
+| --- | --- |
+| [`BIT b, r`](bit-b-r) | Z ← [rb]{.overline} |
+| [`BIT b, (HL)`](bit-b-hl-ind) | Z ← (HL)b |
+| [`BIT b, (IX+d)`](bit-b-ix-d) | Z ← ([IX+d]{.overline})b |
+| [`BIT b, (IY+d)`](bit-b-iy-d) | Z ← ([IY+d]{.overline})b |
+| [`SET b, r`](set-b-r) | rb ← 1 |
+| [`SET b, (HL)`](set-b-hl-ind) | (HL)b ← 1 |
+| [`SET b, (IX+d)`](set-b-ix-d) | (IX+d)b ← 1 |
+| [`SET b, (IY+d)`](set-b-iy-d) | (IY + d) b ← 1 |
+| [`RES b, m`](res-b-m) | sb ← 0 |
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `JP nn` | 276 | 262 | [jp-nn.md](jp-nn.md) | written |
-| `JP cc, nn` | 277–278 | 263–264 | [jp-cc-nn.md](jp-cc-nn.md) | written |
-| `JR e` | 279–280 | 265–266 | [jr-e.md](jr-e.md) | written |
-| `JR C, e` | 281–282 | 267–268 | [jr-c-e.md](jr-c-e.md) | written |
-| `JR NC, e` | 283–284 | 269–270 | [jr-nc-e.md](jr-nc-e.md) | written |
-| `JR Z, e` | 285–286 | 271–272 | [jr-z-e.md](jr-z-e.md) | written |
-| `JR NZ, e` | 287–288 | 273–274 | [jr-nz-e.md](jr-nz-e.md) | written |
-| `JP (HL)` | 289 | 275 | [jp-hl-ind.md](jp-hl-ind.md) | written |
-| `JP (IX)` | 290 | 276 | [jp-ix-ind.md](jp-ix-ind.md) | written |
-| `JP (IY)` | 291 | 277 | [jp-iy-ind.md](jp-iy-ind.md) | written |
-| `DJNZ, e` | 292–293 | 278–279 | [djnz-e.md](djnz-e.md) | written |
+## Jump
 
-## Call and Return Group
+| Instruction | Operation |
+| --- | --- |
+| [`JP nn`](jp-nn) | PC ← nn |
+| [`JP cc, nn`](jp-cc-nn) | IF cc true, PC ← nn |
+| [`JR e`](jr-e) | PC ← PC + e |
+| [`JR C, e`](jr-c-e) | If C = 0, continue<br> |
+| [`JR NC, e`](jr-nc-e) | If C = 1, continue<br> |
+| [`JR Z, e`](jr-z-e) | If Z = 0, continue<br> |
+| [`JR NZ, e`](jr-nz-e) | If Z = 1, continue<br> |
+| [`JP (HL)`](jp-hl-ind) | PC ← HL |
+| [`JP (IX)`](jp-ix-ind) | pc ← IX |
+| [`JP (IY)`](jp-iy-ind) | PC ← IY |
+| [`DJNZ, e`](djnz-e) | B ← B – 1<br> |
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `CALL nn` | 295–296 | 281–282 | [call-nn.md](call-nn.md) | written |
-| `CALL cc, nn` | 297–298 | 283–284 | [call-cc-nn.md](call-cc-nn.md) | written |
-| `RET` | 299 | 285 | [ret.md](ret.md) | written |
-| `RET cc` | 300–301 | 286–287 | [ret-cc.md](ret-cc.md) | written |
-| `RETI` | 302–303 | 288–289 | [reti.md](reti.md) | written |
-| `RETN` | 304–305 | 290–291 | [retn.md](retn.md) | written |
-| `RST p` | 306–307 | 292–293 | [rst-p.md](rst-p.md) | written |
+## Call and Return
 
-## Input and Output Group
+| Instruction | Operation |
+| --- | --- |
+| [`CALL nn`](call-nn) | (SP – 1) ← PCH, (SP – 2) ← PCL, PC ← nn |
+| [`CALL cc, nn`](call-cc-nn) | IF cc true: (sp – 1) ← PCH<br> |
+| [`RET`](ret) | pCL ← (sp), pCH ← (sp+1) |
+| [`RET cc`](ret-cc) | If cc true: PCL ← (sp), pCH ← (sp+1) |
+| [`RETI`](reti) | Return from Interrupt |
+| [`RETN`](retn) | Return from nonmaskable interrupt |
+| [`RST p`](rst-p) | (SP – 1) ← PCH, (SP – 2) ← PCL, PCH ← 0, PCL ← P |
 
-| Instruction | PDF pages | Printed pages | File | Status |
-| --- | --- | --- | --- | --- |
-| `IN A, (n)` | 309 | 295 | [in-a-n-ind.md](in-a-n-ind.md) | written |
-| `IN r (C)` | 310–311 | 296–297 | [in-r-c-ind.md](in-r-c-ind.md) | written |
-| `INI` | 312–313 | 298–299 | [ini.md](ini.md) | written |
-| `INIR` | 314–315 | 300–301 | [inir.md](inir.md) | written |
-| `IND` | 316–317 | 302–303 | [ind.md](ind.md) | written |
-| `INDR` | 318–319 | 304–305 | [indr.md](indr.md) | written |
-| `OUT (n), A` | 320 | 306 | [out-n-ind-a.md](out-n-ind-a.md) | written |
-| `OUT (C), r` | 321–322 | 307–308 | [out-c-ind-r.md](out-c-ind-r.md) | written |
-| `OUTI` | 323–324 | 309–310 | [outi.md](outi.md) | written |
-| `OTIR` | 325–326 | 311–312 | [otir.md](otir.md) | written |
-| `OUTD` | 327–328 | 313–314 | [outd.md](outd.md) | written |
-| `OTDR` | 329–330 | 315–316 | [otdr.md](otdr.md) | written |
+## Input and Output
 
-*(All 150 instructions written and independently verified covering PDF 85–330 / printed 71–316 across all 11 Z80 instruction groups.)*
+| Instruction | Operation |
+| --- | --- |
+| [`IN A, (n)`](in-a-n-ind) | A ← (n) |
+| [`IN r (C)`](in-r-c-ind) | r ← (C) |
+| [`INI`](ini) | (HL) ← (C), B ← B – 1, HL ← HL + 1 |
+| [`INIR`](inir) | (HL) ← (C), B ← B – 1, HL ← HL +1 |
+| [`IND`](ind) | (HL) ← (C), B ← B – 1, HL ← HL – 1 |
+| [`INDR`](indr) | (HL) ← (C), B ← 131, HL ← HL1 |
+| [`OUT (n), A`](out-n-ind-a) | (n) ← A |
+| [`OUT (C), r`](out-c-ind-r) | (C) ← r |
+| [`OUTI`](outi) | (C) ← (HL), B ← B – 1, HL ← HL + 1 |
+| [`OTIR`](otir) | (C) ← (HL), B ← B – 1, HL ← HL + 1 |
+| [`OUTD`](outd) | (C) ← (HL), B ← B – 1, HL ← HL – 1 |
+| [`OTDR`](otdr) | (C) ← (HL), B ← B – 1, HL ← HL – 1 |

@@ -35,7 +35,7 @@ features:
     linkText: Read the guide
   - icon: 🧠
     title: Z80 CPU User Manual
-    details: Complete Z80 reference with all 150 instruction cards, vector bit-flow diagrams, timing tables, and a newcomer guide to opcode bit boxes.
+    details: Complete Z80 reference with all 150 instructions, bit-flow diagrams, timing tables, and a newcomer guide to opcode bit boxes.
     link: /ti-84-asm/z80-manual/
     linkText: Browse Z80 manual
   - icon: ⚙️

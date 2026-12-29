@@ -31,7 +31,7 @@ A RAM assembly program is a TI-83+/84+ program variable whose first two data byt
 
 ## Flash Applications (`.8xk`)
 
-A Flash App lives permanently in Flash ROM and maps one 16 KB page at a time into Z80 address space `$4000`–`$7FFF`. See the verbatim SDK guide pages for details:
+A Flash App lives permanently in Flash ROM and maps one 16 KB page at a time into Z80 address space `$4000`–`$7FFF`. See the SDK guide pages for details:
 
 - [Flash ROM Structure](/ti-84-asm/dev-guide/flash-rom-structure) — 16 KB page layout on TI-83+ (512 KB, 32 pages) and Silver Edition (2 MB, 128 pages).
 - [Creating an Application — One-Page and Multi-Page](/ti-84-asm/dev-guide/application-development-process/hello-application) — why apps always take whole 16 KB pages and up to 10 pages (160 KB) shared with archived variables.

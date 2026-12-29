@@ -60,7 +60,7 @@ export default {
       collapsed: false,
       items: [
         {
-          text: '8-Bit Load Group',
+          text: '8-Bit Load',
           collapsed: true,
           items: [
             { text: 'LD r, r\'', link: '/ti-84-asm/z80-manual/instructions/ld-r-r-prime' },
@@ -87,7 +87,7 @@ export default {
           ],
         },
         {
-          text: '16-Bit Load Group',
+          text: '16-Bit Load',
           collapsed: true,
           items: [
             { text: 'LD dd, nn', link: '/ti-84-asm/z80-manual/instructions/ld-dd-nn' },
@@ -113,7 +113,7 @@ export default {
           ],
         },
         {
-          text: 'Exchange, Block Transfer, and Search Group',
+          text: 'Exchange, Block Transfer, and Search',
           collapsed: true,
           items: [
             { text: 'EX DE, HL', link: '/ti-84-asm/z80-manual/instructions/ex-de-hl' },
@@ -133,7 +133,7 @@ export default {
           ],
         },
         {
-          text: '8-Bit Arithmetic Group',
+          text: '8-Bit Arithmetic',
           collapsed: true,
           items: [
             { text: 'ADD A, r', link: '/ti-84-asm/z80-manual/instructions/add-a-r' },
@@ -156,7 +156,7 @@ export default {
           ],
         },
         {
-          text: 'General-Purpose Arithmetic and CPU Control Groups',
+          text: 'General-Purpose Arithmetic and CPU Control',
           collapsed: true,
           items: [
             { text: 'DAA', link: '/ti-84-asm/z80-manual/instructions/daa' },
@@ -174,7 +174,7 @@ export default {
           ],
         },
         {
-          text: '16-Bit Arithmetic Group',
+          text: '16-Bit Arithmetic',
           collapsed: true,
           items: [
             { text: 'ADD HL, ss', link: '/ti-84-asm/z80-manual/instructions/add-hl-ss' },
@@ -191,7 +191,7 @@ export default {
           ],
         },
         {
-          text: 'Rotate and Shift Group',
+          text: 'Rotate and Shift',
           collapsed: true,
           items: [
             { text: 'RLCA', link: '/ti-84-asm/z80-manual/instructions/rlca' },
@@ -213,7 +213,7 @@ export default {
           ],
         },
         {
-          text: 'Bit Set, Reset, and Test Group',
+          text: 'Bit Set, Reset, and Test',
           collapsed: true,
           items: [
             { text: 'BIT b, r', link: '/ti-84-asm/z80-manual/instructions/bit-b-r' },
@@ -228,7 +228,7 @@ export default {
           ],
         },
         {
-          text: 'Jump Group',
+          text: 'Jump',
           collapsed: true,
           items: [
             { text: 'JP nn', link: '/ti-84-asm/z80-manual/instructions/jp-nn' },
@@ -245,7 +245,7 @@ export default {
           ],
         },
         {
-          text: 'Call and Return Group',
+          text: 'Call and Return',
           collapsed: true,
           items: [
             { text: 'CALL nn', link: '/ti-84-asm/z80-manual/instructions/call-nn' },
@@ -258,7 +258,7 @@ export default {
           ],
         },
         {
-          text: 'Input and Output Group',
+          text: 'Input and Output',
           collapsed: true,
           items: [
             { text: 'IN A, (n)', link: '/ti-84-asm/z80-manual/instructions/in-a-n-ind' },

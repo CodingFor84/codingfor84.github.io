@@ -6,12 +6,12 @@ title: Z80 CPU User Manual
 
 Complete web reference for the Zilog Z80 processor — the CPU inside the monochrome TI-84+ and TI-83+ calculators. Browse the architecture chapters for how the chip works, or jump straight into the 150 instruction cards for exact opcodes, flags, and cycle timing.
 
-> **Source credit:** Adapted from the official Zilog *Z80 CPU User Manual* (`UM008011-0816`, August 2016; also available as the [original PDF](/pdf/z80_cpu_user_manual.pdf)). Printed page cross-references have been replaced with live links, and raster rotate/shift diagrams have been rebuilt as crisp vector SVGs.
+> **Source:** Adapted from the Zilog *Z80 CPU User Manual* (`UM008011-0816`, August 2016) — [original PDF](/pdf/z80_cpu_user_manual.pdf).
 
 ## Start Here
 
 - **[How to Read Z80 Opcode & Register Tables](reading-opcode-tables)** — New to Z80 bit boxes? Start here for a quick guide to bits `7..0`, prefix bytes (`CB`, `DD`, `ED`, `FD`), register codes (`r`, `dd`, `qq`, `ss`, `cc`), signed offsets (`d`, `e`), and timing columns.
-- **[Z80 Instruction Set — All 150 Cards](instructions/)** — Every Z80 instruction grouped across all 11 instruction groups, with opcodes, bit-flow diagrams, timing, flags, and worked examples.
+- **[Z80 Instruction Set — All 150 Instructions](instructions/)** — Every Z80 instruction with opcodes, bit-flow diagrams, timing, flags, and worked examples.
 
 ## Architecture & Reference Chapters
 
@@ -27,25 +27,25 @@ Complete web reference for the Zilog Z80 processor — the CPU inside the monoch
 
 ## Opcode Summary Tables
 
-Quick-scan matrices grouping every instruction's binary and hex encoding:
+Quick-scan matrices showing every instruction's binary and hex encoding:
 
-- [Opcode Notation & Load / Exchange Groups](opcodes-notation-and-load-exchange)
-- [Block Transfer & Arithmetic Groups](opcodes-block-and-arithmetic)
-- [Rotate, Shift & Bit Groups](opcodes-rotate-shift-and-bit)
-- [Jump, Call, Return & I/O Groups](opcodes-jump-io-and-control)
+- [Opcode Notation, Load & Exchange](opcodes-notation-and-load-exchange)
+- [Block Transfer & Arithmetic](opcodes-block-and-arithmetic)
+- [Rotate, Shift & Bit](opcodes-rotate-shift-and-bit)
+- [Jump, Call, Return & I/O](opcodes-jump-io-and-control)
 
-## Instruction Groups (150 Cards)
+## Instruction Set by Category (150 Instructions)
 
-- [8-Bit Load Group](instructions/#_8-bit-load-group) (21 cards)
-- [16-Bit Load Group](instructions/#_16-bit-load-group) (19 cards)
-- [Exchange, Block Transfer, and Search Group](instructions/#exchange-block-transfer-and-search-group) (14 cards)
-- [8-Bit Arithmetic Group](instructions/#_8-bit-arithmetic-group) (17 cards)
-- [General-Purpose Arithmetic and CPU Control Groups](instructions/#general-purpose-arithmetic-and-cpu-control-groups) (12 cards)
-- [16-Bit Arithmetic Group](instructions/#_16-bit-arithmetic-group) (11 cards)
-- [Rotate and Shift Group](instructions/#rotate-and-shift-group) (16 cards)
-- [Bit Set, Reset, and Test Group](instructions/#bit-set-reset-and-test-group) (9 cards)
-- [Jump Group](instructions/#jump-group) (11 cards)
-- [Call and Return Group](instructions/#call-and-return-group) (7 cards)
-- [Input and Output Group](instructions/#input-and-output-group) (12 cards)
+- **[8-Bit Load](instructions/#_8-bit-load)** — `LD` (8-bit registers, `(HL)`, `(IX+d)`, `(IY+d)`, `(BC)`, `(DE)`, `(nn)`, `I`, `R`)
+- **[16-Bit Load](instructions/#_16-bit-load)** — `LD` (16-bit `dd`, `IX`, `IY`, `SP`), `PUSH`, `POP`
+- **[Exchange, Block Transfer, and Search](instructions/#exchange-block-transfer-and-search)** — `EX`, `EXX`, `LDI`, `LDIR`, `LDD`, `LDDR`, `CPI`, `CPIR`, `CPD`, `CPDR`
+- **[8-Bit Arithmetic](instructions/#_8-bit-arithmetic)** — `ADD`, `ADC`, `SUB`, `SBC`, `AND`, `OR`, `XOR`, `CP`, `INC`, `DEC`
+- **[General-Purpose Arithmetic and CPU Control](instructions/#general-purpose-arithmetic-and-cpu-control)** — `DAA`, `CPL`, `NEG`, `CCF`, `SCF`, `NOP`, `HALT`, `DI`, `EI`, `IM`
+- **[16-Bit Arithmetic](instructions/#_16-bit-arithmetic)** — `ADD`, `ADC`, `SBC`, `INC`, `DEC` (16-bit `HL`, `IX`, `IY`, `ss`)
+- **[Rotate and Shift](instructions/#rotate-and-shift)** — `RLCA`, `RLA`, `RRCA`, `RRA`, `RLC`, `RL`, `RRC`, `RR`, `SLA`, `SRA`, `SRL`, `RLD`, `RRD`
+- **[Bit Set, Reset, and Test](instructions/#bit-set-reset-and-test)** — `BIT`, `SET`, `RES`
+- **[Jump](instructions/#jump)** — `JP`, `JR`, `DJNZ`
+- **[Call and Return](instructions/#call-and-return)** — `CALL`, `RET`, `RETI`, `RETN`, `RST`
+- **[Input and Output](instructions/#input-and-output)** — `IN`, `INI`, `INIR`, `IND`, `INDR`, `OUT`, `OUTI`, `OTIR`, `OUTD`, `OTDR`
 
 *(Looking for TI-84+ OS routines or RAM addresses? See the [Agent Reference Index](/AGENT-INDEX), [RAM Map Quick Reference](/ti-84-asm/ram-map-quick-ref), or [TI-OS System Routines](/tios-system/).)*
