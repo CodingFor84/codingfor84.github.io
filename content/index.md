@@ -27,16 +27,37 @@ hero:
   #     text: View on GitHub
   #     link: https://github.com/ti-powerpack/ti-powerpack.github.io
 
-# Icons are from https://lucide.dev/icons/
-# features:
-  # - icon: //
-  #     # dark: /dark-feature-icon.svg
-  #     # light: /light-feature-icon.svg
-  #   title: Strip comments, blank lines, and other unnecessary characters
-  #   details: You can now add indents, spacing, and long descriptive comments throughout your program, keeping it easy to read and maintain, without worrying about increasing the final file size.
-  #   link: /features/strip-comments
-  #   linkText: More
-  
+features:
+  - icon: 📘
+    title: Assembly Developer Guide
+    details: The TI-83+/84+ SDK Developer Guide converted to clean, searchable Markdown — covering memory paging, Flash applications, interrupts, and Z80 assembly fundamentals.
+    link: /ti-84-asm/dev-guide/introduction/
+    linkText: Read the guide
+  - icon: ⚙️
+    title: TI-OS System Routines
+    details: Complete reference of built-in TI-OS BCALL routines for math, display output, keypad input, variable storage, and Flash management.
+    link: /tios-system/
+    linkText: Browse routines
+  - icon: ⚡
+    title: RAM vs. Flash Programs
+    details: Practical guide to choosing between .8xp RAM programs and .8xk Flash applications — execution limits, signing, memory layout, and trade-offs.
+    link: /ti-84-asm/ram-vs-flash
+    linkText: Compare formats
+  - icon: 🗺️
+    title: RAM Map Quick Reference
+    details: Safe scratch RAM buffers (saveSScreen, appBackUpScreen, statVars), system flags, and key memory addresses in one scannable cheat sheet.
+    link: /ti-84-asm/ram-map-quick-ref
+    linkText: View RAM map
+  - icon: 🧩
+    title: Hardware & Memory Architecture
+    details: Deep dive into the monochrome TI-83+/84+ memory map, Flash and RAM banking ports, LCD controller, and hardware interrupts.
+    link: /ti-84-asm/dev-guide/architecture
+    linkText: Explore architecture
+  - icon: 🤖
+    title: Agent Reference Index
+    details: Fast, grep-friendly map of every TI-84+ reference pillar, local Z80 assembler and emulator workflow, and doc location for AI agents and developers.
+    link: /AGENT-INDEX
+    linkText: Open index
 ---
 
 <style lang="scss">
