@@ -1,6 +1,6 @@
 # Ticket 56: Convert Z80 Instruction Set — Input and Output Group (PDF 308–330)
 
-- **Status:** claimed
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -40,11 +40,11 @@ Convert all 12 instructions in the **Input and Output Group** of `content/public
 
 ## Acceptance Criteria
 
-- [ ] All 12 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 308–330 completely with zero dropped content.
-- [ ] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 12 new files.
-- [ ] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 12 new files.
-- [ ] Visual PNG inspection completed on all pages (PDF 308–330) to verify bit-box tables, timing tables, flags, and active-low overbars.
-- [ ] `settings.md` and `instructions/index.md` left untouched; index rows + progress rows + page-coverage rows + typos recorded in `## Changes made`.
+- [x] All 12 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 308–330 completely with zero dropped content.
+- [x] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 12 new files.
+- [x] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 12 new files.
+- [x] Visual PNG inspection completed on all pages (PDF 308–330) to verify bit-box tables, timing tables, flags, and active-low overbars.
+- [x] `settings.md` and `instructions/index.md` left untouched; index rows + progress rows + page-coverage rows + typos recorded in `## Changes made`.
 
 ## Changes made 2026-12-29
 
@@ -141,7 +141,7 @@ Convert all 12 instructions in the **Input and Output Group** of `content/public
 
 ## Verification brake
 
-*(To be filled by fresh `/verify-simon` subagent.)*
+- **2026-12-29 (PASS):** Fresh `/verify-simon` subagent `c_696a5b27b9cf95e0` audited `f892dea..3572132` and returned **`PASS`** (12/12 `check_instruction_cards.py` 0 errors/0 warnings, 12/12 `check_extract.py` PASS, visual PNG spot-check across PDF 308–330 confirmed).
 
 ## Code improvement opportunities
 
@@ -149,6 +149,6 @@ Convert all 12 instructions in the **Input and Output Group** of `content/public
 
 ## Completion checklist (do not skip)
 
-- [ ] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] All acceptance criteria met and checked off individually
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
