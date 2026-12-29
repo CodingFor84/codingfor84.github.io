@@ -1,6 +1,6 @@
 # 38 - Convert Z80 CPU User Manual: Block Transfer/Search & Arithmetic/Logical Op Codes (PDF 61–66)
 
-Status: claimed
+Status: resolved
 Type: feature
 Review: batch
 Blocked by: none
@@ -61,7 +61,7 @@ Track: agent-z80-toolchain
 
 ## Verification brake
 
-- Pending parent `/verify-simon` pass (`invoke_subagent` unavailable in this subagent session; stopping after Step 7 and keeping `Status: claimed`, no push).
+- **PASS [2026-12-29]** — Independent fresh `/verify-simon` subagent (`c_0f14bc453ec70629`, Model: `unknown`) verified `0ef4fe6..077fde7`: `check_extract.py` PASS (`1769` vs `1678` words, ratio `1.05`), visual cell-by-cell audit of Tables 9–13 against rendered PDF 61–66 PNGs (zero column-span mismatches, all 14 source typos preserved verbatim and logged in `possibleTypos`), and `fig-38.svg` XML/viewBox (`0 0 134 51`, white bg, 0 `<image>`).
 
 ## Code improvement opportunities
 
@@ -71,6 +71,6 @@ Track: agent-z80-toolchain
 ## Completion checklist (do not skip)
 
 - [x] All Acceptance Criteria verified and checked off individually
-- [ ] Fresh `/verify-simon` subagent returned `PASS`
-- [ ] Ticket status updated and committed
+- [x] Fresh `/verify-simon` subagent returned `PASS`
+- [x] Ticket status updated and committed
 
