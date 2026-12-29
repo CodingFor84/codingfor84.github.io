@@ -16,22 +16,43 @@ Think of them as a controlled bridge: TI-BASIC handles the friendly prompts and 
 
 ## How the Two Commands Work Together
 
-- **`OpenLib(APPNAME)`** selects an installed Flash App library by its 8-character `APPS` menu name and prepares its library hook. It stays open for subsequent calls.
+- **`OpenLib(APPNAME)`** selects an installed Flash App library by its 8-character `APPS` menu name and loads its hook into TI-OS. That library stays active for subsequent calls.
 - **`ExecLib`** runs a routine inside whichever library you opened last. Because `ExecLib` itself accepts **no arguments**, libraries pass inputs *and* return outputs through the **`Ans` list**.
 
 In the TI-BASIC program editor, both commands sit at the bottom of **`PRGM` → `CTL`**:
 - `I: OpenLib(`
 - `J: ExecLib`
 
-## Comparing TI-BASIC ↔ Machine-Code Bridges
+### Only One Library Can Be Open at a Time
 
-Pick the right bridge before building or targeting a library:
+TI-OS keeps **a single active library slot** (`libraryHookPtr` at `$9B80`–`$9B82`). Calling `OpenLib(APP2)` immediately replaces `APP1` in that slot.
+
+If your TI-BASIC program uses more than one Flash App library, open the right one **immediately before** calling `ExecLib`:
+
+```8xp
+:OpenLib(LIBA)
+:{1,10}
+:ExecLib
+:Ans→L₁
+:OpenLib(LIBB)
+:{3,L₁(2)}
+:ExecLib
+```
+
+You can also avoid repeating `OpenLib(` by wrapping each library in a small helper subprogram (see Example 3).
+
+## Other Ways TI-BASIC Can Call Functions Inside a Flash App
+
+`OpenLib(` + `ExecLib` is **not** the only way a TI-BASIC program can reach code inside a Flash App. Depending on calculator support and syntax, developers use four main bridges:
 
 | Approach | Calls what? | Arguments / returns | Calculator support |
 | --- | --- | --- | --- |
-| **`OpenLib(` + `ExecLib`** | Flash App with Library Hook (`$9B80`) | List passed and returned in **`Ans`** | TI-84+ / SE (and CE with different eZ80 format) |
-| **`Asm(prgmNAME)`** | Standalone `.8xp` assembly / C program | Shared BASIC vars (`A`–`Z`, `Str1`, `L₁`), or `Ans` | TI-83+ / TI-84+ / SE |
-| **Parser-hook apps** (`xLib`, `Celtic III`) | Flash App intercepting `real(` / `det(` | Arguments inside `real(fn, a, b, ...)` | TI-83+ / TI-84+ / SE |
+| **`OpenLib(` + `ExecLib`** | Flash App with `$4087` special header & Library Hook (`$9B80`) | List passed and returned in **`Ans`** | TI-84+ / SE (and CE with different eZ80 format) |
+| **Parser-hook apps** (`xLib`, `Celtic III`, `Omnicalc`) | Flash App intercepting `real(`, `det(`, or `sum(` via `$9BAC` | Inline arguments like `real(fn, a, b, ...)` | TI-83+ / TI-84+ / SE |
+| **`.8xp` `Asm(` shim + `_FindApp`** | Tiny RAM assembly wrapper that locates and calls a Flash App (`$4C4E`) | Shared BASIC vars (`A`–`Z`, `Str1`, `L₁`) or `Ans` | TI-83+ / TI-84+ / SE |
+| **Direct launch (`_ExecuteApp`)** | Tiny `Asm(` stub launching a Flash App full-screen (`$4C51`) | N/A — normally **exits** the BASIC program | TI-83+ / TI-84+ / SE |
+
+*(To run a standalone `.8xp` assembly or C program that isn't a Flash App at all, call `Asm(prgmNAME)` directly.)*
 
 ## Examples
 
@@ -114,9 +135,9 @@ Then from your main program:
 
 ## Notes for C and Assembly App Authors
 
-If you're writing a monochrome TI-84+ Flash App (in Z80 assembly or [`z88dk` C](/ti-84-c/flash-apps-and-multipage)) and want TI-BASIC programs to call into it:
+If you're building a monochrome TI-84+ Flash App (in Z80 assembly or [`z88dk` C](/ti-84-c/flash-apps-and-multipage)) and want TI-BASIC programs to call into it, read the full implementation guide: **[Writing a Flash App That Intercepts `OpenLib(` and `ExecLib`](/ti-84-asm/writing-execlib-flash-apps)**.
 
-- Your Flash App must implement TI-OS's **Library Hook (`$9B80`)**, which intercepts `OpenLib(` and `ExecLib` calls.
+- Your Flash App needs TI-OS's **`$4087` special header** pointing to a hook routine starting with **`db $83`**, so `OpenLib(` registers it into **`libraryHookPtr` (`$9B80`)** automatically.
 - Because `ExecLib` passes no inline parameters, design your API around a list passed in `Ans` (typically `{function_id, arg1, arg2, ...}`) and return a status code plus output values in a new `Ans` list.
 - If you only need a small helper callable from a single TI-BASIC program, shipping a standalone `.8xp` and calling `Asm(prgmHELPER)` is usually much simpler than wiring up a full Flash App library hook.
 

@@ -157,6 +157,6 @@ In our verified build, `page0` was `1,980` bytes, `page1` was `12,539` bytes, an
 Remember that `appBackUpScreen` (`$9872`) holds your Page 0 BSS and `saveSScreen` (`$86EC`) holds your trampoline. If Page 1 needs mutable state, pass pointers to Page 0 globals (or allocate scratch memory elsewhere in safe RAM) rather than declaring writable globals in `page1.c`.
 :::
 
-Want TI-BASIC programs to call routines inside your Flash App? See [Calling Flash App Libraries with `OpenLib(` and `ExecLib`](/ti-basic/openlib-and-execlib) (requires implementing TI-OS's Library Hook at `$9B80`).
+Want TI-BASIC programs to call routines inside your Flash App? See [Writing a Flash App That Intercepts `OpenLib(` and `ExecLib`](/ti-84-asm/writing-execlib-flash-apps) (covers the `$4087` special header, `$9B80` hook, and alternatives) and the TI-BASIC caller guide [Calling Flash App Libraries with `OpenLib(` and `ExecLib`](/ti-basic/openlib-and-execlib).
 
 For the SDK-level background on multi-page Flash Apps and signing, see [Creating a Multiple Page Application](/ti-84-asm/dev-guide/application-development-process/creating-multiple-page-application) and [Signing and Downloading](/ti-84-asm/dev-guide/application-development-process/signing-and-downloading).

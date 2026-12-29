@@ -10,6 +10,7 @@ export default {
       items: [
         { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
         { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
+        { text: 'Writing ExecLib Flash Apps', link: '/ti-84-asm/writing-execlib-flash-apps' },
         { text: 'Agent Reference Index', link: '/AGENT-INDEX' },
       ],
     },
@@ -34,6 +35,7 @@ export default {
     {
       text: 'Related References',
       items: [
+        { text: 'Writing ExecLib Flash Apps', link: '/ti-84-asm/writing-execlib-flash-apps' },
         { text: 'C Programming (z88dk)', link: '/ti-84-c/' },
         { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
         { text: 'TI-OS System Routines', link: '/tios-system/' },
@@ -58,6 +60,7 @@ export default {
       text: 'Related References',
       items: [
         { text: 'TI-BASIC: OpenLib( & ExecLib', link: '/ti-basic/openlib-and-execlib' },
+        { text: 'Writing ExecLib Flash Apps', link: '/ti-84-asm/writing-execlib-flash-apps' },
         { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
         { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
         { text: 'Z80 CPU User Manual', link: '/ti-84-asm/z80-manual/' },
@@ -329,6 +332,7 @@ export default {
       items: [
         { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
         { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
+        { text: 'Writing ExecLib Flash Apps', link: '/ti-84-asm/writing-execlib-flash-apps' },
         { text: 'Agent Reference Index', link: '/AGENT-INDEX' },
       ],
     },
