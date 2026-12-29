@@ -30,7 +30,7 @@ hero:
 features:
   - icon: 📘
     title: Assembly Developer Guide
-    details: The TI-83+/84+ SDK Developer Guide converted to clean, searchable Markdown — covering memory paging, Flash applications, interrupts, and Z80 assembly fundamentals.
+    details: The TI-83+/84+ SDK Developer Guide — covering memory paging, Flash applications, interrupts, and Z80 assembly fundamentals.
     link: /ti-84-asm/dev-guide/introduction/
     linkText: Read the guide
   - icon: ⚙️
