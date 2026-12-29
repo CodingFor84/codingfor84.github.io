@@ -1,6 +1,6 @@
 # Ticket 55: Convert Z80 Instruction Set — Call and Return Group (PDF 294–307)
 
-- **Status:** ready
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -35,11 +35,11 @@ Convert all 7 instructions in the **Call and Return Group** of `content/public/p
 
 ## Acceptance Criteria
 
-- [ ] All 7 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 294–307 completely with zero dropped content.
-- [ ] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 7 new files.
-- [ ] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 7 new files.
-- [ ] Visual PNG inspection completed on all pages (PDF 294–307) to verify bit-box tables, conditional timing tables, flags, and overbars.
-- [ ] `settings.md` and `instructions/index.md` left untouched; index rows + progress rows + page-coverage rows + typos recorded in `## Changes made`.
+- [x] All 7 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 294–307 completely with zero dropped content.
+- [x] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 7 new files.
+- [x] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 7 new files.
+- [x] Visual PNG inspection completed on all pages (PDF 294–307) to verify bit-box tables, conditional timing tables, flags, and overbars.
+- [x] `settings.md` and `instructions/index.md` left untouched; index rows + progress rows + page-coverage rows + typos recorded in `## Changes made`.
 
 ## Changes made [2026-12-29]
 
@@ -107,14 +107,14 @@ Convert all 7 instructions in the **Call and Return Group** of `content/public/p
 
 ## Verification brake
 
-*(To be filled by fresh `/verify-simon` subagent.)*
+- **2026-12-29 (PASS):** Fresh `/verify-simon` subagent `c_0b32c5f473a01dfc` audited `f892dea..03e8d3f` and returned **`PASS`** (7/7 `check_instruction_cards.py` 0 errors/0 warnings, 7/7 `check_extract.py` PASS, 0 prose/timing/header-footer leaks, valid tight-cropped `images/reti-daisy-chain.svg`, visual PNG spot-check across PDF 294–307 confirmed).
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- *(None blocking.)*
 
 ## Completion checklist (do not skip)
 
-- [ ] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] All acceptance criteria met and checked off individually
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
