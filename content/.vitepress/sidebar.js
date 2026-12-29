@@ -23,6 +23,24 @@ export default {
     },
   ],
 
+  // TI-BASIC guides
+  '/ti-basic/': [
+    {
+      text: 'TI-BASIC',
+      items: [
+        { text: 'OpenLib( and ExecLib', link: '/ti-basic/openlib-and-execlib' },
+      ],
+    },
+    {
+      text: 'Related References',
+      items: [
+        { text: 'C Programming (z88dk)', link: '/ti-84-c/' },
+        { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
+        { text: 'TI-OS System Routines', link: '/tios-system/' },
+      ],
+    },
+  ],
+
   // C Programming (z88dk) guides
   '/ti-84-c/': [
     {
@@ -39,6 +57,7 @@ export default {
     {
       text: 'Related References',
       items: [
+        { text: 'TI-BASIC: OpenLib( & ExecLib', link: '/ti-basic/openlib-and-execlib' },
         { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
         { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
         { text: 'Z80 CPU User Manual', link: '/ti-84-asm/z80-manual/' },

@@ -194,7 +194,7 @@ for r in data["results"]:
 *(Note: `--search "DBGLOG:"` matches both the live buffer at `$9872` and the string literal in program memory, so always filter by logical address `9872`.)*
 
 ::: warning `.8xk` Flash Apps use `$9872` for BSS
-Only use `appBackUpScreen` (`$9872`) as a raw log buffer in **`.8xp` RAM programs**. In `z88dk` Flash Apps (`.8xk`), the startup code maps mutable global variables (BSS) to `$9872`. See [RAM Management & Safe C Guidelines](/ti-84-c/ram-management-and-safety) for the full map.
+Only use `appBackUpScreen` (`$9872`) as a raw log buffer in **`.8xp` RAM programs**. In `z88dk` Flash Apps (`.8xk`), the startup code maps **BSS** (short for *Block Started by Symbol* — the RAM area holding global and `static` variables that start at zero or have no initial value) to `$9872`. See [RAM Management & Safe C Guidelines](/ti-84-c/ram-management-and-safety) for the full map.
 :::
 
 Next: compare `sccz80` and `zsdcc` in [Compilers, Alternatives & Libraries](/ti-84-c/compilers-and-libraries).

@@ -17,7 +17,8 @@ Flash removes the code-size ceiling, but changes where your mutable variables li
 | **Max executable size** | ~8,811 B (`Asm()` limit) | **~480 KiB** (~30 × 16 KiB pages on TI-84+) |
 | **Granularity** | Byte-exact | **16 KiB per page** (minus 96-byte signature on last page) |
 | **Code / `const` data** | RAM (`$9D95`+) | **Read-only Flash** (`$4000`–`$7FFF`) |
-| **Mutable globals / BSS** | RAM (`$9D95`+) | **RAM (`appBackUpScreen` `$9872`–`$9B71`, 768 B)** |
+| **Mutable globals (BSS & DATA)** | RAM (`$9D95`+) | **RAM (`appBackUpScreen` `$9872`–`$9B71`, 768 B)** |
+| **Extra runtime RAM / saves** | Static pool or AppVars | **AppVars (up to free User RAM, ~15–24 KiB)** |
 | **Signing** | None required | **Required** (`0104` key — embedded in `z88dk-appmake +ti83papp`) |
 | **Launch & exit** | `Asm(prgmNAME)` / `ret` | `APPS` menu / `B_JUMP(_jforcecmdnochar)` |
 | **Grayscale (`<gray.h>`)** | Supported | Disallowed (`ti83papp_crt0.asm`) |
@@ -45,7 +46,7 @@ zcc +ti83p -compiler=sdcc -SO3 -Cs--reserve-regs-iy \
 
 `z88dk`'s `ti83papp_crt0.asm` automatically:
 - Emits the TI Flash App header at `$4000` (with freeware ID `0104`).
-- Maps mutable `BSS` and `DATA` to `appBackUpScreen` (`$9872`) and copies initial values into RAM on startup (`CRT_INITIALIZE_BSS = 1`).
+- Maps **BSS** (global and `static` variables that start at zero) and **DATA** (globals with non-zero initial values) to `appBackUpScreen` (`$9872`) and copies initial values into RAM on startup (`CRT_INITIALIZE_BSS = 1`).
 - Calls `bcall(_ForceFullScreen)` and `bcall(_ClrLCDFull)`. Standard `printf()` works out of the box.
 - Enables `IM 2` via `intwrap83p.asm`, then restores `IY = $89F0`, `IM 1`, `EI`, and exits via `B_JUMP(_jforcecmdnochar)` (`$4027`).
 
@@ -58,7 +59,7 @@ On a test app with `const` arrays (`app_banner`, `sq_lut`) and mutable globals (
 | `sccz80` | 1,934 B | 5,006 B (1 page) | `$4731` | `$98DF` |
 | `zsdcc` | 1,994 B | 5,152 B (1 page) | `$476C` | `$98DF` |
 
-Both emitted `108 B` of BSS and `4 B` of DATA inside `$9872`–`$98E2`, leaving plenty of room in the 768-byte `appBackUpScreen` region.
+Both emitted `108 B` of BSS (zero-initialised globals) and `4 B` of DATA (pre-initialised globals) inside `$9872`–`$98E2`, leaving plenty of room in the 768-byte `appBackUpScreen` region. If you need more than 768 bytes of writable memory (either temporary workspace or persistent save data), see [Using AppVars for Large & Persistent Storage](/ti-84-c/ram-management-and-safety#4-using-appvars-for-large-persistent-storage).
 
 ## 2. Build a Multi-Page `.8xk` Flash App (2+ Pages)
 
@@ -155,5 +156,7 @@ In our verified build, `page0` was `1,980` bytes, `page1` was `12,539` bytes, an
 ::: info Multi-page scaling note
 Remember that `appBackUpScreen` (`$9872`) holds your Page 0 BSS and `saveSScreen` (`$86EC`) holds your trampoline. If Page 1 needs mutable state, pass pointers to Page 0 globals (or allocate scratch memory elsewhere in safe RAM) rather than declaring writable globals in `page1.c`.
 :::
+
+Want TI-BASIC programs to call routines inside your Flash App? See [Calling Flash App Libraries with `OpenLib(` and `ExecLib`](/ti-basic/openlib-and-execlib) (requires implementing TI-OS's Library Hook at `$9B80`).
 
 For the SDK-level background on multi-page Flash Apps and signing, see [Creating a Multiple Page Application](/ti-84-asm/dev-guide/application-development-process/creating-multiple-page-application) and [Signing and Downloading](/ti-84-asm/dev-guide/application-development-process/signing-and-downloading).
