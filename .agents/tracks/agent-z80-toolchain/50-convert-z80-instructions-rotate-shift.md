@@ -1,6 +1,6 @@
 # Ticket 50: Convert Z80 Instruction Set — Rotate and Shift Group (PDF 218–255)
 
-- **Status:** ready
+- **Status:** claimed
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -52,9 +52,78 @@ Convert all 16 instructions in the **Rotate and Shift Group** of `content/public
 - [ ] Visual PNG inspection completed on all pages (PDF 218–255) to verify bit-box tables, rotation diagrams, timing tables, flags, and overbars.
 - [ ] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
 
-## Changes made
+## Changes made 2026-12-29
 
-*(To be filled by implementer.)*
+- **Model:** unknown
+- **Why:** Convert all 16 Rotate and Shift Group instructions (PDF 218–255 / printed 204–241) into verbatim Markdown instruction reference cards with cropped bit-flow diagrams under `source-material/verbatim-extracts/z80_cpu_user_manual/`.
+- **Special things to note:**
+  - `settings.md` and `instructions/index.md` were intentionally left untouched (parallel batches running); exact rows are recorded below for Overseer consolidation.
+  - **13 vector SVG diagrams + 3 embedded-raster PNG diagrams:** `pdfimages -list` revealed that 3 source diagrams are embedded raster images in the PDF (`RLA` PDF 221 object 685 `148×72`, `RRC m` PDF 238 object 737 `172×72`, `RR m` PDF 241 object 747 `138×72`). Exporting those 3 through `crop_figure.py` would embed `<image>` / `data:image` inside SVG, so they were extracted cleanly via `pdfimages -png` as `op-rla.png`, `op-rrc-m.png`, and `op-rr-m.png`. The other 13 drawn vector diagrams were cropped with `crop_figure.py --bbox` to valid SVGs with `viewBox`, white background `<rect>`, and zero `<image>` / `data:image` elements.
+  - Unprefixed single-byte instructions (`RLCA`, `RLA`, `RRCA`, `RRA`) use 8-column `7..0` opcode tables (dropping the PDF side hex labels `07`, `17`, `0F`, `1F` per rule). All prefixed instructions (`CB`, `DD CB`, `FD CB`, `ED`) keep the 9-column `Hex` column.
+  - Scratch files left in `/tmp/z80-t50/` (no `rm -rf`).
+- **Change outline:**
+  - Created 16 instruction cards under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/`: `rlca.md`, `rla.md`, `rrca.md`, `rra.md`, `rlc-r.md`, `rlc-hl-ind.md`, `rlc-ix-d.md`, `rlc-iy-d.md`, `rl-m.md`, `rrc-m.md`, `rr-m.md`, `sla-m.md`, `sra-m.md`, `srl-m.md`, `rld.md`, `rrd.md`.
+  - Created 13 cropped vector SVGs under `source-material/verbatim-extracts/z80_cpu_user_manual/images/`: `op-rlca.svg`, `op-rrca.svg`, `op-rra.svg`, `op-rlc-r.svg`, `op-rlc-hl-ind.svg`, `op-rlc-ix-d.svg`, `op-rlc-iy-d.svg`, `op-rl-m.svg`, `op-sla-m.svg`, `op-sra-m.svg`, `op-srl-m.svg`, `op-rld.svg`, `op-rrd.svg`.
+  - Extracted 3 embedded raster PNGs under `source-material/verbatim-extracts/z80_cpu_user_manual/images/`: `op-rla.png`, `op-rrc-m.png`, `op-rr-m.png`.
+
+### Index rows for `instructions/index.md` (Rotate and Shift Group)
+
+| Instruction | File | Printed | PDF |
+| --- | --- | --- | --- |
+| `RLCA` | [rlca.md](rlca.md) | 205–206 | 219–220 |
+| `RLA` | [rla.md](rla.md) | 207–208 | 221–222 |
+| `RRCA` | [rrca.md](rrca.md) | 209–210 | 223–224 |
+| `RRA` | [rra.md](rra.md) | 211–212 | 225–226 |
+| `RLC r` | [rlc-r.md](rlc-r.md) | 213–214 | 227–228 |
+| `RLC (HL)` | [rlc-hl-ind.md](rlc-hl-ind.md) | 215–216 | 229–230 |
+| `RLC (IX+d)` | [rlc-ix-d.md](rlc-ix-d.md) | 217–218 | 231–232 |
+| `RLC (IY+d)` | [rlc-iy-d.md](rlc-iy-d.md) | 219–220 | 233–234 |
+| `RL m` | [rl-m.md](rl-m.md) | 221–223 | 235–237 |
+| `RRC m` | [rrc-m.md](rrc-m.md) | 224–226 | 238–240 |
+| `RR m` | [rr-m.md](rr-m.md) | 227–229 | 241–243 |
+| `SLA m` | [sla-m.md](sla-m.md) | 230–232 | 244–246 |
+| `SRA m` | [sra-m.md](sra-m.md) | 233–235 | 247–249 |
+| `SRL m` | [srl-m.md](srl-m.md) | 236–237 | 250–251 |
+| `RLD` | [rld.md](rld.md) | 238–239 | 252–253 |
+| `RRD` | [rrd.md](rrd.md) | 240–241 | 254–255 |
+
+### Page-coverage rows for `settings.md` (PDF 218–255)
+
+- `218 | group divider (Rotate and Shift Group) | instructions/index.md | written`
+- `219–220 | full | instructions/rlca.md | written`
+- `221–222 | full | instructions/rla.md | written`
+- `223–224 | full | instructions/rrca.md | written`
+- `225–226 | full | instructions/rra.md | written`
+- `227–228 | full | instructions/rlc-r.md | written`
+- `229–230 | full | instructions/rlc-hl-ind.md | written`
+- `231–232 | full | instructions/rlc-ix-d.md | written`
+- `233–234 | full | instructions/rlc-iy-d.md | written`
+- `235–237 | full | instructions/rl-m.md | written`
+- `238–240 | full | instructions/rrc-m.md | written`
+- `241–243 | full | instructions/rr-m.md | written`
+- `244–246 | full | instructions/sla-m.md | written`
+- `247–249 | full | instructions/sra-m.md | written`
+- `250–251 | full | instructions/srl-m.md | written`
+- `252–253 | full | instructions/rld.md | written`
+- `254–255 | full | instructions/rrd.md | written`
+
+### `possibleTypos` summary (preserved verbatim in cards)
+
+- `rlca.md` (PDF 220): `the Accumulator and Carry flag contains:` (subject-verb mismatch).
+- `rla.md` (PDF 221–222): repeated `Condition Bits Affected.` line inside section; `contains` subject-verb mismatch twice in Example.
+- `rra.md` (PDF 226): `Carry Flag` vs `Carry flag` inconsistent capitalization.
+- `rlc-ix-d.md` (PDF 232): `memory location 1022h` (should be `1002h`).
+- `rlc-iy-d.md` (PDF 233–234): `(lY+d)` lowercase `l`; `memory location 1002h contain` (subject-verb mismatch).
+- `rl-m.md` (PDF 235): `(lY+d)` lowercase `l`.
+- `rrc-m.md` (PDF 238–239): `(lY+d)` lowercase `l`; `OE` (letter O instead of zero `0`) side hex label for `00001110` on `(HL)`, `(IX+d)`, `(IY+d)`.
+- `rr-m.md`, `sla-m.md`, `sra-m.md`, `srl-m.md`: `(lY+d)` lowercase `l` in Operand prose.
+
+## Steps to verify
+
+1. Run `python3 scripts/check_instruction_cards.py` on the 16 new files under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/`.
+2. Run `python3 /home/spark/work/.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` on each of the 16 files.
+3. Confirm all 13 `op-*.svg` files parse as valid XML with `viewBox`, white background `<rect>`, and zero `<image>`/`data:image` elements, and confirm the 3 embedded-raster PNGs (`op-rla.png`, `op-rrc-m.png`, `op-rr-m.png`) render cleanly.
+4. Spot-check rendered PDF pages 218–255 in `/tmp/z80-t50/` against the cards.
 
 ## Verification brake
 
