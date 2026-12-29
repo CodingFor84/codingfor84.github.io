@@ -1,6 +1,6 @@
 # Ticket 54: Convert Z80 Instruction Set — Jump Group (PDF 275–293)
 
-- **Status:** claimed
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -39,11 +39,11 @@ Convert all 11 instructions in the **Jump Group** of `content/public/pdf/z80_cpu
 
 ## Acceptance Criteria
 
-- [ ] All 11 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 275–293 completely with zero dropped content.
-- [ ] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 11 new files.
-- [ ] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 11 new files.
-- [ ] Visual PNG inspection completed on all pages (PDF 275–293) to verify bit-box tables, conditional timing tables, flags, and overbars.
-- [ ] `settings.md` and `instructions/index.md` left untouched; index rows + progress rows + page-coverage rows + typos recorded in `## Changes made`.
+- [x] All 11 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 275–293 completely with zero dropped content.
+- [x] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 11 new files.
+- [x] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 11 new files.
+- [x] Visual PNG inspection completed on all pages (PDF 275–293) to verify bit-box tables, conditional timing tables, flags, and overbars.
+- [x] `settings.md` and `instructions/index.md` left untouched; index rows + progress rows + page-coverage rows + typos recorded in `## Changes made`.
 
 ## Changes made [2026-12-29]
 
@@ -134,14 +134,14 @@ Created 11 verbatim instruction cards under `source-material/verbatim-extracts/z
 
 ## Verification brake
 
-*(To be filled by fresh `/verify-simon` subagent.)*
+- **2026-12-29 (PASS):** Fresh `/verify-simon` subagent `c_bb0f0a8cbc7b2816` audited `f892dea..896a757` and returned **`PASS`** (11/11 `check_instruction_cards.py` 0 errors / 1 expected warning on `jp-nn.md` missing optional Example, 11/11 `check_extract.py` PASS, visual PNG spot-check confirmed).
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- *(None blocking.)*
 
 ## Completion checklist (do not skip)
 
-- [ ] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] All acceptance criteria met and checked off individually
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
