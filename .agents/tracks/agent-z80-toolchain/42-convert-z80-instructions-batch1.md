@@ -1,6 +1,6 @@
 # 42 - Convert Z80 CPU User Manual: 8-Bit Load Group Instructions Batch 1 (PDF 85–96)
 
-Status: claimed
+Status: resolved
 Type: feature
 Review: batch
 Blocked by: none
@@ -66,7 +66,7 @@ Track: agent-z80-toolchain
 
 ## Verification brake
 
-- Pending fresh `/verify-simon` subagent run (delegated back to parent Overseer; `invoke_subagent` is unavailable in this subagent session).
+- **PASS [2026-12-29]** — Independent fresh `/verify-simon` subagent (`c_bd245598460d2476`, Model: `unknown`) verified `035369a..710fbe0`: all 7 `instructions/ld-*.md` files passed `check_extract.py` (ratios `1.51–1.70`) and YAML validation, cell-by-cell visual audit against rendered PNGs 85–96 confirmed compact 8-bit Markdown bit tables (zero SVGs, zero `^^` rowspans), all source typos preserved verbatim and logged in `possibleTypos`, and all 7 links + 14 pending entries in `instructions/index.md` verified.
 
 ## Code improvement opportunities
 
@@ -76,5 +76,5 @@ Track: agent-z80-toolchain
 ## Completion checklist (do not skip)
 
 - [x] All Acceptance Criteria verified and checked off individually
-- [ ] Fresh `/verify-simon` subagent returned `PASS`
-- [ ] Ticket status updated and committed
+- [x] Fresh `/verify-simon` subagent returned `PASS`
+- [x] Ticket status updated and committed
