@@ -65,6 +65,7 @@ export default {
           { text: 'Agent Reference Index', link: '/AGENT-INDEX' },
         ],
       },
+      { text: 'C Programming', link: '/ti-84-c/', activeMatch: '/ti-84-c/' },
       { text: 'Assembly Guide', link: '/ti-84-asm/dev-guide/introduction/', activeMatch: '/ti-84-asm/dev-guide/' },
       { text: 'Z80 CPU Manual', link: '/ti-84-asm/z80-manual/', activeMatch: '/ti-84-asm/z80-manual/' },
       { text: 'TI OS Routines', link: '/tios-system/', activeMatch: '/tios-system/' },

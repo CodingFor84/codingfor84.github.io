@@ -28,6 +28,11 @@ hero:
   #     link: https://github.com/ti-powerpack/ti-powerpack.github.io
 
 features:
+  - icon: 💻
+    title: C Programming (z88dk)
+    details: Build monochrome TI-84+ programs and signed Flash Apps in C — compiler benchmarks, hybrid assembly helpers, safe RAM limits, and multi-page banking.
+    link: /ti-84-c/
+    linkText: Read C guides
   - icon: 📘
     title: Assembly Developer Guide
     details: The TI-83+/84+ SDK Developer Guide — covering memory paging, Flash applications, interrupts, and Z80 assembly fundamentals.

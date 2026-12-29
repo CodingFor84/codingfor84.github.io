@@ -16,7 +16,32 @@ export default {
     {
       text: 'Full References',
       items: [
+        { text: 'C Programming (z88dk)', link: '/ti-84-c/' },
         { text: 'Assembly Dev Guide', link: '/ti-84-asm/dev-guide/introduction/' },
+        { text: 'TI-OS System Routines', link: '/tios-system/' },
+      ],
+    },
+  ],
+
+  // C Programming (z88dk) guides
+  '/ti-84-c/': [
+    {
+      text: 'C Programming (z88dk)',
+      items: [
+        { text: 'Overview', link: '/ti-84-c/' },
+        { text: 'Getting Started', link: '/ti-84-c/getting-started' },
+        { text: 'Compilers & Libraries', link: '/ti-84-c/compilers-and-libraries' },
+        { text: 'Code Size & Hybrid C + ASM', link: '/ti-84-c/size-benchmarks-and-hybrid' },
+        { text: 'RAM Management & Safe C', link: '/ti-84-c/ram-management-and-safety' },
+        { text: 'Flash Apps & Multi-Page C', link: '/ti-84-c/flash-apps-and-multipage' },
+      ],
+    },
+    {
+      text: 'Related References',
+      items: [
+        { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
+        { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
+        { text: 'Z80 CPU User Manual', link: '/ti-84-asm/z80-manual/' },
         { text: 'TI-OS System Routines', link: '/tios-system/' },
       ],
     },
@@ -291,6 +316,7 @@ export default {
     {
       text: 'Full References',
       items: [
+        { text: 'C Programming (z88dk)', link: '/ti-84-c/' },
         { text: 'Assembly Dev Guide', link: '/ti-84-asm/dev-guide/introduction/' },
         { text: 'TI-OS System Routines', link: '/tios-system/' },
       ],
