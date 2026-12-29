@@ -58,6 +58,15 @@ Strip these on body pages:
   - PDF 18, Instruction Register and CPU Control: `The control sections performs this function` (subject-verb mismatch).
   - PDF 19, Figure 3 vs. PDF 20 prose: Figure 3 labels pin 25 as `BUSRQ` (with overbar) and pin 6 as `CLK` (with overbar); prose heading on PDF 20 uses `BUSREQ` and prose heading on PDF 21 uses `CLK` without an overbar.
   - PDF 20, `BUSREQ` paragraph: The first prose occurrence (`BUSREQ forces...`) lacks an overbar, while the next two occurrences (`BUSREQ is normally...`, `Extended BUSREQ periods...`) have overbars.
+  - PDF 37, Figure 20: `256 Bytes RAM` ends at `04FFFh` (should be `04FFh`).
+  - PDF 39, Figure 23: Page 1 reads `(1000 to 1FFFF)` and Page 0 reads `(0000 to 0FFFF)` (extra `F` digit).
+  - PDF 40, Software Implementation Examples: `The main alternate and index registers` (missing comma), `18-bit data quantities` (should be `16-bit`), and `CPL (NOR)` (CPL is one's complement/NOT).
+  - PDF 41, Example 3: `(two BCD digits/byte) The operation` (missing period).
+  - PDF 44, Table 2 (`Bubble Listing`): OCR artifacts `goof` (`000f`), `0010` (`001d`), `jr pc, noex–$` (`nc`), `ld (ix+i), d` (`(ix+1)`), and wrapped `dd2a2600`.
+  - PDF 45, Table 3 (`Multiply Listing`): OCR artifacts `if` (`1f`), `good` (`000d`), `goof` (`000f`), and stray space `ex de, h l;`.
+  - PDF 48–50, Figures 25/26/28/29: Extra `Op Code` box labels in Figs 25, 26, and 28; Fig 29 third row reads `high-order Address to low-order Operand`.
+  - PDF 50, Extended Addressing: `The parentheses always indicates` (subject-verb mismatch).
+  - PDF 51, Register Addressing: `load the data in Register 6 into Register C` (OCR artifact for `Register B`).
 
 ## Table of Contents
 
@@ -144,6 +153,8 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | `architectural-overview.md` | 15–18 | accepted |
 | `pin-functions.md` | 18–21 | accepted |
 | `timing.md` | 21–… | none |
+| `hardware-and-software-implementation.md` | 35–45 | written |
+| `instruction-types-and-addressing-modes.md` | 46–52 | written |
 
 ## Page coverage
 
@@ -158,3 +169,21 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | 20 | full | `pin-functions.md` | accepted |
 | 21 | until Timing | `pin-functions.md` | accepted |
 | 21 | from Timing | `timing.md` | none |
+| 35 | full | `hardware-and-software-implementation.md` | written |
+| 36 | full | `hardware-and-software-implementation.md` | written |
+| 37 | full | `hardware-and-software-implementation.md` | written |
+| 38 | full | `hardware-and-software-implementation.md` | written |
+| 39 | full | `hardware-and-software-implementation.md` | written |
+| 40 | full | `hardware-and-software-implementation.md` | written |
+| 41 | full | `hardware-and-software-implementation.md` | written |
+| 42 | full | `hardware-and-software-implementation.md` | written |
+| 43 | full | `hardware-and-software-implementation.md` | written |
+| 44 | full | `hardware-and-software-implementation.md` | written |
+| 45 | full | `hardware-and-software-implementation.md` | written |
+| 46 | full | `instruction-types-and-addressing-modes.md` | written |
+| 47 | full | `instruction-types-and-addressing-modes.md` | written |
+| 48 | full | `instruction-types-and-addressing-modes.md` | written |
+| 49 | full | `instruction-types-and-addressing-modes.md` | written |
+| 50 | full | `instruction-types-and-addressing-modes.md` | written |
+| 51 | full | `instruction-types-and-addressing-modes.md` | written |
+| 52 | full | `instruction-types-and-addressing-modes.md` | written |
