@@ -45,31 +45,7 @@
 
 ## Deferred Cleanup Queue
 
-- `git worktree remove /home/spark/work/codingfor84.github.io-t27-230145 && git branch -d agent/fix-tios-system-dead-links` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t30-231539 && git branch -d agent/t30-z80-toolchain` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t31-231539 && git branch -d agent/t31-ti84emu-cli` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t32-231539 && git branch -d agent/t32-agent-ref-docs` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t33-235323 && git branch -d agent/t33-milestone-1` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t34-002142 && git branch -d agent/t34-z80-manual-pilot` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t36-004941 && git branch -d agent/t36-z80-hw-sw-addressing` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t35-004941 && git branch -d agent/t35-z80-timing-interrupts` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t38-010459 && git branch -d agent/t38-z80-opcodes-block-arithmetic` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t40-010459 && git branch -d agent/t40-z80-opcodes-jump-io-control` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t41-011907 && git branch -d agent/t41-z80-status-flags` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t37-010459 && git branch -d agent/t37-z80-opcodes-load-exchange` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t39-010459 && git branch -d agent/t39-z80-opcodes-rotate-bit` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t42-013914 && git branch -d agent/t42-z80-instructions-batch1` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t43-020053 && git branch -d agent/t43-z80-8bit-load-batch2` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t44-020053 && git branch -d agent/t44-z80-16bit-load` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t45-020053 && git branch -d agent/t45-z80-exchange-block` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t46-020053 && git branch -d agent/t46-z80-8bit-arithmetic` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t48-021024 && git branch -d agent/t48-z80-general-cpu-control` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t49-021024 && git branch -d agent/t49-z80-16bit-arithmetic` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t50-021024 && git branch -d agent/t50-z80-rotate-shift` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t51-021024 && git branch -d agent/t51-z80-bit-ops` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t54-022202 && git branch -d agent/t54-z80-jump` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t55-022202 && git branch -d agent/t55-z80-call-return` *(merged into `main` on `2026-12-29`)*
-- `git worktree remove /home/spark/work/codingfor84.github.io-t56-022202 && git branch -d agent/t56-z80-io` *(merged into `main` on `2026-12-29`)*
+- *(empty — all 25 merged worktrees and local branches removed cleanly on `2026-12-29`)*
 
 ## Rolling Handoff Note
 
