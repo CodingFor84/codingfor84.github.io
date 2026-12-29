@@ -28,6 +28,7 @@
 - `#12 [Task]` `[x]` Record mandatory `vitepress-docs` skill rule in `./AGENTS.md` + `.agents/overseer/rules.md`, update global `vitepress-docs` (`1f1c293`) and `pdf-to-markdown-high-quality` (`41bbe81`), and wire `markdown-it-bracketed-spans` + `.overline` CSS in VitePress `2026-12-29`.
 - `#13 [Task]` `[/]` Convert Z80 CPU User Manual larger chunk (PDF 21–52, 32 pages, Figures 4–31, Tables 1–3) — Ticket 36 verified `PASS` & merged; Ticket 35 in independent verification `2026-12-29`.
 - `#14 [Task]` `[x]` Add VitePress `features:` cards to `content/index.md` linking to key site sections (`npm run build` green) `2026-12-29`.
+- `#15 [Task]` `[/]` Convert Z80 CPU User Manual Op Codes & Notation (PDF 53–78, Tables 4–20, Figures 32–41) split cleanly into 4 table-focused tickets (Tickets 37–40) running in parallel `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
