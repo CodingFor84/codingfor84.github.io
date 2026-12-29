@@ -6,9 +6,9 @@
 
 ## Current Strategic Focus & Active Tracks
 
-- **Focus (2026-12-29)**: **Monochrome TI-84+ C Programming investigation (Tickets 58–62)** complete and verified! Tickets 58–61 (`Review: auto`) resolved on `main` (`26697af`); Ticket 62 (`Review: gate`, 6 public VitePress guides + 3 private research docs + central agent index) passed independent `/verify-simon` (`c_4a3422f6a659b226`) on `agent/t62-publish-c-docs-and-index` and awaits CEO `"Approved"` to merge and deploy. In sibling repo `CodingFor84/ti84-tools`, `ti84emu` crash + RAM-reset detection is currently in implementation (`agent/ti84emu-crash-reset-detection`).
+- **Focus (2026-12-29)**: **Monochrome TI-84+ C Programming guides (Tickets 58–62) are live on `main`!** All 6 public VitePress guides (`content/ti-84-c/`), 3 private Gemini+VM research docs (`research/c-z80/`), and the central agent C index (`research/c-z80/AGENT-C-INDEX.md`) merged `--no-ff` into `main` after CEO approval. Sibling repo `CodingFor84/ti84-tools` also merged & pushed `ti84emu` hardware-exception + TI-OS `"RAM cleared"` crash detection (`9a874b1`, 14/14 CTest green).
 - **Active tracks** *(run `list-issues --format md` for live ticket statuses — do not duplicate statuses here)*:
-  - `c-z80-toolchain` (`.agents/tracks/c-z80-toolchain/map.md`): Empirical `z88dk` (`sccz80` + `zsdcc`) RAM & multi-page Flash app investigation (Tickets 58–61 resolved; Ticket 62 `ready-for-review`).
+  - `c-z80-toolchain` (`.agents/tracks/c-z80-toolchain/map.md`): Complete (Tickets 58–62 resolved on `main`; living docs to be refined as real TI-84+ C projects progress).
   - `agent-z80-toolchain` (`.agents/tracks/agent-z80-toolchain/map.md`): Milestone 1 (`COUNTER.8xp` assembled with `spasm`, transferred via Silent Link into live TI-84+ OS `2.55MP` in `ti84emu`, driven with hardware keys, verified across 4 checkpoints) complete, independently verified (`PASS`), and merged on `main` (Tickets 28–33 resolved).
   - `general`: Tickets 26 and 27 resolved (GitHub Pages workflow fixed; 886 `tios-system` dead links repaired; strict VitePress dead-link checks re-enabled).
   - `dev-guide` & `site-content-expansion`: secondary while driving the agent Z80 coding milestone.
@@ -45,17 +45,19 @@
 - `#28 [Task]` `[x]` Updated `vitepress-docs` and `perfect-docs-simon` in `SimonEast/.agents` (`3082126`) plus repo `./AGENTS.md`, `.agents/writing-style.md`, and `.agents/overseer/rules.md` to ban internal notes on published site pages `2026-12-29`.
 - `#29 [Task]` `[x]` Split `tools/` into sibling repo `CodingFor84/ti84-tools`, ported `ti84emu` to zero-dependency cross-platform CMake + Ninja + CTest (`926eb74`, verified `PASS`, Linux/macOS/Windows CI green), tagged `v0.1.0`, and removed `tools/` from `codingfor84.github.io` `2026-12-29`.
 - `#30 [Task]` `[x]` Empirical TI-84+ C programming investigation (`z88dk` `sccz80` vs `zsdcc` vs `spasm`, RAM/stack/heap safety, hybrid C+ASM, single & 2-page `.8xk` Flash apps — Tickets 58–61 resolved on `main` `26697af`) `2026-12-29`.
-- `#31 [Task]` `[x]` Publish 6 public VitePress C guides (`content/ti-84-c/`), 3 private research docs (`research/c-z80/`), and central agent index (`research/c-z80/AGENT-C-INDEX.md`) — Ticket 62 (`agent/t62-publish-c-docs-and-index`) verified `PASS` (`c_4a3422f6a659b226`), `ready-for-review` `2026-12-29`.
-- `#32 [Task]` `[/]` Implement hardware exception + TI-OS `"RAM cleared"` crash detection in `CodingFor84/ti84-tools` (`agent/ti84emu-crash-reset-detection`) — implementer subagent running `2026-12-29`.
+- `#31 [Task]` `[x]` Publish 6 public VitePress C guides (`content/ti-84-c/`), 3 private research docs (`research/c-z80/`), and central agent index (`research/c-z80/AGENT-C-INDEX.md`) — Ticket 62 verified `PASS`, polished with `ti84emu` link + ASM library wrapping note, approved by CEO, and merged `--no-ff` into `main` `2026-12-29`.
+- `#32 [Task]` `[x]` Implement hardware exception + TI-OS `"RAM cleared"` crash detection in `CodingFor84/ti84-tools` (`9a874b1`) — independently verified `PASS` (14/14 CTest + live TI-OS `2.55MP`), merged to `main`, installed to `$HOME/.local/bin/ti84emu`, and pushed `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
-- **Ticket 62 (`Review: gate`)**: `agent/t62-publish-c-docs-and-index` — 6 public C programming VitePress guides + 3 private research docs + central agent C index. Verified `PASS` (`c_4a3422f6a659b226`). Awaiting CEO `"Approved"` to merge into `main` and deploy to `codingfor84.github.io`.
+- *(none — Ticket 62 approved, merged to `main`, and deploying via GitHub Actions)*
 
 ## Deferred Cleanup Queue
 
 - Worktree `/home/spark/work/codingfor84.github.io-t47-t57-025019` + local/remote branch `agent/t47-t57-publish-z80-manual` (merged cleanly into `main` on `2026-12-29`).
+- Worktree `/home/spark/work/codingfor84.github.io-t62-085212` + local/remote branch `agent/t62-publish-c-docs-and-index` (merged cleanly into `main` on `2026-12-29`).
+- Worktree `/home/spark/work/ti84-tools-crash-detect-090239` + local branch `agent/ti84emu-crash-reset-detection` in `CodingFor84/ti84-tools` (merged cleanly into `main` on `2026-12-29`).
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: Tickets 58–61 resolved on `main` (`26697af`). Ticket 62 (`agent/t62-publish-c-docs-and-index`) passed independent `/verify-simon` (`c_4a3422f6a659b226`) and is `ready-for-review`. Sibling repo `CodingFor84/ti84-tools` has `ti84emu` crash + RAM-reset detection in flight on `agent/ti84emu-crash-reset-detection`.
+- **2026-12-29**: Ticket 62 merged `--no-ff` into `main` after CEO approval (including `ti84emu` link + `home.sav` setup + ASM library wrapping note + living-docs guidance), post-merge `npm run build` green, and pushed to deploy live to `codingfor84.github.io`. Sibling repo `CodingFor84/ti84-tools` merged & pushed `ti84emu` crash + RAM-reset detection (`9a874b1`).
