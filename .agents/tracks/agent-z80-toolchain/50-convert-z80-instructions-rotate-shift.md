@@ -1,6 +1,6 @@
 # Ticket 50: Convert Z80 Instruction Set — Rotate and Shift Group (PDF 218–255)
 
-- **Status:** claimed
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -45,12 +45,12 @@ Convert all 16 instructions in the **Rotate and Shift Group** of `content/public
 
 ## Acceptance Criteria
 
-- [ ] All 16 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 218–255 completely with zero dropped content.
-- [ ] All drawn bit-flow/rotation diagrams cropped cleanly to `source-material/verbatim-extracts/z80_cpu_user_manual/images/op-<slug>.svg` and embedded via `![...](../images/op-<slug>.svg)`.
-- [ ] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 16 new files.
-- [ ] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 16 new files.
-- [ ] Visual PNG inspection completed on all pages (PDF 218–255) to verify bit-box tables, rotation diagrams, timing tables, flags, and overbars.
-- [ ] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
+- [x] All 16 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 218–255 completely with zero dropped content.
+- [x] All drawn bit-flow/rotation diagrams cropped cleanly to `source-material/verbatim-extracts/z80_cpu_user_manual/images/op-<slug>.svg` (13 vector SVGs + 3 embedded-raster PNGs extracted cleanly via `pdfimages -png` to avoid `data:image` inside SVGs) and embedded via `![...](../images/op-<slug>.{svg,png})`.
+- [x] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 16 new files.
+- [x] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 16 new files.
+- [x] Visual PNG inspection completed on all pages (PDF 218–255) to verify bit-box tables, rotation diagrams, timing tables, flags, and overbars.
+- [x] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
 
 ## Changes made 2026-12-29
 
@@ -129,14 +129,15 @@ Convert all 16 instructions in the **Rotate and Shift Group** of `content/public
 
 ## Verification brake
 
-*(To be filled by fresh `/verify-simon` subagent.)*
+- **2026-12-29 (Pass 1 — FAIL):** Fresh `/verify-simon` subagent `c_400a40cee7da16f6` audited `0e50d9b..3ae9dd8` and flagged 4 cards (`sra-m.md:74`, `srl-m.md:64`, `rld.md:29`, `rrd.md:29`) with trailing `pdftotext -layout` timing-table text concatenated onto `## Description`. Fixed in `1f32b1d`.
+- **2026-12-29 (Pass 2 — PASS):** Fresh `/verify-simon` subagent `c_a5531c2f3f2cec3d` audited `0e50d9b..1f32b1d` and returned **`PASS`** (16/16 `check_instruction_cards.py` 0 errors/0 warnings, 16/16 `check_extract.py` PASS, 0 prose/multi-space/timing-header leaks across all 16 cards, 13 valid SVGs + 3 valid PNGs with all image links resolving).
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- Consider adding a prose-line leak detector to `scripts/check_instruction_cards.py` (flagging `3+` consecutive spaces or raw `M Cycles` / `T States` / `4 MHz E.T.` outside Markdown tables).
 
 ## Completion checklist (do not skip)
 
-- [ ] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] All acceptance criteria met and checked off individually
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
