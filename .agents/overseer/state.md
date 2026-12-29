@@ -6,7 +6,7 @@
 
 ## Current Strategic Focus & Active Tracks
 
-- **Focus (2026-12-29)**: **First Major Milestone ACHIEVED** (Ticket 33 merged & verified on live TI-84+ OS `2.55MP`). Next: align on VitePress site architecture + verbatim-vs-living-docs policy, and expand monochrome TI-84+ quick references (hardware I/O ports, system hooks) and C-to-Z80 toolchain research.
+- **Focus (2026-12-29)**: Converting `content/public/pdf/z80_cpu_user_manual.pdf` to verbatim Markdown under `source-material/verbatim-extracts/z80_cpu_user_manual/` so AI agents never have to dig through PDFs. Pilot (Ticket 34) approved & merged; `markdown-it-bracketed-spans` + `.overline` wired in VitePress; Tickets 35–36 (PDF 21–52, 32 pages, 28 figures) now in flight.
 - **Active tracks** *(run `list-issues --format md` for live ticket statuses — do not duplicate statuses here)*:
   - `agent-z80-toolchain` (`.agents/tracks/agent-z80-toolchain/map.md`): Milestone 1 (`COUNTER.8xp` assembled with `spasm`, transferred via Silent Link into live TI-84+ OS `2.55MP` in `ti84emu`, driven with hardware keys, verified across 4 checkpoints) complete, independently verified (`PASS`), and merged on `main` (Tickets 28–33 resolved).
   - `general`: Tickets 26 and 27 resolved (GitHub Pages workflow fixed; 886 `tios-system` dead links repaired; strict VitePress dead-link checks re-enabled).
@@ -24,12 +24,13 @@
 - `#8 [Task]` `[x]` Run Milestone 1 end-to-end (`COUNTER.8xp` on live TI-84+ OS `2.55MP` via Silent Link, Ticket 33) — verified `PASS` (`c_5e31753283199e27`), merged to `main` `2026-12-29`.
 - `#9 [Task]` `[x]` Link new Markdown explainer docs (`ram-vs-flash`, `ram-map-quick-ref`, `AGENT-INDEX`) into VitePress top nav, homepage, and `/AGENT-INDEX` sidebar `2026-12-29`.
 - `#10 [Q/Plan]` `[x]` Aligned with CEO on site architecture (let `content/` evolve freely with clean menus + cross-links + gradual `/perfect-docs-simon`; keep verbatim extracts preserved in `source-material/verbatim-extracts/`) and repo separation (coding projects separate from reference site; tools possibly a sibling repo later) `2026-12-29`.
-- `#11 [Task]` `[x]` Convert `z80_cpu_user_manual.pdf` to Markdown pilot — Ticket 34 (`ready-for-review` on `agent/t34-z80-manual-pilot`, verified `PASS` by `c_fa525cf123da6184`) `2026-12-29`.
-- `#12 [Task]` `[x]` Record mandatory `vitepress-docs` skill rule in `./AGENTS.md` + `.agents/overseer/rules.md`, and update global `vitepress-docs` skill (`SimonEast/.agents@1f1c293`) to default to `cleanUrls: true` `2026-12-29`.
+- `#11 [Task]` `[x]` Convert `z80_cpu_user_manual.pdf` to Markdown pilot — Ticket 34 resolved & merged to `main` with CEO's 2 pilot adjustments (`Pin Description` moved into `pin-functions.md`; `[SIGNAL]{.overline}` spans) `2026-12-29`.
+- `#12 [Task]` `[x]` Record mandatory `vitepress-docs` skill rule in `./AGENTS.md` + `.agents/overseer/rules.md`, update global `vitepress-docs` (`1f1c293`) and `pdf-to-markdown-high-quality` (`41bbe81`), and wire `markdown-it-bracketed-spans` + `.overline` CSS in VitePress `2026-12-29`.
+- `#13 [Task]` `[/]` Convert Z80 CPU User Manual larger chunk (PDF 21–52, 32 pages, Figures 4–31, Tables 1–3) via Tickets 35 & 36 in parallel subagents `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
-- **Ticket 34 (`Review: gate`, branch `agent/t34-z80-manual-pilot`)**: Z80 CPU User Manual Document Map (`settings.md`) + first 2 pilot sections (`architectural-overview.md`, `pin-functions.md`, Figures 1–3) ready for CEO review before converting the rest of the manual. Specific style calls: (1) active-low overbar HTML `<span style="text-decoration: overline">SIGNAL</span>` vs `/SIGNAL`, (2) keeping `Pin Description` stub at end of `architectural-overview.md` vs moving it to `pin-functions.md`.
+- *(none — Tickets 35 & 36 in flight)*
 
 ## Deferred Cleanup Queue
 
@@ -38,7 +39,8 @@
 - `git worktree remove /home/spark/work/codingfor84.github.io-t31-231539 && git branch -d agent/t31-ti84emu-cli` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t32-231539 && git branch -d agent/t32-agent-ref-docs` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t33-235323 && git branch -d agent/t33-milestone-1` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t34-002142 && git branch -d agent/t34-z80-manual-pilot` *(merged into `main` on `2026-12-29`)*
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: **Milestone 1 ACHIEVED & merged** (Ticket 33, verified `PASS` by `c_5e31753283199e27`): Silent-Link `.8xp` transfer in `tools/ti84emu/src/ti8xp.c`, `tools/z80-toolchain/examples/counter.asm`, and `tools/z80-toolchain/verify-milestone-1.sh` all pass against live TI-84+ OS `2.55MP` (`$HOME/.local/share/ti84emu/ti84plus.rom`). Wired `Quick References` (`ram-vs-flash`, `ram-map-quick-ref`, `AGENT-INDEX`) into VitePress top nav, homepage, and `/AGENT-INDEX` sidebar; `npm run build` green. Next: align with CEO on site architecture + verbatim-vs-living-docs policy and next wave.
+- **2026-12-29**: Ticket 34 (Z80 CPU User Manual pilot) approved & merged to `main` with `Pin Description` moved into `pin-functions.md` and `[SIGNAL]{.overline}` spans. Installed `markdown-it-bracketed-spans`, added `.overline` CSS in `content/.vitepress/theme/custom.scss`, and verified `npm run build` green. Dispatched Tickets 35 (`timing.md` + `interrupt-response.md`, PDF 21–34) and 36 (`hardware-and-software-implementation.md` + `instruction-types-and-addressing-modes.md`, PDF 35–52) in parallel worktrees. Next: verify & merge Tickets 35–36 on completion, then continue to Op Codes (PDF 53–78) and Instruction Set (PDF 79–329).

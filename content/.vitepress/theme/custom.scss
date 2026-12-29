@@ -156,6 +156,11 @@ $brand-color: rgb(214, 64, 14);
 
 
 //---------------- UTILS ---------------------------------
+// Active-low hardware signal overbars (e.g. [MREQ]{.overline})
+.overline {
+  text-decoration: overline;
+}
+
 // Bullet list with green ticks
 ul.green-ticks {
   padding-left: 2em;

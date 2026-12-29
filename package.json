@@ -9,6 +9,7 @@
     "postinstall": "patch-package"
   },
   "devDependencies": {
+    "markdown-it-bracketed-spans": "^1.0.3",
     "rfs": "^10.0.0",
     "sass-embedded": "^1.97.3",
     "unplugin-vue-components": "^31.0.0",

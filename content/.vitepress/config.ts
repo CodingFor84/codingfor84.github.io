@@ -1,6 +1,7 @@
 // import { defineConfig } from 'vitepress';
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 import multimd_table_plugin from 'markdown-it-multimd-table';
+import bracketedSpans from 'markdown-it-bracketed-spans';
 import AutoImport from 'unplugin-auto-import/vite'
 import fs from 'fs';
 import sidebar from './sidebar.js';
@@ -34,6 +35,7 @@ export default {
         headerless: true,
         multiline: true,
       });
+      md.use(bracketedSpans);
     },
 
     // Custom syntax highlighting:

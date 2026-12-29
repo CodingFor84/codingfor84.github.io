@@ -10,7 +10,7 @@
 - **2026-12-29**: Debian's `libtifiles2` 1.1.8 has an internal double-free/heap-corruption bug on missing or malformed `.8xp`/`.8xk` files; resolved in Ticket 31 by replacing `libtifiles2` with bounds-checked pure-C TI-83F / TIFL parsers (`tools/ti84emu/src/ti8xp.c`).
 - **2026-12-29**: `spasm-ng` uses `spasm -H` (not `--version`) to print version info (`v0.5-beta.3`).
 - **2026-12-29**: `npm run build` emits pre-existing Dart Sass `legacy-js-api` deprecation warnings (×6) and a Rollup `>500 kB` chunk warning (non-blocking; low-priority cleanup).
-- **2026-12-29**: `pdf-to-markdown-high-quality/scripts/crop_figure.py --suggest` only matches colon-delimited captions (`Fig. N:` / `Figure N:`) and misses Zilog's period-delimited `Figure N.` captions (proposed via `/adaptive-skill`).
+- **2026-12-29**: *(Resolved in `SimonEast/.agents@41bbe81`)* `pdf-to-markdown-high-quality/scripts/crop_figure.py --suggest` now matches period-delimited `Figure N.` captions, and `SKILL.md` documents `[SIGNAL]{.overline}` bracketed spans.
 
 ## Skills / Docs / `AGENTS.md`
 
