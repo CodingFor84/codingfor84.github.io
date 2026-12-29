@@ -1,6 +1,6 @@
 # 39 - Convert Z80 CPU User Manual: Rotate/Shift & Bit Manipulation Op Codes (PDF 67–72)
 
-Status: claimed
+Status: resolved
 Type: feature
 Review: batch
 Blocked by: none
@@ -23,10 +23,10 @@ Track: agent-z80-toolchain
 
 ## Acceptance Criteria
 
-- [ ] `source-material/verbatim-extracts/z80_cpu_user_manual/opcodes-rotate-shift-and-bit.md` covers PDF 67–72 (`until Jump, Call, and Return`) verbatim with valid YAML frontmatter (`source: z80_cpu_user_manual.pdf`).
-- [ ] Table 14 (spanning PDF 69–71) is accurately converted, verified cell-by-cell against rendered PNGs, and merged cleanly into ONE continuous Markdown table with zero dropped rows or repeated continuation headers.
-- [ ] Cropped vector SVG `fig-39.svg` exists in `source-material/verbatim-extracts/z80_cpu_user_manual/images/` with a tight diagram-only viewBox and white background.
-- [ ] `check_extract.py` returns `PASS` and `git status --short` has no stray temp files.
+- [x] `source-material/verbatim-extracts/z80_cpu_user_manual/opcodes-rotate-shift-and-bit.md` covers PDF 67–72 (`until Jump, Call, and Return`) verbatim with valid YAML frontmatter (`source: z80_cpu_user_manual.pdf`).
+- [x] Table 14 (spanning PDF 69–71) is accurately converted, verified cell-by-cell against rendered PNGs, and merged cleanly into ONE continuous Markdown table with zero dropped rows or repeated continuation headers.
+- [x] Cropped vector SVG `fig-39.svg` exists in `source-material/verbatim-extracts/z80_cpu_user_manual/images/` with a tight diagram-only viewBox and white background.
+- [x] `check_extract.py` returns `PASS` and `git status --short` has no stray temp files.
 
 ## Steps to verify
 
@@ -52,7 +52,7 @@ Track: agent-z80-toolchain
 
 ## Verification brake
 
-- *(to be filled by fresh `/verify-simon` subagent)*
+- **PASS [2026-12-29]** — Independent fresh `/verify-simon` subagent (`c_a45f2a4acce90724`, Model: `unknown`) verified `0ef4fe6..49db620`: `check_extract.py` PASS (`931` vs `1447` words, ratio `0.64`), full 240-cell visual audit of 3-page merged Table 14 (`PDF 69–71`) against rendered PNGs (zero repeated continuation headers, exact `||` spans, all 13 OCR typo clusters preserved verbatim and logged in `possibleTypos`), and `fig-39.svg` XML/coordinate bounds (`viewBox="0 0 478 465"`, white bg, 0 `<image>`, no clipping).
 
 ## Code improvement opportunities
 
@@ -61,6 +61,6 @@ Track: agent-z80-toolchain
 
 ## Completion checklist (do not skip)
 
-- [ ] All Acceptance Criteria verified and checked off individually
-- [ ] Fresh `/verify-simon` subagent returned `PASS`
-- [ ] Ticket status updated and committed
+- [x] All Acceptance Criteria verified and checked off individually
+- [x] Fresh `/verify-simon` subagent returned `PASS`
+- [x] Ticket status updated and committed
