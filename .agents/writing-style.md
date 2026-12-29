@@ -28,3 +28,4 @@ Those words are allowed. Still explain one on first use if the page would be con
 - Same voice as the skill
 - Australian English (`en-AU`)
 - Converted official pages stay in the source’s English until a later rewrite is asked for
+- **No internal notes or workflow metadata:** Never publish conversion notes (e.g., how links or SVGs were built), verification blurbs, internal statuses (`written`), PDF/printed page columns, `.agents/` paths, or redundant `File` columns on live pages under `content/`. Keep production metadata strictly in `source-material/` and `.agents/`.

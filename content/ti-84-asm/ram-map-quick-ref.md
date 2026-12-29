@@ -4,7 +4,7 @@ title: RAM Map Quick Reference (Monochrome TI-84+)
 
 # RAM Map Quick Reference
 
-Grep-friendly summary of key monochrome TI-84+ / TI-83+ Z80 RAM addresses (`$8000`–`$FFFF`, 32 KB total). For full explanations, follow the links into the verbatim SDK guide under `/ti-84-asm/dev-guide/`.
+Grep-friendly summary of key monochrome TI-84+ / TI-83+ Z80 RAM addresses (`$8000`–`$FFFF`, 32 KB total). For full explanations, follow the links into the SDK guide under `/ti-84-asm/dev-guide/`.
 
 ## Address Source Legend
 
