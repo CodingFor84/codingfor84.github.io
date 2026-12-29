@@ -1,6 +1,6 @@
 # Ticket 48: Convert Z80 Instruction Set — General-Purpose Arithmetic and CPU Control Groups (PDF 186–200)
 
-- **Status:** claimed
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -40,11 +40,11 @@ Convert all 12 instructions in the **General-Purpose Arithmetic and CPU Control 
 
 ## Acceptance Criteria
 
-- [ ] All 12 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 186–200 completely with zero dropped content.
-- [ ] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 12 new files.
-- [ ] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 12 new files.
-- [ ] Visual PNG inspection completed on all pages (PDF 186–200) to verify bit-box tables, DAA table, timing tables, flags, and active-low overbars.
-- [ ] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
+- [x] All 12 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 186–200 completely with zero dropped content.
+- [x] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 12 new files.
+- [x] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 12 new files.
+- [x] Visual PNG inspection completed on all pages (PDF 186–200) to verify bit-box tables, DAA table, timing tables, flags, and active-low overbars.
+- [x] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
 
 ## Changes made [2026-12-29]
 
@@ -140,14 +140,17 @@ Page coverage:
 
 ## Verification brake
 
-*(To be filled by fresh `/verify-simon` subagent.)*
+- **Date:** 2026-12-29
+- **Subagent ID:** `c_277cf17ca34d985d` (fresh `/verify-simon`, Model: unknown)
+- **Diff audited:** `0e50d9b..01e3384`
+- **Verdict:** **PASS** — 12/12 `check_extract.py` PASS, `check_instruction_cards.py` 0 errors (7 expected absent-Example warnings verified against PDF PNGs), all 15 PDF PNGs (186–200) visually audited including `daa.md` raw HTML `<table>` rowspans, `[A]{.overline}` / `[CY]{.overline}`, no-overbar confirmation on `HALT`/`DI`/`EI`/`IM 0–2`, and verbatim typos.
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- Single-byte unprefixed cards omit the `Hex` column per ticket spec (even when the PDF prints a side hex byte); optional template standardization can be considered during Ticket 47 if desired.
 
 ## Completion checklist (do not skip)
 
-- [ ] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] All acceptance criteria met and checked off individually
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
