@@ -127,4 +127,84 @@ Verbatim instruction reference cards extracted from `z80_cpu_user_manual.pdf` (Z
 | `DEC IX` | 216 | 202 | [dec-ix.md](dec-ix.md) | written |
 | `DEC IY` | 217 | 203 | [dec-iy.md](dec-iy.md) | written |
 
-*(95 instructions written covering PDF 85–217 / printed 71–203 across the first 6 instruction groups. Remaining 5 groups covering PDF 218–330 / printed 204–316 are in flight / queued next.)*
+## Rotate and Shift Group
+
+| Instruction | PDF pages | Printed pages | File | Status |
+| --- | --- | --- | --- | --- |
+| `RLCA` | 219–220 | 205–206 | [rlca.md](rlca.md) | written |
+| `RLA` | 221–222 | 207–208 | [rla.md](rla.md) | written |
+| `RRCA` | 223–224 | 209–210 | [rrca.md](rrca.md) | written |
+| `RRA` | 225–226 | 211–212 | [rra.md](rra.md) | written |
+| `RLC r` | 227–228 | 213–214 | [rlc-r.md](rlc-r.md) | written |
+| `RLC (HL)` | 229–230 | 215–216 | [rlc-hl-ind.md](rlc-hl-ind.md) | written |
+| `RLC (IX+d)` | 231–232 | 217–218 | [rlc-ix-d.md](rlc-ix-d.md) | written |
+| `RLC (IY+d)` | 233–234 | 219–220 | [rlc-iy-d.md](rlc-iy-d.md) | written |
+| `RL m` | 235–237 | 221–223 | [rl-m.md](rl-m.md) | written |
+| `RRC m` | 238–240 | 224–226 | [rrc-m.md](rrc-m.md) | written |
+| `RR m` | 241–243 | 227–229 | [rr-m.md](rr-m.md) | written |
+| `SLA m` | 244–246 | 230–232 | [sla-m.md](sla-m.md) | written |
+| `SRA m` | 247–249 | 233–235 | [sra-m.md](sra-m.md) | written |
+| `SRL m` | 250–251 | 236–237 | [srl-m.md](srl-m.md) | written |
+| `RLD` | 252–253 | 238–239 | [rld.md](rld.md) | written |
+| `RRD` | 254–255 | 240–241 | [rrd.md](rrd.md) | written |
+
+## Bit Set, Reset, and Test Group
+
+| Instruction | PDF pages | Printed pages | File | Status |
+| --- | --- | --- | --- | --- |
+| `BIT b, r` | 257–258 | 243–244 | [bit-b-r.md](bit-b-r.md) | written |
+| `BIT b, (HL)` | 259–260 | 245–246 | [bit-b-hl-ind.md](bit-b-hl-ind.md) | written |
+| `BIT b, (IX+d)` | 261–262 | 247–248 | [bit-b-ix-d.md](bit-b-ix-d.md) | written |
+| `BIT b, (IY+d)` | 263–264 | 249–250 | [bit-b-iy-d.md](bit-b-iy-d.md) | written |
+| `SET b, r` | 265–266 | 251–252 | [set-b-r.md](set-b-r.md) | written |
+| `SET b, (HL)` | 267–268 | 253–254 | [set-b-hl-ind.md](set-b-hl-ind.md) | written |
+| `SET b, (IX+d)` | 269–270 | 255–256 | [set-b-ix-d.md](set-b-ix-d.md) | written |
+| `SET b, (IY+d)` | 271–272 | 257–258 | [set-b-iy-d.md](set-b-iy-d.md) | written |
+| `RES b, m` | 273–274 | 259–260 | [res-b-m.md](res-b-m.md) | written |
+
+## Jump Group
+
+| Instruction | PDF pages | Printed pages | File | Status |
+| --- | --- | --- | --- | --- |
+| `JP nn` | 276 | 262 | [jp-nn.md](jp-nn.md) | written |
+| `JP cc, nn` | 277–278 | 263–264 | [jp-cc-nn.md](jp-cc-nn.md) | written |
+| `JR e` | 279–280 | 265–266 | [jr-e.md](jr-e.md) | written |
+| `JR C, e` | 281–282 | 267–268 | [jr-c-e.md](jr-c-e.md) | written |
+| `JR NC, e` | 283–284 | 269–270 | [jr-nc-e.md](jr-nc-e.md) | written |
+| `JR Z, e` | 285–286 | 271–272 | [jr-z-e.md](jr-z-e.md) | written |
+| `JR NZ, e` | 287–288 | 273–274 | [jr-nz-e.md](jr-nz-e.md) | written |
+| `JP (HL)` | 289 | 275 | [jp-hl-ind.md](jp-hl-ind.md) | written |
+| `JP (IX)` | 290 | 276 | [jp-ix-ind.md](jp-ix-ind.md) | written |
+| `JP (IY)` | 291 | 277 | [jp-iy-ind.md](jp-iy-ind.md) | written |
+| `DJNZ, e` | 292–293 | 278–279 | [djnz-e.md](djnz-e.md) | written |
+
+## Call and Return Group
+
+| Instruction | PDF pages | Printed pages | File | Status |
+| --- | --- | --- | --- | --- |
+| `CALL nn` | 295–296 | 281–282 | [call-nn.md](call-nn.md) | written |
+| `CALL cc, nn` | 297–298 | 283–284 | [call-cc-nn.md](call-cc-nn.md) | written |
+| `RET` | 299 | 285 | [ret.md](ret.md) | written |
+| `RET cc` | 300–301 | 286–287 | [ret-cc.md](ret-cc.md) | written |
+| `RETI` | 302–303 | 288–289 | [reti.md](reti.md) | written |
+| `RETN` | 304–305 | 290–291 | [retn.md](retn.md) | written |
+| `RST p` | 306–307 | 292–293 | [rst-p.md](rst-p.md) | written |
+
+## Input and Output Group
+
+| Instruction | PDF pages | Printed pages | File | Status |
+| --- | --- | --- | --- | --- |
+| `IN A, (n)` | 309 | 295 | [in-a-n-ind.md](in-a-n-ind.md) | written |
+| `IN r (C)` | 310–311 | 296–297 | [in-r-c-ind.md](in-r-c-ind.md) | written |
+| `INI` | 312–313 | 298–299 | [ini.md](ini.md) | written |
+| `INIR` | 314–315 | 300–301 | [inir.md](inir.md) | written |
+| `IND` | 316–317 | 302–303 | [ind.md](ind.md) | written |
+| `INDR` | 318–319 | 304–305 | [indr.md](indr.md) | written |
+| `OUT (n), A` | 320 | 306 | [out-n-ind-a.md](out-n-ind-a.md) | written |
+| `OUT (C), r` | 321–322 | 307–308 | [out-c-ind-r.md](out-c-ind-r.md) | written |
+| `OUTI` | 323–324 | 309–310 | [outi.md](outi.md) | written |
+| `OTIR` | 325–326 | 311–312 | [otir.md](otir.md) | written |
+| `OUTD` | 327–328 | 313–314 | [outd.md](outd.md) | written |
+| `OTDR` | 329–330 | 315–316 | [otdr.md](otdr.md) | written |
+
+*(All 150 instructions written and independently verified covering PDF 85–330 / printed 71–316 across all 11 Z80 instruction groups.)*

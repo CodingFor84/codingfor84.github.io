@@ -92,6 +92,11 @@ Strip these on body pages:
   - PDF 112–136 (Ticket 44, 16-Bit Load Group): PDF 114 `The n integer`; PDF 120 `IYl ← nn)` (missing `(`); PDF 121 `LD (B2291 – 1), HL`; PDF 133 `Pair | r` (for `qq`); PDF 136 `IYH ← (SP – X1)` (for `SP+1`).
   - PDF 137–157 (Ticket 45, Exchange, Block Transfer, and Search Group): PDF 139 `AF` vs `AF′`; PDF 144 `BC contains 6H`; PDF 147 `11111h`; PDF 150–151 omitted `C is not affected.`, `DC contains 0000h`; PDF 156–157 `after each data transfer`, `borrow form bit 4`.
   - PDF 158–185 (Ticket 46, 8-Bit Arithmetic Group): PDF 165 `ADC A, (IX+d)` prints `1 1 0 1 1 1 1 0` (`DE`) beside `DD`; PDF 170/172/174 `P/V` flag typos; PDF 172 duplicate `AND (IX+d)` row; PDF 174 `48h (0100 0100)`; PDF 176 `XOR s` register `A` prints `1l1`; PDF 178 `PN flag`.
+  - PDF 218–255 (Ticket 50, Rotate and Shift Group): PDF 220 `RLCA` `contains:`; PDF 221–222 `RLA` repeated `Condition Bits Affected.` line; PDF 232 `RLC (IX+d)` `memory location 1022h` (for `1002h`); PDF 233–251 `(lY+d)` lowercase `l`; PDF 238–239 `RRC m` `OE` (letter O for `0`) side hex label. Also note 3 bit-flow diagrams (`RLA`, `RRC m`, `RR m`) are embedded rasters in the source PDF and were extracted cleanly as PNGs (`images/op-{rla,rrc-m,rr-m}.png`) alongside 13 vector SVGs.
+  - PDF 256–274 (Ticket 51, Bit Set, Reset, and Test Group): PDF 257 `BIT b, r` `4 MHz E.T.` `4.50` (actual `2.00`); PDF 259–260 `BIT b, (HL)` missing overbar on `Z ← (HL)b`, row `111` prints `1` (for `7`), `12 (4, 4, 4) 4`, `H is reset.` (for `N`), `444h` (for `4444h`); PDF 263–264 `BIT b, (IY+d)` `(lY+d)`, `H is reset.`; PDF 273–274 `RES b, m` `sb ← 0`, `RES b, rn`, `M Cycles` `4` (for `2`), `register 0` (for `Register D`).
+  - PDF 275–293 (Ticket 54, Jump Group): PDF 277–278 `CPD` (for `CPU`); PDF 283–284 `JR NC, e` `M Cycles` `7` (for `2`); PDF 285–286 `JR Z ,$ + 5`; PDF 287/290 lowercase `pc`; PDF 292–293 `DJNZ, e` `LD 8, 80`, `LID A, (HL)`, `CP ODH`.
+  - PDF 294–307 (Ticket 55, Call and Return Group): PDF 296 `IA48h`; PDF 297–298 `CALL cc, nn` `011 Carry (C)` Relevant Flag printed as `Z`, `1448h`; PDF 299 `RET` omitted phrase in Description; PDF 303 `RETI` `IE0` (for `IEO`); PDF 304–305 `RETN` garbled duplicate fragment & duplicated paragraph; PDF 306–307 `RST p` omits `Condition Bits Affected` section in source PDF and prints 7-bit `1101111` (for `11011111`).
+  - PDF 308–330 (Ticket 56, Input and Output Group): PDF 309 `4 MHz LT.` (for `E.T.`); PDF 310 `IN r (C)` missing comma; PDF 318 `INDR` garbled Operation `B ← 131, HL ← HL1`; PDF 320 `OUT (01h)` (missing `, A`); PDF 324 `OUTI` `100014`/`5914` (for `1000h`/`59h`); PDF 327 `OUTD` `16 (4, 5, 3. 4)`; PDF 330 `contain`.
 
 ## Table of Contents
 
@@ -281,6 +286,61 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | `instructions/dec-ss.md` | 215 | written |
 | `instructions/dec-ix.md` | 216 | written |
 | `instructions/dec-iy.md` | 217 | written |
+| `instructions/rlca.md` | 219–220 | written |
+| `instructions/rla.md` | 221–222 | written |
+| `instructions/rrca.md` | 223–224 | written |
+| `instructions/rra.md` | 225–226 | written |
+| `instructions/rlc-r.md` | 227–228 | written |
+| `instructions/rlc-hl-ind.md` | 229–230 | written |
+| `instructions/rlc-ix-d.md` | 231–232 | written |
+| `instructions/rlc-iy-d.md` | 233–234 | written |
+| `instructions/rl-m.md` | 235–237 | written |
+| `instructions/rrc-m.md` | 238–240 | written |
+| `instructions/rr-m.md` | 241–243 | written |
+| `instructions/sla-m.md` | 244–246 | written |
+| `instructions/sra-m.md` | 247–249 | written |
+| `instructions/srl-m.md` | 250–251 | written |
+| `instructions/rld.md` | 252–253 | written |
+| `instructions/rrd.md` | 254–255 | written |
+| `instructions/bit-b-r.md` | 257–258 | written |
+| `instructions/bit-b-hl-ind.md` | 259–260 | written |
+| `instructions/bit-b-ix-d.md` | 261–262 | written |
+| `instructions/bit-b-iy-d.md` | 263–264 | written |
+| `instructions/set-b-r.md` | 265–266 | written |
+| `instructions/set-b-hl-ind.md` | 267–268 | written |
+| `instructions/set-b-ix-d.md` | 269–270 | written |
+| `instructions/set-b-iy-d.md` | 271–272 | written |
+| `instructions/res-b-m.md` | 273–274 | written |
+| `instructions/jp-nn.md` | 276 | written |
+| `instructions/jp-cc-nn.md` | 277–278 | written |
+| `instructions/jr-e.md` | 279–280 | written |
+| `instructions/jr-c-e.md` | 281–282 | written |
+| `instructions/jr-nc-e.md` | 283–284 | written |
+| `instructions/jr-z-e.md` | 285–286 | written |
+| `instructions/jr-nz-e.md` | 287–288 | written |
+| `instructions/jp-hl-ind.md` | 289 | written |
+| `instructions/jp-ix-ind.md` | 290 | written |
+| `instructions/jp-iy-ind.md` | 291 | written |
+| `instructions/djnz-e.md` | 292–293 | written |
+| `instructions/call-nn.md` | 295–296 | written |
+| `instructions/call-cc-nn.md` | 297–298 | written |
+| `instructions/ret.md` | 299 | written |
+| `instructions/ret-cc.md` | 300–301 | written |
+| `instructions/reti.md` | 302–303 | written |
+| `instructions/retn.md` | 304–305 | written |
+| `instructions/rst-p.md` | 306–307 | written |
+| `instructions/in-a-n-ind.md` | 309 | written |
+| `instructions/in-r-c-ind.md` | 310–311 | written |
+| `instructions/ini.md` | 312–313 | written |
+| `instructions/inir.md` | 314–315 | written |
+| `instructions/ind.md` | 316–317 | written |
+| `instructions/indr.md` | 318–319 | written |
+| `instructions/out-n-ind-a.md` | 320 | written |
+| `instructions/out-c-ind-r.md` | 321–322 | written |
+| `instructions/outi.md` | 323–324 | written |
+| `instructions/otir.md` | 325–326 | written |
+| `instructions/outd.md` | 327–328 | written |
+| `instructions/otdr.md` | 329–330 | written |
 
 ## Page coverage
 
@@ -494,3 +554,116 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | 215 | full | `instructions/dec-ss.md` | written |
 | 216 | full | `instructions/dec-ix.md` | written |
 | 217 | full | `instructions/dec-iy.md` | written |
+| 218 | group divider (Rotate and Shift Group) | `instructions/index.md` | written |
+| 219 | full | `instructions/rlca.md` | written |
+| 220 | full | `instructions/rlca.md` | written |
+| 221 | full | `instructions/rla.md` | written |
+| 222 | full | `instructions/rla.md` | written |
+| 223 | full | `instructions/rrca.md` | written |
+| 224 | full | `instructions/rrca.md` | written |
+| 225 | full | `instructions/rra.md` | written |
+| 226 | full | `instructions/rra.md` | written |
+| 227 | full | `instructions/rlc-r.md` | written |
+| 228 | full | `instructions/rlc-r.md` | written |
+| 229 | full | `instructions/rlc-hl-ind.md` | written |
+| 230 | full | `instructions/rlc-hl-ind.md` | written |
+| 231 | full | `instructions/rlc-ix-d.md` | written |
+| 232 | full | `instructions/rlc-ix-d.md` | written |
+| 233 | full | `instructions/rlc-iy-d.md` | written |
+| 234 | full | `instructions/rlc-iy-d.md` | written |
+| 235 | full | `instructions/rl-m.md` | written |
+| 236 | full | `instructions/rl-m.md` | written |
+| 237 | full | `instructions/rl-m.md` | written |
+| 238 | full | `instructions/rrc-m.md` | written |
+| 239 | full | `instructions/rrc-m.md` | written |
+| 240 | full | `instructions/rrc-m.md` | written |
+| 241 | full | `instructions/rr-m.md` | written |
+| 242 | full | `instructions/rr-m.md` | written |
+| 243 | full | `instructions/rr-m.md` | written |
+| 244 | full | `instructions/sla-m.md` | written |
+| 245 | full | `instructions/sla-m.md` | written |
+| 246 | full | `instructions/sla-m.md` | written |
+| 247 | full | `instructions/sra-m.md` | written |
+| 248 | full | `instructions/sra-m.md` | written |
+| 249 | full | `instructions/sra-m.md` | written |
+| 250 | full | `instructions/srl-m.md` | written |
+| 251 | full | `instructions/srl-m.md` | written |
+| 252 | full | `instructions/rld.md` | written |
+| 253 | full | `instructions/rld.md` | written |
+| 254 | full | `instructions/rrd.md` | written |
+| 255 | full | `instructions/rrd.md` | written |
+| 256 | group divider (Bit Set, Reset, and Test Group) | `instructions/index.md` | written |
+| 257 | full | `instructions/bit-b-r.md` | written |
+| 258 | full | `instructions/bit-b-r.md` | written |
+| 259 | full | `instructions/bit-b-hl-ind.md` | written |
+| 260 | full | `instructions/bit-b-hl-ind.md` | written |
+| 261 | full | `instructions/bit-b-ix-d.md` | written |
+| 262 | full | `instructions/bit-b-ix-d.md` | written |
+| 263 | full | `instructions/bit-b-iy-d.md` | written |
+| 264 | full | `instructions/bit-b-iy-d.md` | written |
+| 265 | full | `instructions/set-b-r.md` | written |
+| 266 | full | `instructions/set-b-r.md` | written |
+| 267 | full | `instructions/set-b-hl-ind.md` | written |
+| 268 | full | `instructions/set-b-hl-ind.md` | written |
+| 269 | full | `instructions/set-b-ix-d.md` | written |
+| 270 | full | `instructions/set-b-ix-d.md` | written |
+| 271 | full | `instructions/set-b-iy-d.md` | written |
+| 272 | full | `instructions/set-b-iy-d.md` | written |
+| 273 | full | `instructions/res-b-m.md` | written |
+| 274 | full | `instructions/res-b-m.md` | written |
+| 275 | group divider (Jump Group) | `instructions/index.md` | written |
+| 276 | full | `instructions/jp-nn.md` | written |
+| 277 | full | `instructions/jp-cc-nn.md` | written |
+| 278 | full | `instructions/jp-cc-nn.md` | written |
+| 279 | full | `instructions/jr-e.md` | written |
+| 280 | full | `instructions/jr-e.md` | written |
+| 281 | full | `instructions/jr-c-e.md` | written |
+| 282 | full | `instructions/jr-c-e.md` | written |
+| 283 | full | `instructions/jr-nc-e.md` | written |
+| 284 | full | `instructions/jr-nc-e.md` | written |
+| 285 | full | `instructions/jr-z-e.md` | written |
+| 286 | full | `instructions/jr-z-e.md` | written |
+| 287 | full | `instructions/jr-nz-e.md` | written |
+| 288 | full | `instructions/jr-nz-e.md` | written |
+| 289 | full | `instructions/jp-hl-ind.md` | written |
+| 290 | full | `instructions/jp-ix-ind.md` | written |
+| 291 | full | `instructions/jp-iy-ind.md` | written |
+| 292 | full | `instructions/djnz-e.md` | written |
+| 293 | full | `instructions/djnz-e.md` | written |
+| 294 | group divider (Call and Return Group) | `instructions/index.md` | written |
+| 295 | full | `instructions/call-nn.md` | written |
+| 296 | full | `instructions/call-nn.md` | written |
+| 297 | full | `instructions/call-cc-nn.md` | written |
+| 298 | full | `instructions/call-cc-nn.md` | written |
+| 299 | full | `instructions/ret.md` | written |
+| 300 | full | `instructions/ret-cc.md` | written |
+| 301 | full | `instructions/ret-cc.md` | written |
+| 302 | full | `instructions/reti.md` | written |
+| 303 | full | `instructions/reti.md` | written |
+| 304 | full | `instructions/retn.md` | written |
+| 305 | full | `instructions/retn.md` | written |
+| 306 | full | `instructions/rst-p.md` | written |
+| 307 | full | `instructions/rst-p.md` | written |
+| 308 | group divider (Input and Output Group) | `instructions/index.md` | written |
+| 309 | full | `instructions/in-a-n-ind.md` | written |
+| 310 | full | `instructions/in-r-c-ind.md` | written |
+| 311 | full | `instructions/in-r-c-ind.md` | written |
+| 312 | full | `instructions/ini.md` | written |
+| 313 | full | `instructions/ini.md` | written |
+| 314 | full | `instructions/inir.md` | written |
+| 315 | full | `instructions/inir.md` | written |
+| 316 | full | `instructions/ind.md` | written |
+| 317 | full | `instructions/ind.md` | written |
+| 318 | full | `instructions/indr.md` | written |
+| 319 | full | `instructions/indr.md` | written |
+| 320 | full | `instructions/out-n-ind-a.md` | written |
+| 321 | full | `instructions/out-c-ind-r.md` | written |
+| 322 | full | `instructions/out-c-ind-r.md` | written |
+| 323 | full | `instructions/outi.md` | written |
+| 324 | full | `instructions/outi.md` | written |
+| 325 | full | `instructions/otir.md` | written |
+| 326 | full | `instructions/otir.md` | written |
+| 327 | full | `instructions/outd.md` | written |
+| 328 | full | `instructions/outd.md` | written |
+| 329 | full | `instructions/otdr.md` | written |
+| 330 | full | `instructions/otdr.md` | written |
