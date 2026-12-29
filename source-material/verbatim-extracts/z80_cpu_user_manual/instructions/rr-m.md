@@ -13,7 +13,7 @@ possibleTypos:
 
 ## Operation
 
-![RR m bit-flow diagram: operand m rotates right through CY](../images/op-rr-m.png)
+![RR m bit-flow diagram: operand m rotates right through CY](../images/op-rr-m.svg)
 
 ## Op Code
 

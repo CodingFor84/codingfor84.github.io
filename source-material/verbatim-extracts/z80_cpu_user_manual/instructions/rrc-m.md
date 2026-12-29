@@ -14,7 +14,7 @@ possibleTypos:
 
 ## Operation
 
-![RRC m bit-flow diagram: bit 0 of operand m rotates to CY and wraps to bit 7](../images/op-rrc-m.png)
+![RRC m bit-flow diagram: bit 0 of operand m rotates to CY and wraps to bit 7](../images/op-rrc-m.svg)
 
 ## Op Code
 

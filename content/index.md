@@ -33,6 +33,11 @@ features:
     details: The TI-83+/84+ SDK Developer Guide — covering memory paging, Flash applications, interrupts, and Z80 assembly fundamentals.
     link: /ti-84-asm/dev-guide/introduction/
     linkText: Read the guide
+  - icon: 🧠
+    title: Z80 CPU User Manual
+    details: Complete Z80 reference with all 150 instruction cards, vector bit-flow diagrams, timing tables, and a newcomer guide to opcode bit boxes.
+    link: /ti-84-asm/z80-manual/
+    linkText: Browse Z80 manual
   - icon: ⚙️
     title: TI-OS System Routines
     details: Complete reference of built-in TI-OS BCALL routines for math, display output, keypad input, variable storage, and Flash management.

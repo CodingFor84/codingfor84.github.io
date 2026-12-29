@@ -8,6 +8,29 @@ Fast, grep-friendly map from the 10 monochrome TI-84+ (Z80) reference pillars to
 
 > **Primary target:** Monochrome TI-84+ / TI-83+ (Z80 CPU, TI-OS v2.55MP). TI-84+ CE (eZ80) differences are noted briefly only where they prevent mistakes.
 
+## Quickstart: Build, Run & Test a TI-84+ Assembly Program
+
+From the repository root:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+
+# 1. Assemble a .8xp RAM program with the bundled ti83plus.inc equates
+spasm -N -T -I tools/z80-toolchain/inc myprog.asm myprog.8xp
+
+# 2. (Optional) Sign a Flash app (.8xk) using the 0104 freeware key
+rabbitsign -g myapp.hex   # verify with: rabbitsign -c myapp.8xk
+
+# 3. Load and run headlessly in ti84emu (requires a TI-84+ .rom image)
+ti84emu --rom ti84p.rom --load myprog.8xp --run-ms 500 --text-shadow --screen-png out.png
+```
+
+**Top 3 monochrome TI-84+ gotchas:**
+
+- **RAM program header & origin:** `.8xp` assembly programs execute at **`$9D95`** (`userMem`) and must begin with the two-byte `AsmPrgm` token **`t2ByteTok, tAsmCmp`** (`$BB, $6D`).
+- **`textShadow` address:** The 16×8 homescreen text buffer lives at **`$8508`–`$8587`** (128 bytes), **not** `$86E8`.
+- **Silent Link loading:** When sending `.8xp` files over the link port (`--load-mode link`), TI-OS uses the Silent Link protocol rather than injecting directly to `$9D95`; use `--load-mode ram` for direct headless execution testing.
+
 ## Status Key
 
 - **Available** — published in this repo under `content/` (or `content/public/pdf/`).
@@ -17,7 +40,7 @@ Fast, grep-friendly map from the 10 monochrome TI-84+ (Z80) reference pillars to
 
 | # | Pillar | Status | Exact Repo Path(s) | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | Z80 CPU instruction set & timing | Available (PDF) | `content/public/pdf/z80_cpu_user_manual.pdf` | Official Zilog manual (PDF only; no Markdown extract yet). |
+| 1 | Z80 CPU instruction set & timing | Available | [Z80 CPU User Manual](/ti-84-asm/z80-manual/), [All 150 Instruction Cards](/ti-84-asm/z80-manual/instructions/), [Reading Opcode Tables](/ti-84-asm/z80-manual/reading-opcode-tables), `content/public/pdf/z80_cpu_user_manual.pdf` | Published web extract of Zilog `UM008011-0816` with vector SVG diagrams and live cross-links. |
 | 2 | Hardware ports & I/O (keypad, LCD, link, APD, busy indicator) | Available | [Keyboard](/ti-84-asm/dev-guide/keyboard), [GetKey](/ti-84-asm/dev-guide/keyboard-getkey), [Display](/ti-84-asm/dev-guide/display), [Run (Busy) Indicator](/ti-84-asm/dev-guide/run-busy-indicator), [APD](/ti-84-asm/dev-guide/apd-automatic-power-down), [Link Port](/ti-84-asm/dev-guide/link-port) | Covers OS driver layer. Direct port quick-ref table is not yet written. |
 | 3 | Memory map, RAM structure & safe RAM | Available | [RAM Map Quick Reference](/ti-84-asm/ram-map-quick-ref), [Z80 RAM Structure](/ti-84-asm/dev-guide/z80-ram-structure), [Safe RAM Locations](/ti-84-asm/dev-guide/safe-ram-locations) | `textShadow` is at **`$8508`–`$8587`** (128 bytes, 16×8), **not** `$86E8`. |
 | 4 | Flash ROM layout, 16 KB pages & archiving | Available | [Flash ROM Structure](/ti-84-asm/dev-guide/flash-rom-structure), [Archiving and Unarchiving](/ti-84-asm/dev-guide/archiving-and-unarchiving) | TI-83+ (512 KB, 32 pages) and Silver Edition (2 MB, 128 pages). |

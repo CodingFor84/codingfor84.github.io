@@ -2,7 +2,7 @@
 
 - **ID:** 57
 - **Track:** `site-content-expansion`
-- **Status:** open
+- **Status:** claimed
 - **Review:** batch
 - **Created:** 2026-12-29
 
@@ -18,11 +18,30 @@ Make the Z80 instruction pages under `content/` approachable for newcomers who f
 
 ## Acceptance Criteria
 
-- [ ] Dedicated explainer article published under `content/` explaining Z80 opcode bit tables, register encodings (`r`, `dd`, `qq`, `ss`, `cc`), and timing columns in clear everyday language.
-- [ ] Lightweight, non-intrusive help hook (shared VitePress `<!--@include: ...-->` `::: details` box and/or short link to the explainer) wired into published Z80 instruction pages under `content/` without cluttering the cards for experienced readers.
-- [ ] `npm run build` passes with zero broken links.
+- [x] Dedicated explainer article published under `content/` explaining Z80 opcode bit tables, register encodings (`r`, `dd`, `qq`, `ss`, `cc`), and timing columns in clear everyday language.
+- [x] Lightweight, non-intrusive help hook (shared VitePress `<!--@include: ...-->` `::: details` box and/or short link to the explainer) wired into published Z80 instruction pages under `content/` without cluttering the cards for experienced readers.
+- [x] `npm run build` passes with zero broken links.
+
+## Changes made 2026-12-29
+
+- **Model:** unknown
+- **Why:** Help newcomers read Z80 opcode bit-box and register-encoding tables without cluttering all 150 published instruction cards.
+- **Special things to note:**
+  - Combined both patterns: a dedicated explainer guide (`reading-opcode-tables.md`) plus a single concise shared partial (`_partials/opcode-table-help.md`) included inside a collapsed `::: details How to read this opcode table` box right before `## Description` on all 150 instruction cards.
+  - Added `'**/_partials/**'` to `srcExclude` in `content/.vitepress/config.ts` so VitePress does not emit the partial as a standalone page; verified in built HTML that `ld-r-r-prime.html` and `rrc-m.html` expand the include cleanly.
+- **Change outline:**
+  - `content/ti-84-asm/z80-manual/reading-opcode-tables.md` (new full guide with worked examples for `LD A, B`, `LD HL, 9D95h`, and `JR NZ, -5`).
+  - `content/ti-84-asm/z80-manual/_partials/opcode-table-help.md` (new 8-line shared partial).
+  - `content/ti-84-asm/z80-manual/instructions/*.md` (all 150 instruction cards wired; `index.md` untouched).
+  - `content/.vitepress/config.ts` (`srcExclude` updated).
+
+## Steps to verify
+
+1. Open `/ti-84-asm/z80-manual/reading-opcode-tables` and verify all worked examples, tables, and links.
+2. Open `/ti-84-asm/z80-manual/instructions/ld-r-r-prime` and `/ti-84-asm/z80-manual/instructions/rrc-m`, expand **"How to read this opcode table"**, and confirm the partial renders cleanly and links to the full guide.
+3. Confirm `/ti-84-asm/z80-manual/_partials/opcode-table-help` is not emitted in `content/.vitepress/dist/`.
 
 ## Executive Summary + Action Steps
 
-- **Summary**: Deferred UX ticket requested by CEO (2026-12-29) so newcomers aren't lost when reading Z80 instruction register/opcode tables, while keeping individual instruction cards concise.
-- **Next steps**: Keep `Status: open` until the Z80 manual is published into `content/` (Ticket 47); confirm with CEO whether to combine a short `<!--@include: ...-->` `::: details` box with a link to the full explainer article.
+- **Summary**: Implemented alongside Ticket 47 with a full explainer guide plus collapsed shared partial wired into all 150 published instruction cards.
+- **Next steps**: Await independent `/verify-simon` pass (`Status: claimed`).

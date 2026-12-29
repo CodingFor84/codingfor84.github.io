@@ -15,7 +15,7 @@ possibleTypos:
 
 ## Operation
 
-![RLA bit-flow diagram: Accumulator A rotates left through CY](../images/op-rla.png)
+![RLA bit-flow diagram: Accumulator A rotates left through CY](../images/op-rla.svg)
 
 ## Op Code
 

@@ -11,7 +11,7 @@ export default {
   title: 'Coding for TI84',
   description: 'A reference guide for the world’s most programmable calculator: the Texas TI-84+',
   cleanUrls: true,
-  srcExclude: ['temp/**'],
+  srcExclude: ['temp/**', '**/_partials/**'],
   lang: 'en-AU', // Use AU date format
   appearance: { initialValue: 'dark' },
   // lastUpdated: true,
@@ -66,6 +66,7 @@ export default {
         ],
       },
       { text: 'Assembly Guide', link: '/ti-84-asm/dev-guide/introduction/', activeMatch: '/ti-84-asm/dev-guide/' },
+      { text: 'Z80 CPU Manual', link: '/ti-84-asm/z80-manual/', activeMatch: '/ti-84-asm/z80-manual/' },
       { text: 'TI OS Routines', link: '/tios-system/', activeMatch: '/tios-system/' },
       // { text: 'Guide', link: '/what-is-powerpack' },
       // { text: 'Github', link: 'https://github.com/ti-powerpack/ti-powerpack.github.io' },
