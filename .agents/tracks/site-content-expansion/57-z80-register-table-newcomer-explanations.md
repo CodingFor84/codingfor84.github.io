@@ -2,7 +2,7 @@
 
 - **ID:** 57
 - **Track:** `site-content-expansion`
-- **Status:** claimed
+- **Status:** ready-for-review
 - **Review:** batch
 - **Created:** 2026-12-29
 
@@ -41,7 +41,11 @@ Make the Z80 instruction pages under `content/` approachable for newcomers who f
 2. Open `/ti-84-asm/z80-manual/instructions/ld-r-r-prime` and `/ti-84-asm/z80-manual/instructions/rrc-m`, expand **"How to read this opcode table"**, and confirm the partial renders cleanly and links to the full guide.
 3. Confirm `/ti-84-asm/z80-manual/_partials/opcode-table-help` is not emitted in `content/.vitepress/dist/`.
 
+## Verification brake
+
+- **Pass 2 (`2026-12-29`, Subagent `c_e1905fbf1ea263dc`, Model: `unknown`) — `PASS`**: Verified `reading-opcode-tables.md` wording update, `_partials/opcode-table-help.md` expansion across all 150 built instruction HTML files, `_partials` exclusion from `dist/`, and clean `npm run build` (`33.66s`, exit `0`, 0 dead links).
+
 ## Executive Summary + Action Steps
 
-- **Summary**: Implemented alongside Ticket 47 with a full explainer guide plus collapsed shared partial wired into all 150 published instruction cards.
-- **Next steps**: Await independent `/verify-simon` pass (`Status: claimed`).
+- **Summary**: Implemented alongside Ticket 47 with a full explainer guide plus collapsed shared partial wired into all 150 published instruction cards. Independently verified `PASS` (Pass 2 `c_e1905fbf1ea263dc`).
+- **Next steps**: Bundled on `agent/t47-t57-publish-z80-manual` (`Review: gate` via Ticket 47); ready for CEO `"Approved"` to merge into `main`.

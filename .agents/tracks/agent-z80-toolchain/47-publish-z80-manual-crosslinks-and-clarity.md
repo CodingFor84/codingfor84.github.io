@@ -1,6 +1,6 @@
 # Ticket 47: Publish & Polish Z80 CPU User Manual into `content/` (Cross-Links, Page-Number Removal & Clarity Pass)
 
-- **Status:** claimed
+- **Status:** ready-for-review
 - **Type:** task
 - **Priority:** medium
 - **Review:** gate
@@ -50,7 +50,8 @@ After all 332 pages of `z80_cpu_user_manual.pdf` are converted verbatim under `s
 
 ## Verification brake
 
-- **Pass 1 (`2026-12-29`, Subagent `c_d5a952d1944b89dd`, Model: `unknown`) — `FAIL`**: Caught non-existent CLI flag `--text-shadow` in `content/AGENT-INDEX.md:25` (real flag is `--screen-text`). Fixed `--text-shadow` → `--screen-text` and tightened `reading-opcode-tables.md:49` wording; dispatching Pass 2 fresh `/verify-simon`.
+- **Pass 1 (`2026-12-29`, Subagent `c_d5a952d1944b89dd`, Model: `unknown`) — `FAIL`**: Caught non-existent CLI flag `--text-shadow` in `content/AGENT-INDEX.md:25` (real flag is `--screen-text`). Fixed `--text-shadow` → `--screen-text` and tightened `reading-opcode-tables.md:49` wording; dispatched Pass 2 fresh `/verify-simon`.
+- **Pass 2 (`2026-12-29`, Subagent `c_e1905fbf1ea263dc`, Model: `unknown`) — `PASS`**: Verified `--screen-text` in `content/AGENT-INDEX.md` and built `dist/AGENT-INDEX.html` (0 `--text-shadow`), 0 remaining PNGs, XML-valid SVG parity for `op-{rla,rrc-m,rr-m}.svg`, `check_instruction_cards.py` (`150 cards, 0 errors, 12 expected warnings`), and `npm run build` (`33.66s`, exit `0`, 0 dead links, `_partials` excluded from `dist/`).
 
 ## Code improvement opportunities
 
@@ -60,5 +61,5 @@ After all 332 pages of `z80_cpu_user_manual.pdf` are converted verbatim under `s
 ## Completion checklist (do not skip)
 
 - [x] All acceptance criteria met
-- [ ] Independent `/verify-simon` `PASS` recorded
+- [x] Independent `/verify-simon` `PASS` recorded
 - [ ] CEO `"Approved"` received before merge
