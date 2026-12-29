@@ -81,4 +81,12 @@ Be realistic about libraries before starting a big project: there is **no monoch
 **What the community archive has:**
 - On `ticalc.org` (`pub/83plus/asm/libs/`), third-party monochrome libraries (`xLib`, `Celtic III`, `SpriteLib`, `Zedd`, `AVLIB`, `Doors CS`) target **Assembly, Axe, or TI-BASIC**, not C. For sprites, tiles, and direct keypad polling, plan to write small `__z88dk_fastcall` helpers.
 
-Next: see exact byte counts and hybrid patterns in [Code Size, Bloat Myths & Hybrid C + Assembly](/ti-84-c/size-benchmarks-and-hybrid).
+### Wrapping Existing Z80 Assembly Libraries
+
+You can still call third-party Z80 assembly routines from C with a thin wrapper:
+
+- **Source-code `.asm` / `.inc` libraries** (such as `SpriteLib`, fast-copy, tilemap, decompression, or fixed-point math routines) can be linked straight into your `zcc` build behind a 5–15 line `__z88dk_fastcall` or `__z88dk_callee` shim that loads the registers the library expects and moves the return value into `HL` (or `L`). When porting a library into `z88dk-z80asm`, check three things: assembler directive differences (`SECTION code_user`, `PUBLIC`, `defb`/`defw`), preserving `IX` (`zsdcc` frame pointer) and `IY = $89F0` (TI-OS flags), and ensuring the library's scratch RAM does not collide with `z88dk`'s `statVars` interrupt table (`$8A3A`–`$8C4C`) or a Flash App's BSS at `$9872`. For multi-argument routines, passing a pointer to a small `struct` via `__z88dk_fastcall` keeps the ABI identical across both `sccz80` and `zsdcc`.
+- **Shell jump-table libraries** (`Ion`, `MirageOS`, `Doors CS`) can be wrapped if you target that shell subtype (e.g., `-subtype=ion`), though users must have that shell installed.
+- **TI-BASIC parser-hook apps** (`xLib`, `Celtic III`) intercept TI-BASIC calls and are not designed to be linked into native C code.
+
+Next: see exact byte counts and hybrid wrapper patterns in [Code Size, Bloat Myths & Hybrid C + Assembly](/ti-84-c/size-benchmarks-and-hybrid).

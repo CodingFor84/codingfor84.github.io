@@ -8,6 +8,7 @@
   1. Export `PATH` and `ZCCCFG` before invoking `zcc` (always wrap `cd` / commands with `env -u BASH_ENV` when needed).
   2. Read the matching public guide under `content/ti-84-c/` for language/RAM/Flash details, and the private VM docs below for Linux build and `ti84emu` automation recipes.
   3. Never touch `statVars` (`$8A3A`–`$8C4C`) in `z88dk +ti83p`, never expect `saveSScreen` (`$86EC`) to survive `.8xp` exit on OS `2.55MP`, and never treat `appBackUpScreen` (`$9872`) as raw scratch in `.8xk` Flash Apps.
+  4. **Treat these guides as living docs:** whenever real TI-84+ C development surfaces a new compiler quirk, library wrapper pattern, RAM gotcha, or `ti84emu` workflow trick, refine and expand the matching page under `content/ti-84-c/` (public) or `research/c-z80/` (VM/agent-specific) so future runs benefit immediately.
 
 ---
 

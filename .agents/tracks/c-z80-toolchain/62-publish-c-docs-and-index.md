@@ -1,6 +1,6 @@
 # Ticket 62: Polish, Publish Public C Guides, Private Research Docs & Central Agent C Index
 
-- **Status:** `ready-for-review`
+- **Status:** `resolved`
 - **Type:** `docs`
 - **Review:** `gate`
 - **Track:** `c-z80-toolchain`
