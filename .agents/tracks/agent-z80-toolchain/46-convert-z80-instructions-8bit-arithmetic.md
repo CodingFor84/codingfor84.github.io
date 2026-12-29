@@ -1,6 +1,6 @@
 # Ticket 46: Convert Z80 Instruction Set — 8-Bit Arithmetic Group (PDF 158–185)
 
-- **Status:** claimed
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -150,10 +150,10 @@ Created 17 files under `source-material/verbatim-extracts/z80_cpu_user_manual/in
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- None blocking; carry forward major logged typos (`ADC A, (IX+d)` DE/DD, `AND s` duplicate row, `OR s` 48h/44h, `XOR s` 1l1) into `settings.md`.
 
 ## Completion checklist (do not skip)
 
 - [x] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
