@@ -32,6 +32,7 @@
 - `#16 [Task]` `[x]` Add GitHub navbar link (`socialLinks`) and `Edit this page on GitHub` (`editLink`) to `content/.vitepress/config.ts` (`npm run build` green) `2026-12-29`.
 - `#17 [Q/Plan]` `[x]` Confirmed Z80 Instruction Set layout (PDF 85–329): 1 Markdown file per instruction (139 files in `instructions/`) + grouped index page, with 8-bit opcode bit-boxes converted to compact Markdown tables `2026-12-29`.
 - `#18 [Task]` `[x]` Convert Z80 CPU User Manual Assembly Language & Status Indicator Flags (PDF 79–84, Tables 21–23, Ticket 41) — verified `PASS` & merged `2026-12-29`.
+- `#19 [Task]` `[x]` Convert first 7 Z80 instruction pages (PDF 85–96, `LD r, r'` through `LD (IX+d), r` + `instructions/index.md`, Ticket 42) — verified `PASS`, merged, and pushed for CEO inspection `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
@@ -52,7 +53,8 @@
 - `git worktree remove /home/spark/work/codingfor84.github.io-t41-011907 && git branch -d agent/t41-z80-status-flags` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t37-010459 && git branch -d agent/t37-z80-opcodes-load-exchange` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t39-010459 && git branch -d agent/t39-z80-opcodes-rotate-bit` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t42-013914 && git branch -d agent/t42-z80-instructions-batch1` *(merged into `main` on `2026-12-29`)*
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: Tickets 37–41 (Z80 CPU User Manual PDF 53–84: Op Codes Tables 4–20, Figures 32–41, Assembly Language & Status Flags Tables 21–23) all passed independent `/verify-simon` audits and merged cleanly into `main`. Consolidated `settings.md` for PDF 15–84. Next: convert the remaining 139 individual Z80 instruction pages (PDF 85–329) under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` + grouped index page.
+- **2026-12-29**: Ticket 42 (first 7 Z80 instruction pages, PDF 85–96: `LD r, r'` through `LD (IX+d), r`, plus `instructions/index.md`) passed independent `/verify-simon` audit (`PASS`), merged into `main`, and pushed for CEO layout inspection before scaling to the remaining 132 instructions (PDF 97–329).

@@ -87,6 +87,7 @@ Strip these on body pages:
   - PDF 67–72 (Ticket 39): Fig 39 headers `F`/`lY+d`, `RCL` (for `RLC`), `RRC` col `E` `CB 06` (`CB 0B`), `RCL` col `(HL)` `0E` (`06`); Table 14 (3-page merged) header `8` (for `B`), `C8`/`CS`/`C6`/`08` (for `CB`), `Rest Bit RES`, and 13 OCR hex typo clusters (incl. `DD` for `FD` on `(IY+d)` BIT 7 / RES 7).
   - PDF 72–78 (Ticket 40): Table 15 `Reg B¹0`, `JP C` `D8` (`DA`), `JP (HL)` `EB` (`E9`), `RE` (`RET`); PDF 74 `return instruction`, `nested interrupt.`; PDF 75 `IN A` missing `, (n)`; Table 18 `Register Indirect) (c)`, `IN A, (C)` `ED 7B` (`ED 78`), `INP`, `input & Inc Dec HL`; Table 19 printed caption literally `Table 19. 8-Bit Arithmetic and Logic` (Zilog copy-paste error for Output Group) + `11OUT*` prefixes; PDF 77 `six` (7 rows); Table 20 `Disable INT (EI)` (`DI`), `B bits from INTER device`.
   - PDF 79–84 (Ticket 41): PDF 79 abrupt `defined in`; Table 22 `N | Add/Subtract` omits `Flag`; PDF 80 `RLS, and RRS`, `Compliment`; PDF 81 `Decimal Adjust Accumulator Flag` repeats `N` flag, stray divider above `SUM`, `alike signs` before `+127`/`–64`; PDF 82 `set to1.`, italic `Bit b, r`; PDF 83 `twos-complement` vs `twos complement`, unmatched `)` in `T states).`, missing `is`; PDF 84 `LD r,n` and `LD I,A` spacing.
+  - PDF 85–96 (Ticket 42, 8-Bit Load Group Batch 1): PDF 85 `r, ← r′`, `r, C` (for `r, r′`), `MHz E.T.`, `H Register` vs `E register`; PDF 86–87 `LD r,n` spacing, italic `E`; PDF 89 `4 MHz E.T.` `2.50` (actual `4.75`); PDF 91 `r ← (IY+D)`, `(lY+d)` (lowercase `l`); PDF 96 `LID (IX + 6h), C`.
 
 ## Table of Contents
 
@@ -181,6 +182,13 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | `opcodes-rotate-shift-and-bit.md` | 67–72 | written |
 | `opcodes-jump-io-and-control.md` | 72–78 | written |
 | `status-flags.md` | 79–84 | written |
+| `instructions/ld-r-r-prime.md` | 85 | written |
+| `instructions/ld-r-n.md` | 86–87 | written |
+| `instructions/ld-r-hl-ind.md` | 88 | written |
+| `instructions/ld-r-ix-d.md` | 89–90 | written |
+| `instructions/ld-r-iy-d.md` | 91–92 | written |
+| `instructions/ld-hl-ind-r.md` | 93–94 | written |
+| `instructions/ld-ix-d-r.md` | 95–96 | written |
 
 ## Page coverage
 
@@ -261,3 +269,15 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | 82 | full | `status-flags.md` | written |
 | 83 | full | `status-flags.md` | written |
 | 84 | full | `status-flags.md` | written |
+| 85 | full | `instructions/ld-r-r-prime.md` | written |
+| 86 | full | `instructions/ld-r-n.md` | written |
+| 87 | full | `instructions/ld-r-n.md` | written |
+| 88 | full | `instructions/ld-r-hl-ind.md` | written |
+| 89 | full | `instructions/ld-r-ix-d.md` | written |
+| 90 | full | `instructions/ld-r-ix-d.md` | written |
+| 91 | full | `instructions/ld-r-iy-d.md` | written |
+| 92 | full | `instructions/ld-r-iy-d.md` | written |
+| 93 | full | `instructions/ld-hl-ind-r.md` | written |
+| 94 | full | `instructions/ld-hl-ind-r.md` | written |
+| 95 | full | `instructions/ld-ix-d-r.md` | written |
+| 96 | full | `instructions/ld-ix-d-r.md` | written |
