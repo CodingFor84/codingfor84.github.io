@@ -154,9 +154,10 @@ def check_file(path: Path) -> tuple[list[str], list[str]]:
     for req_h2 in ("Operation", "Op Code", "Description", "Condition Bits Affected"):
         if req_h2 not in h2s:
             errors.append(f"Missing required H2 heading: '## {req_h2}'")
-    for opt_h2 in ("Operands", "Example"):
-        if opt_h2 not in h2s:
-            warnings.append(f"Optional H2 heading absent (verify against PDF): '## {opt_h2}'")
+    if "Operands" not in h2s and "Operand" not in h2s:
+        warnings.append("Optional H2 heading absent (verify against PDF): '## Operands' / '## Operand'")
+    if "Example" not in h2s:
+        warnings.append("Optional H2 heading absent (verify against PDF): '## Example'")
 
     # Check prohibited ^^ rowspan syntax
     for idx, line in enumerate(lines, start=1):

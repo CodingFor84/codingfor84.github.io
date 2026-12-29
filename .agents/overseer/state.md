@@ -6,7 +6,7 @@
 
 ## Current Strategic Focus & Active Tracks
 
-- **Focus (2026-12-29)**: Converting `content/public/pdf/z80_cpu_user_manual.pdf` to verbatim Markdown under `source-material/verbatim-extracts/z80_cpu_user_manual/` so AI agents never have to dig through PDFs. PDF 15–84 (Tickets 34–41: Architectural Overview, Pin Functions, Timing, Interrupts, HW/SW, Addressing Modes, Op Codes Tables 4–20, Assembly Language & Status Flags Tables 21–23, Figures 1–41) are all independently verified (`PASS`) and merged. Next: the 139 individual instruction cards (PDF 85–329) under `instructions/` + grouped index page.
+- **Focus (2026-12-29)**: Converting `content/public/pdf/z80_cpu_user_manual.pdf` to verbatim Markdown under `source-material/verbatim-extracts/z80_cpu_user_manual/` so AI agents never have to dig through PDFs. PDF 15–185 (Tickets 34–46: prose/tables/Figures 1–41 + first 72 instruction cards across 8-Bit Load, 16-Bit Load, Exchange/Block Transfer/Search, and 8-Bit Arithmetic) are all independently verified (`PASS`) and merged. Remaining: 78 instruction cards across 7 groups (PDF 186–330).
 - **Active tracks** *(run `list-issues --format md` for live ticket statuses — do not duplicate statuses here)*:
   - `agent-z80-toolchain` (`.agents/tracks/agent-z80-toolchain/map.md`): Milestone 1 (`COUNTER.8xp` assembled with `spasm`, transferred via Silent Link into live TI-84+ OS `2.55MP` in `ti84emu`, driven with hardware keys, verified across 4 checkpoints) complete, independently verified (`PASS`), and merged on `main` (Tickets 28–33 resolved).
   - `general`: Tickets 26 and 27 resolved (GitHub Pages workflow fixed; 886 `tios-system` dead links repaired; strict VitePress dead-link checks re-enabled).
@@ -33,6 +33,7 @@
 - `#17 [Q/Plan]` `[x]` Confirmed Z80 Instruction Set layout (PDF 85–329): 1 Markdown file per instruction (139 files in `instructions/`) + grouped index page, with 8-bit opcode bit-boxes converted to compact Markdown tables `2026-12-29`.
 - `#18 [Task]` `[x]` Convert Z80 CPU User Manual Assembly Language & Status Indicator Flags (PDF 79–84, Tables 21–23, Ticket 41) — verified `PASS` & merged `2026-12-29`.
 - `#19 [Task]` `[x]` Convert first 7 Z80 instruction pages (PDF 85–96, `LD r, r'` through `LD (IX+d), r` + `instructions/index.md`, Ticket 42) — verified `PASS`, merged, and pushed for CEO inspection `2026-12-29`.
+- `#20 [Task]` `[x]` Build `scripts/check_instruction_cards.py` validator, log Ticket 47 (post-conversion cross-links & clarity sweep), and complete Wave 1 (Tickets 43–46: 65 instruction cards, PDF 97–185) — all 4 verified `PASS`, merged, consolidated into `instructions/index.md` & `settings.md`, and pushed `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
@@ -54,7 +55,11 @@
 - `git worktree remove /home/spark/work/codingfor84.github.io-t37-010459 && git branch -d agent/t37-z80-opcodes-load-exchange` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t39-010459 && git branch -d agent/t39-z80-opcodes-rotate-bit` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t42-013914 && git branch -d agent/t42-z80-instructions-batch1` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t43-020053 && git branch -d agent/t43-z80-8bit-load-batch2` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t44-020053 && git branch -d agent/t44-z80-16bit-load` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t45-020053 && git branch -d agent/t45-z80-exchange-block` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t46-020053 && git branch -d agent/t46-z80-8bit-arithmetic` *(merged into `main` on `2026-12-29`)*
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: Ticket 42 (first 7 Z80 instruction pages, PDF 85–96: `LD r, r'` through `LD (IX+d), r`, plus `instructions/index.md`) passed independent `/verify-simon` audit (`PASS`), merged into `main`, and pushed for CEO layout inspection before scaling to the remaining 132 instructions (PDF 97–329).
+- **2026-12-29**: Wave 1 (Tickets 43–46: 65 Z80 instruction cards, PDF 97–185) passed independent `/verify-simon` audits (`PASS` ×4), merged into `main`, consolidated into `instructions/index.md` (72 total cards) and `settings.md`, and pushed. Rolling into Wave 2 (PDF 186–274) and Wave 3 (PDF 275–330) next.

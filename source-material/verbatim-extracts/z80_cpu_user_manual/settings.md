@@ -88,6 +88,10 @@ Strip these on body pages:
   - PDF 72–78 (Ticket 40): Table 15 `Reg B¹0`, `JP C` `D8` (`DA`), `JP (HL)` `EB` (`E9`), `RE` (`RET`); PDF 74 `return instruction`, `nested interrupt.`; PDF 75 `IN A` missing `, (n)`; Table 18 `Register Indirect) (c)`, `IN A, (C)` `ED 7B` (`ED 78`), `INP`, `input & Inc Dec HL`; Table 19 printed caption literally `Table 19. 8-Bit Arithmetic and Logic` (Zilog copy-paste error for Output Group) + `11OUT*` prefixes; PDF 77 `six` (7 rows); Table 20 `Disable INT (EI)` (`DI`), `B bits from INTER device`.
   - PDF 79–84 (Ticket 41): PDF 79 abrupt `defined in`; Table 22 `N | Add/Subtract` omits `Flag`; PDF 80 `RLS, and RRS`, `Compliment`; PDF 81 `Decimal Adjust Accumulator Flag` repeats `N` flag, stray divider above `SUM`, `alike signs` before `+127`/`–64`; PDF 82 `set to1.`, italic `Bit b, r`; PDF 83 `twos-complement` vs `twos complement`, unmatched `)` in `T states).`, missing `is`; PDF 84 `LD r,n` and `LD I,A` spacing.
   - PDF 85–96 (Ticket 42, 8-Bit Load Group Batch 1): PDF 85 `r, ← r′`, `r, C` (for `r, r′`), `MHz E.T.`, `H Register` vs `E register`; PDF 86–87 `LD r,n` spacing, italic `E`; PDF 89 `4 MHz E.T.` `2.50` (actual `4.75`); PDF 91 `r ← (IY+D)`, `(lY+d)` (lowercase `l`); PDF 96 `LID (IX + 6h), C`.
+  - PDF 97–111 (Ticket 43, 8-Bit Load Group Batch 2): PDF 97–98 `(lY+d)`, `resister r`, `2A15` (missing `h`); PDF 101 `2.50` (actual `4.75`), missing `IY`; PDF 107 garbled `LD (3141h), AD7h`; PDF 108 `A ← 1` (for `I`), `MHz E.T.`; PDF 109–111 `MHz E.T.`, `LD I,A`.
+  - PDF 112–136 (Ticket 44, 16-Bit Load Group): PDF 114 `The n integer`; PDF 120 `IYl ← nn)` (missing `(`); PDF 121 `LD (B2291 – 1), HL`; PDF 133 `Pair | r` (for `qq`); PDF 136 `IYH ← (SP – X1)` (for `SP+1`).
+  - PDF 137–157 (Ticket 45, Exchange, Block Transfer, and Search Group): PDF 139 `AF` vs `AF′`; PDF 144 `BC contains 6H`; PDF 147 `11111h`; PDF 150–151 omitted `C is not affected.`, `DC contains 0000h`; PDF 156–157 `after each data transfer`, `borrow form bit 4`.
+  - PDF 158–185 (Ticket 46, 8-Bit Arithmetic Group): PDF 165 `ADC A, (IX+d)` prints `1 1 0 1 1 1 1 0` (`DE`) beside `DD`; PDF 170/172/174 `P/V` flag typos; PDF 172 duplicate `AND (IX+d)` row; PDF 174 `48h (0100 0100)`; PDF 176 `XOR s` register `A` prints `1l1`; PDF 178 `PN flag`.
 
 ## Table of Contents
 
@@ -189,6 +193,71 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | `instructions/ld-r-iy-d.md` | 91–92 | written |
 | `instructions/ld-hl-ind-r.md` | 93–94 | written |
 | `instructions/ld-ix-d-r.md` | 95–96 | written |
+| `instructions/ld-iy-d-r.md` | 97–98 | written |
+| `instructions/ld-hl-ind-n.md` | 99 | written |
+| `instructions/ld-ix-d-n.md` | 100 | written |
+| `instructions/ld-iy-d-n.md` | 101 | written |
+| `instructions/ld-a-bc-ind.md` | 102 | written |
+| `instructions/ld-a-de-ind.md` | 103 | written |
+| `instructions/ld-a-nn-ind.md` | 104 | written |
+| `instructions/ld-bc-ind-a.md` | 105 | written |
+| `instructions/ld-de-ind-a.md` | 106 | written |
+| `instructions/ld-nn-ind-a.md` | 107 | written |
+| `instructions/ld-a-i.md` | 108 | written |
+| `instructions/ld-a-r.md` | 109 | written |
+| `instructions/ld-i-a.md` | 110 | written |
+| `instructions/ld-r-a.md` | 111 | written |
+| `instructions/ld-dd-nn.md` | 113 | written |
+| `instructions/ld-ix-nn.md` | 114 | written |
+| `instructions/ld-iy-nn.md` | 115 | written |
+| `instructions/ld-hl-nn-ind.md` | 116 | written |
+| `instructions/ld-dd-nn-ind.md` | 117–118 | written |
+| `instructions/ld-ix-nn-ind.md` | 119 | written |
+| `instructions/ld-iy-nn-ind.md` | 120 | written |
+| `instructions/ld-nn-ind-hl.md` | 121 | written |
+| `instructions/ld-nn-ind-dd.md` | 122–123 | written |
+| `instructions/ld-nn-ind-ix.md` | 124 | written |
+| `instructions/ld-nn-ind-iy.md` | 125 | written |
+| `instructions/ld-sp-hl.md` | 126 | written |
+| `instructions/ld-sp-ix.md` | 127 | written |
+| `instructions/ld-sp-iy.md` | 128 | written |
+| `instructions/push-qq.md` | 129–130 | written |
+| `instructions/push-ix.md` | 131 | written |
+| `instructions/push-iy.md` | 132 | written |
+| `instructions/pop-qq.md` | 133–134 | written |
+| `instructions/pop-ix.md` | 135 | written |
+| `instructions/pop-iy.md` | 136 | written |
+| `instructions/ex-de-hl.md` | 138 | written |
+| `instructions/ex-af-af-prime.md` | 139 | written |
+| `instructions/exx.md` | 140 | written |
+| `instructions/ex-sp-ind-hl.md` | 141 | written |
+| `instructions/ex-sp-ind-ix.md` | 142 | written |
+| `instructions/ex-sp-ind-iy.md` | 143 | written |
+| `instructions/ldi.md` | 144–145 | written |
+| `instructions/ldir.md` | 146–147 | written |
+| `instructions/ldd.md` | 148–149 | written |
+| `instructions/lddr.md` | 150–151 | written |
+| `instructions/cpi.md` | 152 | written |
+| `instructions/cpir.md` | 153–154 | written |
+| `instructions/cpd.md` | 155 | written |
+| `instructions/cpdr.md` | 156–157 | written |
+| `instructions/add-a-r.md` | 159–160 | written |
+| `instructions/add-a-n.md` | 161 | written |
+| `instructions/add-a-hl-ind.md` | 162 | written |
+| `instructions/add-a-ix-d.md` | 163 | written |
+| `instructions/add-a-iy-d.md` | 164 | written |
+| `instructions/adc-a-s.md` | 165–166 | written |
+| `instructions/sub-s.md` | 167–168 | written |
+| `instructions/sbc-a-s.md` | 169–170 | written |
+| `instructions/and-s.md` | 171–172 | written |
+| `instructions/or-s.md` | 173–174 | written |
+| `instructions/xor-s.md` | 175–176 | written |
+| `instructions/cp-s.md` | 177–178 | written |
+| `instructions/inc-r.md` | 179–180 | written |
+| `instructions/inc-hl-ind.md` | 181 | written |
+| `instructions/inc-ix-d.md` | 182 | written |
+| `instructions/inc-iy-d.md` | 183 | written |
+| `instructions/dec-m.md` | 184–185 | written |
 
 ## Page coverage
 
@@ -281,3 +350,92 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | 94 | full | `instructions/ld-hl-ind-r.md` | written |
 | 95 | full | `instructions/ld-ix-d-r.md` | written |
 | 96 | full | `instructions/ld-ix-d-r.md` | written |
+| 97 | full | `instructions/ld-iy-d-r.md` | written |
+| 98 | full | `instructions/ld-iy-d-r.md` | written |
+| 99 | full | `instructions/ld-hl-ind-n.md` | written |
+| 100 | full | `instructions/ld-ix-d-n.md` | written |
+| 101 | full | `instructions/ld-iy-d-n.md` | written |
+| 102 | full | `instructions/ld-a-bc-ind.md` | written |
+| 103 | full | `instructions/ld-a-de-ind.md` | written |
+| 104 | full | `instructions/ld-a-nn-ind.md` | written |
+| 105 | full | `instructions/ld-bc-ind-a.md` | written |
+| 106 | full | `instructions/ld-de-ind-a.md` | written |
+| 107 | full | `instructions/ld-nn-ind-a.md` | written |
+| 108 | full | `instructions/ld-a-i.md` | written |
+| 109 | full | `instructions/ld-a-r.md` | written |
+| 110 | full | `instructions/ld-i-a.md` | written |
+| 111 | full | `instructions/ld-r-a.md` | written |
+| 112 | group divider (16-Bit Load Group) | `instructions/index.md` | written |
+| 113 | full | `instructions/ld-dd-nn.md` | written |
+| 114 | full | `instructions/ld-ix-nn.md` | written |
+| 115 | full | `instructions/ld-iy-nn.md` | written |
+| 116 | full | `instructions/ld-hl-nn-ind.md` | written |
+| 117 | full | `instructions/ld-dd-nn-ind.md` | written |
+| 118 | full | `instructions/ld-dd-nn-ind.md` | written |
+| 119 | full | `instructions/ld-ix-nn-ind.md` | written |
+| 120 | full | `instructions/ld-iy-nn-ind.md` | written |
+| 121 | full | `instructions/ld-nn-ind-hl.md` | written |
+| 122 | full | `instructions/ld-nn-ind-dd.md` | written |
+| 123 | full | `instructions/ld-nn-ind-dd.md` | written |
+| 124 | full | `instructions/ld-nn-ind-ix.md` | written |
+| 125 | full | `instructions/ld-nn-ind-iy.md` | written |
+| 126 | full | `instructions/ld-sp-hl.md` | written |
+| 127 | full | `instructions/ld-sp-ix.md` | written |
+| 128 | full | `instructions/ld-sp-iy.md` | written |
+| 129 | full | `instructions/push-qq.md` | written |
+| 130 | full | `instructions/push-qq.md` | written |
+| 131 | full | `instructions/push-ix.md` | written |
+| 132 | full | `instructions/push-iy.md` | written |
+| 133 | full | `instructions/pop-qq.md` | written |
+| 134 | full | `instructions/pop-qq.md` | written |
+| 135 | full | `instructions/pop-ix.md` | written |
+| 136 | full | `instructions/pop-iy.md` | written |
+| 137 | group divider (Exchange, Block Transfer, and Search Group) | `instructions/index.md` | written |
+| 138 | full | `instructions/ex-de-hl.md` | written |
+| 139 | full | `instructions/ex-af-af-prime.md` | written |
+| 140 | full | `instructions/exx.md` | written |
+| 141 | full | `instructions/ex-sp-ind-hl.md` | written |
+| 142 | full | `instructions/ex-sp-ind-ix.md` | written |
+| 143 | full | `instructions/ex-sp-ind-iy.md` | written |
+| 144 | full | `instructions/ldi.md` | written |
+| 145 | full | `instructions/ldi.md` | written |
+| 146 | full | `instructions/ldir.md` | written |
+| 147 | full | `instructions/ldir.md` | written |
+| 148 | full | `instructions/ldd.md` | written |
+| 149 | full | `instructions/ldd.md` | written |
+| 150 | full | `instructions/lddr.md` | written |
+| 151 | full | `instructions/lddr.md` | written |
+| 152 | full | `instructions/cpi.md` | written |
+| 153 | full | `instructions/cpir.md` | written |
+| 154 | full | `instructions/cpir.md` | written |
+| 155 | full | `instructions/cpd.md` | written |
+| 156 | full | `instructions/cpdr.md` | written |
+| 157 | full | `instructions/cpdr.md` | written |
+| 158 | group divider (8-Bit Arithmetic Group) | `instructions/index.md` | written |
+| 159 | full | `instructions/add-a-r.md` | written |
+| 160 | full | `instructions/add-a-r.md` | written |
+| 161 | full | `instructions/add-a-n.md` | written |
+| 162 | full | `instructions/add-a-hl-ind.md` | written |
+| 163 | full | `instructions/add-a-ix-d.md` | written |
+| 164 | full | `instructions/add-a-iy-d.md` | written |
+| 165 | full | `instructions/adc-a-s.md` | written |
+| 166 | full | `instructions/adc-a-s.md` | written |
+| 167 | full | `instructions/sub-s.md` | written |
+| 168 | full | `instructions/sub-s.md` | written |
+| 169 | full | `instructions/sbc-a-s.md` | written |
+| 170 | full | `instructions/sbc-a-s.md` | written |
+| 171 | full | `instructions/and-s.md` | written |
+| 172 | full | `instructions/and-s.md` | written |
+| 173 | full | `instructions/or-s.md` | written |
+| 174 | full | `instructions/or-s.md` | written |
+| 175 | full | `instructions/xor-s.md` | written |
+| 176 | full | `instructions/xor-s.md` | written |
+| 177 | full | `instructions/cp-s.md` | written |
+| 178 | full | `instructions/cp-s.md` | written |
+| 179 | full | `instructions/inc-r.md` | written |
+| 180 | full | `instructions/inc-r.md` | written |
+| 181 | full | `instructions/inc-hl-ind.md` | written |
+| 182 | full | `instructions/inc-ix-d.md` | written |
+| 183 | full | `instructions/inc-iy-d.md` | written |
+| 184 | full | `instructions/dec-m.md` | written |
+| 185 | full | `instructions/dec-m.md` | written |
