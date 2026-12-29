@@ -42,6 +42,7 @@
 - `#26 [Task]` `[x]` Implement, verify (`PASS`, Pass 2 `c_e1905fbf1ea263dc`), apply CEO polish (stripped all internal notes, dropped `Group` suffixes, listed statements, rebuilt instruction index), and merge Tickets 47 & 57 + 3 Rotate/Shift PNG→SVG replacements into `main` `2026-12-29`.
 - `#27 [Q]` `[x]` Diagnosed `https://codingfor84.github.io/` 404; CEO switched GitHub Pages Source to **GitHub Actions** `2026-12-29`.
 - `#28 [Task]` `[x]` Updated `vitepress-docs` and `perfect-docs-simon` in `SimonEast/.agents` (`3082126`) plus repo `./AGENTS.md`, `.agents/writing-style.md`, and `.agents/overseer/rules.md` to ban internal notes on published site pages `2026-12-29`.
+- `#29 [Task]` `[x]` Split `tools/` into sibling repo `CodingFor84/ti84-tools`, ported `ti84emu` to zero-dependency cross-platform CMake + Ninja + CTest (`926eb74`, verified `PASS`, Linux/macOS/Windows CI green), tagged `v0.1.0`, and removed `tools/` from `codingfor84.github.io` `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 

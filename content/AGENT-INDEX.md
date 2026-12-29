@@ -10,13 +10,13 @@ Fast, grep-friendly map from the 10 monochrome TI-84+ (Z80) reference pillars to
 
 ## Quickstart: Build, Run & Test a TI-84+ Assembly Program
 
-From the repository root:
+The cross-platform emulator (`ti84emu`) and Z80 toolchain helpers (`z80-toolchain/`) live in the companion repository **[CodingFor84/ti84-tools](https://github.com/CodingFor84/ti84-tools)** (prebuilt binaries for Linux, macOS, and Windows are published on its Releases page).
+
+From a clone of `CodingFor84/ti84-tools`:
 
 ```bash
-export PATH="$HOME/.local/bin:$PATH"
-
 # 1. Assemble a .8xp RAM program with the bundled ti83plus.inc equates
-spasm -N -T -I tools/z80-toolchain/inc myprog.asm myprog.8xp
+spasm -N -T -I z80-toolchain/inc myprog.asm myprog.8xp
 
 # 2. (Optional) Sign a Flash app (.8xk) using the 0104 freeware key
 rabbitsign -g myapp.hex   # verify with: rabbitsign -c myapp.8xk
@@ -44,7 +44,7 @@ ti84emu --rom ti84p.rom --load myprog.8xp --run-ms 500 --screen-text --screen-pn
 | 7 | Display, fonts, buffers (`textShadow`, `plotSScreen`) & graphing | Available | [Display](/ti-84-asm/dev-guide/display), [Display Format & Driver](/ti-84-asm/dev-guide/display-format-and-driver), [Graphing and Drawing](/ti-84-asm/dev-guide/graphing-and-drawing), [ClrTxtShd](/tios-system/ClrTxtShd), [PutS](/tios-system/PutS), [SaveDisp](/tios-system/SaveDisp) | Homescreen is 16×8 text; LCD is 96×64 monochrome (768 bytes). |
 | 8 | User variables, Symbol Table (VAT), AppVars & FPS | Available | [User RAM](/ti-84-asm/dev-guide/user-ram), [Variable Naming Conventions](/ti-84-asm/dev-guide/variable-naming-conventions), [Accessing User Variables](/ti-84-asm/dev-guide/accessing-user-variables), [Creating Variables](/ti-84-asm/dev-guide/creating-variables), [Symbol Table Structure](/ti-84-asm/dev-guide/symbol-table-structure), [Floating Point Stack](/ti-84-asm/dev-guide/floating-point-stack) | Includes resizing, storing, recalling, and deleting variables. |
 | 9 | Program formats (`.8xp` vs. `.8xk`), headers, signing & exiting | Available | [RAM vs. Flash Programs](/ti-84-asm/ram-vs-flash), [Entering and Exiting](/ti-84-asm/dev-guide/entering-and-exiting), [Hello Application](/ti-84-asm/dev-guide/application-development-process/hello-application), [Signing and Downloading](/ti-84-asm/dev-guide/application-development-process/signing-and-downloading) | `.8xp` runs at `$9D95` (~8,811 B limit); `.8xk` runs at `$4000` (16 KB pages). |
-| 10 | Linux build, signing & headless emulation toolchain | Available | `tools/z80-toolchain/`, `tools/z80-toolchain/inc/ti83plus.inc`, `tools/ti84emu/` | `spasm-ng` + `rabbitsign` + TilEm2 `libtilemcore` headless CLI (`ti84emu`). |
+| 10 | Cross-platform build, signing & headless emulation toolchain | Available | [CodingFor84/ti84-tools](https://github.com/CodingFor84/ti84-tools) (`z80-toolchain/`, `ti84emu/`) | `spasm-ng` + `rabbitsign` + cross-platform TilEm2 `libtilemcore` headless CLI (`ti84emu`) for Linux, macOS, and Windows. |
 
 ## Original Reference PDFs
 
