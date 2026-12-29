@@ -24,12 +24,12 @@
 - `#8 [Task]` `[x]` Run Milestone 1 end-to-end (`COUNTER.8xp` on live TI-84+ OS `2.55MP` via Silent Link, Ticket 33) — verified `PASS` (`c_5e31753283199e27`), merged to `main` `2026-12-29`.
 - `#9 [Task]` `[x]` Link new Markdown explainer docs (`ram-vs-flash`, `ram-map-quick-ref`, `AGENT-INDEX`) into VitePress top nav, homepage, and `/AGENT-INDEX` sidebar `2026-12-29`.
 - `#10 [Q/Plan]` `[x]` Aligned with CEO on site architecture (let `content/` evolve freely with clean menus + cross-links + gradual `/perfect-docs-simon`; keep verbatim extracts preserved in `source-material/verbatim-extracts/`) and repo separation (coding projects separate from reference site; tools possibly a sibling repo later) `2026-12-29`.
-- `#11 [Task]` `[/]` Convert `z80_cpu_user_manual.pdf` to Markdown — Ticket 34: Document Map (`settings.md`) + first 2 pilot sections (`architectural-overview.md`, `pin-functions.md`) for CEO review.
+- `#11 [Task]` `[x]` Convert `z80_cpu_user_manual.pdf` to Markdown pilot — Ticket 34 (`ready-for-review` on `agent/t34-z80-manual-pilot`, verified `PASS` by `c_fa525cf123da6184`) `2026-12-29`.
+- `#12 [Task]` `[x]` Record mandatory `vitepress-docs` skill rule in `./AGENTS.md` + `.agents/overseer/rules.md`, and update global `vitepress-docs` skill (`SimonEast/.agents@1f1c293`) to default to `cleanUrls: true` `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
-- **Verbatim TI extracts vs. living curated docs**: Decide whether to keep verbatim extracts preserved under `source-material/verbatim-extracts/` (or a separate read-only archive) while evolving `content/` freely as a curated, `/perfect-docs-simon`-aligned site, OR keep `content/ti-84-asm/dev-guide/` + `content/tios-system/` verbatim and place new curated guides alongside them.
-- **Next wave choice**: (a) Plan site architecture + `/perfect-docs-simon` alignment, (b) add monochrome TI-84+ hardware I/O ports & system hooks quick-reference docs, (c) start C toolchain (`z88dk` / `sdcc`) research, or (d) back up `ti84plus.rom` to Google Drive.
+- **Ticket 34 (`Review: gate`, branch `agent/t34-z80-manual-pilot`)**: Z80 CPU User Manual Document Map (`settings.md`) + first 2 pilot sections (`architectural-overview.md`, `pin-functions.md`, Figures 1–3) ready for CEO review before converting the rest of the manual. Specific style calls: (1) active-low overbar HTML `<span style="text-decoration: overline">SIGNAL</span>` vs `/SIGNAL`, (2) keeping `Pin Description` stub at end of `architectural-overview.md` vs moving it to `pin-functions.md`.
 
 ## Deferred Cleanup Queue
 
