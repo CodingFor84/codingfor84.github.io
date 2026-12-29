@@ -1,6 +1,6 @@
 # Ticket 44: Convert Z80 Instruction Set — 16-Bit Load Group (PDF 112–136)
 
-- **Status:** claimed
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -48,11 +48,11 @@ Convert all 20 instructions in the **16-Bit Load Group** of `content/public/pdf/
 
 ## Acceptance Criteria
 
-- [ ] All 20 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 112–136 completely with zero dropped content.
-- [ ] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 20 new files.
-- [ ] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 20 new files.
-- [ ] Visual PNG inspection completed on all pages (PDF 112–136) to verify bit-box tables, timing tables, flags, and overbars.
-- [ ] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
+- [x] All 20 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 112–136 completely with zero dropped content.
+- [x] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 20 new files.
+- [x] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 20 new files.
+- [x] Visual PNG inspection completed on all pages (PDF 112–136) to verify bit-box tables, timing tables, flags, and overbars.
+- [x] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
 
 ## Changes made [2026-12-29]
 
@@ -173,14 +173,14 @@ Convert all 20 instructions in the **16-Bit Load Group** of `content/public/pdf/
 
 ## Verification brake
 
-*(To be filled by fresh `/verify-simon` subagent.)*
+- PASS (2026-12-29) — Independent fresh-context `/verify-simon` audit (`Subagent ID: c_258ad307489290f3`, diff `5c79775..306a693`). All 20 cards passed `check_instruction_cards.py` (0 errors, 6 expected singular-Operand warnings on PUSH/POP) and `check_extract.py` (20/20 PASS, ratios 1.31–1.79), with visual PNG spot-checks including PDF 112 divider and multi-page cards.
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- Allow singular `## Operand` in `scripts/check_instruction_cards.py` to avoid warnings on single-operand instructions.
 
 ## Completion checklist (do not skip)
 
-- [ ] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] All acceptance criteria met and checked off individually
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
