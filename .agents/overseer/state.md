@@ -34,10 +34,12 @@
 - `#18 [Task]` `[x]` Convert Z80 CPU User Manual Assembly Language & Status Indicator Flags (PDF 79–84, Tables 21–23, Ticket 41) — verified `PASS` & merged `2026-12-29`.
 - `#19 [Task]` `[x]` Convert first 7 Z80 instruction pages (PDF 85–96, `LD r, r'` through `LD (IX+d), r` + `instructions/index.md`, Ticket 42) — verified `PASS`, merged, and pushed for CEO inspection `2026-12-29`.
 - `#20 [Task]` `[x]` Build `scripts/check_instruction_cards.py` validator, log Ticket 47 (post-conversion cross-links & clarity sweep), and complete Wave 1 (Tickets 43–46: 65 instruction cards, PDF 97–185) — all 4 verified `PASS`, merged, consolidated into `instructions/index.md` & `settings.md`, and pushed `2026-12-29`.
+- `#21 [Task]` `[/]` Convert Z80 Manual Wave 2 (Tickets 48–51: 48 instruction cards across General-Purpose/CPU Control, 16-Bit Arithmetic, Rotate/Shift, and Bit Ops, PDF 186–274) — 4 implementer subagents running in parallel.
+- `#22 [Task]` `[x]` Log deferred content tickets requested by CEO: Ticket 52 (Getting Started with TI-84+ Assembly guide) and Ticket 53 (Incorporate & modernize *Learn TI-83 Plus Assembly In 28 Days*, checking v3.0 license first) `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
-- *(none — ready to kick off the 139 individual Z80 instruction pages, PDF 85–329)*
+- *(none — Wave 2 running in parallel; Wave 3 PDF 275–330 queued next)*
 
 ## Deferred Cleanup Queue
 
@@ -62,4 +64,4 @@
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: Wave 1 (Tickets 43–46: 65 Z80 instruction cards, PDF 97–185) passed independent `/verify-simon` audits (`PASS` ×4), merged into `main`, consolidated into `instructions/index.md` (72 total cards) and `settings.md`, and pushed. Rolling into Wave 2 (PDF 186–274) and Wave 3 (PDF 275–330) next.
+- **2026-12-29**: Wave 1 (Tickets 43–46: 65 Z80 instruction cards, PDF 97–185) passed independent `/verify-simon` audits (`PASS` ×4), merged into `main`, consolidated into `instructions/index.md` (72 total cards) and `settings.md`, and pushed (`d0d7b63`). Logged deferred Tickets 52–53 (Getting Started guide + *Learn TI-83 Plus Assembly In 28 Days* v3.0). Wave 2 (Tickets 48–51, PDF 186–274, 48 cards) is actively running in parallel; Wave 3 (PDF 275–330, final 30 cards) queued right after.
