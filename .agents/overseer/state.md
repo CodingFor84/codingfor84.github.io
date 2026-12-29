@@ -29,6 +29,7 @@
 - `#13 [Task]` `[x]` Convert Z80 CPU User Manual larger chunk (PDF 21–52, 32 pages, Figures 4–31, Tables 1–3) — Tickets 35 & 36 both verified `PASS` & merged `2026-12-29`.
 - `#14 [Task]` `[x]` Add VitePress `features:` cards to `content/index.md` linking to key site sections (`npm run build` green) `2026-12-29`.
 - `#15 [Task]` `[/]` Convert Z80 CPU User Manual Op Codes & Notation (PDF 53–78, Tables 4–20, Figures 32–41) split cleanly into 4 table-focused tickets (Tickets 37–40) running in parallel `2026-12-29`.
+- `#16 [Task]` `[x]` Add GitHub navbar link (`socialLinks`) and `Edit this page on GitHub` (`editLink`) to `content/.vitepress/config.ts` (`npm run build` green) `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 

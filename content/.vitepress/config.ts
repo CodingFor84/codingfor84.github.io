@@ -92,6 +92,15 @@ export default {
     //   copyright: '',
     // },
 
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/CodingFor84/codingfor84.github.io' },
+    ],
+
+    editLink: {
+      pattern: 'https://github.com/CodingFor84/codingfor84.github.io/edit/main/content/:path',
+      text: 'Edit this page on GitHub',
+    },
+
     search: {
       provider: 'local',
     },
