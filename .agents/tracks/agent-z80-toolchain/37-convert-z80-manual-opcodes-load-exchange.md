@@ -1,6 +1,6 @@
 # 37 - Convert Z80 CPU User Manual: Instruction Notation & Load/Exchange Op Codes (PDF 53–61)
 
-Status: claimed
+Status: resolved
 Type: feature
 Review: batch
 Blocked by: none
@@ -23,10 +23,10 @@ Track: agent-z80-toolchain
 
 ## Acceptance Criteria
 
-- [ ] `source-material/verbatim-extracts/z80_cpu_user_manual/opcodes-notation-and-load-exchange.md` covers PDF 53–61 (`until Block Transfer and Search`) verbatim with valid YAML frontmatter (`source: z80_cpu_user_manual.pdf`).
-- [ ] Tables 4–8 are accurately converted, verified cell-by-cell against rendered PNGs, and any `(Continued)` tables split across pages are merged cleanly into single continuous Markdown tables.
-- [ ] Cropped vector SVGs `fig-32.svg` through `fig-37.svg` exist in `source-material/verbatim-extracts/z80_cpu_user_manual/images/` with tight diagram-only viewBoxes and white backgrounds.
-- [ ] `check_extract.py` returns `PASS` and `git status --short` has no stray temp files.
+- [x] `source-material/verbatim-extracts/z80_cpu_user_manual/opcodes-notation-and-load-exchange.md` covers PDF 53–61 (`until Block Transfer and Search`) verbatim with valid YAML frontmatter (`source: z80_cpu_user_manual.pdf`).
+- [x] Tables 4–8 are accurately converted, verified cell-by-cell against rendered PNGs, and any `(Continued)` tables split across pages are merged cleanly into single continuous Markdown tables.
+- [x] Cropped vector SVGs `fig-32.svg` through `fig-37.svg` exist in `source-material/verbatim-extracts/z80_cpu_user_manual/images/` with tight diagram-only viewBoxes and white backgrounds.
+- [x] `check_extract.py` returns `PASS` and `git status --short` has no stray temp files.
 
 ## Steps to verify
 
@@ -63,7 +63,7 @@ Track: agent-z80-toolchain
 
 ## Verification brake
 
-- *(pending fresh `/verify-simon` subagent run by Overseer — `invoke_subagent` unavailable in this worker environment)*
+- **PASS [2026-12-29]** — Independent fresh `/verify-simon` subagent (`c_407d3ad52ada9f41`, Model: `unknown`) verified `0ef4fe6..ffca8a8`: `check_extract.py` PASS (`2652` vs `2088` words, ratio `1.27`), visual cell-by-cell audit of Tables 4–8 (including 18-col Table 6 and 12-col Table 7) against rendered PDF 53–61 PNGs (all 13 source typos preserved verbatim and logged in `possibleTypos`, zero `^^` rowspans, zero overbars), and `fig-32.svg`..`fig-37.svg` XML/viewBox checks (white bg, 0 `<image>`).
 
 ## Code improvement opportunities
 
@@ -71,6 +71,6 @@ Track: agent-z80-toolchain
 
 ## Completion checklist (do not skip)
 
-- [ ] All Acceptance Criteria verified and checked off individually
-- [ ] Fresh `/verify-simon` subagent returned `PASS`
-- [ ] Ticket status updated and committed
+- [x] All Acceptance Criteria verified and checked off individually
+- [x] Fresh `/verify-simon` subagent returned `PASS`
+- [x] Ticket status updated and committed
