@@ -64,6 +64,11 @@ const pageName = computed(() =>
                     Source: <a href="/pdf/sdk83p.pdf">Texas Instruments TI−83 Plus Developer Guide v3</a> <small>(May 2002)</small>
                 </div>
 
+                <!-- Z80 CPU User Manual Source Ref -->
+                <div class="source" v-if="useRoute().path.startsWith('/ti-84-asm/z80-manual')">
+                    Source: <a href="/pdf/z80_cpu_user_manual.pdf">Zilog Z80 CPU User Manual</a> <small>(UM008011-0816, Aug 2016)</small>
+                </div>
+
                 <slot name="doc-footer-before" />
             </template>
           </VPDocFooter>
