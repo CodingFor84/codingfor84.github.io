@@ -30,6 +30,7 @@
 - `#14 [Task]` `[x]` Add VitePress `features:` cards to `content/index.md` linking to key site sections (`npm run build` green) `2026-12-29`.
 - `#15 [Task]` `[/]` Convert Z80 CPU User Manual Op Codes & Notation (PDF 53–78, Tables 4–20, Figures 32–41) split cleanly into 4 table-focused tickets (Tickets 37–40) running in parallel `2026-12-29`.
 - `#16 [Task]` `[x]` Add GitHub navbar link (`socialLinks`) and `Edit this page on GitHub` (`editLink`) to `content/.vitepress/config.ts` (`npm run build` green) `2026-12-29`.
+- `#17 [Q/Plan]` `[x]` Confirmed Z80 Instruction Set layout (PDF 85–329): 1 Markdown file per instruction (139 files in `instructions/`) + grouped index page, with 8-bit opcode bit-boxes converted to compact Markdown tables `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
