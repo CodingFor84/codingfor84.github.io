@@ -1,6 +1,6 @@
 # Ticket 49: Convert Z80 Instruction Set — 16-Bit Arithmetic Group (PDF 201–217)
 
-- **Status:** ready
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -39,11 +39,11 @@ Convert all 11 instructions in the **16-Bit Arithmetic Group** of `content/publi
 
 ## Acceptance Criteria
 
-- [ ] All 11 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 201–217 completely with zero dropped content.
-- [ ] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 11 new files.
-- [ ] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 11 new files.
-- [ ] Visual PNG inspection completed on all pages (PDF 201–217) to verify bit-box tables, timing tables, flags, and overbars.
-- [ ] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
+- [x] All 11 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 201–217 completely with zero dropped content.
+- [x] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 11 new files.
+- [x] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 11 new files.
+- [x] Visual PNG inspection completed on all pages (PDF 201–217) to verify bit-box tables, timing tables, flags, and overbars.
+- [x] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
 
 ## Changes made 2026-12-29
 
@@ -116,14 +116,17 @@ Convert all 11 instructions in the **16-Bit Arithmetic Group** of `content/publi
 
 ## Verification brake
 
-*(To be filled by fresh `/verify-simon` subagent.)*
+- **Date:** 2026-12-29
+- **Subagent ID:** `c_324141b38b22bd0f` (fresh `/verify-simon`, Model: unknown)
+- **Diff audited:** `0e50d9b..6493f4f`
+- **Verdict:** **PASS** — 11/11 `check_instruction_cards.py` PASS (0 errors, 0 warnings), 11/11 `check_extract.py` PASS, all 17 PDF PNGs (201–217) visually audited including bit-box tables, register-pair encodings, timing tables, condition bits, and verbatim source typos.
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- None.
 
 ## Completion checklist (do not skip)
 
-- [ ] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] All acceptance criteria met and checked off individually
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
