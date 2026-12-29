@@ -48,6 +48,7 @@
 - `git worktree remove /home/spark/work/codingfor84.github.io-t35-004941 && git branch -d agent/t35-z80-timing-interrupts` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t38-010459 && git branch -d agent/t38-z80-opcodes-block-arithmetic` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t40-010459 && git branch -d agent/t40-z80-opcodes-jump-io-control` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t41-011907 && git branch -d agent/t41-z80-status-flags` *(merged into `main` on `2026-12-29`)*
 
 ## Rolling Handoff Note
 
