@@ -2,7 +2,7 @@
 
 - **ID:** 57
 - **Track:** `site-content-expansion`
-- **Status:** ready-for-review
+- **Status:** resolved
 - **Review:** batch
 - **Created:** 2026-12-29
 

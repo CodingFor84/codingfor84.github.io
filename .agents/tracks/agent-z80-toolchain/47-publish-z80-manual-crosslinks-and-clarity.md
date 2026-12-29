@@ -1,6 +1,6 @@
 # Ticket 47: Publish & Polish Z80 CPU User Manual into `content/` (Cross-Links, Page-Number Removal & Clarity Pass)
 
-- **Status:** ready-for-review
+- **Status:** resolved
 - **Type:** task
 - **Priority:** medium
 - **Review:** gate
@@ -62,4 +62,4 @@ After all 332 pages of `z80_cpu_user_manual.pdf` are converted verbatim under `s
 
 - [x] All acceptance criteria met
 - [x] Independent `/verify-simon` `PASS` recorded
-- [ ] CEO `"Approved"` received before merge
+- [x] CEO `"Approved"` received before merge
