@@ -258,6 +258,29 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | `instructions/inc-ix-d.md` | 182 | written |
 | `instructions/inc-iy-d.md` | 183 | written |
 | `instructions/dec-m.md` | 184–185 | written |
+| `instructions/daa.md` | 187–188 | written |
+| `instructions/cpl.md` | 189 | written |
+| `instructions/neg.md` | 190–191 | written |
+| `instructions/ccf.md` | 192 | written |
+| `instructions/scf.md` | 193 | written |
+| `instructions/nop.md` | 194 | written |
+| `instructions/halt.md` | 195 | written |
+| `instructions/di.md` | 196 | written |
+| `instructions/ei.md` | 197 | written |
+| `instructions/im-0.md` | 198 | written |
+| `instructions/im-1.md` | 199 | written |
+| `instructions/im-2.md` | 200 | written |
+| `instructions/add-hl-ss.md` | 202–203 | written |
+| `instructions/adc-hl-ss.md` | 204–205 | written |
+| `instructions/sbc-hl-ss.md` | 206–207 | written |
+| `instructions/add-ix-pp.md` | 208–209 | written |
+| `instructions/add-iy-rr.md` | 210–211 | written |
+| `instructions/inc-ss.md` | 212 | written |
+| `instructions/inc-ix.md` | 213 | written |
+| `instructions/inc-iy.md` | 214 | written |
+| `instructions/dec-ss.md` | 215 | written |
+| `instructions/dec-ix.md` | 216 | written |
+| `instructions/dec-iy.md` | 217 | written |
 
 ## Page coverage
 
@@ -439,3 +462,35 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | 183 | full | `instructions/inc-iy-d.md` | written |
 | 184 | full | `instructions/dec-m.md` | written |
 | 185 | full | `instructions/dec-m.md` | written |
+| 186 | group divider (General-Purpose Arithmetic and CPU Control Groups) | `instructions/index.md` | written |
+| 187 | full | `instructions/daa.md` | written |
+| 188 | full | `instructions/daa.md` | written |
+| 189 | full | `instructions/cpl.md` | written |
+| 190 | full | `instructions/neg.md` | written |
+| 191 | full | `instructions/neg.md` | written |
+| 192 | full | `instructions/ccf.md` | written |
+| 193 | full | `instructions/scf.md` | written |
+| 194 | full | `instructions/nop.md` | written |
+| 195 | full | `instructions/halt.md` | written |
+| 196 | full | `instructions/di.md` | written |
+| 197 | full | `instructions/ei.md` | written |
+| 198 | full | `instructions/im-0.md` | written |
+| 199 | full | `instructions/im-1.md` | written |
+| 200 | full | `instructions/im-2.md` | written |
+| 201 | group divider (16-Bit Arithmetic Group) | `instructions/index.md` | written |
+| 202 | full | `instructions/add-hl-ss.md` | written |
+| 203 | full | `instructions/add-hl-ss.md` | written |
+| 204 | full | `instructions/adc-hl-ss.md` | written |
+| 205 | full | `instructions/adc-hl-ss.md` | written |
+| 206 | full | `instructions/sbc-hl-ss.md` | written |
+| 207 | full | `instructions/sbc-hl-ss.md` | written |
+| 208 | full | `instructions/add-ix-pp.md` | written |
+| 209 | full | `instructions/add-ix-pp.md` | written |
+| 210 | full | `instructions/add-iy-rr.md` | written |
+| 211 | full | `instructions/add-iy-rr.md` | written |
+| 212 | full | `instructions/inc-ss.md` | written |
+| 213 | full | `instructions/inc-ix.md` | written |
+| 214 | full | `instructions/inc-iy.md` | written |
+| 215 | full | `instructions/dec-ss.md` | written |
+| 216 | full | `instructions/dec-ix.md` | written |
+| 217 | full | `instructions/dec-iy.md` | written |

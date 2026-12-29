@@ -6,7 +6,7 @@
 
 ## Current Strategic Focus & Active Tracks
 
-- **Focus (2026-12-29)**: Converting `content/public/pdf/z80_cpu_user_manual.pdf` to verbatim Markdown under `source-material/verbatim-extracts/z80_cpu_user_manual/` so AI agents never have to dig through PDFs. PDF 15–185 (Tickets 34–46: prose/tables/Figures 1–41 + first 72 instruction cards across 8-Bit Load, 16-Bit Load, Exchange/Block Transfer/Search, and 8-Bit Arithmetic) are all independently verified (`PASS`) and merged. Remaining: 78 instruction cards across 7 groups (PDF 186–330).
+- **Focus (2026-12-29)**: Converting `content/public/pdf/z80_cpu_user_manual.pdf` to verbatim Markdown under `source-material/verbatim-extracts/z80_cpu_user_manual/` so AI agents never have to dig through PDFs. PDF 15–217 (Tickets 34–46, 48–49: prose/tables/Figures 1–41 + first 95 instruction cards across 6 groups) are all independently verified (`PASS`) and merged. Remaining: 55 instruction cards across 5 groups (PDF 218–330: Tickets 50–51 in flight, Wave 3 queued).
 - **Active tracks** *(run `list-issues --format md` for live ticket statuses — do not duplicate statuses here)*:
   - `agent-z80-toolchain` (`.agents/tracks/agent-z80-toolchain/map.md`): Milestone 1 (`COUNTER.8xp` assembled with `spasm`, transferred via Silent Link into live TI-84+ OS `2.55MP` in `ti84emu`, driven with hardware keys, verified across 4 checkpoints) complete, independently verified (`PASS`), and merged on `main` (Tickets 28–33 resolved).
   - `general`: Tickets 26 and 27 resolved (GitHub Pages workflow fixed; 886 `tios-system` dead links repaired; strict VitePress dead-link checks re-enabled).
@@ -34,7 +34,7 @@
 - `#18 [Task]` `[x]` Convert Z80 CPU User Manual Assembly Language & Status Indicator Flags (PDF 79–84, Tables 21–23, Ticket 41) — verified `PASS` & merged `2026-12-29`.
 - `#19 [Task]` `[x]` Convert first 7 Z80 instruction pages (PDF 85–96, `LD r, r'` through `LD (IX+d), r` + `instructions/index.md`, Ticket 42) — verified `PASS`, merged, and pushed for CEO inspection `2026-12-29`.
 - `#20 [Task]` `[x]` Build `scripts/check_instruction_cards.py` validator, log Ticket 47 (post-conversion cross-links & clarity sweep), and complete Wave 1 (Tickets 43–46: 65 instruction cards, PDF 97–185) — all 4 verified `PASS`, merged, consolidated into `instructions/index.md` & `settings.md`, and pushed `2026-12-29`.
-- `#21 [Task]` `[/]` Convert Z80 Manual Wave 2 (Tickets 48–51: 48 instruction cards across General-Purpose/CPU Control, 16-Bit Arithmetic, Rotate/Shift, and Bit Ops, PDF 186–274) — 4 implementer subagents running in parallel.
+- `#21 [Task]` `[/]` Convert Z80 Manual Wave 2 (Tickets 48–51, PDF 186–274): Tickets 48 & 49 (23 cards) verified `PASS`, merged & consolidated; Tickets 50 & 51 (25 cards) blocked on UI tool approval.
 - `#22 [Task]` `[x]` Log deferred content tickets requested by CEO: Ticket 52 (Getting Started with TI-84+ Assembly guide) and Ticket 53 (Incorporate & modernize *Learn TI-83 Plus Assembly In 28 Days*, checking v3.0 license first) `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
@@ -61,7 +61,9 @@
 - `git worktree remove /home/spark/work/codingfor84.github.io-t44-020053 && git branch -d agent/t44-z80-16bit-load` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t45-020053 && git branch -d agent/t45-z80-exchange-block` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t46-020053 && git branch -d agent/t46-z80-8bit-arithmetic` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t48-021024 && git branch -d agent/t48-z80-general-cpu-control` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t49-021024 && git branch -d agent/t49-z80-16bit-arithmetic` *(merged into `main` on `2026-12-29`)*
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: Wave 1 (Tickets 43–46: 65 Z80 instruction cards, PDF 97–185) passed independent `/verify-simon` audits (`PASS` ×4), merged into `main`, consolidated into `instructions/index.md` (72 total cards) and `settings.md`, and pushed (`d0d7b63`). Logged deferred Tickets 52–53 (Getting Started guide + *Learn TI-83 Plus Assembly In 28 Days* v3.0). Wave 2 (Tickets 48–51, PDF 186–274, 48 cards) is actively running in parallel; Wave 3 (PDF 275–330, final 30 cards) queued right after.
+- **2026-12-29**: Wave 1 (Tickets 43–46, 65 cards) + Wave 2 part 1 (Tickets 48–49, 23 cards) verified `PASS`, merged, consolidated into `instructions/index.md` (95 total cards, PDF 15–217) and `settings.md`, and pushed. Deferred Tickets 52–53 logged. Tickets 50 (Rotate/Shift, PDF 218–255) and 51 (Bit Ops, PDF 256–274) are blocked awaiting UI approval; Wave 3 (PDF 275–330, final 30 cards) queued right after.

@@ -94,4 +94,37 @@ Verbatim instruction reference cards extracted from `z80_cpu_user_manual.pdf` (Z
 | `INC (IY+d)` | 183 | 169 | [inc-iy-d.md](inc-iy-d.md) | written |
 | `DEC m` | 184–185 | 170–171 | [dec-m.md](dec-m.md) | written |
 
-*(72 instructions written covering PDF 85–185 / printed 71–171 across the first 4 instruction groups. Remaining 7 groups covering PDF 186–330 / printed 172–316 are queued next.)*
+## General-Purpose Arithmetic and CPU Control Groups
+
+| Instruction | PDF pages | Printed pages | File | Status |
+| --- | --- | --- | --- | --- |
+| `DAA` | 187–188 | 173–174 | [daa.md](daa.md) | written |
+| `CPL` | 189 | 175 | [cpl.md](cpl.md) | written |
+| `NEG` | 190–191 | 176–177 | [neg.md](neg.md) | written |
+| `CCF` | 192 | 178 | [ccf.md](ccf.md) | written |
+| `SCF` | 193 | 179 | [scf.md](scf.md) | written |
+| `NOP` | 194 | 180 | [nop.md](nop.md) | written |
+| `HALT` | 195 | 181 | [halt.md](halt.md) | written |
+| `DI` | 196 | 182 | [di.md](di.md) | written |
+| `EI` | 197 | 183 | [ei.md](ei.md) | written |
+| `IM 0` | 198 | 184 | [im-0.md](im-0.md) | written |
+| `IM 1` | 199 | 185 | [im-1.md](im-1.md) | written |
+| `IM 2` | 200 | 186 | [im-2.md](im-2.md) | written |
+
+## 16-Bit Arithmetic Group
+
+| Instruction | PDF pages | Printed pages | File | Status |
+| --- | --- | --- | --- | --- |
+| `ADD HL, ss` | 202–203 | 188–189 | [add-hl-ss.md](add-hl-ss.md) | written |
+| `ADC HL, ss` | 204–205 | 190–191 | [adc-hl-ss.md](adc-hl-ss.md) | written |
+| `SBC HL, ss` | 206–207 | 192–193 | [sbc-hl-ss.md](sbc-hl-ss.md) | written |
+| `ADD IX, pp` | 208–209 | 194–195 | [add-ix-pp.md](add-ix-pp.md) | written |
+| `ADD IY, rr` | 210–211 | 196–197 | [add-iy-rr.md](add-iy-rr.md) | written |
+| `INC ss` | 212 | 198 | [inc-ss.md](inc-ss.md) | written |
+| `INC IX` | 213 | 199 | [inc-ix.md](inc-ix.md) | written |
+| `INC IY` | 214 | 200 | [inc-iy.md](inc-iy.md) | written |
+| `DEC ss` | 215 | 201 | [dec-ss.md](dec-ss.md) | written |
+| `DEC IX` | 216 | 202 | [dec-ix.md](dec-ix.md) | written |
+| `DEC IY` | 217 | 203 | [dec-iy.md](dec-iy.md) | written |
+
+*(95 instructions written covering PDF 85–217 / printed 71–203 across the first 6 instruction groups. Remaining 5 groups covering PDF 218–330 / printed 204–316 are in flight / queued next.)*
