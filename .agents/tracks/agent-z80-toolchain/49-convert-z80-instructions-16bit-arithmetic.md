@@ -1,6 +1,6 @@
 # Ticket 49: Convert Z80 Instruction Set — 16-Bit Arithmetic Group (PDF 201–217)
 
-- **Status:** ready
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -39,26 +39,94 @@ Convert all 11 instructions in the **16-Bit Arithmetic Group** of `content/publi
 
 ## Acceptance Criteria
 
-- [ ] All 11 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 201–217 completely with zero dropped content.
-- [ ] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 11 new files.
-- [ ] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 11 new files.
-- [ ] Visual PNG inspection completed on all pages (PDF 201–217) to verify bit-box tables, timing tables, flags, and overbars.
-- [ ] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
+- [x] All 11 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 201–217 completely with zero dropped content.
+- [x] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 11 new files.
+- [x] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 11 new files.
+- [x] Visual PNG inspection completed on all pages (PDF 201–217) to verify bit-box tables, timing tables, flags, and overbars.
+- [x] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
 
-## Changes made
+## Changes made 2026-12-29
 
-*(To be filled by implementer.)*
+- **Model:** unknown
+- **Why:** Convert all 11 instructions in the Z80 **16-Bit Arithmetic Group** (`z80_cpu_user_manual.pdf`, PDF 201–217 / printed 187–203) into verbatim Markdown reference cards under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/`.
+- **Special things to note:**
+  - `settings.md` and `instructions/index.md` were left untouched per parallel-batch rules; exact rows to merge during consolidation are recorded below.
+  - All 17 rendered page PNGs (PDF 201–217, `pdftoppm -png -r 150`) were visually inspected. No active-low signal overbars appear on PDF 201–217.
+  - Unprefixed instructions (`ADD HL, ss`, `INC ss`, `DEC ss`) use 8-column `7..0` bit-box tables; prefixed instructions (`ED`, `DD`, `FD`) use 9-column `7..0 | Hex` tables matching the PDF side hex labels.
+  - `## Operands` (plural) vs `## Operand` (singular) matches the PDF exactly (`Operands` on `ADD`/`ADC`/`SBC`; `Operand` on `INC`/`DEC`).
+  - Temporary renders and layout text remain in `/tmp/z80-t49/` (no `rm -rf`).
+- **Change outline:**
+  - Added 11 cards under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/`:
+    `add-hl-ss.md`, `adc-hl-ss.md`, `sbc-hl-ss.md`, `add-ix-pp.md`, `add-iy-rr.md`, `inc-ss.md`, `inc-ix.md`, `inc-iy.md`, `dec-ss.md`, `dec-ix.md`, `dec-iy.md`.
+- **Index rows for `instructions/index.md` (16-Bit Arithmetic Group, PDF 201–217 / printed 187–203):**
+  ```markdown
+  | [ADD HL, ss](add-hl-ss.md) | `HL ← HL + ss` | 188–189 | 202–203 |
+  | [ADC HL, ss](adc-hl-ss.md) | `HL ← HL + ss + CY` | 190–191 | 204–205 |
+  | [SBC HL, ss](sbc-hl-ss.md) | `HL ← HL – ss – CY` | 192–193 | 206–207 |
+  | [ADD IX, pp](add-ix-pp.md) | `IX ← IX + pp` | 194–195 | 208–209 |
+  | [ADD IY, rr](add-iy-rr.md) | `IY ← IY + rr` | 196–197 | 210–211 |
+  | [INC ss](inc-ss.md) | `ss ← ss + 1` | 198 | 212 |
+  | [INC IX](inc-ix.md) | `IX ← IX + 1` | 199 | 213 |
+  | [INC IY](inc-iy.md) | `IY ← IY + 1` | 200 | 214 |
+  | [DEC ss](dec-ss.md) | `ss ← ss – 1` | 201 | 215 |
+  | [DEC IX](dec-ix.md) | `IX ← IX – 1` | 202 | 216 |
+  | [DEC IY](dec-iy.md) | `IY ← IY– 1` | 203 | 217 |
+  ```
+- **Progress rows for `settings.md`:**
+  ```markdown
+  | `instructions/add-hl-ss.md` | 202–203 | written |
+  | `instructions/adc-hl-ss.md` | 204–205 | written |
+  | `instructions/sbc-hl-ss.md` | 206–207 | written |
+  | `instructions/add-ix-pp.md` | 208–209 | written |
+  | `instructions/add-iy-rr.md` | 210–211 | written |
+  | `instructions/inc-ss.md` | 212 | written |
+  | `instructions/inc-ix.md` | 213 | written |
+  | `instructions/inc-iy.md` | 214 | written |
+  | `instructions/dec-ss.md` | 215 | written |
+  | `instructions/dec-ix.md` | 216 | written |
+  | `instructions/dec-iy.md` | 217 | written |
+  ```
+- **Page-coverage rows for `settings.md` (including PDF 201 divider):**
+  ```markdown
+  | 201 | group divider (16-Bit Arithmetic Group) | `instructions/index.md` | written |
+  | 202 | full | `instructions/add-hl-ss.md` | written |
+  | 203 | full | `instructions/add-hl-ss.md` | written |
+  | 204 | full | `instructions/adc-hl-ss.md` | written |
+  | 205 | full | `instructions/adc-hl-ss.md` | written |
+  | 206 | full | `instructions/sbc-hl-ss.md` | written |
+  | 207 | full | `instructions/sbc-hl-ss.md` | written |
+  | 208 | full | `instructions/add-ix-pp.md` | written |
+  | 209 | full | `instructions/add-ix-pp.md` | written |
+  | 210 | full | `instructions/add-iy-rr.md` | written |
+  | 211 | full | `instructions/add-iy-rr.md` | written |
+  | 212 | full | `instructions/inc-ss.md` | written |
+  | 213 | full | `instructions/inc-ix.md` | written |
+  | 214 | full | `instructions/inc-iy.md` | written |
+  | 215 | full | `instructions/dec-ss.md` | written |
+  | 216 | full | `instructions/dec-ix.md` | written |
+  | 217 | full | `instructions/dec-iy.md` | written |
+  ```
+- **`possibleTypos` summary (preserved verbatim in cards):**
+  - `add-ix-pp.md` (PDF 208–209): Register Pair table header printed as `ss` instead of `pp`; Example prints `333h` (missing digit; `3333h + 5555h = 8888h`, whereas `0333h + 5555h = 5888h`).
+  - `add-iy-rr.md` (PDF 210–211): Register Pair table header printed as `ss` instead of `rr`; Example prints `333h` and `555h` (missing digits; `3333h + 5555h = 8888h`, whereas `0333h + 0555h = 0888h`).
+  - `inc-ss.md` (PDF 212): Example reads `If the register pair contains 1000h` (omits `HL`).
+  - `inc-iy.md` (PDF 214): Example reads `If the index register contains 2977h` (omits `IY`).
+  - `dec-ss.md` (PDF 215): Example reads `an DEC HL instruction` (`an` instead of `a`).
+  - `dec-iy.md` (PDF 217): Operation reads `IY ← IY– 1` (missing space before en-dash).
 
 ## Verification brake
 
-*(To be filled by fresh `/verify-simon` subagent.)*
+- **Date:** 2026-12-29
+- **Subagent ID:** `c_324141b38b22bd0f` (fresh `/verify-simon`, Model: unknown)
+- **Diff audited:** `0e50d9b..6493f4f`
+- **Verdict:** **PASS** — 11/11 `check_instruction_cards.py` PASS (0 errors, 0 warnings), 11/11 `check_extract.py` PASS, all 17 PDF PNGs (201–217) visually audited including bit-box tables, register-pair encodings, timing tables, condition bits, and verbatim source typos.
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- None.
 
 ## Completion checklist (do not skip)
 
-- [ ] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] All acceptance criteria met and checked off individually
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
