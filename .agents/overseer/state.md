@@ -6,7 +6,7 @@
 
 ## Current Strategic Focus & Active Tracks
 
-- **Focus (2026-12-29)**: **100% of `content/public/pdf/z80_cpu_user_manual.pdf` (PDF 15–330 / printed 1–316)** is now converted to verbatim Markdown under `source-material/verbatim-extracts/z80_cpu_user_manual/`, independently verified (`PASS`), merged, and consolidated (front-half chapters + Tables 1–23 + Figures 1–41 + all **150 instruction cards** across all 11 Z80 instruction groups + 17 instruction diagrams). Ready to move to publishing & cross-linking into `content/` (Ticket 47), newcomer register-table explanations (Ticket 57), or TI-84+ assembly guides (Tickets 52–53).
+- **Focus (2026-12-29)**: **Z80 CPU User Manual is live!** Tickets 47 & 57 + 3 Rotate/Shift SVG upgrades merged `--no-ff` into `main` (`npm run build` green, `0` dead links) and GitHub Pages switched to **GitHub Actions**. Ready for next roadmap milestone (e.g., TI-84+ assembly guides Tickets 52–53, C/Z80 toolchain research, or community archive curation).
 - **Active tracks** *(run `list-issues --format md` for live ticket statuses — do not duplicate statuses here)*:
   - `agent-z80-toolchain` (`.agents/tracks/agent-z80-toolchain/map.md`): Milestone 1 (`COUNTER.8xp` assembled with `spasm`, transferred via Silent Link into live TI-84+ OS `2.55MP` in `ti84emu`, driven with hardware keys, verified across 4 checkpoints) complete, independently verified (`PASS`), and merged on `main` (Tickets 28–33 resolved).
   - `general`: Tickets 26 and 27 resolved (GitHub Pages workflow fixed; 886 `tios-system` dead links repaired; strict VitePress dead-link checks re-enabled).
@@ -39,18 +39,18 @@
 - `#23 [Task]` `[x]` Convert Z80 Manual Wave 3 (Tickets 54–56, PDF 275–330: final 30 cards + `reti-daisy-chain.svg`) — all 3 verified `PASS`, merged `--no-ff`, consolidated into `instructions/index.md` (150 total cards, 0 errors) and `settings.md`, completing 100% of PDF 15–330 `2026-12-29`.
 - `#24 [Task]` `[x]` Log deferred UX Ticket 57 (`57-z80-register-table-newcomer-explanations.md`) for newcomer-friendly Z80 register/opcode table explanations (`<!--@include: ...-->` `::: details` box and/or short link to explainer article) `2026-12-29`.
 - `#25 [Task]` `[x]` Run `/codebase-cleanup` — removed all 25 merged worktrees & local `agent/*` branches cleanly (`5fd65d0`) `2026-12-29`.
-- `#26 [Task]` `[x]` Implement & independently verify (`PASS`, Pass 2 `c_e1905fbf1ea263dc`) Tickets 47 & 57 + 3 Rotate/Shift PNG→SVG replacements on `agent/t47-t57-publish-z80-manual` (`a9d741e`) `2026-12-29`.
-- `#27 [Q]` `[x]` Diagnosed `https://codingfor84.github.io/` 404 (GitHub Pages Settings → Source still set to "Deploy from a branch" instead of "GitHub Actions", letting legacy branch deploy overwrite VitePress site) `2026-12-29`.
+- `#26 [Task]` `[x]` Implement, verify (`PASS`, Pass 2 `c_e1905fbf1ea263dc`), apply CEO polish (stripped all internal notes, dropped `Group` suffixes, listed statements, rebuilt instruction index), and merge Tickets 47 & 57 + 3 Rotate/Shift PNG→SVG replacements into `main` `2026-12-29`.
+- `#27 [Q]` `[x]` Diagnosed `https://codingfor84.github.io/` 404; CEO switched GitHub Pages Source to **GitHub Actions** `2026-12-29`.
+- `#28 [Task]` `[x]` Updated `vitepress-docs` and `perfect-docs-simon` in `SimonEast/.agents` (`3082126`) plus repo `./AGENTS.md`, `.agents/writing-style.md`, and `.agents/overseer/rules.md` to ban internal notes on published site pages `2026-12-29`.
 
 ## Pending CEO Decisions / Awaiting Review
 
-- **Tickets 47 & 57 + 3 PNG→SVG replacements** (`agent/t47-t57-publish-z80-manual` @ `a9d741e`): `Status: ready-for-review` (`Review: gate` via Ticket 47). Awaiting CEO `"Approved"` to merge `--no-ff` into `main` and publish live.
-- **GitHub Pages Source setting**: Needs 2 clicks from CEO in GitHub repo **Settings → Pages → Source → GitHub Actions** (and optional manual re-run of **Deploy VitePress site to Pages**).
+- *(none — Tickets 47 & 57 approved, merged to `main`, and deploying via GitHub Actions)*
 
 ## Deferred Cleanup Queue
 
-- *(empty — all 25 merged worktrees and local branches removed cleanly on `2026-12-29`)*
+- Worktree `/home/spark/work/codingfor84.github.io-t47-t57-025019` + local/remote branch `agent/t47-t57-publish-z80-manual` (merged cleanly into `main` on `2026-12-29`).
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: Tickets 47 & 57 + 3 Rotate/Shift PNG→SVG replacements (`op-rla`, `op-rrc-m`, `op-rr-m`) are built and independently verified `PASS` (Pass 2 `c_e1905fbf1ea263dc`) on `agent/t47-t57-publish-z80-manual` (`a9d741e`). Ready for CEO `"Approved"` to merge into `main`. Once merged (and once GitHub Pages Source is switched to **GitHub Actions**), the full Z80 manual will go live on `codingfor84.github.io`.
+- **2026-12-29**: Tickets 47 & 57 + 3 Rotate/Shift PNG→SVG upgrades merged `--no-ff` into `main` after CEO `"Approved"`, post-merge `npm run build` passed (`32.60s`, `0` dead links), and pushed to trigger live GitHub Pages deployment. Global skills `vitepress-docs` and `perfect-docs-simon` (`SimonEast/.agents@3082126`) updated with the no-internal-notes rule.
