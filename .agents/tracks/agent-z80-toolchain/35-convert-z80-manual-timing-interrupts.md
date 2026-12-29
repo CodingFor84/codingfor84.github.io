@@ -1,6 +1,6 @@
 # 35 - Convert Z80 CPU User Manual: Timing & Interrupt Response (PDF 21–34)
 
-Status: ready
+Status: claimed
 Type: feature
 Review: batch
 Blocked by: none
@@ -38,17 +38,29 @@ Track: agent-z80-toolchain
 3. Verify YAML frontmatter (`source: z80_cpu_user_manual.pdf`) and `[SIGNAL]{.overline}` syntax in both files.
 4. Inspect SVG viewBoxes and visual crops for `fig-4.svg`..`fig-17.svg` and confirm clean `git status --short`.
 
-## Changes made
+## Changes made 2026-12-29
 
-- *(to be filled during implementation)*
+- Model: unknown
+- **Why**: Completed verbatim Markdown conversion of the remaining two sections of Chapter 1 of `content/public/pdf/z80_cpu_user_manual.pdf` (PDF 21–34, printed 7–20) with cropped vector SVG diagrams (Figures 4–17), Table 1, and visually verified `[SIGNAL]{.overline}` active-low notation.
+- **Special things to note**:
+  - Split pages handled cleanly: PDF 21 (`from Timing` in `timing.md`) and PDF 31 (`until Interrupt Response` in `timing.md`; `from Interrupt Response` in `interrupt-response.md`).
+  - Table 1 (spanning PDF 32–33) is joined into a single Markdown table with `[Table 1: Interrupt Enable/Disable, Flip-Flops]` caption. Visual verification caught a row-merge gap in `dump_table_grid.py` on PDF 32 (`LD A,I` and `LD A,R` rows).
+  - All 14 vector diagrams (`fig-4.svg`–`fig-17.svg`) were cropped via `crop_figure.py --bbox` (diagram-only, white background, zero embedded bitmaps / Zilog header logo contamination), with Markdown captions (`Figure N. Title {.caption}`) placed directly underneath.
+  - Preserved source PDF typos/inconsistencies verbatim in both `possibleTypos` frontmatter and `settings.md` (notably `ANT` instead of overlined `INT` on PDF 30, `El` instead of `EI` on PDF 32, `RD or NMI` in Figure 11, `WR. IORQ,` in Figure 8, `recycled` on PDF 33, and `Figures 9 and 10 on page 13` where Figure 10 is on printed 14).
+- **Change outline**:
+  - Added `source-material/verbatim-extracts/z80_cpu_user_manual/timing.md` (PDF 21–31, Figures 4–15, 32 `[SIGNAL]{.overline}` spans).
+  - Added `source-material/verbatim-extracts/z80_cpu_user_manual/interrupt-response.md` (PDF 31–34, Figures 16–17, Table 1, 7 `[SIGNAL]{.overline}` spans).
+  - Added `source-material/verbatim-extracts/z80_cpu_user_manual/images/fig-4.svg` through `fig-17.svg`.
+  - Updated `source-material/verbatim-extracts/z80_cpu_user_manual/settings.md` (`Progress`, `Page coverage` including split page 31, and `Known oddities`).
 
 ## Verification brake
 
-- *(to be filled by fresh `/verify-simon` subagent)*
+- Pending fresh `/verify-simon` subagent spawned by parent Overseer (`invoke_subagent` unavailable in this subagent context; `Status: claimed` retained for `BASE_SHA..HEAD` diff verification).
 
 ## Code improvement opportunities
 
-- *(to be filled if applicable)*
+- `dump_table_grid.py` merged rows / omitted the separator between `LD A,I` and `LD A,R` on PDF 32 when horizontal rules are thin/missing; visual inspection against `pdftoppm` PNGs caught it. Consider adding a fallback warning when column header/row counts look inconsistent with XML `top` clusters.
+- `crop_figure.py --suggest` captures the caption line inside the suggested bbox; adding a `--no-caption` flag would streamline diagram-only SVG extraction for repos that emit Markdown captions underneath.
 
 ## Completion checklist (do not skip)
 

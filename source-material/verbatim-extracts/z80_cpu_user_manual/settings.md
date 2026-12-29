@@ -58,6 +58,20 @@ Strip these on body pages:
   - PDF 18, Instruction Register and CPU Control: `The control sections performs this function` (subject-verb mismatch).
   - PDF 19, Figure 3 vs. PDF 20 prose: Figure 3 labels pin 25 as `BUSRQ` (with overbar) and pin 6 as `CLK` (with overbar); prose heading on PDF 20 uses `BUSREQ` and prose heading on PDF 21 uses `CLK` without an overbar.
   - PDF 20, `BUSREQ` paragraph: The first prose occurrence (`BUSREQ forces...`) lacks an overbar, while the next two occurrences (`BUSREQ is normally...`, `Extended BUSREQ periods...`) have overbars.
+  - PDF 21, `Timing`: `WAIT` lacks overbars in prose (`the WAIT signal`, `the WAIT line`), while PDF 23–24 show `WAIT` overlined.
+  - PDF 23, `Memory Read Or Write`: `for almost any type of semiconductor memory type is met` (repeated `type` and subject-verb mismatch).
+  - PDF 23–31, Figures 5–12, 14–15: `CLK` is drawn with an overbar inside the diagrams; Figures 4 and 13 draw `CLK` without an overbar.
+  - PDF 24, Figure 6: Omits the `T1` label above the first clock cycle of the Memory Read Cycle.
+  - PDF 26, Figure 8: Prints `WR. IORQ,` with a period instead of a comma after `WR`.
+  - PDF 28, `HALT Exit`: `an NOP instruction` (indefinite article `an` before `NOP`).
+  - PDF 29, Figure 11: Bottom signal line is labeled `RD or NMI` with overbars (`RD` appears to be a typo for `INT`).
+  - PDF 30, `Power-Down Release Cycle`: `either NMI or ANT) or a RESET signal` (`ANT` without overbar instead of overlined `INT`).
+  - PDF 31, Figure 15: Labels the two wait states `TWA` while prose and Figure 9 use `TW`.
+  - PDF 31, `Interrupt Enable/Disable`: `that wont allow interrupt` (missing apostrophe in `won't`).
+  - PDF 32, `Interrupt Enable/Disable`: `a new El instruction` (lowercase `l` instead of `I` in `EI`).
+  - PDF 32–33, Table 1: `LD A,R instruction Execution` uses lowercase `instruction`; Comments column on PDF 33 reads `Maskable → Interrupt.` for `Accept NMI` and `IFF2 → Indicates completion of nonmaskable interrupt service routine.` for `RETN Instruction Execution`.
+  - PDF 33, `CPU Response`: `as if it had recycled a restart instruction` (likely meant `executed`), and `Figures 9 and 10 on page 13` (Figure 10 is actually on printed page 14 / PDF 28).
+  - PDF 34, `Mode 2`: `The upper eight bits of this pointer is formed` (subject-verb mismatch).
 
 ## Table of Contents
 
@@ -143,7 +157,8 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | --- | --- | --- |
 | `architectural-overview.md` | 15–18 | accepted |
 | `pin-functions.md` | 18–21 | accepted |
-| `timing.md` | 21–… | none |
+| `timing.md` | 21–31 | written |
+| `interrupt-response.md` | 31–34 | written |
 
 ## Page coverage
 
@@ -157,4 +172,18 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 | 19 | full | `pin-functions.md` | accepted |
 | 20 | full | `pin-functions.md` | accepted |
 | 21 | until Timing | `pin-functions.md` | accepted |
-| 21 | from Timing | `timing.md` | none |
+| 21 | from Timing | `timing.md` | written |
+| 22 | full | `timing.md` | written |
+| 23 | full | `timing.md` | written |
+| 24 | full | `timing.md` | written |
+| 25 | full | `timing.md` | written |
+| 26 | full | `timing.md` | written |
+| 27 | full | `timing.md` | written |
+| 28 | full | `timing.md` | written |
+| 29 | full | `timing.md` | written |
+| 30 | full | `timing.md` | written |
+| 31 | until Interrupt Response | `timing.md` | written |
+| 31 | from Interrupt Response | `interrupt-response.md` | written |
+| 32 | full | `interrupt-response.md` | written |
+| 33 | full | `interrupt-response.md` | written |
+| 34 | full | `interrupt-response.md` | written |
