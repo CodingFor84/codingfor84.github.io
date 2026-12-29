@@ -1,6 +1,6 @@
 # 36 - Convert Z80 CPU User Manual: Hardware/Software Implementation & Instruction Types/Addressing Modes (PDF 35–52)
 
-Status: ready
+Status: claimed
 Type: feature
 Review: batch
 Blocked by: none
@@ -38,9 +38,19 @@ Track: agent-z80-toolchain
 3. Verify YAML frontmatter (`source: z80_cpu_user_manual.pdf`) and `[SIGNAL]{.overline}` syntax in both files.
 4. Inspect SVG viewBoxes and visual crops for `fig-18.svg`..`fig-31.svg` and confirm clean `git status --short`.
 
-## Changes made
+## Changes made 2026-12-29
 
-- *(to be filled during implementation)*
+- Model: unknown
+- **Why**: Convert Z80 CPU User Manual Chapter 2 (PDF 35–45) and Chapter 3a (PDF 46–52) into verbatim Markdown with cropped vector SVGs and verified active-low signal overbars.
+- **Special things to note**:
+  - Kept all source PDF typos and OCR artifacts verbatim and logged them in `possibleTypos` frontmatter and `settings.md` (`Known oddities`).
+  - Cropped Figures 18–31 using visually verified diagram-only bounding boxes (excluding captions and Zilog logo JPEG object 1025) with white backgrounds and tight viewBoxes.
+  - Subagent spawning (`invoke_subagent`) is unavailable in this subagent environment; per Verification Handoff Rule, stopped after Step 7 keeping `Status: claimed` and committed locally without pushing for parent Overseer to spawn a fresh `/verify-simon` subagent.
+- **Change outline**:
+  - Added `source-material/verbatim-extracts/z80_cpu_user_manual/hardware-and-software-implementation.md` (PDF 35–45, Figures 18–24, Tables 2–3, `check_extract.py`: ratio 1.13 PASS)
+  - Added `source-material/verbatim-extracts/z80_cpu_user_manual/instruction-types-and-addressing-modes.md` (PDF 46–52, Figures 25–31, `check_extract.py`: ratio 0.99 PASS)
+  - Added `source-material/verbatim-extracts/z80_cpu_user_manual/images/fig-18.svg` through `fig-31.svg` (14 vector SVGs, zero embedded raster images)
+  - Updated `source-material/verbatim-extracts/z80_cpu_user_manual/settings.md` (`Known oddities`, `Progress`, and `Page coverage` for PDF 35–52)
 
 ## Verification brake
 
@@ -48,7 +58,7 @@ Track: agent-z80-toolchain
 
 ## Code improvement opportunities
 
-- *(to be filled if applicable)*
+- `crop_figure.py --suggest` spans from top-of-page to caption on multi-figure pages (e.g., Fig 22 on PDF 38 overlapped Fig 21); bounding each figure search below the previous caption/prose block would reduce manual `--bbox` tuning on future Z80 manual tickets.
 
 ## Completion checklist (do not skip)
 
