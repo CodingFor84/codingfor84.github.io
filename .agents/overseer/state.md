@@ -26,7 +26,7 @@
 - `#10 [Q/Plan]` `[x]` Aligned with CEO on site architecture (let `content/` evolve freely with clean menus + cross-links + gradual `/perfect-docs-simon`; keep verbatim extracts preserved in `source-material/verbatim-extracts/`) and repo separation (coding projects separate from reference site; tools possibly a sibling repo later) `2026-12-29`.
 - `#11 [Task]` `[x]` Convert `z80_cpu_user_manual.pdf` to Markdown pilot — Ticket 34 resolved & merged to `main` with CEO's 2 pilot adjustments (`Pin Description` moved into `pin-functions.md`; `[SIGNAL]{.overline}` spans) `2026-12-29`.
 - `#12 [Task]` `[x]` Record mandatory `vitepress-docs` skill rule in `./AGENTS.md` + `.agents/overseer/rules.md`, update global `vitepress-docs` (`1f1c293`) and `pdf-to-markdown-high-quality` (`41bbe81`), and wire `markdown-it-bracketed-spans` + `.overline` CSS in VitePress `2026-12-29`.
-- `#13 [Task]` `[/]` Convert Z80 CPU User Manual larger chunk (PDF 21–52, 32 pages, Figures 4–31, Tables 1–3) — Ticket 36 verified `PASS` & merged; Ticket 35 in independent verification `2026-12-29`.
+- `#13 [Task]` `[x]` Convert Z80 CPU User Manual larger chunk (PDF 21–52, 32 pages, Figures 4–31, Tables 1–3) — Tickets 35 & 36 both verified `PASS` & merged `2026-12-29`.
 - `#14 [Task]` `[x]` Add VitePress `features:` cards to `content/index.md` linking to key site sections (`npm run build` green) `2026-12-29`.
 - `#15 [Task]` `[/]` Convert Z80 CPU User Manual Op Codes & Notation (PDF 53–78, Tables 4–20, Figures 32–41) split cleanly into 4 table-focused tickets (Tickets 37–40) running in parallel `2026-12-29`.
 
@@ -43,6 +43,7 @@
 - `git worktree remove /home/spark/work/codingfor84.github.io-t33-235323 && git branch -d agent/t33-milestone-1` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t34-002142 && git branch -d agent/t34-z80-manual-pilot` *(merged into `main` on `2026-12-29`)*
 - `git worktree remove /home/spark/work/codingfor84.github.io-t36-004941 && git branch -d agent/t36-z80-hw-sw-addressing` *(merged into `main` on `2026-12-29`)*
+- `git worktree remove /home/spark/work/codingfor84.github.io-t35-004941 && git branch -d agent/t35-z80-timing-interrupts` *(merged into `main` on `2026-12-29`)*
 
 ## Rolling Handoff Note
 
