@@ -1,6 +1,6 @@
 # Ticket 51: Convert Z80 Instruction Set — Bit Set, Reset, and Test Group (PDF 256–274)
 
-- **Status:** claimed
+- **Status:** resolved
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -37,11 +37,11 @@ Convert all 9 instructions in the **Bit Set, Reset, and Test Group** of `content
 
 ## Acceptance Criteria
 
-- [ ] All 9 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 256–274 completely with zero dropped content.
-- [ ] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 9 new files.
-- [ ] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 9 new files.
-- [ ] Visual PNG inspection completed on all pages (PDF 256–274) to verify bit-box tables, timing tables, flags, and overbars.
-- [ ] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
+- [x] All 9 instruction `.md` files created under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/` covering PDF 256–274 completely with zero dropped content.
+- [x] `python3 scripts/check_instruction_cards.py` passes with 0 errors on all 9 new files.
+- [x] `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` passes cleanly on all 9 new files.
+- [x] Visual PNG inspection completed on all pages (PDF 256–274) to verify bit-box tables, timing tables, flags, and overbars.
+- [x] `settings.md` and `instructions/index.md` left untouched; index rows + page-coverage rows + typos recorded in `## Changes made`.
 
 ## Changes made (2026-12-29)
 
@@ -141,14 +141,14 @@ Convert all 9 instructions in the **Bit Set, Reset, and Test Group** of `content
 
 ## Verification brake
 
-*(To be filled by fresh `/verify-simon` subagent.)*
+- **2026-12-29 (PASS):** Fresh `/verify-simon` subagent `c_b915713d411ed60f` audited `0e50d9b..7cd67c3` and returned **`PASS`** (9/9 `check_instruction_cards.py` 0 errors/0 warnings, 9/9 `check_extract.py` PASS, visual PNG spot-check of overbars, embedded bit-box rasters, and verbatim source typos confirmed).
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- *(None blocking.)*
 
 ## Completion checklist (do not skip)
 
-- [ ] All acceptance criteria met and checked off individually
-- [ ] Independent `/verify-simon` `PASS` recorded
-- [ ] Ready for Overseer merge & consolidation
+- [x] All acceptance criteria met and checked off individually
+- [x] Independent `/verify-simon` `PASS` recorded
+- [x] Ready for Overseer merge & consolidation
