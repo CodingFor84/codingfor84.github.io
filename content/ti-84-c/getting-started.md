@@ -99,7 +99,13 @@ Using `printf()` pulls in nearly **1 KB** of formatting code on top of the defau
 
 ## 4. Run and Inspect Programs in `ti84emu`
 
-You can test `.8xp` builds from the command line using `ti84emu` (`--load-mode link` sends the file via TI-OS Silent Link, then `CATALOG` → `Asm(` runs it).
+You can test `.8xp` builds from the command line using [`ti84emu`](https://github.com/CodingFor84/ti84-tools) (`--load-mode link` sends the file via TI-OS Silent Link, then `CATALOG` → `Asm(` runs it).
+
+First, boot your TI-84+ ROM once and save a homescreen snapshot (`home.sav`) so every test run starts instantly:
+
+```bash
+ti84emu --rom ti84plus.rom --key ON --wait-idle 5000 --key CLEAR --wait-idle 5000 --save-state home.sav
+```
 
 Remember two `ti84emu` details:
 - **`2ND` is a sequential prefix key** (`2ND,0`), not a chord (`2ND+0`). `Asm(` is 6 `DOWN` presses from the top of `CATALOG`.
