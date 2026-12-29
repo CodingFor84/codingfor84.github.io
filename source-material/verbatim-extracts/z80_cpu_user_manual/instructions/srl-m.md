@@ -61,7 +61,7 @@ The operand *m* is any of *r*, *(HL)*, *(IX+d)*, or *(lY+d)*, as defined for the
 
 ## Description
 
-The contents of operand m are shifted right 1 bit position. The contents of bit 0 are copied to the Carry flag, and bit 7 is reset. Bit 0 is the least-significant bit. Instruction          M Cycles              T States           4 MHz E.T.
+The contents of operand m are shifted right 1 bit position. The contents of bit 0 are copied to the Carry flag, and bit 7 is reset. Bit 0 is the least-significant bit.
 
 | Instruction | M Cycles | T States | 4 MHz E.T. |
 | :-: | :-: | :-: | :-: |

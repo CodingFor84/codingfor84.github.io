@@ -125,6 +125,8 @@ Convert all 16 instructions in the **Rotate and Shift Group** of `content/public
 3. Confirm all 13 `op-*.svg` files parse as valid XML with `viewBox`, white background `<rect>`, and zero `<image>`/`data:image` elements, and confirm the 3 embedded-raster PNGs (`op-rla.png`, `op-rrc-m.png`, `op-rr-m.png`) render cleanly.
 4. Spot-check rendered PDF pages 218–255 in `/tmp/z80-t50/` against the cards.
 
+- **Follow-up fix (`/verify-simon` Pass 1 `c_400a40cee7da16f6`):** Stripped trailing raw `pdftotext -layout` timing-table leaks from `## Description` prose in `sra-m.md:74`, `srl-m.md:64`, `rld.md:29`, and `rrd.md:29`. Re-scanned all 16 cards (0 remaining multi-space or timing-header leaks in prose). Re-ran `check_instruction_cards.py` and `check_extract.py` on the 4 modified cards.
+
 ## Verification brake
 
 *(To be filled by fresh `/verify-simon` subagent.)*
