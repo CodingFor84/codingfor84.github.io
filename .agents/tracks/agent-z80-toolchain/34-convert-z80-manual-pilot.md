@@ -1,0 +1,63 @@
+# 34 - Convert Z80 CPU User Manual PDF to Markdown (Document Map + First 2 Pilot Sections)
+
+Status: ready
+Type: feature
+Review: gate
+Blocked by: none
+Track: agent-z80-toolchain
+
+## Executive Summary + Action Steps
+
+- **Goal**: Eliminate the need for AI agents to dig through the 332-page `content/public/pdf/z80_cpu_user_manual.pdf` (Zilog UM008011-0816, Aug 2016) by setting up the high-quality verbatim Markdown conversion pipeline and producing the **Document Map (`settings.md`) plus the first 2 pilot sections** for CEO review before converting the rest of the manual.
+- **Action Steps**:
+  1. Follow `../.agents/skills/pdf-to-markdown-high-quality/SKILL.md` and `.agents/instructions/pdf-conversion.md` verbatim.
+  2. **Step 2 (Document Map)**: Create `source-material/verbatim-extracts/z80_cpu_user_manual/settings.md` and `source-material/verbatim-extracts/z80_cpu_user_manual/images/` with all required fields:
+     - `pdf`: `content/public/pdf/z80_cpu_user_manual.pdf`
+     - `output`: `source-material/verbatim-extracts/z80_cpu_user_manual/`
+     - `images`: `source-material/verbatim-extracts/z80_cpu_user_manual/images/`
+     - `pages`: `332`, `tagged`: `yes`, `scope`: `PDF 15-330` (printed 1–316; skip cover/legal/revision/TOC/figures/tables lists PDF 1–14 and Customer Support PDF 331–332), `default-code-language`: `asm`.
+     - Verified `page-map` (`Printed N = PDF N - 14` across PDF 15–330), complete `toc` (condensed or full faithfully matching PDF 5–10), `headers-footers` (`Z80 CPU User Manual`, printed page number, `UM008011-0816`, section footer), `known-oddities` (active-low overbar signal notation, vector figures vs. Zilog header JPEG object 1025, tagged PDF structure), `progress`, and `page-coverage`.
+  3. **Pilot Section 1 (`architectural-overview.md`, PDF 15–18, printed 1–4)**:
+     - Extract using `pdfinfo -struct` / `pdfinfo -struct-text`, `pdftotext -layout`, `pdftohtml -xml -i`, `pdftoppm` renders (inspect renders visually!), and `crop_figure.py` for **Figure 1** (Z80 CPU Block Diagram, PDF 15) and **Figure 2** (CPU Register Configuration, PDF 16) as crisp cropped SVGs in `source-material/verbatim-extracts/z80_cpu_user_manual/images/`.
+     - Write `source-material/verbatim-extracts/z80_cpu_user_manual/architectural-overview.md` word-for-word with valid YAML frontmatter, matching headings, lists, bold/italic/monospace, active-low notation, and `possibleTypos` if any exist (never silently fix PDF typos).
+     - Run `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py source-material/verbatim-extracts/z80_cpu_user_manual/architectural-overview.md`.
+  4. **Pilot Section 2 (`pin-functions.md`, PDF 19–21 `until Timing`, printed 5–7)**:
+     - Extract PDF 19–21 using the full tagged extract set + `pdftoppm` renders.
+     - Crop **Figure 3** (Z80 CPU I/O Pin Configuration, PDF 19) to SVG via `crop_figure.py`.
+     - Write `source-material/verbatim-extracts/z80_cpu_user_manual/pin-functions.md` word-for-word, stopping cleanly before the `Timing` heading on PDF 21.
+     - Record the split page (`21 | until Timing | pin-functions.md | written` and `21 | from Timing | timing.md | none`) in `settings.md` `page-coverage` and add the `timing.md` (`none`) row in `progress`.
+     - Run `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py source-material/verbatim-extracts/z80_cpu_user_manual/pin-functions.md`.
+  5. Leave both pilot sections in `source-material/verbatim-extracts/z80_cpu_user_manual/` with status `written` (do NOT move to `content/` or mark `accepted` yet — wait for CEO review!).
+
+## Acceptance Criteria
+
+- [ ] `source-material/verbatim-extracts/z80_cpu_user_manual/settings.md` exists with every required field populated (`pdf`, `output`, `images`, `pages`, `tagged`, `scope`, `default-code-language`, `page-map`, `toc`, `headers-footers`, `known-oddities`, `progress`, `page-coverage`).
+- [ ] `source-material/verbatim-extracts/z80_cpu_user_manual/architectural-overview.md` (PDF 15–18) and `pin-functions.md` (PDF 19–21 `until Timing`) are complete verbatim extracts passing `check_extract.py` (taking split-page word count into account on PDF 21).
+- [ ] Cropped SVG figures (`fig-1.svg`, `fig-2.svg`, `fig-3.svg`) exist in `source-material/verbatim-extracts/z80_cpu_user_manual/images/`, have clean tight viewBoxes (not full letter pages) with white backgrounds, and are visually inspected.
+- [ ] `settings.md` `progress` and `page-coverage` accurately track PDF 15–21 including the split page on PDF 21 (`until Timing` / `from Timing`).
+- [ ] No temporary `pdftoppm` PNG renders or XML dumps are left untracked or committed to Git.
+
+## Steps to verify
+
+1. Run `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py source-material/verbatim-extracts/z80_cpu_user_manual/architectural-overview.md`.
+2. Run `python3 ../.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py source-material/verbatim-extracts/z80_cpu_user_manual/pin-functions.md`.
+3. Inspect `settings.md`, both Markdown files, and all 3 cropped SVG figures (`fig-1.svg`, `fig-2.svg`, `fig-3.svg`).
+4. Confirm `git status --short` has no stray temp files.
+
+## Changes made
+
+- *(to be filled during implementation)*
+
+## Verification brake
+
+- *(to be filled by fresh `/verify-simon` subagent)*
+
+## Code improvement opportunities
+
+- *(to be filled if applicable)*
+
+## Completion checklist (do not skip)
+
+- [ ] All Acceptance Criteria verified and checked off individually
+- [ ] Fresh `/verify-simon` subagent returned `PASS`
+- [ ] Ticket status updated and committed

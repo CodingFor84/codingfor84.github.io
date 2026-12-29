@@ -23,7 +23,8 @@
 - `#7 [Task]` `[x]` Adaptive retro — applied `/deep-reasoning` enforcement to `overseer`, updated `github-repos`, created `.agents/overseer/rules.md` `2026-12-29`.
 - `#8 [Task]` `[x]` Run Milestone 1 end-to-end (`COUNTER.8xp` on live TI-84+ OS `2.55MP` via Silent Link, Ticket 33) — verified `PASS` (`c_5e31753283199e27`), merged to `main` `2026-12-29`.
 - `#9 [Task]` `[x]` Link new Markdown explainer docs (`ram-vs-flash`, `ram-map-quick-ref`, `AGENT-INDEX`) into VitePress top nav, homepage, and `/AGENT-INDEX` sidebar `2026-12-29`.
-- `#10 [Q/Plan]` `[ ]` Align with CEO on site architecture (`/perfect-docs-simon` gradual rollout) and verbatim TI PDF extracts vs. living curated docs policy.
+- `#10 [Q/Plan]` `[x]` Aligned with CEO on site architecture (let `content/` evolve freely with clean menus + cross-links + gradual `/perfect-docs-simon`; keep verbatim extracts preserved in `source-material/verbatim-extracts/`) and repo separation (coding projects separate from reference site; tools possibly a sibling repo later) `2026-12-29`.
+- `#11 [Task]` `[/]` Convert `z80_cpu_user_manual.pdf` to Markdown — Ticket 34: Document Map (`settings.md`) + first 2 pilot sections (`architectural-overview.md`, `pin-functions.md`) for CEO review.
 
 ## Pending CEO Decisions / Awaiting Review
 

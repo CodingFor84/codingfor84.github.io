@@ -38,7 +38,9 @@ To enable safe, accurate Z80 / C / TI-BASIC development, the reference repo must
 ## Key Technical & Product Constraints
 
 - **Site Stack**: VitePress (`content/`), `markdown-it-multimd-table` (patched via `patch-package`), `vitepress-plugin-group-icons`, Node 22+.
-- **PDF Conversion Pipeline**: Use shared `../.agents/skills/pdf-to-markdown-high-quality/SKILL.md` + `.agents/instructions/pdf-conversion.md` + per-book `settings.md`; convert in the waiting room (`source-material/verbatim-extracts/<book>/`) before moving to `content/`.
+- **PDF Conversion Pipeline**: Use shared `../.agents/skills/pdf-to-markdown-high-quality/SKILL.md` + `.agents/instructions/pdf-conversion.md` + per-book `settings.md`; convert in the waiting room (`source-material/verbatim-extracts/<book>/`) before publishing to `content/`.
+- **Site Architecture & Verbatim Originals (CEO Confirmed 2026-12-29)**: Keep untouched verbatim PDF extracts preserved under `source-material/verbatim-extracts/` as the original reference, while letting `content/` evolve freely with clean navigation, rich cross-links between pages (for both agents and humans), and gradual alignment with `/perfect-docs-simon`.
+- **Repo Separation Boundary (CEO Clarified 2026-12-29)**: Keep actual TI-84 coding projects in their own separate repo(s) — NOT inside `codingfor84.github.io` (which is the public agent/human reference guide). Emulator/toolchain tools (`tools/ti84emu/`, `tools/z80-toolchain/`) may also split out into a sibling repo later once decided.
 - **Licensing Posture**: Non-commercial site; host official TI PDFs with credit; commit community archives only where license permits (stricter-license files stay local-only and logged in `flagged.md`).
 - **Git Push Policy (2026-12-29)**: `Review: auto` and `Review: batch` verified work merges and pushes to `main`; `Review: gate` work stays on `agent/<slug>` branches until explicit CEO `"Approved"`. Never force-push `main`.
 - **Issue Tracker**: Local Markdown tracks under `.agents/tracks/` (run `list-issues --format md` as the single source of truth).

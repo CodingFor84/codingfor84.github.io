@@ -12,8 +12,11 @@ These tools are specific to `codingfor84.github.io` and should be installed/veri
 | **`rabbitsign`** | `/usr/bin/rabbitsign` | `rabbitsign --version` | `sudo apt-get update -qq && sudo apt-get install -y -qq rabbitsign` |
 | **`ti84emu`** | `$HOME/.local/bin/ti84emu` | `ti84emu --version` | `sudo apt-get install -y -qq libpng-dev` then `env -u BASH_ENV make -C tools/ti84emu && make -C tools/ti84emu install`. See `tools/ti84emu/README.md`. |
 | **TI-84+ OS v2.55MP ROM** | `$HOME/.local/share/ti84emu/ti84plus.rom` | `ls -lh "$HOME/.local/share/ti84emu/ti84plus.rom"` | **NEVER commit to Git.** Supplied by CEO (`1,048,576` bytes, OS `2.55MP`, Boot Code `1.25`). Stored locally in `$HOME/.local/share/ti84emu/` (`chmod 600`). |
+| **Poppler CLI (`pdfinfo`, `pdftotext`, `pdftohtml`, `pdftoppm`, `pdftocairo`, `pdfimages`)** | `/usr/bin/pdfinfo` (and siblings) | `command -v pdfinfo pdftotext pdftohtml pdftoppm pdftocairo pdfimages` | `sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils` (used by `../.agents/skills/pdf-to-markdown-high-quality/`). |
+| **Python Pillow (`PIL`)** | System Python 3 | `python3 -c "import PIL"` | `pip install pillow` (used by `crop_figure.py --trim`). |
 
 ## Repo-Specific Conventions
 
 - **`ti83plus.inc` inclusion**: CEO approved committing `tools/z80-toolchain/inc/ti83plus.inc` with the original Texas Instruments copyright notice intact.
+- **Verbatim extracts vs. live site (2026-12-29)**: Keep untouched verbatim PDF extracts in `source-material/verbatim-extracts/` as original references; allow `content/` to evolve freely with clean menus, cross-links between pages, and gradual `/perfect-docs-simon` alignment.
 - **Chat file references**: Never use unretrieved `https://github.com/...` links or bare TLD-like filenames (`README.md`, `AGENTS.md`, `smoke-test.sh`, `ti83plus.inc`) in chat replies; always use repo-relative paths with a slash inside backticks (e.g., `` `./AGENTS.md` ``, `` `tools/z80-toolchain/smoke-test.sh` ``).
