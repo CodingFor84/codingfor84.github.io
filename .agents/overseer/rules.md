@@ -19,4 +19,5 @@ These tools are specific to `codingfor84.github.io` and should be installed/veri
 
 - **`ti83plus.inc` inclusion**: CEO approved committing `tools/z80-toolchain/inc/ti83plus.inc` with the original Texas Instruments copyright notice intact.
 - **Verbatim extracts vs. live site (2026-12-29)**: Keep untouched verbatim PDF extracts in `source-material/verbatim-extracts/` as original references; allow `content/` to evolve freely with clean menus, cross-links between pages, and gradual `/perfect-docs-simon` alignment.
+- **Mandatory VitePress & docs skills (2026-12-29)**: ALWAYS load and follow `../.agents/skills/vitepress-docs/SKILL.md` (alongside `../.agents/skills/perfect-docs-simon/SKILL.md` for curated pages) whenever creating or modifying docs, navigation, or theme config in `content/`.
 - **Chat file references**: Never use unretrieved `https://github.com/...` links or bare TLD-like filenames (`README.md`, `AGENTS.md`, `smoke-test.sh`, `ti83plus.inc`) in chat replies; always use repo-relative paths with a slash inside backticks (e.g., `` `./AGENTS.md` ``, `` `tools/z80-toolchain/smoke-test.sh` ``).

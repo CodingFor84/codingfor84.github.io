@@ -67,9 +67,10 @@ Read [issue-tracker.md](../.agents/issue-tracker.md) for the full issue tracker 
 
 Single-context: `.agents/GLOSSARY.md` + `.agents/adr/`. See `.agents/domain.md`.
 
-### Writing
+### Writing & VitePress Docs
 
-Human-facing writing (chat, issues, new site pages): [`.agents/writing-style.md`](.agents/writing-style.md). Shared skill: `write-plain-english`.
+- **VitePress docs (mandatory):** Whenever creating or modifying docs, navigation, or theme config under `content/`, ALWAYS read and follow `../.agents/skills/vitepress-docs/SKILL.md` (and `../.agents/skills/perfect-docs-simon/SKILL.md` for curated/evolving site pages).
+- **Human-facing writing (chat, issues, new site pages):** [`.agents/writing-style.md`](.agents/writing-style.md). Shared skill: `write-plain-english`.
 
 ### Coding style
 
