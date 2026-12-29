@@ -1,6 +1,6 @@
 # 34 - Convert Z80 CPU User Manual PDF to Markdown (Document Map + First 2 Pilot Sections)
 
-Status: claimed
+Status: ready-for-review
 Type: feature
 Review: gate
 Blocked by: none
@@ -31,11 +31,11 @@ Track: agent-z80-toolchain
 
 ## Acceptance Criteria
 
-- [ ] `source-material/verbatim-extracts/z80_cpu_user_manual/settings.md` exists with every required field populated (`pdf`, `output`, `images`, `pages`, `tagged`, `scope`, `default-code-language`, `page-map`, `toc`, `headers-footers`, `known-oddities`, `progress`, `page-coverage`).
-- [ ] `source-material/verbatim-extracts/z80_cpu_user_manual/architectural-overview.md` (PDF 15–18) and `pin-functions.md` (PDF 19–21 `until Timing`) are complete verbatim extracts passing `check_extract.py` (taking split-page word count into account on PDF 21).
-- [ ] Cropped SVG figures (`fig-1.svg`, `fig-2.svg`, `fig-3.svg`) exist in `source-material/verbatim-extracts/z80_cpu_user_manual/images/`, have clean tight viewBoxes (not full letter pages) with white backgrounds, and are visually inspected.
-- [ ] `settings.md` `progress` and `page-coverage` accurately track PDF 15–21 including the split page on PDF 21 (`until Timing` / `from Timing`).
-- [ ] No temporary `pdftoppm` PNG renders or XML dumps are left untracked or committed to Git.
+- [x] `source-material/verbatim-extracts/z80_cpu_user_manual/settings.md` exists with every required field populated (`pdf`, `output`, `images`, `pages`, `tagged`, `scope`, `default-code-language`, `page-map`, `toc`, `headers-footers`, `known-oddities`, `progress`, `page-coverage`).
+- [x] `source-material/verbatim-extracts/z80_cpu_user_manual/architectural-overview.md` (PDF 15–18) and `pin-functions.md` (PDF 19–21 `until Timing`) are complete verbatim extracts passing `check_extract.py` (taking split-page word count into account on PDF 21).
+- [x] Cropped SVG figures (`fig-1.svg`, `fig-2.svg`, `fig-3.svg`) exist in `source-material/verbatim-extracts/z80_cpu_user_manual/images/`, have clean tight viewBoxes (not full letter pages) with white backgrounds, and are visually inspected.
+- [x] `settings.md` `progress` and `page-coverage` accurately track PDF 15–21 including the split page on PDF 21 (`until Timing` / `from Timing`).
+- [x] No temporary `pdftoppm` PNG renders or XML dumps are left untracked or committed to Git.
 
 ## Steps to verify
 
@@ -61,7 +61,12 @@ Track: agent-z80-toolchain
 
 ## Verification brake
 
-- *(to be filled by fresh `/verify-simon` subagent)*
+- **2026-12-29 — PASS** (Fresh `/verify-simon` Subagent ID: `c_fa525cf123da6184`, Model: `unknown`, audited `7b2e481..302c968`):
+  - `check_extract.py`: `architectural-overview.md` `PASS` (`1200/1247` words, ratio `0.96`); `pin-functions.md` `PASS` (`812/1076` words, ratio `0.75` due to PDF 21 split page before `Timing`).
+  - YAML frontmatter (`yaml.safe_load`) valid on both files.
+  - SVG viewBoxes & white backgrounds verified (`fig-1.svg` `430×262`, `fig-2.svg` `321×197`, `fig-3.svg` `453×394` pt).
+  - Word-level `difflib` check vs. `pdftotext` confirmed zero missing sentences, zero dropped footnotes, and verbatim typo preservation.
+  - Clean `git status --short` (no stray PNG/XML temp files).
 
 ## Code improvement opportunities
 
@@ -70,6 +75,6 @@ Track: agent-z80-toolchain
 
 ## Completion checklist (do not skip)
 
-- [ ] All Acceptance Criteria verified and checked off individually
-- [ ] Fresh `/verify-simon` subagent returned `PASS`
-- [ ] Ticket status updated and committed
+- [x] All Acceptance Criteria verified and checked off individually
+- [x] Fresh `/verify-simon` subagent returned `PASS`
+- [x] Ticket status updated and committed
