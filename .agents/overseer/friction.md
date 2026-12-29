@@ -14,8 +14,8 @@
 ## Skills / Docs / `AGENTS.md`
 
 - **2026-12-29**: *(Resolved in Ticket 32)* Updated `AGENTS.md` sidebar-row pointer from `content/.vitepress/config.ts` to `content/.vitepress/sidebar.js`.
-- **2026-12-29**: CEO nudge — since Gemini Task mode subagents run on the lighter Helium model, enforce passing `../.agents/skills/deep-reasoning/SKILL.md` (and verifying the subagent followed it) on complex coding/planning/architecture delegations, or keep hard planning in the parent. Proposed for `overseer` skill via `/adaptive-skill`.
-- **2026-12-29**: `content/AGENT-INDEX.md` still lists `tools/z80-toolchain/` and `tools/ti84emu/` as `Planned` (written in parallel during Ticket 32 before Tickets 30–31 merged); flip both rows to `Available` on the next doc pass.
+- **2026-12-29**: *(Resolved in `SimonEast/.agents@599303d`)* Updated `overseer` skill to enforce and verify `deep-reasoning/SKILL.md` on complex delegations.
+- **2026-12-29**: *(Resolved in `2917aea`)* Flipped Pillar 10 (`tools/z80-toolchain/`, `tools/ti84emu/`, `ti83plus.inc`) in `content/AGENT-INDEX.md` to `Available`.
 - **2026-12-29**: VitePress dead-link error logs prefix relative targets with `./` (e.g. `./OP1toOP2`) even when source Markdown omits `./` (`[OP1toOP2](OP1toOP2)`).
 
 ## Codebase Refactors

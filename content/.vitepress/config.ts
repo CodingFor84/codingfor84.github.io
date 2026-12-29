@@ -54,6 +54,15 @@ export default {
     }},
 
     nav: [
+      {
+        text: 'Quick References',
+        activeMatch: '^(/ti-84-asm/(ram-vs-flash|ram-map-quick-ref)|/AGENT-INDEX)',
+        items: [
+          { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
+          { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
+          { text: 'Agent Reference Index', link: '/AGENT-INDEX' },
+        ],
+      },
       { text: 'Assembly Guide', link: '/ti-84-asm/dev-guide/introduction/', activeMatch: '/ti-84-asm/dev-guide/' },
       { text: 'TI OS Routines', link: '/tios-system/', activeMatch: '/tios-system/' },
       // { text: 'Guide', link: '/what-is-powerpack' },

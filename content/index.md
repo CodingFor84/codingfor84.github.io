@@ -9,6 +9,9 @@ hero:
   #   src: /rocket.png
   #   alt: TI Basic PowerPack
   actions:
+    - text: Quick References
+      theme: brand
+      link: /ti-84-asm/ram-vs-flash
     - text: Writing Assembly Programs
       theme: alt
       icon: vpi-arrow-down
