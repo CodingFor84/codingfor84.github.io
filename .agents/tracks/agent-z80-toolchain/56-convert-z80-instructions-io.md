@@ -1,6 +1,6 @@
 # Ticket 56: Convert Z80 Instruction Set — Input and Output Group (PDF 308–330)
 
-- **Status:** ready
+- **Status:** claimed
 - **Type:** task
 - **Priority:** high
 - **Review:** batch
@@ -46,9 +46,98 @@ Convert all 12 instructions in the **Input and Output Group** of `content/public
 - [ ] Visual PNG inspection completed on all pages (PDF 308–330) to verify bit-box tables, timing tables, flags, and active-low overbars.
 - [ ] `settings.md` and `instructions/index.md` left untouched; index rows + progress rows + page-coverage rows + typos recorded in `## Changes made`.
 
-## Changes made
+## Changes made 2026-12-29
 
-*(To be filled by implementer.)*
+- **Model:** unknown
+- **Why:** Convert all 12 instruction entries in the Z80 CPU User Manual Input and Output Group (PDF 308–330, printed 294–316) into verbatim Markdown reference cards.
+- **Special things to note:**
+  - All 12 instructions carry a side hex label in the PDF (`DB`, `D3`, or `ED`), so every card uses the 9-column bit-pattern table (`| 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex |`) with `markdown-it-multimd-table` colspans (`|||`, `||||||||`) and zero `^^` rowspans.
+  - Visual PNG inspection (`pdftoppm -png -r 150`) of all 23 pages (PDF 308–330) confirmed no active-low signal overbars appear on any of these pages, and confirmed several unusual strings (e.g., `4 MHz LT.`, `B ← 131, HL ← HL1`, `100014`/`5914`, `16 (4, 5, 3. 4)`) are printed verbatim in the Zilog source PDF rather than OCR glitches.
+  - `INIR`, `INDR`, `OTIR`, and `OTDR` use two-part timing tables (`If B ≠ 0:` and `If B = 0:`); `INIR`, `OTIR`, and `OTDR` include `::: info Note:` containers matching the PDF's arrow-prefixed note rule.
+  - `settings.md` and `instructions/index.md` were left untouched per ticket instructions.
+- **Change outline:** Added 12 instruction cards under `source-material/verbatim-extracts/z80_cpu_user_manual/instructions/`: `in-a-n-ind.md`, `in-r-c-ind.md`, `ini.md`, `inir.md`, `ind.md`, `indr.md`, `out-n-ind-a.md`, `out-c-ind-r.md`, `outi.md`, `otir.md`, `outd.md`, `otdr.md`.
+
+### Rows to merge into `instructions/index.md`
+
+| Instruction | File | PDF pages | Printed pages |
+| --- | --- | --- | --- |
+| `IN A, (n)` | [`in-a-n-ind.md`](in-a-n-ind.md) | 309 | 295 |
+| `IN r (C)` | [`in-r-c-ind.md`](in-r-c-ind.md) | 310–311 | 296–297 |
+| `INI` | [`ini.md`](ini.md) | 312–313 | 298–299 |
+| `INIR` | [`inir.md`](inir.md) | 314–315 | 300–301 |
+| `IND` | [`ind.md`](ind.md) | 316–317 | 302–303 |
+| `INDR` | [`indr.md`](indr.md) | 318–319 | 304–305 |
+| `OUT (n), A` | [`out-n-ind-a.md`](out-n-ind-a.md) | 320 | 306 |
+| `OUT (C), r` | [`out-c-ind-r.md`](out-c-ind-r.md) | 321–322 | 307–308 |
+| `OUTI` | [`outi.md`](outi.md) | 323–324 | 309–310 |
+| `OTIR` | [`otir.md`](otir.md) | 325–326 | 311–312 |
+| `OUTD` | [`outd.md`](outd.md) | 327–328 | 313–314 |
+| `OTDR` | [`otdr.md`](otdr.md) | 329–330 | 315–316 |
+
+### Progress rows to merge into `settings.md`
+
+| File | PDF pages | Status |
+| --- | --- | --- |
+| `instructions/in-a-n-ind.md` | 309 | written |
+| `instructions/in-r-c-ind.md` | 310–311 | written |
+| `instructions/ini.md` | 312–313 | written |
+| `instructions/inir.md` | 314–315 | written |
+| `instructions/ind.md` | 316–317 | written |
+| `instructions/indr.md` | 318–319 | written |
+| `instructions/out-n-ind-a.md` | 320 | written |
+| `instructions/out-c-ind-r.md` | 321–322 | written |
+| `instructions/outi.md` | 323–324 | written |
+| `instructions/otir.md` | 325–326 | written |
+| `instructions/outd.md` | 327–328 | written |
+| `instructions/otdr.md` | 329–330 | written |
+
+### Page-coverage rows to merge into `settings.md`
+
+| PDF page | Span | File | Status |
+| --- | --- | --- | --- |
+| 308 | group divider (Input and Output Group) | `instructions/index.md` | written |
+| 309 | full | `instructions/in-a-n-ind.md` | written |
+| 310 | full | `instructions/in-r-c-ind.md` | written |
+| 311 | full | `instructions/in-r-c-ind.md` | written |
+| 312 | full | `instructions/ini.md` | written |
+| 313 | full | `instructions/ini.md` | written |
+| 314 | full | `instructions/inir.md` | written |
+| 315 | full | `instructions/inir.md` | written |
+| 316 | full | `instructions/ind.md` | written |
+| 317 | full | `instructions/ind.md` | written |
+| 318 | full | `instructions/indr.md` | written |
+| 319 | full | `instructions/indr.md` | written |
+| 320 | full | `instructions/out-n-ind-a.md` | written |
+| 321 | full | `instructions/out-c-ind-r.md` | written |
+| 322 | full | `instructions/out-c-ind-r.md` | written |
+| 323 | full | `instructions/outi.md` | written |
+| 324 | full | `instructions/outi.md` | written |
+| 325 | full | `instructions/otir.md` | written |
+| 326 | full | `instructions/otir.md` | written |
+| 327 | full | `instructions/outd.md` | written |
+| 328 | full | `instructions/outd.md` | written |
+| 329 | full | `instructions/otdr.md` | written |
+| 330 | full | `instructions/otdr.md` | written |
+
+### `possibleTypos` summary (for `settings.md` Known oddities)
+
+- PDF 309 (`IN A, (n)`): `4 MHz LT.` (should be `4 MHz E.T.`).
+- PDF 310 (`IN r (C)`): Heading omits comma (`IN r (C)` vs Operands `r, (C)`).
+- PDF 312 (`INI`): `otherwise it is reset.` (missing comma after `otherwise`).
+- PDF 314 (`INIR`): `HL ← HL +1` (missing space), stray gap between `4` and `MHz E.T.` in `If B = 0` table, `I/O port of address 07h.` (extra `of`, period instead of colon).
+- PDF 318 (`INDR`): Garbled Operation `(HL) ← (C), B ← 131, HL ← HL1` (should be `B ← B – 1, HL ← HL – 1`), stray gap between `4` and `MHz E.T.` in `If B ≠ 0` table.
+- PDF 320 (`OUT (n), A`): Example prints `OUT (01h)` (missing `, A`).
+- PDF 324 (`OUTI`): Example prints `100014` (missing comma before `and`) and `5914` instead of `1000h` and `59h`.
+- PDF 326 (`OTIR`): `and memory locations contain the following data.` (period instead of colon).
+- PDF 327 (`OUTD`): T States prints `16 (4, 5, 3. 4)` (period instead of comma).
+- PDF 330 (`OTDR`): `and memory locations contain the following data.` (period instead of colon); `the HL register pair contain 0FFDh` (missing `s` on `contains`).
+
+## Steps to verify
+
+1. Run `python3 scripts/check_instruction_cards.py` on all 12 new `.md` files (expect `0 error(s), 0 warning(s)`).
+2. Run `python3 /home/spark/work/.agents/skills/pdf-to-markdown-high-quality/scripts/check_extract.py` on all 12 new `.md` files (expect `PASS` on all 12).
+3. Spot-check the rendered PDF PNGs in `/tmp/z80-t56/` against the verbatim cards — especially `in-a-n-ind.md` (`4 MHz LT.`), `indr.md` (`B ← 131, HL ← HL1`), `outi.md` (`100014`/`5914`), and `outd.md` (`3. 4`).
+4. Confirm `settings.md` and `instructions/index.md` are unmodified in `git diff`.
 
 ## Verification brake
 
@@ -56,7 +145,7 @@ Convert all 12 instructions in the **Input and Output Group** of `content/public
 
 ## Code improvement opportunities
 
-*(To be filled by verifier if any.)*
+- None blocking; note that `INDR` (PDF 318) prints `When B is set to 0 prior to instruction execution, 256 bytes of data are input.` as a plain paragraph rather than a `Note:` box like `INIR`/`OTIR`/`OTDR` — kept faithful to the PDF.
 
 ## Completion checklist (do not skip)
 
