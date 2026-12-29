@@ -1,6 +1,6 @@
 # 34 - Convert Z80 CPU User Manual PDF to Markdown (Document Map + First 2 Pilot Sections)
 
-Status: ready-for-review
+Status: resolved
 Type: feature
 Review: gate
 Blocked by: none
@@ -49,10 +49,10 @@ Track: agent-z80-toolchain
 - Model: unknown
 - **Why**: Establish the Z80 CPU User Manual (`UM008011-0816`) verbatim Markdown extraction pipeline with a verified document map and 2 pilot sections (PDF 15–21) for CEO review before converting the rest of the 332-page manual.
 - **Special things to note**:
-  - Active-low overbars are rendered using inline HTML `<span style="text-decoration: overline">SIGNAL</span>` (standalone in VitePress, grep-friendly for signal names, handles partial overbars like `B/<span style="text-decoration: overline">W</span>`, and mechanically reversible to `/SIGNAL` or `~SIGNAL` if preferred).
+  - **CEO review adjustments applied (2026-12-29):**
+    - Moved `## Pin Description` + lead-in sentence from the end of `architectural-overview.md` to the top of `pin-functions.md` (with `### Pin Functions` nested underneath) and updated `settings.md` split page 18 (`until Pin Description` / `from Pin Description`) and `accepted` statuses.
+    - Converted active-low signal overbars in `pin-functions.md` from inline HTML `<span style="text-decoration: overline">...</span>` to `[SIGNAL]{.overline}` bracketed spans (paired with `markdown-it-bracketed-spans` + `.overline` CSS in VitePress).
   - Source PDF typos and diagram inconsistencies are preserved verbatim and recorded in `possibleTypos` / `settings.md` `known-oddities` (e.g., `programing` and `sections performs` on PDF 18, duplicate `B'` in Figure 2, `BUSRQ` / overlined `CLK` in Figure 3 vs prose, missing overbar on first `BUSREQ` occurrence in PDF 20 prose).
-  - `Pin Description` (PDF 18 stub heading + 1 sentence) stays at the end of `architectural-overview.md` per Ticket 34 scope; flagged for Simon's preference.
-  - Both pilot sections remain in `source-material/verbatim-extracts/z80_cpu_user_manual/` with status `written` (not moved to `content/` or marked `accepted`).
 - **Change outline**:
   - `source-material/verbatim-extracts/z80_cpu_user_manual/settings.md` — full document map (`pdf`, `output`, `images`, `pages: 332`, `tagged: yes`, `scope: PDF 15–330`, `default-code-language: asm`, verified `page-map`, faithful `toc`, `headers-footers`, `known-oddities`, `progress`, `page-coverage` including split page 21).
   - `source-material/verbatim-extracts/z80_cpu_user_manual/architectural-overview.md` — verbatim extract of PDF 15–18 (printed 1–4); `check_extract.py` ratio `0.96 PASS`.

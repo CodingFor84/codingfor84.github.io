@@ -3,7 +3,7 @@ source: z80_cpu_user_manual.pdf
 pdfPages: "15-18"
 printedPages: "1-4"
 section: Architectural Overview
-pageCoverage: "15 full; 16 full; 17 full; 18 full"
+pageCoverage: "15 full; 16 full; 17 full; 18 until heading Pin Description"
 possibleTypos:
   - "Figure 1 (PDF 15): stray vertical 'I' / 'n' inside left control box"
   - "Figure 2 (PDF 16): Alternate Register Set row 2 shows 'B' | B'' instead of 'B' | C''"
@@ -70,6 +70,4 @@ The 8-bit arithmetic and logical instructions of the CPU are executed in the Ari
 
 As each instruction is fetched from memory, it is placed in the Instruction Register and decoded. The control sections performs this function and then generates and supplies the control signals necessary to read or write data from or to the registers, control the ALU, and provide required external control signals.
 
-## Pin Description
 
-The Z80 CPU I/O pins are shown in Figure 3. The function of each pin is described in the section that follows.

@@ -46,13 +46,11 @@ Strip these on body pages:
 
 - **Tagged PDF with FrameMaker warnings:** `pdfinfo -struct` and `pdfinfo -struct-text` emit harmless `Syntax Warning: Attribute SpaceAfter/SpaceBefore value is of wrong type (integer)` and `O object is invalid value (Link)` warnings, but still output usable reading order.
 - **Zilog header logo JPEG (object 1025):** Every body page contains one embedded raster image (`110 × 73` JPEG, object ID `1025`). This is the header logo and must NOT be extracted as a figure.
-- **Vector figures:** Diagrams (Figures 1, 2, 3, and likely most diagrams in the manual) are vector drawings absent from `pdfimages -list`. Crop with `crop_figure.py --bbox` (diagram-only, white background) and place the caption as Markdown directly underneath (`Figure N. Title {.caption}`). Note `crop_figure.py --suggest` does not match `Figure N.` (expects `Fig. N:` / `Figure N:`), so measure bounding boxes from XML coordinates + `pdftoppm` ink bounds.
-- **Active-low overbar signal notation (PILOT CONVENTION — FLAG FOR CEO REVIEW):** The PDF draws overbars directly over active-low signal names (e.g., MREQ, IORQ, RD, WR, M1, RFSH, HALT, WAIT, INT, NMI, RESET, BUSREQ, BUSACK), which `pdftotext` strips completely. You MUST inspect the rendered page PNGs (`pdftoppm`) to catch every overbar.
-  - **Pilot convention used:** Inline HTML `<span style="text-decoration: overline">SIGNAL</span>` (e.g., `<span style="text-decoration: overline">MREQ</span>`).
-  - **Rationale:** Renders as a true overline standalone in VitePress without custom CSS, handles partial overbars unambiguously (`B/<span style="text-decoration: overline">W</span>`), and keeps plain signal names (`MREQ`) intact for grep.
-  - **Reversible:** If Simon prefers compact ASCII notation (e.g., `/MREQ` or `~MREQ`) for raw Markdown readability/token efficiency, a single regex swap can convert `<span style="text-decoration: overline">X</span>` → `/X` (or `~X`).
+- **Vector figures:** Diagrams (Figures 1, 2, 3, and likely most diagrams in the manual) are vector drawings absent from `pdfimages -list`. Crop with `crop_figure.py --bbox` (diagram-only, white background) and place the caption as Markdown directly underneath (`Figure N. Title {.caption}`). `crop_figure.py --suggest` supports period-delimited `Figure N.` captions — always verify suggested boxes against `pdftoppm` page renders before shipping.
+- **Active-low overbar signal notation (ACCEPTED CONVENTION):** The PDF draws overbars directly over active-low signal names (e.g., MREQ, IORQ, RD, WR, M1, RFSH, HALT, WAIT, INT, NMI, RESET, BUSREQ, BUSACK), which `pdftotext` strips completely. You MUST inspect the rendered page PNGs (`pdftoppm`) to catch every overbar.
+  - **Accepted convention (CEO 2026-12-29):** Bracketed spans `[SIGNAL]{.overline}` (e.g., `[MREQ]{.overline}`, `B/[W]{.overline}`) rendered via `markdown-it-bracketed-spans` + `.overline { text-decoration: overline; }` in VitePress `content/.vitepress/theme/custom.scss`. Concise, readable in raw Markdown, grep-friendly for signal names, and handles partial overbars cleanly.
 - **FrameMaker footer label drift:** Even-page footers sometimes display the parent chapter name instead of the active subsection (e.g., PDF 20 footer says `Architectural Overview` during `Pin Functions`; PDF 22 footer says `Architectural Overview` during `Timing`).
-- **Pilot section boundary quirk (`Pin Description` on PDF 18):** PDF 18 (printed 4) ends with a short `Pin Description` heading and one lead-in sentence referencing Figure 3. Per Ticket 34 scope, it stays at the end of `architectural-overview.md` (`PDF 15–18`). Flag for Simon in case he prefers merging `Pin Description` into `pin-functions.md`.
+- **Section boundary (`Pin Description` on PDF 18, accepted 2026-12-29):** PDF 18 (printed 4) ends with the `Pin Description` major heading and lead-in sentence referencing Figure 3; this belongs at the top of `pin-functions.md` (with `### Pin Functions` nested beneath it), splitting PDF 18 cleanly (`until Pin Description` / `from Pin Description`). Always check the PDF TOC and major heading hierarchy before splitting sections.
 - **Source PDF typos / diagram inconsistencies noticed in pilot (preserved verbatim, not silently fixed):**
   - PDF 15, Figure 1: Left control box contains stray vertical `I` / `n` characters in the original PDF vector graphic.
   - PDF 16, Figure 2: Alternate Register Set lists `B'` in both columns of row 2 (`B C | B' B'`) where `C'` belongs.
@@ -143,19 +141,20 @@ Faithful TOC combined from PDF 5–10 (`Printed N = PDF N - 14` for body pages).
 
 | File | PDF pages | Status |
 | --- | --- | --- |
-| `architectural-overview.md` | 15–18 | written |
-| `pin-functions.md` | 19–21 | written |
+| `architectural-overview.md` | 15–18 | accepted |
+| `pin-functions.md` | 18–21 | accepted |
 | `timing.md` | 21–… | none |
 
 ## Page coverage
 
 | PDF page | Span | File | Status |
 | --- | --- | --- | --- |
-| 15 | full | `architectural-overview.md` | written |
-| 16 | full | `architectural-overview.md` | written |
-| 17 | full | `architectural-overview.md` | written |
-| 18 | full | `architectural-overview.md` | written |
-| 19 | full | `pin-functions.md` | written |
-| 20 | full | `pin-functions.md` | written |
-| 21 | until Timing | `pin-functions.md` | written |
+| 15 | full | `architectural-overview.md` | accepted |
+| 16 | full | `architectural-overview.md` | accepted |
+| 17 | full | `architectural-overview.md` | accepted |
+| 18 | until Pin Description | `architectural-overview.md` | accepted |
+| 18 | from Pin Description | `pin-functions.md` | accepted |
+| 19 | full | `pin-functions.md` | accepted |
+| 20 | full | `pin-functions.md` | accepted |
+| 21 | until Timing | `pin-functions.md` | accepted |
 | 21 | from Timing | `timing.md` | none |
