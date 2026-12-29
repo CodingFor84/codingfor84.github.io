@@ -1,6 +1,6 @@
 # 36 - Convert Z80 CPU User Manual: Hardware/Software Implementation & Instruction Types/Addressing Modes (PDF 35–52)
 
-Status: claimed
+Status: resolved
 Type: feature
 Review: batch
 Blocked by: none
@@ -25,11 +25,11 @@ Track: agent-z80-toolchain
 
 ## Acceptance Criteria
 
-- [ ] `source-material/verbatim-extracts/z80_cpu_user_manual/hardware-and-software-implementation.md` (PDF 35–45) is a complete verbatim extract with valid YAML frontmatter (`source: z80_cpu_user_manual.pdf`), `[SIGNAL]{.overline}` overbars verified against page renders, raw `asm` code listings, Tables 2–3 preserved, and passes `check_extract.py`.
-- [ ] `source-material/verbatim-extracts/z80_cpu_user_manual/instruction-types-and-addressing-modes.md` (PDF 46–52) is a complete verbatim extract with valid YAML frontmatter (`source: z80_cpu_user_manual.pdf`), `[SIGNAL]{.overline}` overbars verified against page renders, and passes `check_extract.py`.
-- [ ] Cropped SVG figures `fig-18.svg` through `fig-31.svg` exist in `source-material/verbatim-extracts/z80_cpu_user_manual/images/`, have tight diagram-only viewBoxes with white backgrounds, and are visually checked.
-- [ ] `source-material/verbatim-extracts/z80_cpu_user_manual/settings.md` accurately records `hardware-and-software-implementation.md` and `instruction-types-and-addressing-modes.md` (`written`) and PDF 35–52 in `Progress` and `Page coverage`.
-- [ ] No temporary `pdftoppm` PNG renders or XML dumps remain in the working tree.
+- [x] `source-material/verbatim-extracts/z80_cpu_user_manual/hardware-and-software-implementation.md` (PDF 35–45) is a complete verbatim extract with valid YAML frontmatter (`source: z80_cpu_user_manual.pdf`), `[SIGNAL]{.overline}` overbars verified against page renders, raw `asm` code listings, Tables 2–3 preserved, and passes `check_extract.py`.
+- [x] `source-material/verbatim-extracts/z80_cpu_user_manual/instruction-types-and-addressing-modes.md` (PDF 46–52) is a complete verbatim extract with valid YAML frontmatter (`source: z80_cpu_user_manual.pdf`), `[SIGNAL]{.overline}` overbars verified against page renders, and passes `check_extract.py`.
+- [x] Cropped SVG figures `fig-18.svg` through `fig-31.svg` exist in `source-material/verbatim-extracts/z80_cpu_user_manual/images/`, have tight diagram-only viewBoxes with white backgrounds, and are visually checked.
+- [x] `source-material/verbatim-extracts/z80_cpu_user_manual/settings.md` accurately records `hardware-and-software-implementation.md` and `instruction-types-and-addressing-modes.md` (`written`) and PDF 35–52 in `Progress` and `Page coverage`.
+- [x] No temporary `pdftoppm` PNG renders or XML dumps remain in the working tree.
 
 ## Steps to verify
 
@@ -54,7 +54,11 @@ Track: agent-z80-toolchain
 
 ## Verification brake
 
-- *(to be filled by fresh `/verify-simon` subagent)*
+- **2026-12-29 — PASS** (Fresh `/verify-simon` Subagent ID: `c_ffcdd3dacce06f4b`, Model: `unknown`, audited `5469008..57c546b`):
+  - `check_extract.py`: `hardware-and-software-implementation.md` `PASS` (`2797/2473` words, ratio `1.13`); `instruction-types-and-addressing-modes.md` `PASS` (`2164/2185` words, ratio `0.99`).
+  - Valid YAML frontmatter (`source: z80_cpu_user_manual.pdf`), `[SIGNAL]{.overline}` verified against PDF 37, raw `asm` listings, Tables 2–3 verified verbatim against PDF 44–45.
+  - All 14 SVGs (`fig-18.svg`..`fig-31.svg`) verified valid XML with tight diagram-only `viewBox`, white background `<rect>`, and zero embedded raster `<image>` logos.
+  - Clean `git status --short` (zero stray temp files).
 
 ## Code improvement opportunities
 
@@ -62,6 +66,6 @@ Track: agent-z80-toolchain
 
 ## Completion checklist (do not skip)
 
-- [ ] All Acceptance Criteria verified and checked off individually
-- [ ] Fresh `/verify-simon` subagent returned `PASS`
-- [ ] Ticket status updated and committed
+- [x] All Acceptance Criteria verified and checked off individually
+- [x] Fresh `/verify-simon` subagent returned `PASS`
+- [x] Ticket status updated and committed
