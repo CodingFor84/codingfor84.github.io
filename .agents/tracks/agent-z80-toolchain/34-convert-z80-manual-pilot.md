@@ -1,6 +1,6 @@
 # 34 - Convert Z80 CPU User Manual PDF to Markdown (Document Map + First 2 Pilot Sections)
 
-Status: ready
+Status: claimed
 Type: feature
 Review: gate
 Blocked by: none
@@ -44,9 +44,20 @@ Track: agent-z80-toolchain
 3. Inspect `settings.md`, both Markdown files, and all 3 cropped SVG figures (`fig-1.svg`, `fig-2.svg`, `fig-3.svg`).
 4. Confirm `git status --short` has no stray temp files.
 
-## Changes made
+## Changes made 2026-12-29
 
-- *(to be filled during implementation)*
+- Model: unknown
+- **Why**: Establish the Z80 CPU User Manual (`UM008011-0816`) verbatim Markdown extraction pipeline with a verified document map and 2 pilot sections (PDF 15–21) for CEO review before converting the rest of the 332-page manual.
+- **Special things to note**:
+  - Active-low overbars are rendered using inline HTML `<span style="text-decoration: overline">SIGNAL</span>` (standalone in VitePress, grep-friendly for signal names, handles partial overbars like `B/<span style="text-decoration: overline">W</span>`, and mechanically reversible to `/SIGNAL` or `~SIGNAL` if preferred).
+  - Source PDF typos and diagram inconsistencies are preserved verbatim and recorded in `possibleTypos` / `settings.md` `known-oddities` (e.g., `programing` and `sections performs` on PDF 18, duplicate `B'` in Figure 2, `BUSRQ` / overlined `CLK` in Figure 3 vs prose, missing overbar on first `BUSREQ` occurrence in PDF 20 prose).
+  - `Pin Description` (PDF 18 stub heading + 1 sentence) stays at the end of `architectural-overview.md` per Ticket 34 scope; flagged for Simon's preference.
+  - Both pilot sections remain in `source-material/verbatim-extracts/z80_cpu_user_manual/` with status `written` (not moved to `content/` or marked `accepted`).
+- **Change outline**:
+  - `source-material/verbatim-extracts/z80_cpu_user_manual/settings.md` — full document map (`pdf`, `output`, `images`, `pages: 332`, `tagged: yes`, `scope: PDF 15–330`, `default-code-language: asm`, verified `page-map`, faithful `toc`, `headers-footers`, `known-oddities`, `progress`, `page-coverage` including split page 21).
+  - `source-material/verbatim-extracts/z80_cpu_user_manual/architectural-overview.md` — verbatim extract of PDF 15–18 (printed 1–4); `check_extract.py` ratio `0.96 PASS`.
+  - `source-material/verbatim-extracts/z80_cpu_user_manual/pin-functions.md` — verbatim extract of PDF 19–21 `until Timing` (printed 5–7); `check_extract.py` ratio `0.75 PASS` (split page 21).
+  - `source-material/verbatim-extracts/z80_cpu_user_manual/images/fig-{1,2,3}.svg` — tight diagram-only vector SVG crops with white background (`430×262`, `321×197`, `453×394` pt).
 
 ## Verification brake
 
@@ -54,7 +65,8 @@ Track: agent-z80-toolchain
 
 ## Code improvement opportunities
 
-- *(to be filled if applicable)*
+- `crop_figure.py --suggest` only matches `Fig. N:` / `Figure N:` captions and misses Zilog's `Figure N.` format; supporting period-delimited figure captions would speed up converting the remaining 38 figures in this manual.
+- `check_extract.py` does not account for split-page `pageCoverage` spans when computing the PDF word count denominator; optionally passing or parsing `until`/`from` spans would avoid false-low ratio warnings on split pages.
 
 ## Completion checklist (do not skip)
 
