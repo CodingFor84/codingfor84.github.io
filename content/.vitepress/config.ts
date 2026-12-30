@@ -26,10 +26,36 @@ export default {
   ],
 
   markdown: {
-    typographer: true,	// enables curly quotes, ndashes, mdashes, (c) symbol
+    typographer: true,	// enables curly quotes, en/em-dashes, ellipses (without (c)/(r)/(tm) symbol auto-replace)
 
     // Markdown plugins:
-    config(md) { 
+    config(md) {
+      // Keep dashes, ellipses, and +- replacements, but stop (C)/(R)/(TM) turning into ©/®/™
+      // (which breaks Z80 register/flag notation like "Carry (C)", "IN r (C)", and "Refresh (R)").
+      const RARE_RE = /\+-|\.\.|\?\?\?\?|!!!!|,,|--/;
+      md.core.ruler.at('replacements', (state) => {
+        if (!state.md.options.typographer) return;
+        for (let blkIdx = state.tokens.length - 1; blkIdx >= 0; blkIdx--) {
+          const block = state.tokens[blkIdx];
+          if (block.type !== 'inline' || !block.children || !RARE_RE.test(block.content)) continue;
+          let insideAutolink = 0;
+          for (let i = block.children.length - 1; i >= 0; i--) {
+            const token = block.children[i];
+            if (token.type === 'text' && !insideAutolink && RARE_RE.test(token.content)) {
+              token.content = token.content
+                .replace(/\+-/g, '±')
+                .replace(/\.{2,}/g, '…').replace(/([?!])…/g, '$1..')
+                .replace(/([?!]){4,}/g, '$1$1$1').replace(/,{2,}/g, ',')
+                .replace(/(^|[^-])---(?=[^-]|$)/mg, '$1\u2014')
+                .replace(/(^|\s)--(?=\s|$)/mg, '$1\u2013')
+                .replace(/(^|[^-\s])--(?=[^-\s]|$)/mg, '$1\u2013');
+            }
+            if (token.type === 'link_open' && token.info === 'auto') insideAutolink--;
+            if (token.type === 'link_close' && token.info === 'auto') insideAutolink++;
+          }
+        }
+      });
+
       md.use(groupIconMdPlugin);
       md.use(multimd_table_plugin, {
         headerless: true,

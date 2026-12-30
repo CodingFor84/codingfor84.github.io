@@ -50,7 +50,8 @@
 - `#33 [Task]` `[x]` Audited PDF-converted docs for obsolete PC tools/workflows and added monochrome TI-84+ / TI-84+ SE hardware/OS difference notes across 16 doc pages (`97e2a66`) `2026-12-29`.
 - `#34 [Task]` `[x]` Added superseded notices across 16 full pages and 3 partial pages in `content/ti-84-asm/dev-guide/`, and modernized 6 minor-mention pages with current replacements while preserving TI-83+ notes (`870b718`) `2026-12-30`.
 - `#35 [Task]` `[x]` Created TI-83/TI-84 model comparison & TI-84 Plus CE (eZ80) orientation page (`content/models-and-ce.md`), wired into nav/sidebar/homepage, and linked from 6 key site pages (`1594089`) `2026-12-30`.
-- `#36 [Task]` `[x]` Added clear 1–2 line summaries of what each instruction does and when to use it for all 150 Z80 instructions in `content/ti-84-asm/z80-manual/instructions/index.md` `2026-12-30`.
+- `#36 [Task]` `[x]` Added clear 1–2 line summaries of what each instruction does and when to use it for all 150 Z80 instructions in `content/ti-84-asm/z80-manual/instructions/index.md` (plus command-family overviews under all 11 category headings) `2026-12-30`.
+- `#37 [Task]` `[x]` Updated `content/.vitepress/config.ts` `markdown.config` `replacements` rule to disable `(C)`/`(R)`/`(TM)` symbol auto-replacement while preserving curly quotes, en/em-dashes, ellipses, and `±` (`npm run build` green, 0 stray `©`/`®` in Z80 manual HTML) `2026-12-30`.
 
 ## Pending CEO Decisions / Awaiting Review
 
@@ -64,4 +65,4 @@
 
 ## Rolling Handoff Note
 
-- **2026-12-30**: Added plain, low-jargon 1–2 line summaries (what it does & when to use it) for all 150 Z80 instructions on `content/ti-84-asm/z80-manual/instructions/index.md` (`npm run build` green, 100% link parity).
+- **2026-12-30**: Updated `content/.vitepress/config.ts` to keep `typographer: true` (curly quotes, `--`/`---` dashes, `...`, `+-`) while disabling `(C)`/`(R)`/`(TM)` → `©`/`®`/`™` auto-replacements so Z80 register/flag notation renders literally (`npm run build` green).
