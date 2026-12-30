@@ -1,52 +1,37 @@
 /**
+ * Shared sidebar for top-level quick-reference pages (/models-and-ce, /AGENT-INDEX, /ti-84-asm/*).
+ * More specific prefixes (/ti-84-asm/dev-guide/, /ti-84-asm/z80-manual/) still take precedence.
+ */
+const quickReferencesSidebar = [
+  {
+    text: 'Quick References',
+    items: [
+      { text: 'Models & TI-84+ CE Guide', link: '/models-and-ce' },
+      { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
+      { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
+      { text: 'Writing ExecLib Flash Apps', link: '/ti-84-asm/writing-execlib-flash-apps' },
+      { text: 'Agent Reference Index', link: '/AGENT-INDEX' },
+    ],
+  },
+  {
+    text: 'Full References',
+    items: [
+      { text: 'C Programming (z88dk)', link: '/ti-84-c/' },
+      { text: 'Assembly Dev Guide', link: '/ti-84-asm/dev-guide/introduction/' },
+      { text: 'Z80 CPU User Manual', link: '/ti-84-asm/z80-manual/' },
+      { text: 'TI-OS System Routines', link: '/tios-system/' },
+    ],
+  },
+];
+
+/**
  * VitePress sidebar menu. Differs based on the current route.
  */
 export default {
 
-  // Models & TI-84+ CE guide
-  '/models-and-ce': [
-    {
-      text: 'Quick References',
-      items: [
-        { text: 'Models & TI-84+ CE Guide', link: '/models-and-ce' },
-        { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
-        { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
-        { text: 'Writing ExecLib Flash Apps', link: '/ti-84-asm/writing-execlib-flash-apps' },
-        { text: 'Agent Reference Index', link: '/AGENT-INDEX' },
-      ],
-    },
-    {
-      text: 'Full References',
-      items: [
-        { text: 'C Programming (z88dk)', link: '/ti-84-c/' },
-        { text: 'Assembly Dev Guide', link: '/ti-84-asm/dev-guide/introduction/' },
-        { text: 'Z80 CPU User Manual', link: '/ti-84-asm/z80-manual/' },
-        { text: 'TI-OS System Routines', link: '/tios-system/' },
-      ],
-    },
-  ],
-
-  // Agent index & TI-84 Assembly quick references (longest prefix /ti-84-asm/dev-guide/ still takes precedence)
-  '/AGENT-INDEX': [
-    {
-      text: 'Quick References',
-      items: [
-        { text: 'Models & TI-84+ CE Guide', link: '/models-and-ce' },
-        { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
-        { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
-        { text: 'Writing ExecLib Flash Apps', link: '/ti-84-asm/writing-execlib-flash-apps' },
-        { text: 'Agent Reference Index', link: '/AGENT-INDEX' },
-      ],
-    },
-    {
-      text: 'Full References',
-      items: [
-        { text: 'C Programming (z88dk)', link: '/ti-84-c/' },
-        { text: 'Assembly Dev Guide', link: '/ti-84-asm/dev-guide/introduction/' },
-        { text: 'TI-OS System Routines', link: '/tios-system/' },
-      ],
-    },
-  ],
+  // Shared Quick References sidebar
+  '/models-and-ce': quickReferencesSidebar,
+  '/AGENT-INDEX': quickReferencesSidebar,
 
   // TI-BASIC guides
   '/ti-basic/': [
@@ -352,25 +337,7 @@ export default {
     },
   ],
 
-  '/ti-84-asm/': [
-    {
-      text: 'Quick References',
-      items: [
-        { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
-        { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
-        { text: 'Writing ExecLib Flash Apps', link: '/ti-84-asm/writing-execlib-flash-apps' },
-        { text: 'Agent Reference Index', link: '/AGENT-INDEX' },
-      ],
-    },
-    {
-      text: 'Full References',
-      items: [
-        { text: 'C Programming (z88dk)', link: '/ti-84-c/' },
-        { text: 'Assembly Dev Guide', link: '/ti-84-asm/dev-guide/introduction/' },
-        { text: 'TI-OS System Routines', link: '/tios-system/' },
-      ],
-    },
-  ],
+  '/ti-84-asm/': quickReferencesSidebar,
 
   // TI-84 Assembly Dev Guide sidebar menu
   '/ti-84-asm/dev-guide/': [
