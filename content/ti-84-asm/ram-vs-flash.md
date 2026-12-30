@@ -13,7 +13,7 @@ On the monochrome TI-84+ (and TI-83+), machine-code programs run in one of two f
 | **Where code runs** | User RAM, copied to `userMem` (`$9D95`) | Flash ROM bank mapped at `$4000`–`$7FFF` |
 | **Logical origin (`.org`)** | `.org userMem - 2` (`$9D93`) before the `BB 6D` token, so code starts at **`$9D95`** | **`$4000`** (entry code typically at `$4080` after the header) |
 | **Header / prefix** | 2-byte TI-OS token `BB 6D` (`t2ByteTok`, `tAsmCmp`) inside a `**TI83F*` `.8xp` file | TI Flash App header (name, page count, key ID, signature) in a `.8xk` file |
-| **Code size limit** | **~8,811 bytes** execution limit via `Asm(prgm...)` (without a shell) | **16 KB per Flash page**; up to 10 pages (160 KB) in the SDK guide model |
+| **Code size limit** | **~8,811 bytes** execution limit via `Asm(prgm...)` (without a shell) | **16 KB per Flash page** (~480 KB / ~30 pages on TI-84+, ~1.5 MB / ~94–96 pages on TI-84+ SE, 10 pages / 160 KB on TI-83+) |
 | **Storage granularity** | Exact program byte size in User RAM | Always allocated in **whole 16 KB pages** (a 40-byte app still uses 16 KB) |
 | **Self-modifying code / write-back** | **Allowed.** RAM is read/write. Changes stay until OS overwrites or clears RAM (unless archived). | **Not allowed.** Flash ROM is read-only during execution. Put mutable data in RAM or an AppVar. |
 | **Cryptographic signing** | None needed | Required for real hardware / OS load (sign with **`spasm-ng`** built-in `0104` key, `z88dk-appmake +ti83papp`, or upstream `rabbitsign`) |
@@ -33,8 +33,8 @@ A RAM assembly program is a TI-83+/84+ program variable whose first two data byt
 
 A Flash App lives permanently in Flash ROM and maps one 16 KB page at a time into Z80 address space `$4000`–`$7FFF`. See the SDK guide pages for details:
 
-- [Flash ROM Structure](/ti-84-asm/dev-guide/flash-rom-structure) — 16 KB page layout on TI-83+ (512 KB, 32 pages) and Silver Edition (2 MB, 128 pages).
-- [Creating an Application — One-Page and Multi-Page](/ti-84-asm/dev-guide/application-development-process/hello-application) — why apps always take whole 16 KB pages and up to 10 pages (160 KB) shared with archived variables.
+- [Flash ROM Structure](/ti-84-asm/dev-guide/flash-rom-structure) — 16 KB page layout on TI-83+ (512 KB, 32 pages), TI-84+ (1 MB, 64 pages, ~480 KB user archive), and TI-83+ SE / TI-84+ SE (2 MB, 128 pages, ~1.5 MB user archive).
+- [Creating an Application — One-Page and Multi-Page](/ti-84-asm/dev-guide/application-development-process/hello-application) — why apps always take whole 16 KB pages shared with archived variables (up to ~30 pages on TI-84+, ~94–96 pages on TI-84+ SE, and 10 pages / 160 KB on TI-83+).
 - [Creating a Multiple Page Application](/ti-84-asm/dev-guide/application-development-process/creating-multiple-page-application) — the 3-byte branch table on the first app page.
 - [Signing and Downloading](/ti-84-asm/dev-guide/application-development-process/signing-and-downloading) — signing basics. On Linux, **`spasm-ng`** built with `libgmp-dev` and `libssl-dev` (default `make`, without `NO_APPSIGN=1`) signs `.8xk` files directly with the built-in `0104` freeware key; Debian/Ubuntu's `rabbitsign` `+dmca1` package strips the `0104` key files.
 - [Entering and Exiting an Application Properly](/ti-84-asm/dev-guide/entering-and-exiting) — exact exit sequence:

@@ -33,6 +33,10 @@ Under normal system operation, the APD counter is reset after each key press. If
 
 Similar to the run indicator, the APD counter is updated by the interrupt handler; therefore, interrupts must be enabled. When the APD counter is exhausted, the calculator turns off. The interrupt handler routine is not exited.
 
+::: info TI-84+ / TI-84+ SE note
+APD works the same way on the monochrome TI-84+ and TI-84+ SE. In addition to the standard interrupt timer that drives APD, those models also include three programmable crystal timers and a Real-Time Clock (RTC) for precise timing.
+:::
+
 The application is not notified that the calculator has been turned off. The contents of the screen are saved in the 768 bytes of RAM located at **`saveSScreen`**, which is a bit image representation of the screen.
 
 When the calculator is turned back on, the screen is restored and the interrupt handler is exited. Execution resumes at the location of the last interrupt before the calculator is powered down. Applications should not be affected by this event in any way.

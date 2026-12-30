@@ -80,7 +80,7 @@ possibleTypos:
 | **Machine language** | Any programming language that consists of 1’s and 0’s (called binary), which represents instructions. A typical machine instruction could be 110100, which means **add two numbers together**. |
 | **Mac Link** | MacIntosh resident link software that can communicate with the calculator. |
 | **Marked Dirty** | The graph is marked as needing to be updated. The next system routine that will affect the graph contents will cause the system to regraph all of the equations selected thereby making the graph clean. |
-| **Memory** | Memory is where data is stored. On the TI-83 Plus, the main memory is the built-in 32K of RAM. This memory is composed of one-byte sections, each with a unique address. |
+| **Memory** | Memory is where data is stored. On the TI-83 Plus, the main memory is the built-in 32K of RAM. This memory is composed of one-byte sections, each with a unique address. (Monochrome TI-84+ and TI-84+ SE models include 48 KB or 128 KB of physical RAM, with 32 KB mapped into `8000h`–`FFFFh` at once.) |
 | **Microprocessor** | See processor. |
 | **Operating System (OS)** | The software included with every new calculator. OS contains the features that are of interest to customers, as well as behind-the-scenes functionality that allows the calculator to operate and communicate. In our newer calculators, the OS is in Flash ROM, so the user can electronically upgrade it with OS. |
 | **Processor** | A large computer chip that does most of the work in a computer or calculator. The processor in the TI-83 Plus is the Zilog Z80 chip. |

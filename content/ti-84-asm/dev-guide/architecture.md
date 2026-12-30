@@ -28,3 +28,7 @@ The **Tools and Utilities** layer contains the elements that provide text, drawi
 The **Programming** layer contains the user interface — screen, keyboard, and the basic unit functionality. In addition, it provides the capability to load TI BASIC programs (keystroke), assembly programs that execute in RAM, and application programs that execute in Flash ROM.
 
 This chapter explains the Hardware layer, Drivers layer, and Tools and Utilities layer. Chapter 3 explains the Programming layer.
+
+::: info TI-84+ / TI-84+ SE note
+Monochrome TI-84+ and TI-84+ SE calculators keep this same four-layer Z80 architecture. At the Hardware and Drivers layers they add 6/15 MHz clock switching, extra RAM and Flash pages, a mini-USB OTG controller, programmable crystal timers, and a Real-Time Clock (RTC).
+:::

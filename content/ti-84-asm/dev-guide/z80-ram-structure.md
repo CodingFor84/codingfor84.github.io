@@ -20,6 +20,10 @@ possibleTypos:
 
 The TI-83 Plus has 32K bytes of RAM. The system code partitions the RAM into a number of areas, which it uses to maintain different types of information. Applications that need RAM must reuse some of the RAM not currently in use by the system code. They must request an allocation from the system code User RAM area. Fig. 2.4 shows how RAM is partitioned.
 
+::: info TI-84+ / TI-84+ SE note
+Monochrome TI-84+ and TI-84+ SE calculators include 128 KB of physical RAM (8 × 16 KB pages) on earlier hardware revisions or 48 KB (3 × 16 KB pages) on later revisions. TI-OS still maps 32 KB into logical addresses `8000h`–`FFFFh` at any time using this same layout, leaving ~24 KB of User RAM.
+:::
+
 ![Fig. 2.4: TI-83 Plus RAM Structure](images/fig-2-4-ti-83-plus-ram-structure.svg)
 
 Fig. 2.4 shows the addresses of Z80 logical address space. RAM is always mapped into the 32K space beginning at logical address from `8000h` to `FFFFh`. The areas (System RAM and Hardware Stack) at each end of RAM are fixed size. All other areas are dynamic. The positions of the areas in RAM with respect to each other never changes and never overlaps; however, their sizes grow and shrink and boundaries move as the calculator operates. The area labeled Free RAM is a leftover area. As the other areas grow, they push into the Free RAM area making it smaller. As the other areas shrink, the Free RAM area gets larger.

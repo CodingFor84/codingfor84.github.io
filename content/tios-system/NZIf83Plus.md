@@ -10,7 +10,7 @@ Inputs:              ||
     --- Others:      | None
 Outputs:             ||
     --- Registers:   | None
-    --- Flags:       | `NZ` = status if TI-83 Plus <br> `Z` = status if TI-83 Plus Silver Edition
+    --- Flags:       | `NZ` = status if TI-83 Plus <br> `Z` = status if TI-83 Plus Silver Edition, TI-84+, or TI-84+ SE
     --- Others:      | None
 Registers destroyed: | None
 

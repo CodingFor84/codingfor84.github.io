@@ -20,9 +20,9 @@ This `B_CALL` is not available on TI-83 Plus version 1.12 and earlier. The calli
 | --- | --- |
 | 00 | Boot code revision # (Major) |
 | 01 | Boot code revision # (Minor) |
-| 02 | Hardware revision # (00 is TI-83 Plus, `NZ` if not) |
+| 02 | Hardware revision # (`00` = TI-83 Plus; `NZ` on TI-83+ SE, TI-84+, and TI-84+ SE) |
 | 03 | Lsn = Current Speed |
-| 03 | Bit 4 reset if TI-83 Plus; set if TI-83 Plus Silver Edition |
+| 03 | Bit 4 reset if TI-83 Plus; set if 15 MHz model (TI-83+ SE, TI-84+, or TI-84+ SE) |
 | 04 | Device code default |
 | 05 | Reserved |
 | 06 | Reserved |

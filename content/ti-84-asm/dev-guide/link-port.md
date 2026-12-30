@@ -39,6 +39,10 @@ possibleTypos:
 
 Communications to and from the TI-83 Plus calculator is possible through the I/O port using the unit-to-unit cable (included with the unit) or the graphic link cable (available as an option).
 
+::: info TI-84+ / TI-84+ SE note
+Monochrome TI-84+ and TI-84+ SE calculators include a mini-USB OTG port in addition to the 2.5 mm I/O link port (`bport` / `D0`–`D1`) described here. The USB port uses separate hardware ports and OS routines, while the 2.5 mm I/O port remains compatible with TI-83 Plus link code.
+:::
+
 Applications can use the link port for transferring data on two different levels.
 
 - Using system routines that send/receive TI-83 Plus variables using the systems link protocol. There are three system routines that are used:

@@ -27,6 +27,11 @@ The TI-83 Plus Flash structure chart (Fig. 2.5) is correct up to page `14h`; at 
 
 ![Fig. 2.5b: TI-83 Plus Silver Edition Flash ROM structure](images/fig-2-5b-silver-edition-flash-rom.svg)
 
+::: info TI-84+ / TI-84+ SE note
+- **TI-84+:** 1 MB Flash ROM (64 × 16 KB pages), ~480 KB of user archive space, and OS/boot high pages at `38h`–`3Fh`.
+- **TI-84+ SE:** 2 MB Flash ROM (128 × 16 KB pages), ~1.5 MB of user archive space, and OS/boot high pages at `78h`–`7Fh` (matching Fig. 2.5b).
+:::
+
 The explanations of some Flash ROM areas below are for informational purposes only.
 
 ## Boot (Code) Area

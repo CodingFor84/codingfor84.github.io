@@ -99,6 +99,10 @@ The display driver is a device that controls the display. The driver contains RA
       ```
 
       This will ensure that the routine runs on both the TI-83 Plus and Silver Edition with minimal additional time delays.
+
+      ::: info TI-84+ / TI-84+ SE note
+      Both the monochrome TI-84+ and TI-84+ SE run at 15 MHz in fast mode (`port $20` / `B_CALL SetExSpeed`), just like the TI-83 Plus Silver Edition. Use `LCD_BUSY_QUICK` (`000Bh`) or `B_CALL LCD_BUSY` on all TI-84+ models so LCD writes meet the ~10 µs delay at 15 MHz.
+      :::
   - Communication is done with the drive through two IO ports:
 
     |-|-|

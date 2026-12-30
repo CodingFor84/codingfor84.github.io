@@ -37,6 +37,10 @@ Some system flags that an application might use are listed in Table 2.1, along w
 
 The values for these symbols are located in the include file, `TI83plus.inc`.
 
+::: info TI-84+ / TI-84+ SE note
+OS 2.21–2.55MP on monochrome TI-84+ and TI-84+ SE calculators adds extra flag bytes beyond Table 2.1, including `extraHookFlags` (`$3E`) and MathPrint mode flags.
+:::
+
 | Flag Name | IY Offset | Equate Description | Comments |
 | --- | --- | --- | --- |
 | **`trigDeg`** | `trigFlags` | 0 = radian angle mode<br>1 = degree angle mode |  |

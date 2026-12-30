@@ -39,3 +39,10 @@ There are two types of physical memory in the calculator — Z80 RAM and Flash R
   TI-83 Plus physical RAM consists of 32K bytes starting at address `8000h`.
 
   ![Fig. 2.2: TI-83 Plus RAM](images/fig-2-2-ti-83-plus-ram.svg)
+
+::: info TI-84+ / TI-84+ SE note
+- **CPU speed:** Switchable between 6 MHz and 15 MHz via hardware port `$20` or `B_CALL SetExSpeed`.
+- **Physical RAM:** 128 KB (8 × 16 KB pages) on earlier hardware revisions, or 48 KB (3 × 16 KB pages) on later revisions. Only 32 KB (2 pages) is mapped into `$8000`–`$FFFF` at once, leaving ~24 KB of User RAM.
+- **Flash ROM:** 1 MB (64 × 16 KB pages) on the TI-84+, and 2 MB (128 × 16 KB pages) on the TI-84+ SE.
+- **Extra hardware:** Mini-USB OTG port alongside the 2.5 mm I/O port, programmable crystal timers, and a Real-Time Clock (RTC).
+:::

@@ -20,6 +20,10 @@ All TI-83 Plus applications are developed in Z80 assembly language. Chapter 3 co
 
 Entry points for a set of TI-83 Plus system routines are provided in the TI-83 Plus System Routine Documentation (separate document). A list of entry point equated labels is provided in the file, `TI83plus.inc`. Later in this chapter, source code examples are included with detailed explanations of how to access system routines.
 
+::: info TI-84+ / TI-84+ SE note
+The TI-83 Plus stops at OS 1.19, while monochrome TI-84+ and TI-84+ SE models ship with OS 2.21–2.55MP. Those OS releases keep TI-83 Plus `B_CALL` compatibility while adding `OpenLib(` / `ExecLib`, MathPrint, and extra `B_CALL` routines for USB, the Real-Time Clock, MathPrint, and `SetExSpeed`.
+:::
+
 To access these system routines use the Z80 RST instruction. Two macro-instructions (macro) are provided for simplification. Each of these macros uses three bytes of code space.
 
 If your assembler does not support macro calls, substitute:
