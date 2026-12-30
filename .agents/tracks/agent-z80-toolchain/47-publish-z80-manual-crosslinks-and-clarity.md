@@ -12,7 +12,7 @@
 After all 332 pages of `z80_cpu_user_manual.pdf` are converted verbatim under `source-material/verbatim-extracts/z80_cpu_user_manual/`, publish a live, curated version under `content/` that:
 
 1. **Replaces `"See XYZ on page XX"` cross-references with live Markdown links** (removing stale printed page numbers, since the PDF itself hyperlinks many of them).
-2. **Improves hard-to-follow Zilog tables and descriptions** in a clarity sweep (following `../.agents/skills/vitepress-docs/SKILL.md` and `../.agents/skills/perfect-docs-simon/SKILL.md`) while keeping the untouched verbatim originals preserved under `source-material/verbatim-extracts/z80_cpu_user_manual/`.
+2. **Improves hard-to-follow Zilog tables and descriptions** in a clarity sweep (following `../.agents/skills/vitepress-docs/SKILL.md` and `../.agents/skills/docs/SKILL.md`) while keeping the untouched verbatim originals preserved under `source-material/verbatim-extracts/z80_cpu_user_manual/`.
 3. **Wires navigation & sidebar** in `content/.vitepress/sidebar.js` and verifies `npm run build` passes with zero dead links.
 
 ## Why Deferred Until Full Conversion Finishes

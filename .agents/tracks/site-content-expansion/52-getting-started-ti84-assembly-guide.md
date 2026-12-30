@@ -16,13 +16,13 @@ Write a clear, beginner-friendly **"Getting Started with TI-84+ Assembly"** guid
 2. **First program walkthrough**: Writing a minimal, working "Hello World" Z80 assembly program for TI-84+ RAM (`.8xp`), explaining the header, `.org $9D93`, `bcall(_ClrLCDFull)`, `bcall(_PutS)`, and returning cleanly to TI-OS.
 3. **Compile & run**: Exact assemble command, running the `.8xp` in an emulator, and sending it to a physical TI-84+ via TI Connect / TiLP.
 4. **Next steps**: Cross-link to the RAM vs. Flash guide, RAM map, Z80 instruction reference, and the TI-83 Plus Developer Guide.
-5. **Style & VitePress rules**: Follow `../.agents/skills/vitepress-docs/SKILL.md` and `../.agents/skills/perfect-docs-simon/SKILL.md`, and wire the new page into `content/.vitepress/sidebar.js` and top-level/homepage navigation as appropriate.
+5. **Style & VitePress rules**: Follow `../.agents/skills/vitepress-docs/SKILL.md` and `../.agents/skills/docs/SKILL.md`, and wire the new page into `content/.vitepress/sidebar.js` and top-level/homepage navigation as appropriate.
 
 ## Acceptance Criteria
 
 - [ ] Guide published under `content/ti-84-asm/` and wired into `content/.vitepress/sidebar.js`.
 - [ ] Every example command and `.asm` snippet is tested with `spasm-ng` (and verified on `ti84emu` where practical) so there are zero broken instructions.
-- [ ] Follows `vitepress-docs` and `perfect-docs-simon` guidelines (clear everyday language, runnable examples, clean cross-links).
+- [ ] Follows `vitepress-docs` and `docs` guidelines (clear everyday language, runnable examples, clean cross-links).
 - [ ] `npm run build` passes with zero broken links.
 
 ## Executive Summary + Action Steps

@@ -14,7 +14,7 @@ Make the Z80 instruction pages under `content/` approachable for newcomers who f
 
 1. **Shared VitePress `#include` inside a collapsible `::: details` box**: Write a small set of reusable snippet partials (e.g., `_partials/how-to-read-opcode-tables.md` or per-table-type partials for 8-bit registers `r`, 16-bit pairs `dd`/`qq`/`ss`, condition codes `cc`, and bit numbers `b`) included via VitePress's native `<!--@include: ...-->` syntax inside a collapsed `::: details How to read this table` container right beneath the table.
 2. **Dedicated explainer article + short inline link**: Write one thorough, newcomer-friendly guide (*"How to Read Z80 Opcode & Register Encoding Tables"* — covering bit positions `7..0`, prefix bytes `CB`/`DD`/`ED`/`FD`, register bit codes, two's-complement displacements `d`/`e`, and M-cycles vs. T-states) and link to it cleanly from each instruction card (or from the bottom of the shared `::: details` box).
-3. **VitePress & docs rules**: Keep `source-material/verbatim-extracts/z80_cpu_user_manual/` untouched; apply this only to the published living pages under `content/` (coordinating with Ticket 47's publish & clarity sweep), following `../.agents/skills/vitepress-docs/SKILL.md` and `../.agents/skills/perfect-docs-simon/SKILL.md`.
+3. **VitePress & docs rules**: Keep `source-material/verbatim-extracts/z80_cpu_user_manual/` untouched; apply this only to the published living pages under `content/` (coordinating with Ticket 47's publish & clarity sweep), following `../.agents/skills/vitepress-docs/SKILL.md` and `../.agents/skills/docs/SKILL.md`.
 
 ## Acceptance Criteria
 

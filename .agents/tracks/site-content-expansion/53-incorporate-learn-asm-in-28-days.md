@@ -24,7 +24,7 @@ Evaluate and incorporate **"Learn TI-83 Plus Assembly In 28 Days"** (originally 
    - Replace obsolete assemblers (`TASM`, `DevPac8X`, DOS batch scripts) with modern `spasm-ng` / `ti83plus.inc` commands and syntax.
    - Update emulator & transfer instructions (e.g., WabbitEmu / TilEm2 / TI Connect CE / TiLP instead of Virtual TI / old GraphLink).
    - Cross-link lessons directly to our Z80 instruction cards, RAM map, TI-OS system routines, and the Getting Started guide (Ticket 52).
-   - Align prose and formatting with `../.agents/skills/vitepress-docs/SKILL.md` and `../.agents/skills/perfect-docs-simon/SKILL.md`.
+   - Align prose and formatting with `../.agents/skills/vitepress-docs/SKILL.md` and `../.agents/skills/docs/SKILL.md`.
    - Flag any TI-84+ vs. TI-83+ differences cleanly.
 
 ## Acceptance Criteria

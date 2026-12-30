@@ -29,7 +29,7 @@ An AI agent can autonomously write, assemble, run, inspect (16×8 text screen, 9
 
 ## Not yet specified
 - Next core reference guides: hardware I/O ports quick reference, system hooks guide, and C compilation toolchain (`z88dk` / `sdcc`) targeting monochrome Z80
-- Site architecture & `/perfect-docs-simon` alignment (plus verbatim TI PDF extracts vs. evolving curated docs policy)
+- Site architecture & `/docs` alignment (plus verbatim TI PDF extracts vs. evolving curated docs policy)
 
 ## Out of scope
 - TI-84+ CE (eZ80) emulator or primary toolchain (note key compatibility differences only)
