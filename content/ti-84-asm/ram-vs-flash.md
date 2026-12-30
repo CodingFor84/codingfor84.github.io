@@ -4,7 +4,7 @@ title: RAM Assembly Programs vs. Flash Applications
 
 # RAM Assembly Programs vs. Flash Applications
 
-On the monochrome TI-84+ (and TI-83+), machine-code programs run in one of two formats: a **RAM assembly program** (`.8xp`) or a **Flash Application** (`.8xk`). Pick the right format up front because their start addresses, size limits, write rules, and exit calls are different.
+On the monochrome TI-84+ (and TI-83+), machine-code programs run in one of two formats: a **RAM assembly program** (`.8xp`) or a **Flash Application** (`.8xk`). Pick the right format up front because their start addresses, size limits, write rules, and exit calls are different. *(Targeting a colour TI-84 Plus CE? See the [Models & TI-84+ CE Guide](/models-and-ce) for how the eZ80 differs.)*
 
 ## Quick Comparison
 

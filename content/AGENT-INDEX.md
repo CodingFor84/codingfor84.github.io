@@ -6,7 +6,7 @@ title: Agent Reference Index (Monochrome TI-84+)
 
 Fast, grep-friendly map from the 10 monochrome TI-84+ (Z80) reference pillars to exact repo files. Use this page first to jump straight to verified docs before writing Z80 assembly, running `spasm`, or testing in `ti84emu`.
 
-> **Primary target:** Monochrome TI-84+ / TI-83+ (Z80 CPU, TI-OS v2.55MP). TI-84+ CE (eZ80) differences are noted briefly only where they prevent mistakes.
+> **Primary target:** Monochrome TI-84+ / TI-83+ (Z80 CPU, TI-OS v2.55MP). For colour TI-84+ CE (eZ80) orientation and tools, see the [Models & TI-84+ CE Guide](/models-and-ce).
 
 ## Quickstart: Build, Run & Test a TI-84+ Assembly Program
 

@@ -58,8 +58,9 @@ export default {
     nav: [
       {
         text: 'Quick References',
-        activeMatch: '^(/ti-84-asm/(ram-vs-flash|ram-map-quick-ref)|/AGENT-INDEX)',
+        activeMatch: '^(/ti-84-asm/(ram-vs-flash|ram-map-quick-ref)|/AGENT-INDEX|/models-and-ce)',
         items: [
+          { text: 'Models & TI-84+ CE Guide', link: '/models-and-ce' },
           { text: 'RAM vs. Flash Programs', link: '/ti-84-asm/ram-vs-flash' },
           { text: 'RAM Map Quick Reference', link: '/ti-84-asm/ram-map-quick-ref' },
           { text: 'Agent Reference Index', link: '/AGENT-INDEX' },

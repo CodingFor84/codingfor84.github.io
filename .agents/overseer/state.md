@@ -48,7 +48,8 @@
 - `#31 [Task]` `[x]` Publish 6 public VitePress C guides (`content/ti-84-c/`), 3 private research docs (`research/c-z80/`), and central agent index (`research/c-z80/AGENT-C-INDEX.md`) — Ticket 62 verified `PASS`, polished with `ti84emu` link + ASM library wrapping note, approved by CEO, and merged `--no-ff` into `main` `2026-12-29`.
 - `#32 [Task]` `[x]` Implement hardware exception + TI-OS `"RAM cleared"` crash detection in `CodingFor84/ti84-tools` (`9a874b1`) — independently verified `PASS` (14/14 CTest + live TI-OS `2.55MP`), merged to `main`, installed to `$HOME/.local/bin/ti84emu`, and pushed `2026-12-29`.
 - `#33 [Task]` `[x]` Audited PDF-converted docs for obsolete PC tools/workflows and added monochrome TI-84+ / TI-84+ SE hardware/OS difference notes across 16 doc pages (`97e2a66`) `2026-12-29`.
-- `#34 [Task]` `[x]` Added superseded notices across 16 full pages and 3 partial pages in `content/ti-84-asm/dev-guide/`, and modernized 6 minor-mention pages with current replacements while preserving TI-83+ notes `2026-12-30`.
+- `#34 [Task]` `[x]` Added superseded notices across 16 full pages and 3 partial pages in `content/ti-84-asm/dev-guide/`, and modernized 6 minor-mention pages with current replacements while preserving TI-83+ notes (`870b718`) `2026-12-30`.
+- `#35 [Task]` `[x]` Created TI-83/TI-84 model comparison & TI-84 Plus CE (eZ80) orientation page (`content/models-and-ce.md`), wired into nav/sidebar/homepage, and linked from 6 key site pages `2026-12-30`.
 
 ## Pending CEO Decisions / Awaiting Review
 
@@ -62,4 +63,4 @@
 
 ## Rolling Handoff Note
 
-- **2026-12-30**: Added superseded tool/workflow notices to 16 full pages + 3 partial pages and modernized 6 minor-mention pages across `content/ti-84-asm/` and `content/tios-system/` (`npm run build` green, 0 dead links).
+- **2026-12-30**: Published `content/models-and-ce.md` (TI-83/TI-84 model comparison, colour CE/CSE differences, verified CE tool links, and site compatibility guide) and wired links across nav, sidebar, homepage, C, Assembly, Z80 Manual, TI-OS Routines, and Agent Index (`npm run build` green, 0 dead links).

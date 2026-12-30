@@ -22,6 +22,8 @@ This guide contains information necessary to develop applications for the TI-83 
 
 ::: info TI-84+ / TI-84+ SE note
 Almost everything in this guide applies directly to the monochrome TI-84+ and TI-84+ Silver Edition, which share the same Z80 architecture and OS conventions. Key differences on the TI-84+ family: switchable 6/15 MHz CPU speed, 48 KB or 128 KB physical RAM (32 KB mapped at once, ~24 KB User RAM), larger Flash ROM (1 MB / 64 pages on TI-84+; 2 MB / 128 pages on TI-84+ SE), a mini-USB OTG port alongside the 2.5 mm link port, programmable crystal timers and a Real-Time Clock (RTC), and OS 2.21–2.55MP.
+
+Using a colour **TI-84 Plus CE** (eZ80 CPU)? See the [Models & TI-84+ CE Guide](/models-and-ce) for what differs and which tools to use.
 :::
 
 The TI-83 Plus Developer Guide is one of a set of documents supporting the TI-83 Plus calculator. The set includes:

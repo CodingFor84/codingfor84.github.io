@@ -63,6 +63,11 @@ features:
     details: Deep dive into the monochrome TI-83+/84+ memory map, Flash and RAM banking ports, LCD controller, and hardware interrupts.
     link: /ti-84-asm/dev-guide/architecture
     linkText: Explore architecture
+  - icon: 🎨
+    title: Models & TI-84+ CE Guide
+    details: Using a colour TI-84 Plus CE (eZ80) or unsure which model you have? Compare the TI-83/84 series, see what differs on the CE, and jump to CE tools.
+    link: /models-and-ce
+    linkText: Compare models
   - icon: 🤖
     title: Agent Reference Index
     details: Fast, grep-friendly map of every TI-84+ reference pillar, local Z80 assembler and emulator workflow, and doc location for AI agents and developers.

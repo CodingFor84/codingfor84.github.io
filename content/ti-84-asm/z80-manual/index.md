@@ -4,7 +4,7 @@ title: Z80 CPU User Manual
 
 # Z80 CPU User Manual
 
-Complete web reference for the Zilog Z80 processor — the CPU inside the monochrome TI-84+ and TI-83+ calculators. Browse the architecture chapters for how the chip works, or jump straight into the 150 instruction cards for exact opcodes, flags, and cycle timing.
+Complete web reference for the Zilog Z80 processor — the CPU inside the monochrome TI-84+ and TI-83+ calculators. Browse the architecture chapters for how the chip works, or jump straight into the 150 instruction cards for exact opcodes, flags, and cycle timing. *(Using a colour TI-84 Plus CE? Its eZ80 CPU builds on these Z80 instructions — see the [Models & TI-84+ CE Guide](/models-and-ce) for what carries over and where to get CE tools.)*
 
 > **Source:** Adapted from the Zilog *Z80 CPU User Manual* (`UM008011-0816`, August 2016) — [original PDF](/pdf/z80_cpu_user_manual.pdf).
 

@@ -1,6 +1,6 @@
 # TIOS System Routines
 
-The Texas TI Operating System (TIOS) on the TI-83 Plus and TI-84 Plus (monochrome) provides a large number of system routines that can be called by assembly programs. These routines perform a wide variety of functions, such as manipulating the display, handling input, managing memory, and performing mathematical operations.
+The Texas TI Operating System (TIOS) on the TI-83 Plus and TI-84 Plus (monochrome) provides a large number of system routines that can be called by assembly programs. These routines perform a wide variety of functions, such as manipulating the display, handling input, managing memory, and performing mathematical operations. *(These `B_CALL` entry points are for monochrome Z80 models; if you're programming a colour TI-84 Plus CE, see the [Models & TI-84+ CE Guide](/models-and-ce).)*
 
 The menu on the left lists all available routines, categorised by their functionality.
 

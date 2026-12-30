@@ -19,7 +19,7 @@ Pick the approach that fits your project's size budget and performance target.
 | **Pure Z80 assembly (`spasm`)** | **3 B** raw (`ret`) | Sub-500 B tools, interrupt-driven engines, tight frame-rate loops | Slowest to write, refactor, and debug |
 
 ::: tip Monochrome TI-84+ (Z80) only
-These guides cover the **monochrome TI-84+ / TI-83+ (Z80 CPU)**. The colour **TI-84+ CE** uses a 24-bit eZ80 CPU and a different toolchain (`CEdev` / `ez80-clang`). If you're targeting the CE, don't use `+ti83p` flags or monochrome RAM addresses.
+These guides cover the **monochrome TI-84+ / TI-83+ (Z80 CPU)**. The colour **TI-84+ CE** uses a 24-bit eZ80 CPU and a different toolchain (`CE C/C++ Toolchain` / `ez80-clang`). If you're targeting a colour CE model, see the [Models & TI-84+ CE Guide](/models-and-ce) instead of using `+ti83p` flags or monochrome RAM addresses.
 :::
 
 ## Guide Directory
