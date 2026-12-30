@@ -8,6 +8,10 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 
 ## 8-Bit Load
 
+Move a single byte between registers, constants, and RAM.
+
+- **`LD` (8-bit):** Copy a byte from one place to another—between two registers, from a fixed number, or to/from a memory address (`(HL)`, `(BC)`, `(DE)`, `(nn)`, `(IX+d)`, `(IY+d)`). Also covers special registers `I` (interrupt table) and `R` (refresh counter, often used as a quick random seed).
+
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
 | [`LD r, r'`](ld-r-r-prime) | r ← r′ | Copy a single byte from one 8-bit register to another. Use it to move values into `A` for math or save a byte in another register. |
@@ -34,6 +38,11 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 
 ## 16-Bit Load
 
+Move 16-bit numbers, memory addresses (pointers), and stack values.
+
+- **`LD` (16-bit):** Load a 16-bit constant or RAM value into a register pair (`BC`, `DE`, `HL`, `IX`, `IY`, `SP`), save a register pair to RAM, or set the stack pointer `SP`.
+- **`PUSH` / `POP`:** Save a 16-bit register pair onto the stack so you can reuse those registers safely, then restore them in reverse order with `POP`.
+
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
 | [`LD dd, nn`](ld-dd-nn) | dd ← nn | Load a fixed 16-bit number or label address into `BC`, `DE`, `HL`, or `SP`. Use it to point to strings, buffers, or set a 16-bit counter. |
@@ -59,6 +68,12 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 
 ## Exchange, Block Transfer, and Search
 
+Swap registers quickly, copy chunks of memory, or scan memory for a matching byte.
+
+- **`EX` / `EXX`:** Swap two registers (`DE` and `HL`), swap with the CPU's shadow register set (`AF'`, `BC'`, `DE'`, `HL'`), or swap a register with the top of the stack—fast ways to juggle values without extra `LD` instructions.
+- **`LDI` / `LDIR` / `LDD` / `LDDR`:** Copy bytes from `(HL)` to `(DE)` while counting `BC` down—either one byte at a time (`LDI`/`LDD`) or an entire block automatically (`LDIR` forward, `LDDR` backwards for overlapping copies).
+- **`CPI` / `CPIR` / `CPD` / `CPDR`:** Scan forward or backwards through memory starting at `HL` to find the first byte matching `A` (such as a `0` terminator in a string).
+
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
 | [`EX DE, HL`](ex-de-hl) | DE ↔ HL | Swap `DE` and `HL` in a single fast instruction. Use it whenever you need to do `HL`-only math on a value sitting in `DE`, or flip source and destination pointers. |
@@ -77,6 +92,14 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 | [`CPDR`](cpdr) | repeat {A − (HL), HL−−, BC−−} until match or BC = 0 | Scan backwards through `BC` bytes starting at `HL` until a byte matches `A` (or `BC` hits 0). Handy for finding the last occurrence of a byte in a buffer. |
 
 ## 8-Bit Arithmetic
+
+Do 8-bit maths, bitwise logic, comparisons, and +1/−1 counting (most results go into `A`).
+
+- **`ADD` / `ADC`:** Add a byte to `A`. Use `ADC` (add with carry) to chain multi-byte addition.
+- **`SUB` / `SBC`:** Subtract a byte from `A`. Use `SBC` (subtract with carry/borrow) to chain multi-byte subtraction.
+- **`AND` / `OR` / `XOR`:** Combine bits in `A` to mask off bits (`AND`), turn bits on (`OR`), or toggle bits and zero `A` (`XOR A`).
+- **`CP`:** Compare `A` with another byte without changing `A`, setting the flags for a conditional jump.
+- **`INC` / `DEC`:** Add or subtract 1 on any 8-bit register or memory byte (neither touches the carry flag `CY`).
 
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
@@ -100,6 +123,13 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 
 ## General-Purpose Arithmetic and CPU Control
 
+Adjust decimal maths, flip bits or flags, pause the CPU, and control hardware interrupts.
+
+- **`DAA` / `CPL` / `NEG`:** Fix up `A` after decimal (BCD) maths (`DAA`), invert all bits (`CPL`), or negate a signed byte (`NEG`).
+- **`CCF` / `SCF`:** Flip (`CCF`) or set (`SCF`) the carry flag directly—often used to return a yes/no status in `CY`.
+- **`NOP` / `HALT`:** Burn 4 cycles for tiny delays (`NOP`), or sleep until the next interrupt to save battery (`HALT`).
+- **`DI` / `EI` / `IM 0–2`:** Turn interrupts off (`DI`) or on (`EI`), and pick how the CPU responds to interrupts (TI-OS uses `IM 1`; custom game engines sometimes switch to `IM 2`).
+
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
 | [`DAA`](daa) | Decimal Adjust A | Fix up `A` after adding or subtracting Binary-Coded Decimal (BCD) digits so each 4-bit nibble stays `0`–`9`. Used for decimal scores or TI-OS floating-point math. |
@@ -117,6 +147,11 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 
 ## 16-Bit Arithmetic
 
+Add, subtract, and step 16-bit numbers and memory pointers.
+
+- **`ADD` / `ADC` / `SBC` (16-bit):** Add two 16-bit pairs into `HL`, `IX`, or `IY`, or subtract with borrow (`SBC HL, ss` is also the main way to compare two 16-bit values).
+- **`INC` / `DEC` (16-bit):** Step a 16-bit register pair up or down by 1. Remember that 16-bit `INC`/`DEC` do **not** update the zero flag (`Z`).
+
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
 | [`ADD HL, ss`](add-hl-ss) | HL ← HL + ss | Add `BC`, `DE`, `HL`, or `SP` to `HL`. Use it to advance pointers by a variable offset, or `ADD HL, HL` to double `HL` quickly. |
@@ -132,6 +167,13 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 | [`DEC IY`](dec-iy) | IY ← IY − 1 | Subtract 1 from `IY` without changing any flags. Rarely needed unless repurposing `IY`. |
 
 ## Rotate and Shift
+
+Slide or spin the 8 bits of a byte left or right—used for fast ×2 / ÷2 maths, multi-byte shifts, and bit-level graphics.
+
+- **`RLCA` / `RLA` / `RRCA` / `RRA`:** Fast 1-byte rotates that operate only on `A` (either wrapping bit 7↔0 directly or rotating through `CY`).
+- **`RLC` / `RL` / `RRC` / `RR`:** Same rotates on *any* 8-bit register or memory byte, also updating the `Z` and `S` flags.
+- **`SLA` / `SRA` / `SRL`:** Shift bits left (`SLA`, multiply by 2) or right (`SRL` for unsigned ÷2; `SRA` for signed ÷2, preserving the sign bit).
+- **`RLD` / `RRD`:** Rotate 4-bit decimal (BCD) digits left or right between `A` and `(HL)`.
 
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
@@ -154,6 +196,11 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 
 ## Bit Set, Reset, and Test
 
+Inspect or change a single bit (`0`–`7`) inside a register or memory byte without disturbing the other 7 bits.
+
+- **`BIT`:** Check whether a single bit is `0` or `1` (sets `Z` if `0`, `NZ` if `1`).
+- **`SET` / `RES`:** Force a single bit to `1` (`SET`) or `0` (`RES`)—the standard way to toggle TI-OS system flags via `(IY+offset)` or draw individual pixels.
+
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
 | [`BIT b, r`](bit-b-r) | Z ← [rb]{.overline} | Test whether bit `b` (`0`–`7`) of a register is `0` or `1` without changing the register. Sets `Z` if the bit is `0`, `NZ` if it is `1`. |
@@ -167,6 +214,12 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 | [`RES b, m`](res-b-m) | mb ← 0 | Force bit `b` (`0`–`7`) of a register or memory byte (`(HL)`, `(IX+d)`, `(IY+d)`) to `0` without changing other bits. Standard way to clear a TI-OS flag or turn off a pixel. |
 
 ## Jump
+
+Change where the CPU executes next—for `if`/`else` branches, loops, and jump tables.
+
+- **`JP`:** Jump anywhere in the 64 KB address space, unconditionally (`JP nn`), based on any flag (`JP cc, nn`), or to an address held in `HL`/`IX`/`IY`.
+- **`JR`:** Jump to a nearby label (−126 to +129 bytes). Smaller than `JP`, with conditional versions for `Z`, `NZ`, `C`, and `NC`.
+- **`DJNZ`:** Decrement `B` and jump to a nearby label while `B` is not 0—the go-to instruction for short counting loops.
 
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
@@ -184,6 +237,12 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 
 ## Call and Return
 
+Run reusable subroutines and return to the caller when finished.
+
+- **`CALL` / `RET`:** Jump to a subroutine while saving the return address on the stack (`CALL`), and jump back when done (`RET`). Both have conditional forms (`CALL cc`, `RET cc`).
+- **`RETI` / `RETN`:** Special returns for hardware interrupt handlers (on TI-84+, regular `EI` + `RET` is normally used instead).
+- **`RST`:** Compact 1-byte `CALL` to one of 8 fixed low-memory vectors (`$00`–`$38`); TI-OS uses `RST $28` for `B_CALL`.
+
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
 | [`CALL nn`](call-nn) | (SP − 1) ← PCH, (SP − 2) ← PCL, PC ← nn | Push the return address onto the stack and jump to subroutine `nn`. Use it to run reusable helper routines that end with `RET`. |
@@ -195,6 +254,12 @@ Complete reference for all 150 Z80 CPU instructions, grouped by what they do. Ea
 | [`RST p`](rst-p) | Push PC; PC ← p (`00h`–`38h`) | Fast 1-byte `CALL` to one of 8 fixed low-memory addresses (`$00`, `$08`, `$10`, `$18`, `$20`, `$28`, `$30`, `$38`). On TI-84+, `RST $28` is how `B_CALL` invokes TI-OS routines. |
 
 ## Input and Output
+
+Talk directly to calculator hardware ports (keypad, monochrome LCD, link port, CPU speed, and memory banking).
+
+- **`IN` / `OUT`:** Read a single byte from a hardware port into a register (`IN`) or send a byte out to a port (`OUT`).
+- **`INI` / `INIR` / `IND` / `INDR`:** Read one byte (`INI`/`IND`) or a whole stream of `B` bytes (`INIR`/`INDR`) from port `C` straight into RAM at `(HL)`.
+- **`OUTI` / `OTIR` / `OUTD` / `OTDR`:** Send one byte (`OUTI`/`OUTD`) or a whole stream of `B` bytes (`OTIR`/`OTDR`) from RAM at `(HL)` out to port `C`.
 
 | Instruction | Operation | What it does & when to use it |
 | --- | --- | --- |
