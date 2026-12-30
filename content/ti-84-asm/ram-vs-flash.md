@@ -16,7 +16,7 @@ On the monochrome TI-84+ (and TI-83+), machine-code programs run in one of two f
 | **Code size limit** | **~8,811 bytes** execution limit via `Asm(prgm...)` (without a shell) | **16 KB per Flash page**; up to 10 pages (160 KB) in the SDK guide model |
 | **Storage granularity** | Exact program byte size in User RAM | Always allocated in **whole 16 KB pages** (a 40-byte app still uses 16 KB) |
 | **Self-modifying code / write-back** | **Allowed.** RAM is read/write. Changes stay until OS overwrites or clears RAM (unless archived). | **Not allowed.** Flash ROM is read-only during execution. Put mutable data in RAM or an AppVar. |
-| **Cryptographic signing** | None needed | Required for real hardware / OS load (sign with **`rabbitsign`** on Linux) |
+| **Cryptographic signing** | None needed | Required for real hardware / OS load (sign with **`spasm-ng`** built-in `0104` key, `z88dk-appmake +ti83papp`, or upstream `rabbitsign`) |
 | **Multi-page calls** | Not applicable (flat RAM) | Needs a **branch table** right after the header on page 0 |
 | **How to exit** | **`ret`** (if the hardware stack `SP` matches entry) | **`B_JUMP JForceCmdNoChar`** (after resetting flags and `ReloadAppEntryVecs`) |
 | **Launch command** | `Asm(prgmNAME)` from the homescreen (or via a shell) | `APPS` menu |
@@ -36,7 +36,7 @@ A Flash App lives permanently in Flash ROM and maps one 16 KB page at a time int
 - [Flash ROM Structure](/ti-84-asm/dev-guide/flash-rom-structure) — 16 KB page layout on TI-83+ (512 KB, 32 pages) and Silver Edition (2 MB, 128 pages).
 - [Creating an Application — One-Page and Multi-Page](/ti-84-asm/dev-guide/application-development-process/hello-application) — why apps always take whole 16 KB pages and up to 10 pages (160 KB) shared with archived variables.
 - [Creating a Multiple Page Application](/ti-84-asm/dev-guide/application-development-process/creating-multiple-page-application) — the 3-byte branch table on the first app page.
-- [Signing and Downloading](/ti-84-asm/dev-guide/application-development-process/signing-and-downloading) — signing basics (on Linux, use `rabbitsign` instead of the legacy Windows tools).
+- [Signing and Downloading](/ti-84-asm/dev-guide/application-development-process/signing-and-downloading) — signing basics. On Linux, **`spasm-ng`** built with `libgmp-dev` and `libssl-dev` (default `make`, without `NO_APPSIGN=1`) signs `.8xk` files directly with the built-in `0104` freeware key; Debian/Ubuntu's `rabbitsign` `+dmca1` package strips the `0104` key files.
 - [Entering and Exiting an Application Properly](/ti-84-asm/dev-guide/entering-and-exiting) — exact exit sequence:
 
 ```asm
@@ -50,6 +50,8 @@ ExitCode:
 ::: warning Do not write to Flash code addresses
 Writes to `$4000`–`$7FFF` while running a Flash App do **not** update your variables. Keep runtime state in [safe RAM](/ti-84-asm/ram-map-quick-ref) for temporary scratch data, or in an AppVar / User RAM variable if it must survive after exit.
 :::
+
+- **Flash App pages & hardware execution protection (Port `$23`):** TI-OS installs Flash Apps downward from the top free app page (`$29` on a 1 MB TI-84+, `$69` on a 2 MB TI-84+ SE / TI-83+ SE, `$15` on a 512 KB TI-83+) and sets hardware Port `$23` (the Flash no-execute upper limit) below the lowest installed app page. Tools or emulators that inject a `.8xk` directly into Flash onto an already-booted state must lower Port `$23` below the app's lowest page, or executing the app will fault as a restricted-Flash access.
 
 ## TI-84+ CE (eZ80) Differences
 
