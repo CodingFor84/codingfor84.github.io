@@ -18,6 +18,10 @@ flags:
 
 # TI Software Simulator and Debugger
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger / Simulator. For monochrome TI-84+ testing and debugging, use `ti84emu`, WabbitEmu, or TilEm2 instead.
+:::
+
 ## Introduction
 
 The TI-83 Plus simulator provides the capability to simulate the TI-83 Plus calculator to allow debugging of applications. The following is a detailed description of the various menu options, screens, and operations.

@@ -21,6 +21,10 @@ possibleTypos:
 
 # Loading the Application into the Simulator
 
+::: warning Superseded TI-83 Plus SDK workflow
+This page comes from the original TI-83 Plus Developer Guide and describes loading `.hex` files into the retired Windows TI Flash Debugger. Load signed `.8xk` Flash Apps or `.8xp` RAM programs directly into `ti84emu`, WabbitEmu, or TilEm2 instead.
+:::
+
 1. Start the TI Flash Debugger.
 2. Select File, and then New, then TI-83 Plus.
 3. Select Debug, and then Go. The TI-83 Plus calculator will be displayed.

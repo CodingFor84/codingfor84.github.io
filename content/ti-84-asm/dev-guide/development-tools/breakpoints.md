@@ -23,6 +23,10 @@ possibleTypos:
 
 # Breakpoints
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger. For monochrome TI-84+ debugging and breakpoints, use WabbitEmu, TilEm2, or `ti84emu` instead.
+:::
+
 Setting breakpoints is available via the manual setup dialog box from the (Debug/Breakpoint drop down menu). To remove breakpoints, select the breakpoint and press the Remove button.
 
 ![Edit Breakpoints dialog](images/p152-edit-breakpoints.png)

@@ -30,7 +30,7 @@ Assembly language allows the user to write a program without concern for memory 
 
 A program written in assembly language is called a *source program*, which consists of symbolic commands called *statements*. Each statement is written on a single line and can consist of one to four entries: A label field, an operation field, an operand field, and a comment field. The source program is processed by the assembler to obtain a machine language program (object program) that can be executed directly by the Z80 CPU.
 
-Zilog provides several assemblers that differ in the features offered. Both absolute and relocatable assemblers are available with the Development and Micro-computer Systems. The absolute assembler is contained in base level software operating in a 16K memory space, while the relocating assembler is part of the RIO environment operating in a 32K memory space.
+Zilog originally provided separate 16K absolute and 32K RIO relocating assemblers for its Z80 Development Systems (both long since superseded; for TI-84+ Z80 assembly, use `spasm-ng`, or `z88dk` for C).
 
 ## Z80 Status Indicator Flags
 

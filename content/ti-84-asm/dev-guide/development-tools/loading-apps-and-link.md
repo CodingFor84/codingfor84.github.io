@@ -31,6 +31,10 @@ possibleTypos:
 
 # Loading Applications and RAM Files
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger and serial COM-port `TI-GRAPH LINK` cable setup. Use `ti84emu`, WabbitEmu, or TilEm2 to load `.8xp`/`.8xk` files during testing, and TI Connect CE over USB to transfer files to a real TI-84+.
+:::
+
 Selecting the Load/Application... menu item allows you to load an Application.
 
 ![Load Application dialog](images/p164-load-application.png)

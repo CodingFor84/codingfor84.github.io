@@ -187,7 +187,7 @@ Since you can put almost anything into an AppVar, the system does not know the f
 
 The system code does not modify or destroy this memory between one execution of an app and the next.
 
-Users cannot access the contents of an AppVar, but they can delete, archive, and send the contents over the link port to another TI-83 Plus, TI Connect™ or the TI-83 Plus GRAPH LINK™.
+Users cannot access the contents of an AppVar, but they can delete, archive, and send the contents to another calculator or a computer using TI Connect CE over USB (or the legacy TI Connect™ / TI-83 Plus GRAPH LINK™ software and 2.5 mm cable on older TI-83 Plus units).
 
 ### Guidelines for AppVar Usage
 

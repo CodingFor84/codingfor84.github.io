@@ -23,6 +23,10 @@ flags:
 
 # Signing the Application
 
+::: warning Superseded TI-83 Plus SDK workflow
+This page comes from the original TI-83 Plus Developer Guide and describes retired Windows utilities (`Wappsign`, `TI-GRAPH LINK`, and legacy TI Connect). Sign monochrome TI-84+ Flash Apps (`.8xk`) with `spasm-ng`'s built-in `0104` freeware key, `z88dk-appmake +ti83papp`, or `rabbitsign` (see [RAM Assembly Programs vs. Flash Applications](/ti-84-asm/ram-vs-flash)), and transfer them over USB with TI Connect CE.
+:::
+
 Texas Instruments has provided the `Wappsign` (Windows appsign) utility to allow you to easily sign your applications. Please refer to the `Wappsign` User’s Guide for more information.
 
 ## Downloading the Application

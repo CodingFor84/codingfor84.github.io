@@ -47,11 +47,12 @@
 - `#30 [Task]` `[x]` Empirical TI-84+ C programming investigation (`z88dk` `sccz80` vs `zsdcc` vs `spasm`, RAM/stack/heap safety, hybrid C+ASM, single & 2-page `.8xk` Flash apps — Tickets 58–61 resolved on `main` `26697af`) `2026-12-29`.
 - `#31 [Task]` `[x]` Publish 6 public VitePress C guides (`content/ti-84-c/`), 3 private research docs (`research/c-z80/`), and central agent index (`research/c-z80/AGENT-C-INDEX.md`) — Ticket 62 verified `PASS`, polished with `ti84emu` link + ASM library wrapping note, approved by CEO, and merged `--no-ff` into `main` `2026-12-29`.
 - `#32 [Task]` `[x]` Implement hardware exception + TI-OS `"RAM cleared"` crash detection in `CodingFor84/ti84-tools` (`9a874b1`) — independently verified `PASS` (14/14 CTest + live TI-OS `2.55MP`), merged to `main`, installed to `$HOME/.local/bin/ti84emu`, and pushed `2026-12-29`.
-- `#33 [Task]` `[x]` Audited PDF-converted docs for obsolete PC tools/workflows (shortlisted 12 entire `development-tools/` pages, 4 entire + 3 partial `application-development-process/` pages, and 6 minor mentions) and added monochrome TI-84+ / TI-84+ SE hardware/OS difference notes across 16 doc pages `2026-12-29`.
+- `#33 [Task]` `[x]` Audited PDF-converted docs for obsolete PC tools/workflows and added monochrome TI-84+ / TI-84+ SE hardware/OS difference notes across 16 doc pages (`97e2a66`) `2026-12-29`.
+- `#34 [Task]` `[x]` Added superseded notices across 16 full pages and 3 partial pages in `content/ti-84-asm/dev-guide/`, and modernized 6 minor-mention pages with current replacements while preserving TI-83+ notes `2026-12-30`.
 
 ## Pending CEO Decisions / Awaiting Review
 
-- **Obsolete PC tools & workflows banners**: Confirm whether to add top-of-page / top-of-section superseded notices (pointing to `spasm-ng`, `z88dk`, `rabbitsign`, `ti84emu`/WabbitEmu/TilEm2, and TI Connect CE) across the shortlisted PDF-converted pages.
+- *(none)*
 
 ## Deferred Cleanup Queue
 
@@ -61,4 +62,4 @@
 
 ## Rolling Handoff Note
 
-- **2026-12-29**: Added monochrome TI-84+ / TI-84+ SE difference notes across 16 PDF-derived and reference doc pages (`npm run build` green) and delivered the obsolete PC tools/workflows shortlist to CEO for confirmation before adding superseded notices.
+- **2026-12-30**: Added superseded tool/workflow notices to 16 full pages + 3 partial pages and modernized 6 minor-mention pages across `content/ti-84-asm/` and `content/tios-system/` (`npm run build` green, 0 dead links).

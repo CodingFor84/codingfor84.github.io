@@ -189,7 +189,7 @@ This method is used when the alpha and second functions on the keyboard are vali
 
 - Unlike polling for scan codes which returns only one value for each key on the keyboard, this routine could possibly return up to four different values for the same key. Depending what key modifiers, alpha and second, may have been activated.
 - See the Automatic Power Down (APD™) section.
-- This method will support silent link activity. Any link activity started by either another unit or a computer will be detected by the system. If the TI GRAPH LINK™ or TI Connect™ attempts transfer a variable to/from the TI-83 Plus, the application will be shut down. See the following example.
+- This method will support silent link activity. Any link activity started by either another unit or a computer will be detected by the system. If computer link software (TI Connect CE over USB on TI-84+ models, or legacy TI Connect™ / TI GRAPH LINK™ on older TI-83 Plus units) attempts to transfer a variable to or from the calculator, the application will be shut down. See the following example.
 - The pull down menu system is not controlled by this routine — the key value of the menu will be returned but the menu will not activate.
 
 **How it works:**

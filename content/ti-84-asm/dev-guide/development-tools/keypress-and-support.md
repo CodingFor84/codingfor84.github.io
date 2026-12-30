@@ -29,6 +29,10 @@ possibleTypos:
 
 # Key Press Recording and Playback
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger (along with retired TI developer links). For scripted key input and automated testing on monochrome TI-84+, use `ti84emu` (headless CLI) or WabbitEmu / TilEm2 instead.
+:::
+
 This option allows you to record a series of key presses and play them back at a specified rate.
 
 Select Tools, then Start Key Press Recording to start recording. All key presses will be saved into a file named `Keypress.txt`. Select Tools, then End Key Press Recording to stop recording. Selecting Tools, then Key Press Recording Setup... allows you to save the key presses into a different file.

@@ -79,4 +79,8 @@ will not work at all.
 
 When an on-page call, a call to a routine that exists on the same application page as the point of the call, is made, the normal call opcode should be used. `B_CALL` and `B_JUMP` should not be used in this case.
 
+::: warning Superseded utility and dead link
+TI's `AppHeader` utility and the `education.ti.com/developers` portal are retired. Modern toolchains (`spasm-ng` with app header macros or `z88dk-appmake +ti83papp`) generate multi-page `.8xk` headers and signatures automatically.
+:::
+
 Texas Instruments has provide the AppHeader utility to aid in the creation of multiple page applications. You can download the AppHeader utility and User’s Guide from http://education.ti.com/developers.

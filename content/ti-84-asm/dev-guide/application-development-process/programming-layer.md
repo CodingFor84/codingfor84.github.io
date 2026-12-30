@@ -19,6 +19,10 @@ flags:
 
 # Application Development Process
 
+::: warning Superseded PC tools in this section
+The calculator programming concepts below (TI-BASIC, RAM assembly, and Flash Apps) still apply to the monochrome TI-84+, but the PC software mentioned on this page (Windows 95, Notepad, `TI-GRAPH LINK`, Zilog Developer Studio, and the TI Simulator/Debugger) is retired. Use any modern code editor with `spasm-ng` or `z88dk` (see [C Programming for TI-84+](/ti-84-c/)), test in `ti84emu`, WabbitEmu, or TilEm2, and transfer programs over USB with TI Connect CE.
+:::
+
 The following chart provides an overview of the steps necessary to create a TI-83 Plus application. A simple application is used to walk you through the detailed steps. Use the chart as a general guide. This process assumes that you are running Windows 95 operating system and that you have access to a text editor such as Notepad.
 
 ![Fig. 3.1: Application Development Flow](images/fig-3-1-application-development-flow.svg)
@@ -46,6 +50,10 @@ Applications, or apps, are assembly language programs. These programs are differ
 Assembly programs written to be ASM programs must be modified in order to function correctly as Applications. The major difference is that ASM programs run from RAM, but Applications run from Flash ROM. Therefore, applications cannot be self-modifying, whereas ASMs can. Applications also need additional identification code at the start of the program. They need additional code to handle errors and exceptional events. And, they must be digitally signed if they are to be distributed.
 
 ## Development System
+
+::: warning Superseded PC environment
+The Windows 95, Zilog Developer Studio, and TI Simulator/Debugger setup in this section is retired. Replace it with `spasm-ng` (or `z88dk`), an emulator (`ti84emu`, WabbitEmu, or TilEm2), and TI Connect CE over USB.
+:::
 
 The simulator is for general development use and the steps for setting it up, getting started, and creating a sample application are presented in the following sections.
 

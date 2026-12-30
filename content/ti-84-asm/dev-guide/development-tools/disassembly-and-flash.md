@@ -29,6 +29,10 @@ possibleTypos:
 
 # Disassembly View Window
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger. For monochrome TI-84+ disassembly and Flash inspection, use WabbitEmu, TilEm2, or `ti84emu` instead.
+:::
+
 Contains the address, byte code, and instructions of the disassembled code. Breakpoints can be set and cleared from this screen by use of the right mouse click. This window is automatically invoked when the Debugger STOP key is pressed.
 
 ![Disassembly view](images/p155-disassembly.png)

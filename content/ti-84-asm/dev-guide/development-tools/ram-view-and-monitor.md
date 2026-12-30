@@ -29,6 +29,10 @@ possibleTypos:
 
 # RAM View Window
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger. For monochrome TI-84+ RAM inspection and debugging, use WabbitEmu, TilEm2, or `ti84emu` instead.
+:::
+
 Displays the entire contents of RAM. This is the Edit/View screen. The ASCII representation of data is in a column on the right. The Start Address edit box is used to view addresses by entering the desired page/address and pressing enter. Right clicking in the window allows you to toggle between physical addressing and logical addressing modes.
 
 ![Ram view](images/p157-ram-view.png)

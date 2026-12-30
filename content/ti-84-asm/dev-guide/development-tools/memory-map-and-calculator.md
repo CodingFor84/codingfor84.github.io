@@ -27,6 +27,10 @@ possibleTypos:
 
 # Memory Map Window
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger. For monochrome TI-84+ memory mapping inspection and emulation, use WabbitEmu, TilEm2, or `ti84emu` instead.
+:::
+
 Shows which pages of Flash and RAM are currently mapped in the Z80 address space.
 
 ![Memory Map window](images/p159-memory-map.png)

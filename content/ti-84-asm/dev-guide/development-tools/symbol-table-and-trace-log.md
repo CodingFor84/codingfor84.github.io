@@ -32,6 +32,10 @@ possibleTypos:
 
 # Symbol Table
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger. For monochrome TI-84+ symbol and execution inspection, use WabbitEmu, TilEm2, or `ti84emu` instead.
+:::
+
 Displays information about all variables in the symbol table. The symbol table window shows the variable type, version, data area start address, page the variable is located on (`0x00` if the variable resides in RAM), and the name of the variable. Double-clicking on an entry will bring you to that entry’s data storage area.
 
 ![Symbol Table window](images/p161-symbol-table.png)

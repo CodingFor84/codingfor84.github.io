@@ -27,6 +27,10 @@ possibleTypos:
 
 # Getting Started
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger. For monochrome TI-84+ testing and debugging, use `ti84emu`, WabbitEmu, or TilEm2 instead.
+:::
+
 Click on Start, then Programs, then TI-83 Plus Flash Debugger. The simulator/debugger application presents the following screen.
 
 ![Debugger home screen](images/p148-debugger-home.png)

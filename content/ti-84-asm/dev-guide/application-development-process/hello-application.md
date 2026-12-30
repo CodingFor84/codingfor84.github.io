@@ -37,9 +37,17 @@ Apps are always allocated in whole pages. It is not possible for an app to share
 
 ## A Brief Overview of Certificates and Application Signing
 
+::: warning Superseded signing utility
+The `Wappsign` utility and TI's commercial signing service in this section are retired. Sign monochrome TI-84+ Flash Apps with the `0104` freeware key using `spasm-ng`, `z88dk-appmake +ti83papp`, or `rabbitsign` (see [RAM Assembly Programs vs. Flash Applications](/ti-84-asm/ram-vs-flash)).
+:::
+
 In normal calculator usage, an application is installed in a calculator by downloading it from a PC or another calculator via the link cable. When the app is received, it is examined by the operating system loader for a valid digital signature. All Flash apps to be distributed must be digitally signed before they will be accepted by the operating system. Applications can be signed as freeware or authenticated applications. Freeware applications can run on any TI-83 Plus or Silver Edition calculator (as well as monochrome TI-84+ and TI-84+ SE calculators, which use the same `0104` freeware signing key). The `0104.key` file and `Wappsign` utility are provided with the SDK and can be used to sign applications as freeware. Authenticated applications require a certificate on the calculator and must be signed by TI.
 
 ## Creating Applications that Fit On One Page
+
+::: warning Superseded assembler toolchain
+Zilog Developer Studio (`ZDS`) in this section is retired. Assemble Z80 Flash Apps with `spasm-ng` (or compile C with `z88dk`; see [C Programming for TI-84+](/ti-84-c/)).
+:::
 
 Applications are written in Z80 Assembly language. While there are C to Z80 cross compilers, TI recommends the use of assembly language for efficiency and memory space reasons. The format of the source code depends on the assembler/linker package that you use. With the package TI recommends (`ZDS`), App source code is plain ASCII text. There is no special editor required. You can use any editor (such as Notepad) that can save the file as plain ASCII. The required source code syntax also varies by assembler. The examples and discussions provided by TI conform to the requirements of the Zilog Developer Studio (`ZDS`) assembler and linker.
 

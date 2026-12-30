@@ -31,6 +31,10 @@ possibleTypos:
 
 # IO Buffer Window
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger. For monochrome TI-84+ I/O and OP-register inspection, use WabbitEmu, TilEm2, or `ti84emu` instead.
+:::
+
 Displays all data sent or received through the input/output port.
 
 ![IO Buffer window](images/p163-io-buffer.png)

@@ -25,6 +25,10 @@ possibleTypos:
 
 # CPU View Window
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes the retired Windows TI Flash Debugger. For monochrome TI-84+ CPU inspection and debugging, use WabbitEmu, TilEm2, or `ti84emu` instead.
+:::
+
 ![CPU View window](images/p154-cpu-view.png)
 
 The CPU View displays several items of processor information.

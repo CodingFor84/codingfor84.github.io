@@ -15,6 +15,10 @@ possibleTypos:
 
 # Debugging the Application
 
+::: warning Superseded TI-83 Plus SDK workflow
+This page comes from the original TI-83 Plus Developer Guide and describes debugging in the retired Windows TI Flash Debugger. Use WabbitEmu, TilEm2, or `ti84emu` to step through code, inspect RAM, and set breakpoints on monochrome TI-84+.
+:::
+
 In the following steps we will demonstrate some of the debug capabilities. We will set a breakpoint at the start of our application and after the Hello string is copied to RAM. We will then modify the RAM copy of the string to HOWDY.
 
 1. Select Debug, and then Stop.

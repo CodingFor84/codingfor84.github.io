@@ -22,6 +22,10 @@ possibleTypos:
 
 # Creating a Zilog Developer Studio Project
 
+::: warning Superseded TI-83 Plus SDK workflow
+This page comes from the original TI-83 Plus Developer Guide and walks through the retired Windows Zilog Developer Studio (ZDS) IDE. Build monochrome TI-84+ assembly programs and Flash Apps with `spasm-ng` (see [RAM Assembly Programs vs. Flash Applications](/ti-84-asm/ram-vs-flash)) or compile C with `z88dk` (see [C Programming for TI-84+](/ti-84-c/)).
+:::
+
 Let us go through the use of the Zilog Developer Studio software to build the Hello application presented earlier in this chapter.
 
 ## Creating the Project

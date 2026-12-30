@@ -63,10 +63,10 @@ possibleTypos:
 | **E-Bus** | Enhanced D-Bus. |
 | **Entry points** | Callable locations in the base code corresponding to pieces of code that exhibit some coherent functionality. |
 | **Execute** | To run a program or carry out a command. |
-| **Flash-D** | A PC program that is the integration of a PC downloader application with a calculator application. When the Flash-D program is executed on the PC, the calculator application is transferred to the calculator via a TI-GRAPH LINK™ cable. |
+| **Flash-D** | Legacy TI PC bundler that packaged a calculator application with a PC downloader using a TI-GRAPH LINK™ cable. Superseded by distributing `.8xk` files and transferring them with TI Connect CE over USB. |
 | **Freeware** | Programs or databases that an individual may use without payment of money to the author. Commonly, the author will copyright the work as a way of legally insisting that no one change it prior to getting approval. Commonly, the author will issue a license defining the terms under which the copyrighted program may be used. With freeware, there is no charge for the license. |
 | **Garbage collection** | A procedure that automatically determines what memory a program is no longer using and recycles it for other use. This is also known as **automatic storage (or memory) reclamation**. |
-| **TI.GRAPH LINK™** | An optional accessory that links a calculator to a personal computer to enable communication. |
+| **TI.GRAPH LINK™** | Legacy TI link software and 2.5 mm serial/USB cable used to connect a calculator to a PC. Still relevant for older TI-83 Plus calculators without USB; on TI-84+ models, superseded by a standard mini-USB cable and TI Connect CE. |
 | **Group certificate** | Used to identify several calculators as a single **unit**. This allows the group of calculators, or **unit**, to be assigned a new program license using only one certificate (instead of requiring a new unique unit certificate for each calculator in the group). The group certificate must be used in conjunction with the unit certificate. |
 | **Hexadecimal** | Base 16 system, which is often used in computing. Counting is as follows: {0,1,2,3,4,5,6,7,8,9,A,B,C,D,E,F}. |
 | **High-level language** | Any programming language that resembles English. This makes it easier for humans to understand. Unfortunately, a computer cannot understand it unless it is compiled into machine language. See also low-level language. Examples of high-level languages are C/C++, Pascal, FORTRAN, COBOL, Ada, etc. |
@@ -78,7 +78,7 @@ possibleTypos:
 | **LCD port** | An output port that drives LCD display device for use on overhead projectors. Available on the teacher’s ViewScreen™ calculator only. |
 | **Low-level language** | Any programming language that does not look like English but is still to be understandable by people. It uses **words** like **add** to replace machine language instructions like **110100**. See also high-level language. |
 | **Machine language** | Any programming language that consists of 1’s and 0’s (called binary), which represents instructions. A typical machine instruction could be 110100, which means **add two numbers together**. |
-| **Mac Link** | MacIntosh resident link software that can communicate with the calculator. |
+| **Mac Link** | Legacy Macintosh calculator-linking software. Superseded by TI Connect CE (macOS and Windows). |
 | **Marked Dirty** | The graph is marked as needing to be updated. The next system routine that will affect the graph contents will cause the system to regraph all of the equations selected thereby making the graph clean. |
 | **Memory** | Memory is where data is stored. On the TI-83 Plus, the main memory is the built-in 32K of RAM. This memory is composed of one-byte sections, each with a unique address. (Monochrome TI-84+ and TI-84+ SE models include 48 KB or 128 KB of physical RAM, with 32 KB mapped into `8000h`–`FFFFh` at once.) |
 | **Microprocessor** | See processor. |
@@ -96,11 +96,11 @@ possibleTypos:
 | **Silent link** | Computer-initiated request—protocol version of communications between the computer and the calculator. |
 | **Software owner’s account** | An account set-up in the TI database listing all of the program licenses owned by a particular customer or group. The account also allows the software owner to assign a particular program to a specific calculator. |
 | **Source code** | A text file containing the code, usually in a high-level or low-level programming language. |
-| **TASM** | Table Assembler—a PC program that assembles source code for the Z80 and other processors. This has been one of the more popular tools for developing calculator ASM programs. |
+| **TASM** | Table Assembler—a legacy DOS/Windows Z80 assembler widely used in early TI-83 Plus development. Superseded by modern assemblers such as `spasm-ng`. |
 | **TI-BASIC** | The programming language commonly used on the TI-83 Plus. It is the language that is used for `PROGRAM` variables. Its main drawback is that these programs run slower, since it is an interpreted language, rather than a compiled language. |
 | **TI signature** | A digital signature placed on secured documents/files such as unit and group certificates, as well as software program images. |
 | **User Data Archive** | Storage for user data in the Flash ROM. In some cases, the user can choose between the amount of Flash for applets versus user data. |
 | **Unique owner ID** | An alphanumeric ID assigned to the owner of a software owner’s account as a way of authorizing access to this account. Examples of the ID are mother’s maiden name, social security number, birth date, etc. |
 | **Unit certificate** | A digital certificate signed by TI that lists all of the program and group licenses issued to a specific calculator. The unit certificate also includes owner ID information and the calculator serial number. |
 | **Z80** | This processor is used in the TI-83 Plus. Z80 assembler is the language used to program the Z80 chip. |
-| **ZDS** | Zilog Development Studio—a tool used by developers to write software for Zilog products. This tool can be used to develop TI-83 Plus calculator applications and ASM programs. |
+| **ZDS** | Zilog Development Studio—the legacy Windows IDE recommended in the original TI-83 Plus SDK. Superseded by `spasm-ng` for Z80 assembly and `z88dk` for C. |

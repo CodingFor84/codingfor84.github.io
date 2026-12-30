@@ -19,6 +19,10 @@ flags:
 
 # Development Tools
 
+::: warning Superseded TI-83 Plus SDK tool
+This page comes from the original TI-83 Plus Developer Guide and describes retired Windows PC software (Zilog Developer Studio v3.62 and the TI Flash Debugger). For monochrome TI-84+ development, assemble with `spasm-ng` (or compile C with `z88dk`; see [C Programming for TI-84+](/ti-84-c/)), test and debug in `ti84emu`, WabbitEmu, or TilEm2, and transfer files over USB with TI Connect CE.
+:::
+
 ## Development Architecture
 
 The TI development architecture is based on the TI simulator/debugger using the Zilog Developer Studio software. In the following sections, we will address the TI simulator/debugger and the related tools used to develop applications for the TI-83 Plus calculator.
