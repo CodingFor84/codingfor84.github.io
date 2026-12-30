@@ -48,9 +48,9 @@ You can also avoid repeating `OpenLib(` by wrapping each library in a small help
 | Approach | Calls what? | Arguments / returns | Calculator support |
 | --- | --- | --- | --- |
 | **`OpenLib(` + `ExecLib`** | Flash App with `$4087` special header & Library Hook (`$9B80`) | List passed and returned in **`Ans`** | TI-84+ / SE (and CE with different eZ80 format) |
-| **Parser-hook apps** (`xLib`, `Celtic III`, `Omnicalc`) | Flash App intercepting `real(`, `det(`, or `sum(` via `$9BAC` | Inline arguments like `real(fn, a, b, ...)` | TI-83+ / TI-84+ / SE |
+| **Parser-hook apps** (`xLib`, `Celtic III`, `Omnicalc`) | Flash App intercepting `real(`, `det(`, or `sum(` via `$9BAC` (only one slot; chaining hooks is fragile) | Inline arguments like `real(fn, a, b, ...)` | TI-83+ / TI-84+ / SE |
 | **`.8xp` `Asm(` shim + `_FindApp`** | Tiny RAM assembly wrapper that locates and calls a Flash App (`$4C4E`) | Shared BASIC vars (`A`–`Z`, `Str1`, `L₁`) or `Ans` | TI-83+ / TI-84+ / SE |
-| **Direct launch (`_ExecuteApp`)** | Tiny `Asm(` stub launching a Flash App full-screen (`$4C51`) | N/A — normally **exits** the BASIC program | TI-83+ / TI-84+ / SE |
+| **Direct launch via `Asm(` (`_ExecuteApp`)** | Tiny `.8xp` assembly launcher calling OS routine `_ExecuteApp` (`$4C51` — not a TI-BASIC command) | N/A — normally **exits** the BASIC program | TI-83+ / TI-84+ / SE |
 
 *(To run a standalone `.8xp` assembly or C program that isn't a Flash App at all, call `Asm(prgmNAME)` directly.)*
 
