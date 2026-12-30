@@ -101,6 +101,7 @@ export default {
       items: [
         { text: 'Overview', link: '/ti-84-asm/z80-manual/' },
         { text: 'How to Read Opcode Tables', link: '/ti-84-asm/z80-manual/reading-opcode-tables' },
+        { text: 'Undocumented Opcodes & spasm', link: '/ti-84-asm/z80-manual/undocumented-opcodes' },
         { text: 'All 150 Instruction Cards', link: '/ti-84-asm/z80-manual/instructions/' },
       ],
     },

@@ -11,6 +11,7 @@ Complete web reference for the Zilog Z80 processor — the CPU inside the monoch
 ## Start Here
 
 - **[How to Read Z80 Opcode & Register Tables](reading-opcode-tables)** — New to Z80 bit boxes? Start here for a quick guide to bits `7..0`, prefix bytes (`CB`, `DD`, `ED`, `FD`), register codes (`r`, `dd`, `qq`, `ss`, `cc`), signed offsets (`d`, `e`), and timing columns.
+- **[Undocumented Z80 Opcodes & `spasm`](undocumented-opcodes)** — Hardware behavior, TI-84+ usefulness, and tested `#define` macros for undocumented opcodes (`in f, (c)`, `sll`, `ixh`/`ixl`, `out (c), 0`, `im 0/1`, and 3-operand `DD`/`FD CB` instructions).
 - **[Z80 Instruction Set — All 150 Instructions](instructions/)** — Every Z80 instruction with opcodes, bit-flow diagrams, timing, flags, and worked examples.
 
 ## Architecture & Reference Chapters
