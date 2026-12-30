@@ -52,6 +52,7 @@ This repository aims to be a detailed, in-depth documentation website, built in 
 - The `markdown-it-multimd-table` plugin is used for enhanced table formatting, such as headerless tables and cell merging with `||` syntax. Use this syntax for tables that require it. (Perhaps we should have a guide for this.)
 - Avoid changing the original `source-material/` files unless the user specifically asks to update reference text conversions.
 - Keep fenced assembly/code examples raw. Do not add inline Markdown formatting inside a fenced code block.
+- **TI-BASIC snippets (no leading colons):** Never prefix TI-BASIC lines with `:` (the calculator UI's line marker). TI Connect CE does not use leading colons, they break copy-and-paste, and they hurt readability.
 
 **PDF conversion / verbatim extract:** use the shared **pdf-to-markdown-high-quality** skill (`../.agents/skills/pdf-to-markdown-high-quality/SKILL.md`) and this repo’s [project-specific PDF conversion rules](.agents/instructions/pdf-conversion.md). Settings for `sdk83pguide.pdf` live at `source-material/verbatim-extracts/sdk83pguide/settings.md`.
 

@@ -29,3 +29,4 @@ Those words are allowed. Still explain one on first use if the page would be con
 - Australian English (`en-AU`)
 - Converted official pages stay in the source’s English until a later rewrite is asked for
 - **No internal notes or workflow metadata:** Never publish conversion notes (e.g., how links or SVGs were built), verification blurbs, internal statuses (`written`), PDF/printed page columns, `.agents/` paths, or redundant `File` columns on live pages under `content/`. Keep production metadata strictly in `source-material/` and `.agents/`.
+- **TI-BASIC snippets (no leading colons):** Never prefix lines in TI-BASIC code snippets with `:`. Although the calculator's on-device editor displays a leading colon per line, TI Connect CE does not use them, they break copy-and-paste, and they make code harder to read.

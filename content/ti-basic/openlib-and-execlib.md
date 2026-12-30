@@ -30,13 +30,13 @@ TI-OS keeps **a single active library slot** (`libraryHookPtr` at `$9B80`–`$9B
 If your TI-BASIC program uses more than one Flash App library, open the right one **immediately before** calling `ExecLib`:
 
 ```8xp
-:OpenLib(LIBA)
-:{1,10}
-:ExecLib
-:Ans→L₁
-:OpenLib(LIBB)
-:{3,L₁(2)}
-:ExecLib
+OpenLib(LIBA)
+{1,10}
+ExecLib
+Ans→L₁
+OpenLib(LIBB)
+{3,L₁(2)}
+ExecLib
 ```
 
 You can also avoid repeating `OpenLib(` by wrapping each library in a small helper subprogram (see Example 3).
@@ -63,31 +63,31 @@ The best-known monochrome TI-84+ Flash App built specifically for `OpenLib(` and
 This snippet opens `USBDRV8X`, puts function code `6` (get version) into `Ans` as a one-element list, runs `ExecLib`, and combines the returned major/minor version numbers:
 
 ```8xp
-:OpenLib(USBDRV8X)
-:{6}
-:ExecLib
-:Ans(2)+.01Ans(3)
+OpenLib(USBDRV8X)
+{6}
+ExecLib
+Ans(2)+.01Ans(3)
 ```
 
 Notice there's no `→L₁` or variable assignment before `ExecLib` — evaluating `{6}` on its own line automatically stores the list in `Ans`, which `ExecLib` reads right away and replaces with the result list.
 
-*(Note: on TI-84+, closing parentheses at the end of a line are optional in TI-BASIC, so you'll often see `:OpenLib(USBDRV8X` and `:{6` in community code.)*
+*(Note: on TI-84+, closing parentheses at the end of a line are optional in TI-BASIC, so you'll often see `OpenLib(USBDRV8X` and `{6` in community code.)*
 
 ### Example 2: Pass Function ID + Parameters and Check Status
 
 Most library commands follow a simple convention: **element 1 is the function number**, and the remaining elements are arguments. Save `Ans` into a list variable (like `L₁`) right after `ExecLib` whenever you plan to inspect more than one field, because the next expression overwrites `Ans`:
 
 ```8xp
-:OpenLib(USBDRV8X)
-:{2,1}
-:ExecLib
-:Ans→L₁
-:If L₁(1)≠0
-:Then
-:Disp "LIB ERROR:",L₁(1)
-:Stop
-:End
-:Disp "OK VALUE:",L₁(2)
+OpenLib(USBDRV8X)
+{2,1}
+ExecLib
+Ans→L₁
+If L₁(1)≠0
+Then
+Disp "LIB ERROR:",L₁(1)
+Stop
+End
+Disp "OK VALUE:",L₁(2)
 ```
 
 *(Here, function `2` with parameter `1` is illustrative of the multi-argument pattern: `L₁(1)` acts as a status/error code, and `L₁(2)` holds the returned value.)*
@@ -97,25 +97,25 @@ Most library commands follow a simple convention: **element 1 is the function nu
 If a larger TI-BASIC program calls the library several times, repeating `OpenLib(` and error checks clutters your main script. Put the library call inside a small helper program (for example, `prgmLIBCALL`) so the caller just passes a request list in `Ans`:
 
 ```8xp
-:"prgmLIBCALL — expects request list in Ans"
-:OpenLib(USBDRV8X)
-:ExecLib
-:Ans→L₁
-:If L₁(1)<0
-:Then
-:ClrHome
-:Disp "CALL FAILED",L₁(1)
-:Stop
-:End
-:L₁
+"prgmLIBCALL — expects request list in Ans"
+OpenLib(USBDRV8X)
+ExecLib
+Ans→L₁
+If L₁(1)<0
+Then
+ClrHome
+Disp "CALL FAILED",L₁(1)
+Stop
+End
+L₁
 ```
 
 Then from your main program:
 
 ```8xp
-:{6}
-:prgmLIBCALL
-:Disp "VER:",Ans(2)+.01Ans(3)
+{6}
+prgmLIBCALL
+Disp "VER:",Ans(2)+.01Ans(3)
 ```
 
 ### Example 4: Guarding Against a Missing Library or Old Model
@@ -123,14 +123,14 @@ Then from your main program:
 `OpenLib(` throws an error if the Flash App isn't installed or isn't a valid library. In a distributable program, check or document the requirement clearly up front (and remember that `OpenLib(` and `ExecLib` won't run at all on a classic TI-83+):
 
 ```8xp
-:Disp "REQUIRES:"
-:Disp "TI-84+ OR SE"
-:Disp "APP: USBDRV8X"
-:Pause
-:OpenLib(USBDRV8X)
-:{6}
-:ExecLib
-:Disp "USB8X",Ans(2)+.01Ans(3)
+Disp "REQUIRES:"
+Disp "TI-84+ OR SE"
+Disp "APP: USBDRV8X"
+Pause
+OpenLib(USBDRV8X)
+{6}
+ExecLib
+Disp "USB8X",Ans(2)+.01Ans(3)
 ```
 
 ## Notes for C and Assembly App Authors

@@ -116,13 +116,13 @@ FuncGetVersion:
 Calling this Flash App (named `EXLIBAPP`) from TI-BASIC returns `10` for function `1` and `-1` for an unknown function number:
 
 ```8xp
-:OpenLib(EXLIBAPP)
-:{1}
-:ExecLib
-:Disp Ans
-:{99}
-:ExecLib
-:Disp Ans
+OpenLib(EXLIBAPP)
+{1}
+ExecLib
+Disp Ans
+{99}
+ExecLib
+Disp Ans
 ```
 
 Output on the homescreen:
@@ -160,9 +160,9 @@ If you want to write the heavy logic in C and expose it through `ExecLib`, use a
 
 | Mechanism | How TI-BASIC calls it | Works on TI-83+? | Needs app run first? | Key trade-off |
 | --- | --- | --- | --- | --- |
-| **`OpenLib(` + `ExecLib`** | `:OpenLib(MYAPP)` then `:{1,5}:ExecLib` | No (TI-84+/SE only) | **No** (header auto-registers) | Official & clean; only **one** library open at a time; passes data via `Ans`. |
-| **Parser Hook (`$9BAC`)** | `:real(1, 5)` or `:det(1, ...)` | **Yes** | **Yes** (installs hook via `_SetParserHook` `$5026`) | Nicest BASIC syntax (`xLib`, `Celtic III`, `Omnicalc`), but only one parser hook fits at `$9BAC`, so two hook apps can conflict. |
-| **`.8xp` `Asm(` shim + `_FindApp` (`$4C4E`)** | `:{1,5}:Asm(prgmSHIM)` | **Yes** | **No** | Zero OS hooks and multiple apps coexist freely, but requires shipping a tiny `.8xp` companion alongside the `.8xk`. |
+| **`OpenLib(` + `ExecLib`** | `OpenLib(MYAPP)` then `{1,5}` / `ExecLib` | No (TI-84+/SE only) | **No** (header auto-registers) | Official & clean; only **one** library open at a time; passes data via `Ans`. |
+| **Parser Hook (`$9BAC`)** | `real(1, 5)` or `det(1, ...)` | **Yes** | **Yes** (installs hook via `_SetParserHook` `$5026`) | Nicest BASIC syntax (`xLib`, `Celtic III`, `Omnicalc`), but only one parser hook fits at `$9BAC`, so two hook apps can conflict. |
+| **`.8xp` `Asm(` shim + `_FindApp` (`$4C4E`)** | `{1,5}` / `Asm(prgmSHIM)` | **Yes** | **No** | Zero OS hooks and multiple apps coexist freely, but requires shipping a tiny `.8xp` companion alongside the `.8xk`. |
 | **Direct launch via `Asm(` (`_ExecuteApp` `$4C51`)** | `Asm(prgmLAUNCH)` *(not a built-in TI-BASIC command)* | **Yes** | **No** | Launches the app's full UI via a tiny assembly launcher, but **exits** the TI-BASIC program rather than returning to the next line. |
 
 ### How the three alternatives work in practice
